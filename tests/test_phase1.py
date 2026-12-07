@@ -199,3 +199,21 @@ def test_fail_on_stale_blocks_update_when_enabled(tmp_path, monkeypatch):
     assert "UNRATE" in data["meta"]["sources"]["fred"]["freshness"]["stale"]
     assert sources.validate(data) == []                               # default: flagged, not blocking
     assert any("stale" in e for e in sources.validate(data, {"fail_on_stale": True}))
+
+
+def test_timed_passes_meta_keyword_to_fetcher():
+    wrapper_meta = {}
+    fetch_meta = {}
+
+    def fetch(*, meta):
+        meta["source"] = "oecd"
+        return {"IND": [1]}
+
+    result = build_data._timed(
+        wrapper_meta, "oecd_cli", fetch, meta=fetch_meta
+    )
+
+    assert result == {"IND": [1]}
+    assert fetch_meta["source"] == "oecd"
+    assert wrapper_meta["oecd_cli"]["attempted_at"] is not None
+    assert wrapper_meta["oecd_cli"]["retrieved_at"] is not None
