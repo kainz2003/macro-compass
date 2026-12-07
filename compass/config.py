@@ -1,0 +1,167 @@
+"""Static configuration: country set, ETFs, sector map, stock universe, weights.
+
+Everything the pipeline ranks is defined here, so extending coverage is a config change.
+"""
+
+# 20 major economies. iso_num matches the world-atlas TopoJSON ids used by the map.
+# etf = USD-listed country fund used for the market factor (all priced in USD, so comparable).
+COUNTRIES = [
+    # iso3, iso_num, name, etf, has_oecd_cli
+    ("USA", "840", "United States", "SPY", True),
+    ("CAN", "124", "Canada", "EWC", True),
+    ("MEX", "484", "Mexico", "EWW", True),
+    ("BRA", "076", "Brazil", "EWZ", True),
+    ("GBR", "826", "United Kingdom", "EWU", True),
+    ("DEU", "276", "Germany", "EWG", True),
+    ("FRA", "250", "France", "EWQ", True),
+    ("ITA", "380", "Italy", "EWI", True),
+    ("ESP", "724", "Spain", "EWP", True),
+    ("NLD", "528", "Netherlands", "EWN", True),
+    ("CHE", "756", "Switzerland", "EWL", True),
+    ("JPN", "392", "Japan", "EWJ", True),
+    ("CHN", "156", "China", "MCHI", True),
+    ("IND", "356", "India", "INDA", True),
+    ("KOR", "410", "South Korea", "EWY", True),
+    ("AUS", "036", "Australia", "EWA", True),
+    ("IDN", "360", "Indonesia", "EIDO", True),
+    ("SAU", "682", "Saudi Arabia", "KSA", False),
+    ("TUR", "792", "Turkey", "TUR", True),
+    ("ZAF", "710", "South Africa", "EZA", True),
+]
+
+# Inflation targets (midpoints) for the "distance from target" factor.
+INFLATION_TARGET = {
+    "USA": 2.0, "CAN": 2.0, "MEX": 3.0, "BRA": 3.0, "GBR": 2.0, "DEU": 2.0, "FRA": 2.0,
+    "ITA": 2.0, "ESP": 2.0, "NLD": 2.0, "CHE": 1.0, "JPN": 2.0, "CHN": 3.0, "IND": 4.0,
+    "KOR": 2.0, "AUS": 2.5, "IDN": 2.5, "SAU": 2.0, "TUR": 5.0, "ZAF": 4.5,
+}
+
+# The 11 GICS sectors, proxied by the Select Sector SPDRs.
+SECTORS = [
+    ("TECH", "Information Technology", "XLK"),
+    ("COMM", "Communication Services", "XLC"),
+    ("DISC", "Consumer Discretionary", "XLY"),
+    ("STAP", "Consumer Staples", "XLP"),
+    ("HLTH", "Health Care", "XLV"),
+    ("FINL", "Financials", "XLF"),
+    ("INDU", "Industrials", "XLI"),
+    ("MATL", "Materials", "XLB"),
+    ("ENRG", "Energy", "XLE"),
+    ("UTIL", "Utilities", "XLU"),
+    ("REIT", "Real Estate", "XLRE"),
+]
+SECTOR_NAME = {c: n for c, n, _ in SECTORS}
+
+# yfinance "sector" strings -> our codes.
+YF_SECTOR = {
+    "Technology": "TECH", "Communication Services": "COMM", "Consumer Cyclical": "DISC",
+    "Consumer Defensive": "STAP", "Healthcare": "HLTH", "Financial Services": "FINL",
+    "Industrials": "INDU", "Basic Materials": "MATL", "Energy": "ENRG",
+    "Utilities": "UTIL", "Real Estate": "REIT",
+}
+
+# Industry ETFs (name, etf, sector, inflation_beta) — inflation_beta: +1 benefits from
+# rising inflation / commodity prices, -1 hurt (long-duration), 0 neutral.
+INDUSTRIES = [
+    ("Semiconductors", "SMH", "TECH", 0),
+    ("Software", "IGV", "TECH", -1),
+    ("Biotech", "XBI", "HLTH", -1),
+    ("Medical devices", "IHI", "HLTH", 0),
+    ("Regional banks", "KRE", "FINL", 1),
+    ("Brokers & exchanges", "IAI", "FINL", 0),
+    ("Insurance", "KIE", "FINL", 1),
+    ("Aerospace & defense", "ITA", "INDU", 0),
+    ("Transports", "IYT", "INDU", 0),
+    ("Infrastructure", "PAVE", "INDU", 1),
+    ("Homebuilders", "XHB", "DISC", -1),
+    ("Retail", "XRT", "DISC", 0),
+    ("Metals & mining", "XME", "MATL", 1),
+    ("Gold miners", "GDX", "MATL", 1),
+    ("Copper miners", "COPX", "MATL", 1),
+    ("Oil & gas E&P", "XOP", "ENRG", 1),
+    ("Oil services", "OIH", "ENRG", 1),
+    ("Uranium", "URA", "ENRG", 1),
+    ("Clean energy", "ICLN", "UTIL", -1),
+    ("Food & beverage", "PBJ", "STAP", 0),
+    ("Internet", "FDN", "COMM", -1),
+    ("Cybersecurity", "CIBR", "TECH", -1),
+    ("Pharma", "IHE", "HLTH", 0),
+    ("Data-center REITs & towers", "SRVR", "REIT", -1),
+]
+
+# Stock universe: ~14 large, liquid names per sector (US listings incl. ADRs).
+# Sector here is a fallback; yfinance's own sector string is preferred when present.
+UNIVERSE = {
+    "TECH": ["AAPL", "MSFT", "NVDA", "AVGO", "ORCL", "AMD", "CRM", "ADBE", "CSCO", "ACN",
+             "TXN", "QCOM", "INTU", "AMAT", "MU", "TSM", "ASML", "SAP", "NOW", "LRCX"],
+    "COMM": ["GOOGL", "META", "NFLX", "TMUS", "DIS", "VZ", "T", "CMCSA", "SPOT", "EA",
+             "TTWO", "CHTR", "SE", "BIDU"],
+    "DISC": ["AMZN", "TSLA", "HD", "MCD", "BKNG", "LOW", "TJX", "NKE", "SBUX", "CMG",
+             "MELI", "TM", "BABA", "RACE", "ORLY"],
+    "STAP": ["WMT", "COST", "PG", "KO", "PEP", "PM", "MDLZ", "MO", "CL", "KMB", "UL",
+             "DEO", "KDP", "GIS"],
+    "HLTH": ["LLY", "UNH", "JNJ", "ABBV", "MRK", "TMO", "ABT", "ISRG", "AMGN", "DHR",
+             "NVO", "AZN", "VRTX", "SYK", "BSX"],
+    "FINL": ["JPM", "V", "MA", "BAC", "WFC", "GS", "MS", "BLK", "SPGI", "AXP", "C",
+             "SCHW", "PGR", "CB", "HSBC", "RY"],
+    "INDU": ["GE", "CAT", "RTX", "UNP", "HON", "ETN", "DE", "LMT", "UBER", "BA", "PH",
+             "WM", "GD", "CP", "TT"],
+    "MATL": ["LIN", "SHW", "APD", "FCX", "ECL", "NEM", "NUE", "DOW", "CTVA", "BHP",
+             "RIO", "VALE", "SCCO", "MLM"],
+    "ENRG": ["XOM", "CVX", "COP", "EOG", "SLB", "PSX", "MPC", "OXY", "VLO", "WMB",
+             "SHEL", "BP", "TTE", "CNQ", "KMI"],
+    "UTIL": ["NEE", "SO", "DUK", "CEG", "SRE", "AEP", "D", "EXC", "PCG", "XEL", "VST",
+             "NGG", "PEG", "ED"],
+    "REIT": ["PLD", "AMT", "EQIX", "WELL", "SPG", "PSA", "O", "DLR", "CCI", "VICI",
+             "AVB", "EQR", "IRM", "EXR"],
+}
+
+# FRED series for the US macro panel (fredgraph CSV endpoint; no key needed).
+FRED_SERIES = {
+    "CPIAUCSL": "Headline CPI (index)",
+    "CPILFESL": "Core CPI (index)",
+    "UNRATE": "Unemployment rate",
+    "PAYEMS": "Nonfarm payrolls (000s)",
+    "INDPRO": "Industrial production (index)",
+    "T10Y2Y": "10y-2y Treasury spread",
+    "BAMLH0A0HYM2": "High-yield OAS",
+    "DTWEXBGS": "Broad trade-weighted dollar",
+    "DFII10": "10y real yield (TIPS)",
+    "ICSA": "Initial jobless claims",
+    "DCOILWTICO": "WTI crude oil",
+}
+
+IMF_INDICATORS = {
+    "NGDP_RPCH": "Real GDP growth, %",
+    "PCPIPCH": "CPI inflation, avg %",
+    "LUR": "Unemployment rate, %",
+}
+
+# Composite weights. Missing factors are dropped and the rest re-normalised.
+COUNTRY_WEIGHTS = {"growth": 0.25, "inflation": 0.15, "labor": 0.10, "lead": 0.25, "market": 0.25}
+SECTOR_WEIGHTS = {"regime": 0.40, "momentum": 0.35, "trend": 0.25}
+INDUSTRY_WEIGHTS = {"regime": 0.40, "momentum": 0.35, "trend": 0.25}
+STOCK_WEIGHTS = {"regime": 0.30, "momentum": 0.25, "quality": 0.20, "value": 0.15, "analyst": 0.10}
+
+# Sector tilts by business-cycle phase (+2 strong overweight ... -2 strong underweight).
+# Source: the "When to Own What" regime framework (Fidelity/NBER cycle studies).
+PHASE_TILTS = {
+    "Recovery":    {"FINL": 2, "DISC": 2, "INDU": 1, "MATL": 1, "REIT": 1, "TECH": 1,
+                    "COMM": 0, "ENRG": -1, "HLTH": -1, "STAP": -2, "UTIL": -2},
+    "Expansion":   {"TECH": 2, "INDU": 1, "COMM": 1, "DISC": 1, "ENRG": 1, "FINL": 0,
+                    "MATL": 0, "REIT": 0, "HLTH": -1, "STAP": -1, "UTIL": -1},
+    "Slowdown":    {"ENRG": 2, "MATL": 1, "HLTH": 1, "STAP": 1, "UTIL": 1, "INDU": 0,
+                    "FINL": -1, "COMM": 0, "REIT": -1, "DISC": -2, "TECH": -1},
+    "Contraction": {"STAP": 2, "HLTH": 2, "UTIL": 2, "COMM": 1, "REIT": 0, "TECH": -1,
+                    "ENRG": -1, "MATL": -1, "DISC": -1, "FINL": -2, "INDU": -2},
+}
+# Inflation overlay: added when inflation is rising (sign flipped when falling).
+INFLATION_TILT = {"ENRG": 1, "MATL": 1, "FINL": 0.5, "STAP": 0, "INDU": 0, "HLTH": 0,
+                  "COMM": 0, "DISC": -0.5, "TECH": -1, "REIT": -1, "UTIL": -0.5}
+
+PHASE_NOTE = {
+    "Recovery": "Leading indicators below trend but turning up: early-cycle, credit and consumer names lead.",
+    "Expansion": "Above trend and still improving: growth and cyclicals carry the market.",
+    "Slowdown": "Above trend but rolling over: real assets and defensives start to outperform.",
+    "Contraction": "Below trend and falling: defensives and quality balance sheets lead.",
+}
