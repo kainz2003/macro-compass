@@ -57,9 +57,11 @@ OECD_CLI_URL = ("https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES@D
                 ".M.LI...AA...H")
 
 
-def fetch_oecd_cli(start: str = "2023-01") -> dict[str, pd.Series]:
-    """Amplitude-adjusted composite leading indicator (100 = long-term trend), monthly."""
+def fetch_oecd_cli(start: str = "2023-01", meta: dict | None = None) -> dict[str, pd.Series]:
+    """Amplitude-adjusted composite leading indicator (100 = long-term trend), monthly.
+    If `meta` is given, records which endpoint served each country under meta["source"]."""
     series: dict[str, pd.Series] = {}
+    src = meta.setdefault("source", {}) if meta is not None else {}
     r = _get(OECD_CLI_URL, params={"startPeriod": start, "dimensionAtObservation": "AllDimensions",
                                    "format": "csvfilewithlabels"}, timeout=60)
     if r:
@@ -69,6 +71,7 @@ def fetch_oecd_cli(start: str = "2023-01") -> dict[str, pd.Series]:
             for iso, g in df.groupby("REF_AREA"):
                 s = g.set_index(pd.PeriodIndex(g["TIME_PERIOD"], freq="M"))["OBS_VALUE"].sort_index()
                 series[iso] = s.astype(float)
+                src[iso] = "oecd"
         except Exception as e:  # noqa: BLE001
             log.warning("OECD CLI parse failed: %s", e)
     missing = [c[0] for c in config.COUNTRIES if c[4] and c[0] not in series]
@@ -76,6 +79,7 @@ def fetch_oecd_cli(start: str = "2023-01") -> dict[str, pd.Series]:
         s = _dbnomics_cli(iso)
         if s is not None:
             series[iso] = s
+            src[iso] = "dbnomics"
     log.info("OECD CLI: %d countries", len(series))
     return series
 
@@ -95,9 +99,11 @@ def _dbnomics_cli(iso: str) -> pd.Series | None:
 
 
 # ---------------------------------------------------------------- FRED
-def fetch_fred(start: str = "2018-01-01") -> dict[str, pd.Series]:
+def fetch_fred(start: str = "2018-01-01", meta: dict | None = None) -> dict[str, pd.Series]:
+    """If `meta` is given, records the endpoint used per series under meta["source"]."""
     key = os.environ.get("FRED_API_KEY")
     out = {}
+    src = meta.setdefault("source", {}) if meta is not None else {}
     for sid in config.FRED_SERIES:
         s = None
         if key:
@@ -107,14 +113,19 @@ def fetch_fred(start: str = "2018-01-01") -> dict[str, pd.Series]:
             if r:
                 obs = r.json().get("observations", [])
                 s = pd.Series({o["date"]: o["value"] for o in obs})
+                src[sid] = "api"
         if s is None:
             r = _get("https://fred.stlouisfed.org/graph/fredgraph.csv", params={"id": sid, "cosd": start})
             if r:
                 df = pd.read_csv(io.StringIO(r.text))
                 s = df.set_index(df.columns[0])[df.columns[1]]
+                src[sid] = "csv"
         if s is not None:
             s = pd.to_numeric(s.replace(".", None), errors="coerce").dropna()
             s.index = pd.to_datetime(s.index)
+            if s.empty:
+                src.pop(sid, None)
+                continue
             out[sid] = s
     log.info("FRED: %d/%d series", len(out), len(config.FRED_SERIES))
     return out
@@ -148,18 +159,21 @@ INFO_KEYS = ["shortName", "sector", "country", "marketCap", "forwardPE", "traili
 
 
 def fetch_fundamentals(tickers: list[str], pause: float = 0.25) -> dict[str, dict]:
+    """{ticker: record}. A ticker whose call raised twice is absent; a call that returned an empty
+    payload is stored as {} so it counts as retrieved-but-invalid, never as valid data."""
     import yfinance as yf
     out = {}
     for t in tickers:
         for attempt in range(2):
             try:
                 info = yf.Ticker(t).info or {}
-                out[t] = {k: info.get(k) for k in INFO_KEYS}
+                rec = {k: info.get(k) for k in INFO_KEYS}
+                out[t] = rec if any(v is not None for v in rec.values()) else {}
                 break
             except Exception as e:  # noqa: BLE001
                 if attempt:
                     log.warning("fundamentals failed %s: %s", t, e)
                 time.sleep(1.5)
         time.sleep(pause)
-    log.info("fundamentals: %d/%d tickers", len(out), len(tickers))
+    log.info("fundamentals: %d/%d tickers returned a response", len(out), len(tickers))
     return out
