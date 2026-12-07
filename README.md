@@ -1,0 +1,65 @@
+# Macro Compass
+
+A world-map dashboard that ranks 20 major economies, the 11 GICS sectors, 24 industries and a ~165-stock universe from free data. A GitHub Action rebuilds `docs/data.json` every weekday morning, and GitHub Pages serves `docs/index.html`.
+
+```
+IMF WEO (DataMapper API) ─┐
+OECD CLI (SDMX, DBnomics fallback) ─┤
+FRED (CSV or API key) ─┼─> build_data.py ─> docs/data.json ─> docs/index.html (D3 map)
+Yahoo Finance (yfinance) ─┘        ▲
+                     GitHub Actions cron, weekdays 11:17 UTC
+```
+
+The `docs/data.json` in this zip is **synthetic** (`python build_data.py --demo`). The first Action run replaces it with live data.
+
+## Deploy (about 10 minutes)
+
+1. Create an empty GitHub repo, e.g. `macro-compass`, then push this folder:
+   ```bash
+   git init && git add . && git commit -m "Macro Compass v1"
+   git branch -M main && git remote add origin git@github.com:<you>/macro-compass.git && git push -u origin main
+   ```
+2. **Settings → Pages**: source "Deploy from a branch", branch `main`, folder `/docs`.
+3. **Settings → Actions → General → Workflow permissions**: "Read and write permissions" (the job commits `data.json`).
+4. Optional: **Settings → Secrets → Actions** → `FRED_API_KEY` (free at fred.stlouisfed.org). Without it the keyless CSV endpoint is used.
+5. **Actions → update-data → Run workflow** for the first live build (about 5-8 min, mostly yfinance fundamentals). The page is then at `https://<you>.github.io/macro-compass/`.
+
+Run locally: `pip install -r requirements.txt && python build_data.py && python -m http.server -d docs`.
+Faster run: `--skip-fundamentals` (stocks scored on regime + momentum only).
+
+## What gets scored
+
+Every score is a weighted mean of cross-sectional z-scores (clipped ±2.5) mapped to 0-100 (50 = set average, +20 per standard deviation). Missing factors are dropped and the remaining weights re-normalised; `coverage` reports how much weight was actually available.
+
+| Level | Factors (weight) |
+|---|---|
+| Country | Growth 25%: IMF next-year real GDP (40%), gap vs own 10-yr median ex-2020/21 (35%), acceleration (25%). Inflation 15%: distance of next-year CPI from target (60%), direction (40%). Labour 10%: forecast change in unemployment. Leading 25%: OECD CLI vs 100 and 3-month change. Market 25%: country ETF 12-1m, 6m, vs 200-day average |
+| Sector (SPDR ETFs) | Cycle fit 40%, momentum 35% (12-1m 60/6m 40), trend vs 200-day 25% |
+| Industry (24 ETFs) | Same as sector; cycle fit adds an inflation beta |
+| Stock | Sector cycle fit 30%, momentum 25%, quality 20% (ROE, operating margin, leverage; within sector), value 15% (forward earnings yield; within sector), analyst 10% (target upside, recommendation mean) |
+
+**Cycle phase** (per country, from the OECD CLI): below 100 and rising = Recovery; above and rising = Expansion; above and falling = Slowdown; below and falling = Contraction. Saudi Arabia has no CLI, so it falls back to the GDP gap and acceleration. **Quadrant** = growth direction × inflation direction (Goldilocks, Reflation, Stagflation, Disinflationary slowdown). For the US, the inflation direction uses core CPI 3m annualised vs the prior 3 months (FRED); elsewhere it uses the IMF CPI forecast change. Sector tilts by phase and the inflation overlay are in `compass/config.py` (`PHASE_TILTS`, `INFLATION_TILT`). The global sector fit weights the US 60% and the other 19 economies 40%.
+
+## Known limits of v1
+
+- **Forecast cadence.** IMF WEO updates twice a year (April and October), so the growth, inflation and labour factors are slow. The CLI (monthly) and market factors (daily) carry the short-term signal.
+- **US bias.** The sector and stock layers use US-listed proxies; the country layer is the only truly global one.
+- **yfinance** is unofficial and occasionally rate-limited or breaks after Yahoo changes. Fundamentals fail soft, and a run with fewer than 50 prices or no IMF data exits without overwriting the last good `data.json`.
+- **Survivorship and look-ahead bias.** The universe is hand-picked from today's large caps, so the weights are not backtested. Treat the output as a screen, not a signal.
+- OECD CLI amplitude-adjusted series key (`.M.LI...AA...H`) and the DBnomics fallback path should be checked against the first run's log.
+
+## Next steps (v2 ideas)
+
+Economist consensus via monthly CPI/PMI from DBnomics per country; local-currency equity indices; earnings-revision breadth (FMP or Finnhub free tier); a backtest of the composite on point-in-time data; Claude-written daily notes per country through the Anthropic SDK; email/Slack alerts on phase changes.
+
+## Layout
+
+```
+compass/config.py     countries, ETFs, universe, weights, tilt tables
+compass/fetchers.py   IMF, OECD/DBnomics, FRED, yfinance (all fail soft)
+compass/scoring.py    regimes, composites, "why it ranks" text
+build_data.py         orchestrates -> docs/data.json
+docs/index.html       dashboard (D3 + topojson from jsDelivr), docs/world.json map
+tests/                synthetic data + pytest
+.github/workflows/update.yml
+```
