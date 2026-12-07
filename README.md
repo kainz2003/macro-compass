@@ -40,6 +40,17 @@ Every score is a weighted mean of cross-sectional z-scores (clipped ±2.5) mappe
 
 **Cycle phase** (per country, from the OECD CLI): below 100 and rising = Recovery; above and rising = Expansion; above and falling = Slowdown; below and falling = Contraction. Saudi Arabia has no CLI, so it falls back to the GDP gap and acceleration. **Quadrant** = growth direction × inflation direction (Goldilocks, Reflation, Stagflation, Disinflationary slowdown). For the US, the inflation direction uses core CPI 3m annualised vs the prior 3 months (FRED); elsewhere it uses the IMF CPI forecast change. Sector tilts by phase and the inflation overlay are in `compass/config.py` (`PHASE_TILTS`, `INFLATION_TILT`). The global sector fit weights the US 60% and the other 19 economies 40%.
 
+## Fundamental verification (Phase 2)
+
+Every stock in `data.json` carries a `verification` block, plus `provisional` and `provisional_reasons`:
+
+- `raw`: provider inputs as received (price, shares, market cap, forward EPS/P/E, ROE, operating margin, D/E, target, analyst count, retrieval time).
+- `reported` (historical): market cap is recomputed as price × shares; shares are checked against the SEC cover page; ROE (TTM net income / average equity) and operating margin (TTM operating income / TTM revenue) are checked against SEC Company Facts, with the period, tags, form and filing date recorded.
+- `estimates`: forward EPS and consensus target are labelled unverifiable. Forward P/E is checked only against price ÷ forward EPS. Targets need at least 5 analysts.
+- Each metric is marked `verified`, `unverified`, `anomalous` or `missing`. Anomalous or unreliable inputs are passed to scoring as missing, never as favourable values, and the score is marked provisional. Raw values are always kept.
+
+Set the `SEC_USER_AGENT` secret (for example "Your Name you@example.com"): SEC asks automated clients to identify themselves. Tolerances and ranges are in `VERIFICATION` in `compass/config.py`.
+
 ## Known limits of v1
 
 - **Forecast cadence.** IMF WEO updates twice a year (April and October), so the growth, inflation and labour factors are slow. The CLI (monthly) and market factors (daily) carry the short-term signal.

@@ -14,7 +14,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from compass import config, scoring, sources
+from compass import config, scoring, sources, verify
 from compass.scoring import num
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
@@ -60,7 +60,15 @@ def gather(demo: bool, skip_fund: bool):
         fund = {}
         meta["fundamentals"] = {"attempted_at": None, "retrieved_at": None, "skipped": True}
     else:
-        fund = _timed(meta, "fundamentals", f.fetch_fundamentals, stock_tickers())
+        fund = _timed(meta, "fundamentals", f.fetch_fundamentals, stock_tickers(),
+                      meta=meta.setdefault("fundamentals", {}))
+    # SEC Company Facts results ride along in fetch_meta so gather() keeps its 6-tuple shape.
+    if config.SEC["enabled"] and not skip_fund:
+        sec = _timed(meta, "sec", f.fetch_sec, stock_tickers(), meta=meta.setdefault("sec", {}))
+        meta["sec"]["results"] = sec
+    else:
+        meta["sec"] = {"attempted_at": None, "retrieved_at": None, "results": None,
+                       "reason": "disabled in config" if not config.SEC["enabled"] else "fundamentals skipped"}
     return imf, cli, fred, px, fund, meta
 
 
@@ -97,6 +105,9 @@ def main(argv=None):
     for k, v in m["sources"].items():
         log.info("source %-12s %-8s %s/%s valid (%s%%) freshness=%s missing=%s", k, v["status"], v["valid"],
                  v["requested"], v["coverage_pct"], v["freshness"]["status"], v["missing"][:10])
+    vs, sec = m["verification"]["summary"], m["verification"]["sec_source"]
+    log.info("verification %s; provisional scores %d/%d; SEC %s: %s/%s eligible filers verified",
+             vs["by_status"], vs["provisional"], vs["stocks"], sec["status"], sec["valid"], sec["eligible"])
     return 0
 
 
@@ -109,7 +120,15 @@ def build(a) -> dict:
     cdf, regime = scoring.score_countries(imf["data"], cli, px, us_ctx, year)
     sdf = scoring.score_sectors(px, regime["global_tilts"])
     idf = scoring.score_industries(px, regime["global_tilts"], regime["global_infl_dir"])
-    kdf = scoring.score_stocks(px, fund, regime["global_tilts"])
+    # Phase 2: verify fundamentals; scoring sees anomalous/unreliable inputs as missing, never favourable.
+    tickers = stock_tickers()
+    fm_fund = fetch_meta.get("fundamentals", {})
+    sec_meta = fetch_meta.get("sec", {})
+    last_close = {t: float(px[t].dropna().iloc[-1]) for t in tickers if t in px and px[t].notna().any()}
+    retrieved = {t: fm_fund.get("per_ticker_retrieved_at", {}).get(t) or fm_fund.get("retrieved_at") for t in tickers}
+    vreports, fund_for_scoring, vsummary = verify.verify_all(fund, tickers, sec_meta.get("results"),
+                                                             last_close, retrieved, now.date())
+    kdf = scoring.score_stocks(px, fund_for_scoring, regime["global_tilts"])
 
     src = sources.build_sources(imf, cli, fred, px, fund, fetch_meta, year, now.date(),
                                 price_tickers(), stock_tickers())
@@ -150,6 +169,27 @@ def build(a) -> dict:
         "stocks": records(kdf, ["name", "sector", "country", "score", "coverage", "rank", "mcap", "fpe", "roe",
                                 "op_margin", "upside", "rec", "mom_12_1", "mom_6m", "s_regime", "s_momentum",
                                 "s_quality", "s_value", "s_analyst", "why"], "ticker"),
+    }
+    min_cov = config.VERIFICATION["provisional_min_coverage"]
+    for st in data["stocks"]:
+        rep = vreports.get(st["ticker"], {})
+        reasons = list(rep.get("provisional_reasons", []))
+        if st.get("coverage") is not None and st["coverage"] < min_cov:
+            reasons.append(f"score uses {st['coverage']:.0%} of factor weight (< {min_cov:.0%})")
+        st["provisional"] = bool(reasons)
+        st["provisional_reasons"] = reasons
+        st["verification"] = rep
+    data["meta"]["verification"] = {
+        "summary": {**vsummary, "provisional": sum(1 for st in data["stocks"] if st["provisional"])},
+        "sec_source": verify.sec_source_report(sec_meta.get("results"), tickers, now.date(), sec_meta),
+        "rules": config.VERIFICATION,
+        "notes": ["Reported metrics are checked against recalculation or SEC Company Facts; forward EPS, "
+                  "forward P/E inputs and consensus targets are analyst estimates and cannot be verified "
+                  "against filings.",
+                  "Forward P/E 'verified' means only that it matches price / forward EPS; debt/equity is "
+                  "not independently verified because debt definitions vary.",
+                  "Anomalous or unreliable inputs are excluded from scoring (treated as missing) and the "
+                  "stock's score is marked provisional; raw provider values are preserved."],
     }
     for c in data["countries"]:
         if isinstance(c.get("tilts"), dict):

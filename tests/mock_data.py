@@ -62,8 +62,11 @@ def mock_all(seed: int = 7):
         yf_sec = {v: k for k, v in config.YF_SECTOR.items()}[sec]
         for t in ticks:
             price = float(px[t].iloc[-1])
+            mcap, fpe = float(rng.lognormal(25.5, 1.0)), float(rng.uniform(8, 45))
             fund[t] = {"shortName": f"{t} (demo)", "sector": yf_sec, "country": "United States",
-                       "marketCap": float(rng.lognormal(25.5, 1.0)), "forwardPE": float(rng.uniform(8, 45)),
+                       "marketCap": mcap, "forwardPE": fpe,
+                       "sharesOutstanding": mcap / price, "forwardEps": price / fpe,
+                       "currency": "USD", "financialCurrency": "USD",
                        "returnOnEquity": float(rng.normal(0.18, 0.12)), "operatingMargins": float(rng.normal(0.2, 0.1)),
                        "debtToEquity": float(rng.uniform(10, 250)),
                        "targetMeanPrice": price * float(rng.normal(1.1, 0.1)), "currentPrice": price,
