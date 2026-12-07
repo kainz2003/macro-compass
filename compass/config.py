@@ -196,3 +196,31 @@ VALIDATION = {
 # A fundamentals record is valid only if at least one of these fields is populated.
 FUNDAMENTAL_VALID_FIELDS = ["marketCap", "forwardPE", "trailingPE", "returnOnEquity",
                             "operatingMargins", "currentPrice", "targetMeanPrice"]
+
+# ------------------------------------------------------------------ Phase 2: fundamental verification
+# Tolerances for recalculated / independently sourced values. A value "agrees" if it is within
+# EITHER the absolute OR the relative tolerance of the comparison value.
+VERIFICATION = {
+    "mcap_rel_tol": 0.05,         # provider market cap vs price x shares outstanding
+    "shares_rel_tol": 0.05,       # provider shares outstanding vs SEC cover-page shares
+    "fpe_rel_tol": 0.10,          # provider forward P/E vs price / forward EPS
+    "price_rel_tol": 0.10,        # provider current price vs last daily close
+    "roe_abs_tol": 0.05, "roe_rel_tol": 0.20,            # provider ROE vs SEC TTM NI / avg equity
+    "margin_abs_tol": 0.03, "margin_rel_tol": 0.15,      # provider op. margin vs SEC TTM OI / revenue
+    # Ranges outside which an UNVERIFIED value is treated as anomalous (excluded from scoring and
+    # flagged, not declared wrong). A value outside the range that SEC data confirms is kept.
+    "plausible": {"roe": [-1.0, 1.0], "op_margin": [-1.0, 1.0], "debt_to_equity": [0.0, 1000.0],
+                  "forward_pe": [0.0, 150.0], "upside": [-0.5, 1.0]},
+    "min_analysts": 5,            # consensus target/recommendation used only with >= this many estimates
+    "sec_max_age_days": 200,      # SEC reporting period end older than this is flagged as stale
+    "on_discrepancy": "exclude",  # "exclude": drop disputed provider value; "use_sec": score on SEC value
+    "provisional_min_coverage": 0.8,  # stock scores built on less factor weight than this are provisional
+}
+
+SEC = {
+    "enabled": True,
+    # SEC asks automated clients to identify themselves with a contact; set SEC_USER_AGENT
+    # (e.g. "Your Name you@example.com") as an environment variable / Actions secret.
+    "user_agent": "macro-compass/1.0 (+https://github.com)",
+    "pause": 0.15,                # seconds between requests (SEC limit is 10 requests/second)
+}

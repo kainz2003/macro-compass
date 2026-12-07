@@ -17,10 +17,10 @@ log = logging.getLogger("compass")
 UA = {"User-Agent": "macro-compass/1.0 (+https://github.com)"}
 
 
-def _get(url: str, *, params=None, timeout=30, tries=3) -> requests.Response | None:
+def _get(url: str, *, params=None, timeout=30, tries=3, headers=None) -> requests.Response | None:
     for i in range(tries):
         try:
-            r = requests.get(url, params=params, headers=UA, timeout=timeout)
+            r = requests.get(url, params=params, headers=headers or UA, timeout=timeout)
             if r.status_code == 200:
                 return r
             log.warning("HTTP %s from %s", r.status_code, url)
@@ -155,20 +155,27 @@ def fetch_prices(tickers: list[str], period: str = "2y") -> pd.DataFrame:
 
 INFO_KEYS = ["shortName", "sector", "country", "marketCap", "forwardPE", "trailingPE",
              "returnOnEquity", "operatingMargins", "grossMargins", "debtToEquity",
-             "targetMeanPrice", "currentPrice", "recommendationMean", "numberOfAnalystOpinions"]
+             "targetMeanPrice", "currentPrice", "recommendationMean", "numberOfAnalystOpinions",
+             # raw inputs kept for Phase 2 verification
+             "sharesOutstanding", "forwardEps", "currency", "financialCurrency", "quoteType"]
 
 
-def fetch_fundamentals(tickers: list[str], pause: float = 0.25) -> dict[str, dict]:
+def fetch_fundamentals(tickers: list[str], pause: float = 0.25, meta: dict | None = None) -> dict[str, dict]:
     """{ticker: record}. A ticker whose call raised twice is absent; a call that returned an empty
-    payload is stored as {} so it counts as retrieved-but-invalid, never as valid data."""
+    payload is stored as {} so it counts as retrieved-but-invalid, never as valid data.
+    If `meta` is given, the UTC time each ticker's response arrived is recorded under
+    meta["per_ticker_retrieved_at"]."""
     import yfinance as yf
+    from .sources import utcnow
     out = {}
+    stamps = meta.setdefault("per_ticker_retrieved_at", {}) if meta is not None else {}
     for t in tickers:
         for attempt in range(2):
             try:
                 info = yf.Ticker(t).info or {}
                 rec = {k: info.get(k) for k in INFO_KEYS}
                 out[t] = rec if any(v is not None for v in rec.values()) else {}
+                stamps[t] = utcnow()
                 break
             except Exception as e:  # noqa: BLE001
                 if attempt:
@@ -176,4 +183,45 @@ def fetch_fundamentals(tickers: list[str], pause: float = 0.25) -> dict[str, dic
                 time.sleep(1.5)
         time.sleep(pause)
     log.info("fundamentals: %d/%d tickers returned a response", len(out), len(tickers))
+    return out
+
+
+# ---------------------------------------------------------------- SEC Company Facts (XBRL)
+SEC_TICKERS_URL = "https://www.sec.gov/files/company_tickers.json"
+SEC_FACTS_URL = "https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json"
+
+
+def fetch_sec(tickers: list[str], meta: dict | None = None) -> dict[str, dict]:
+    """{ticker: extracted SEC metrics}. Full Company Facts documents are parsed on arrival and
+    discarded; only the TTM figures, periods, tags and filing dates are kept. Fails soft per ticker:
+    status is "ok" / "not_eligible" / "no_cik" / "fetch_failed" / "parse_failed"."""
+    from . import verify
+    from .sources import utcnow
+    headers = {"User-Agent": os.environ.get("SEC_USER_AGENT") or config.SEC["user_agent"],
+               "Accept-Encoding": "gzip, deflate"}
+    r = _get(SEC_TICKERS_URL, headers=headers)
+    if not r:
+        log.warning("SEC ticker map unavailable; skipping SEC verification")
+        return {}
+    try:
+        ciks = {str(v["ticker"]).upper(): int(v["cik_str"]) for v in r.json().values()}
+    except Exception as e:  # noqa: BLE001
+        log.warning("SEC ticker map parse failed: %s", e)
+        return {}
+    out = {}
+    for t in tickers:
+        cik = ciks.get(t.upper().replace(".", "-"))
+        if cik is None:
+            out[t] = {"status": "no_cik", "eligible": False, "reason": "ticker not in SEC company list"}
+            continue
+        r = _get(SEC_FACTS_URL.format(cik=cik), headers=headers, tries=2, timeout=60)
+        if not r:
+            out[t] = {"status": "fetch_failed", "cik": cik, "eligible": False, "reason": "Company Facts request failed"}
+        else:
+            try:
+                out[t] = {"cik": cik, "retrieved_at": utcnow(), **verify.extract_sec_metrics(r.json())}
+            except Exception as e:  # noqa: BLE001
+                out[t] = {"status": "parse_failed", "cik": cik, "eligible": False, "reason": str(e)[:200]}
+        time.sleep(config.SEC["pause"])
+    log.info("SEC: %d/%d tickers eligible", sum(1 for v in out.values() if v.get("eligible")), len(tickers))
     return out

@@ -26,6 +26,7 @@ jobs:
       - name: Build data.json
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}   # optional; falls back to the keyless CSV endpoint
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }} # "Your Name you@example.com"; SEC asks bots to identify
         run: python build_data.py
       - name: Commit if changed
         run: |
