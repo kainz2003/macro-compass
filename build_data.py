@@ -31,9 +31,9 @@ def stock_tickers() -> list[str]:
     return sorted({t for v in config.UNIVERSE.values() for t in v})
 
 
-def _timed(meta: dict, key: str, fn, *args, **kw):
+def _timed(fetch_meta: dict, key: str, fn, *args, **kw):
     """Run a fetch, recording when it started and (only if it returned data) when it finished."""
-    m = meta.setdefault(key, {})
+    m = fetch_meta.setdefault(key, {})
     m["attempted_at"] = sources.utcnow()
     out = fn(*args, **kw)
     has = (len(out) > 0) if not isinstance(out, dict) or "data" not in out else bool(out["data"])
