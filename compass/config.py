@@ -165,3 +165,34 @@ PHASE_NOTE = {
     "Slowdown": "Above trend but rolling over: real assets and defensives start to outperform.",
     "Contraction": "Below trend and falling: defensives and quality balance sheets lead.",
 }
+
+# ------------------------------------------------------------------ freshness & validation
+# Publication frequency of each FRED series; drives its staleness threshold.
+FRED_FREQUENCY = {
+    "CPIAUCSL": "monthly", "CPILFESL": "monthly", "UNRATE": "monthly", "PAYEMS": "monthly",
+    "INDPRO": "monthly", "T10Y2Y": "daily", "BAMLH0A0HYM2": "daily", "DTWEXBGS": "daily",
+    "DFII10": "daily", "ICSA": "weekly", "DCOILWTICO": "daily",
+}
+
+# Maximum age in calendar days, measured from the observation date as published (FRED and OECD
+# date monthly observations at the start of the month), or from the IMF WEO release month.
+FRESHNESS = {
+    "imf": {"max_age_days": 240},                 # WEO: April + October, so ~183 days between editions
+    "oecd_cli": {"max_age_days": 100},            # monthly, released ~6-9 weeks after the month
+    "fred": {"daily": 10, "weekly": 17, "monthly": 100,
+             "overrides": {"DTWEXBGS": 14}},      # broad dollar index is posted with ~1 week lag
+    "prices": {"max_age_days": 6},                # trading days; covers long weekends
+}
+
+# Hard checks a new data.json must pass before it replaces the previous one.
+VALIDATION = {
+    "min_prices": 50,            # tickers with price history
+    "min_imf_countries": 10,     # countries with a next-year GDP forecast
+    "min_fred_series": 0,
+    "min_oecd_pct": 0.0,
+    "fail_on_stale": False,      # stale data is flagged in meta; set True to block the update instead
+}
+
+# A fundamentals record is valid only if at least one of these fields is populated.
+FUNDAMENTAL_VALID_FIELDS = ["marketCap", "forwardPE", "trailingPE", "returnOnEquity",
+                            "operatingMargins", "currentPrice", "targetMeanPrice"]
