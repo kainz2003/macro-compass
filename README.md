@@ -105,6 +105,35 @@ Tests whether macro conditions should decide *how much* equity and *which sector
 - **Live:** `data.allocation` (the *Macro allocation* page) shows equity exposure, sector budgets, the research portfolio with reasons and risks, and relative-strength rankings. It is frozen in `config.RESEARCH_MODEL` and recorded monthly in `docs/history/paper_research.json`. Production weights are unchanged.
 - **Limits:** US industries only, so nothing here establishes country allocation. Industry quality has no long history.
 
+## Industry-aware stock scoring (Phase 6A, stock-v2, research)
+
+Scores each stock against comparable companies, using metrics and weights suited to its industry. It sits beside the unchanged production score.
+
+- **Archetypes:** 20, mapped from the Yahoo industry. Each has its own metric set and documented factor weights (quality, growth, momentum, valuation, balance sheet, industry operating). The weights are not fitted to returns. The catalogue is in `STOCK_METRICS.md`; regenerate it with `python -m compass.metrics > STOCK_METRICS.md`.
+- **Data:** the SEC Company Facts document that is already downloaded is now reduced to dated financials (`compass/financials.py`). These are archived append-only in `docs/history/fundamentals.json`. Extra yfinance fields come from the same request. Phase 2 verification still screens provider values.
+- **Scoring:** robust peer scores (median/MAD) within the narrowest group with at least 5 comparable companies, falling back within each metric's scope. These are blended with absolute anchors, so the best of a weak peer group isn't scored as strong. Each stock also gets a lifecycle class with its reason, confidence, factor contributions and an explanation.
+- **Output:**
+  - `data.json` stock fields: `score_v2`, `archetype`, `lifecycle`, `confidence_v2`, `v2_*`.
+  - `docs/stock_v2.json`: per-stock detail for the profile page.
+  - `meta.stock_model`: version and method.
+- **Point in time:** `stockscore.build_pit(..., asof)` uses only filings dated on or before the date. Provider fields and estimates are flagged `not_point_in_time`.
+- **Not changed:** recommendations, portfolios, macro and backtests still use the production score (`stock-v1`).
+
+**Stock research and monthly top-10 backtests:** run Actions → *factor-research* → `stage=stocks`. This needs the `SEC_USER_AGENT` secret, plus `FRED_API_KEY` for the macro comparisons.
+- **Data:** it downloads monthly split-adjusted and total-return closes with split events, merges SEC Company Facts with `fundamentals.json`, and adds CAD/USD and the T-bill rate from FRED. Raw data stays in the Actions cache.
+- **Point in time:** each month-end is re-scored with information available then. A filing is usable from the day after it was filed. Market cap = split-adjusted close × shares outstanding filed before the date.
+- **Outputs:**
+  - `docs/research/stock_research.json|md`: four candidate factors, scored industry-neutral and compared with the global version. Factors are selected on train and validation data only, with prices masked after validation. The selected set and its fixed 10% weights are frozen, then evaluated once on the holdout; holdout diagnostics never change the set. Also includes recommendation accuracy over 1–24 months.
+  - `docs/research/stock_backtest.json`: the full monthly history of each strategy, its holdings and SPY/ACWI total returns.
+- **Strategies:** every strategy, including the factor, frozen-combination and macro variants, runs equal-weighted and conviction-weighted on identical signals and rebalance dates. Conviction sizing uses the ranking model's own inputs: stock-v1 portfolios use v1 momentum, quality, value and coverage, not stock-v2.
+- **Frozen combination:** it starts at its inception, the first rebalance on or after its freeze date (the end of validation). It has no holdings, returns or statistics before then, and the page moves an earlier selected start to that date.
+- **Diagnostics:** net share issuance is measured only between dated share counts inside configurable windows (`config.STOCK_V2.issuance`), and the actual elapsed months are recorded. Asset growth is also reported with acquisition-flagged observations removed, as a separate diagnostic.
+- **Page:** *Stock research* has a strategy selector, start and end dates, USD/CAD, the chart, and the holdings table directly below it.
+- **Limits:**
+  - No trading costs assumed.
+  - **Current-universe simulation:** today's 166 stocks only, so survivorship bias.
+  - stock-v1 is only partly reconstructed: forward P/E and analyst inputs have no history.
+
 ## Known limits of v1
 
 - **Forecast cadence.** IMF WEO updates twice a year (April and October), so the growth, inflation and labour factors are slow. The CLI (monthly) and market factors (daily) carry the short-term signal.

@@ -395,3 +395,166 @@ YF_FUND_SECTOR = {"technology": "TECH", "communication_services": "COMM", "consu
                   "consumer_defensive": "STAP", "healthcare": "HLTH", "financial_services": "FINL",
                   "industrials": "INDU", "basic_materials": "MATL", "energy": "ENRG", "utilities": "UTIL",
                   "realestate": "REIT"}
+
+
+# ------------------------------------------------------------------ Phase 6A: industry-aware stock scoring (stock-v2)
+# Research model shown beside the production stock score; it does not feed recommendations, portfolios or backtests.
+# Weights are set from industry economics (documented in compass/stockscore.py), NOT fitted to returns. Any change
+# needs a version bump here.
+STOCK_V2 = {
+    "version": "2.0.0", "effective": "2026-12-08", "status": "research",
+    "min_peers": 5,            # comparable companies (incl. the stock) needed for a peer-relative metric score
+    "shrink_k": 5,             # small-group shrinkage: w = n / (n + k) on the narrow group, rest on the broader group
+    "min_narrow": 3,           # below this the narrow group gets no weight
+    "z_clip": 2.5,             # robust z (median / 1.4826 MAD) clipped here; score = 50 + 20 z (production mapping)
+    "abs_blend": {"quality": 0.4, "growth": 0.3, "valuation": 0.25, "balance": 0.5, "operating": 0.4, "momentum": 0.0},
+    "factors": ["quality", "growth", "momentum", "valuation", "balance", "operating"],
+    # net share issuance (experimental): the current share count must be recent and the historical count must sit close
+    # to the requested lookback date, otherwise the measure is left missing (never relabelled)
+    "issuance": {"max_current_age_months": 6, "max_lookback_gap_months": 4},
+}
+
+# Yahoo industry -> archetype. Peer groups are the Yahoo industry itself (narrowest), then the archetype, then
+# the sector. Industries not listed fall back to the sector default (low classification confidence).
+ARCHETYPE_INDUSTRIES = {
+    "bank": ["Banks - Diversified", "Banks - Regional"],
+    "insurer": ["Insurance - Property & Casualty", "Insurance - Diversified", "Insurance - Life", "Insurance - Reinsurance",
+                "Insurance - Specialty"],
+    "financial_services": ["Credit Services", "Capital Markets", "Financial Data & Stock Exchanges", "Asset Management",
+                           "Insurance Brokers", "Financial Conglomerates"],
+    "software": ["Software - Application", "Software - Infrastructure", "Information Technology Services"],
+    "semiconductors": ["Semiconductors", "Semiconductor Equipment & Materials"],
+    "hardware": ["Consumer Electronics", "Communication Equipment", "Computer Hardware", "Electronic Components",
+                 "Scientific & Technical Instruments"],
+    "internet_media": ["Internet Content & Information", "Internet Retail", "Electronic Gaming & Multimedia", "Entertainment",
+                       "Travel Services", "Advertising Agencies", "Broadcasting"],
+    "telecom": ["Telecom Services"],
+    "pharma": ["Drug Manufacturers - General", "Drug Manufacturers - Specialty & Generic"],
+    "biotech": ["Biotechnology"],
+    "healthcare": ["Medical Devices", "Medical Instruments & Supplies", "Diagnostics & Research", "Healthcare Plans",
+                   "Medical Care Facilities", "Health Information Services", "Medical Distribution"],
+    "mining": ["Other Industrial Metals & Mining", "Copper", "Gold", "Silver", "Steel", "Aluminum", "Other Precious Metals & Mining",
+               "Coking Coal", "Uranium"],
+    "chemicals": ["Specialty Chemicals", "Chemicals", "Agricultural Inputs", "Building Materials", "Paper & Paper Products",
+                  "Packaging & Containers"],
+    "energy_upstream": ["Oil & Gas E&P", "Oil & Gas Integrated", "Oil & Gas Equipment & Services", "Oil & Gas Drilling"],
+    "energy_midstream": ["Oil & Gas Midstream", "Oil & Gas Refining & Marketing"],
+    "utility": ["Utilities - Regulated Electric", "Utilities - Diversified", "Utilities - Regulated Gas",
+                "Utilities - Independent Power Producers", "Utilities - Renewable", "Utilities - Regulated Water"],
+    "reit": [],                # every "REIT - ..." industry (prefix rule)
+    "staples": ["Household & Personal Products", "Beverages - Non-Alcoholic", "Beverages - Wineries & Distilleries",
+                "Beverages - Brewers", "Packaged Foods", "Confectioners", "Tobacco", "Discount Stores", "Food Distribution",
+                "Grocery Stores", "Farm Products"],
+    "discretionary": ["Restaurants", "Auto Manufacturers", "Auto Parts", "Home Improvement Retail", "Apparel Retail",
+                      "Specialty Retail", "Footwear & Accessories", "Residential Construction", "Leisure", "Luxury Goods",
+                      "Department Stores", "Lodging", "Resorts & Casinos", "Apparel Manufacturing"],
+    "industrials": ["Aerospace & Defense", "Railroads", "Farm & Heavy Construction Machinery", "Specialty Industrial Machinery",
+                    "Conglomerates", "Building Products & Equipment", "Waste Management", "Integrated Freight & Logistics",
+                    "Trucking", "Airlines", "Engineering & Construction", "Electrical Equipment & Parts",
+                    "Industrial Distribution", "Rental & Leasing Services", "Specialty Business Services"],
+}
+SECTOR_DEFAULT_ARCHETYPE = {"TECH": "hardware", "COMM": "internet_media", "DISC": "discretionary", "STAP": "staples",
+                            "HLTH": "healthcare", "FINL": "financial_services", "INDU": "industrials", "MATL": "chemicals",
+                            "ENRG": "energy_upstream", "UTIL": "utility", "REIT": "reit"}
+
+# Metrics used by each archetype (definitions, directions, anchors and sources: compass/metrics.py CATALOG) and the
+# factor weights. Factor weights sum to 1; a factor with no usable metric is dropped and the rest re-weighted.
+_MOM = ["mom_12_1", "mom_6m"]
+ARCHETYPES = {
+    "bank": {"label": "Bank", "metrics": ["roe", "rotce", "eps_growth", "tangible_book_yield", "earnings_yield", "fwd_earnings_yield",
+                                          "capital_ratio", "equity_to_assets", "nii_to_assets", "cost_of_risk", "efficiency_ratio", "dilution"] + _MOM,
+             "weights": {"quality": 0.20, "growth": 0.10, "momentum": 0.15, "valuation": 0.20, "balance": 0.15, "operating": 0.20},
+             "why": "Returns on (tangible) equity, capital strength, credit costs and price versus tangible book drive bank value; "
+                    "operating margin and EV multiples are meaningless for a balance-sheet business."},
+    "insurer": {"label": "Insurer", "metrics": ["roe", "premium_growth", "eps_growth", "book_yield", "earnings_yield", "fwd_earnings_yield",
+                                                "equity_to_assets", "loss_ratio", "dilution"] + _MOM,
+                "weights": {"quality": 0.25, "growth": 0.10, "momentum": 0.15, "valuation": 0.20, "balance": 0.10, "operating": 0.20},
+                "why": "Underwriting quality (loss ratio), return on equity, premium growth and price to book."},
+    "financial_services": {"label": "Fee-based / capital-markets financial",
+                           "metrics": ["roe", "op_margin", "rev_growth", "eps_growth", "earnings_yield", "fwd_earnings_yield",
+                                       "equity_to_assets", "dilution"] + _MOM,
+                           "weights": {"quality": 0.30, "growth": 0.20, "momentum": 0.20, "valuation": 0.20, "balance": 0.10, "operating": 0.0},
+                           "why": "Asset-light franchises (payments, exchanges, asset managers, brokers): profitability, growth and earnings valuation."},
+    "software": {"label": "Software and IT services",
+                 "metrics": ["rev_growth", "gross_margin", "op_margin", "fcf_margin", "roic", "sbc_to_revenue", "dilution",
+                             "fcf_yield", "fwd_earnings_yield", "net_debt_ebitda", "rpo_coverage"] + _MOM,
+                 "weights": {"quality": 0.25, "growth": 0.25, "momentum": 0.20, "valuation": 0.15, "balance": 0.05, "operating": 0.10},
+                 "why": "Recurring growth, gross and free-cash-flow margins, returns on capital and dilution from stock pay."},
+    "semiconductors": {"label": "Semiconductors",
+                       "metrics": ["rev_growth", "gross_margin", "op_margin", "roic", "earnings_variability", "inventory_trend",
+                                   "fcf_yield", "fwd_earnings_yield", "normalized_earnings_yield", "net_debt_ebitda"] + _MOM,
+                       "weights": {"quality": 0.25, "growth": 0.15, "momentum": 0.20, "valuation": 0.15, "balance": 0.10, "operating": 0.15},
+                       "why": "A cyclical, capital-heavy industry: margins and returns through the cycle, inventory discipline, "
+                              "valuation on normalised as well as current earnings."},
+    "hardware": {"label": "Technology hardware",
+                 "metrics": ["rev_growth", "gross_margin", "op_margin", "roic", "fcf_margin", "fcf_yield", "earnings_yield",
+                             "fwd_earnings_yield", "net_debt_ebitda"] + _MOM,
+                 "weights": {"quality": 0.30, "growth": 0.15, "momentum": 0.20, "valuation": 0.20, "balance": 0.15, "operating": 0.0},
+                 "why": "Margins, returns on capital and cash conversion; valuation on earnings and free cash flow."},
+    "internet_media": {"label": "Internet and media",
+                       "metrics": ["rev_growth", "op_margin", "fcf_margin", "roic", "dilution", "fcf_yield", "fwd_earnings_yield",
+                                   "net_debt_ebitda"] + _MOM,
+                       "weights": {"quality": 0.25, "growth": 0.25, "momentum": 0.20, "valuation": 0.20, "balance": 0.10, "operating": 0.0},
+                       "why": "Growth with operating leverage and cash generation."},
+    "telecom": {"label": "Telecom",
+                "metrics": ["rev_growth", "op_margin", "fcf_margin", "fcf_yield", "earnings_yield", "net_debt_ebitda", "interest_coverage"] + _MOM,
+                "weights": {"quality": 0.20, "growth": 0.10, "momentum": 0.15, "valuation": 0.25, "balance": 0.30, "operating": 0.0},
+                "why": "Mature, capital-intensive and leveraged: free-cash-flow yield and balance-sheet risk dominate."},
+    "pharma": {"label": "Pharmaceuticals",
+               "metrics": ["rev_growth", "eps_growth", "op_margin", "fcf_margin", "roic", "fcf_yield", "earnings_yield",
+                           "fwd_earnings_yield", "net_debt_ebitda"] + _MOM,
+               "weights": {"quality": 0.30, "growth": 0.20, "momentum": 0.15, "valuation": 0.20, "balance": 0.15, "operating": 0.0},
+               "why": "Profitability and cash flow of the marketed portfolio; pipeline and patent data are not available reliably."},
+    "biotech": {"label": "Biotechnology",
+                "metrics": ["rev_growth", "op_margin", "cash_runway", "ev_sales_yield", "earnings_yield", "dilution"] + _MOM,
+                "weights": {"quality": 0.10, "growth": 0.25, "momentum": 0.25, "valuation": 0.15, "balance": 0.25, "operating": 0.0},
+                "why": "Many are pre-profit: growth, funding runway and dilution matter more than current earnings multiples."},
+    "healthcare": {"label": "Medical technology and healthcare services",
+                   "metrics": ["rev_growth", "gross_margin", "op_margin", "roic", "earnings_variability", "fcf_yield", "earnings_yield",
+                               "fwd_earnings_yield", "net_debt_ebitda"] + _MOM,
+                   "weights": {"quality": 0.30, "growth": 0.20, "momentum": 0.20, "valuation": 0.20, "balance": 0.10, "operating": 0.0},
+                   "why": "Steady growth, margins and returns on capital."},
+    "mining": {"label": "Mining and metals",
+               "metrics": ["roic", "ebitda_margin", "rev_growth", "normalized_earnings_yield", "fcf_yield", "ebitda_ev", "net_debt_ebitda",
+                           "earnings_variability"] + _MOM,
+               "weights": {"quality": 0.15, "growth": 0.10, "momentum": 0.20, "valuation": 0.25, "balance": 0.20, "operating": 0.10},
+               "why": "Commodity price takers: cost position (EBITDA margin as proxy), leverage and valuation on normalised earnings. "
+                      "Production, reserves and AISC are not in standard filings data."},
+    "chemicals": {"label": "Chemicals and materials",
+                  "metrics": ["roic", "ebitda_margin", "op_margin", "rev_growth", "earnings_variability", "normalized_earnings_yield", "fcf_yield",
+                              "ebitda_ev", "net_debt_ebitda"] + _MOM,
+                  "weights": {"quality": 0.25, "growth": 0.10, "momentum": 0.20, "valuation": 0.25, "balance": 0.20, "operating": 0.0},
+                  "why": "Cyclical, asset-heavy: returns on capital, margins through the cycle, leverage."},
+    "energy_upstream": {"label": "Oil and gas producers and services",
+                        "metrics": ["roic", "ebitda_margin", "rev_growth", "normalized_earnings_yield", "fcf_yield", "ebitda_ev", "net_debt_ebitda",
+                                    "earnings_variability"] + _MOM,
+                        "weights": {"quality": 0.15, "growth": 0.10, "momentum": 0.20, "valuation": 0.25, "balance": 0.20, "operating": 0.10},
+                        "why": "Commodity exposure: free-cash-flow yield, leverage and normalised earnings. Reserves and production costs are not available."},
+    "energy_midstream": {"label": "Midstream and refining",
+                         "metrics": ["roic", "earnings_variability", "fcf_yield", "ebitda_ev", "earnings_yield", "net_debt_ebitda", "interest_coverage"] + _MOM,
+                         "weights": {"quality": 0.20, "growth": 0.05, "momentum": 0.15, "valuation": 0.30, "balance": 0.30, "operating": 0.0},
+                         "why": "Fee or margin businesses with heavy debt: cash yield and leverage."},
+    "utility": {"label": "Utility",
+                "metrics": ["roe", "earnings_variability", "eps_growth", "earnings_yield", "net_debt_ebitda", "interest_coverage"] + _MOM,
+                "weights": {"quality": 0.25, "growth": 0.15, "momentum": 0.15, "valuation": 0.20, "balance": 0.25, "operating": 0.0},
+                "why": "Regulated returns (ROE), earnings stability, rate-base growth (EPS growth as proxy) and leverage."},
+    "reit": {"label": "REIT",
+             "metrics": ["ffo_yield", "ffo_growth", "net_debt_ebitda", "interest_coverage", "dilution"] + _MOM,
+             "weights": {"quality": 0.10, "growth": 0.20, "momentum": 0.15, "valuation": 0.30, "balance": 0.25, "operating": 0.0},
+             "why": "Cash earnings (FFO, approximated from filings) and leverage. AFFO, NAV, occupancy and same-store NOI are "
+                    "not available in standard filings data, so they are omitted rather than proxied."},
+    "staples": {"label": "Consumer staples",
+                "metrics": ["roic", "gross_margin", "op_margin", "earnings_variability", "rev_growth", "fcf_yield", "earnings_yield",
+                            "net_debt_ebitda", "interest_coverage"] + _MOM,
+                "weights": {"quality": 0.35, "growth": 0.15, "momentum": 0.15, "valuation": 0.20, "balance": 0.15, "operating": 0.0},
+                "why": "Brand strength shows in margins, returns on capital and stability."},
+    "discretionary": {"label": "Consumer discretionary",
+                      "metrics": ["rev_growth", "op_margin", "roic", "fcf_yield", "earnings_yield", "fwd_earnings_yield", "net_debt_ebitda"] + _MOM,
+                      "weights": {"quality": 0.25, "growth": 0.20, "momentum": 0.20, "valuation": 0.20, "balance": 0.15, "operating": 0.0},
+                      "why": "Demand-sensitive: growth, margins, returns on capital and leverage."},
+    "industrials": {"label": "Industrials",
+                    "metrics": ["roic", "op_margin", "rev_growth", "eps_growth", "fcf_margin", "fcf_yield", "earnings_yield", "ebitda_ev",
+                                "net_debt_ebitda", "interest_coverage"] + _MOM,
+                    "weights": {"quality": 0.30, "growth": 0.15, "momentum": 0.20, "valuation": 0.20, "balance": 0.15, "operating": 0.0},
+                    "why": "Returns on capital, margins, cash conversion and valuation."},
+}

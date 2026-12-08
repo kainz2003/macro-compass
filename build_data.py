@@ -14,7 +14,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from compass import allocation, backtest, config, explain, geo, governance, history, portfolio, recommend, scoring, sources, verify
+from compass import allocation, backtest, config, explain, financials, geo, governance, history, stockscore, portfolio, recommend, scoring, sources, verify
 from compass.scoring import num
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
@@ -55,6 +55,8 @@ def gather(demo: bool, skip_fund: bool):
         from tests.mock_data import mock_sector_weights
         meta["geo"] = {"attempted_at": now, "retrieved_at": now, "cache": mock_geo()}
         meta["sector_weights"] = {"attempted_at": now, "retrieved_at": now, "weights": mock_sector_weights()}
+        from tests.mock_data import mock_sec_results       # synthetic financials for stock-v2 (no SEC request)
+        meta["sec_financials"] = {t: r["financials"] for t, r in mock_sec_results(fund).items()}
         return imf, cli, fred, px, fund, meta
     from compass import fetchers as f
     meta: dict = {}
@@ -121,6 +123,11 @@ def main(argv=None):
     except Exception:  # noqa: BLE001 - any build failure must leave the last good file in place
         log.exception("build failed, keeping previous %s", a.out)
         return 1
+    if ctx.get("stock_v2"):                                 # Phase 6A detail, beside data.json (loaded by stock profiles)
+        try:
+            history.write_json_atomic(a.out.parent / "stock_v2.json", history.clean(ctx["stock_v2"]))
+        except Exception:  # noqa: BLE001
+            log.exception("stock_v2.json not written")
     m = data["meta"]
     log.info("wrote %s (%.0f KB) coverage=%s", a.out, a.out.stat().st_size / 1024, m["coverage"])
     for k, v in m["sources"].items():
@@ -134,6 +141,8 @@ def main(argv=None):
         try:
             st = history.archive(data, a.history_dir, ctx.get("px"), ctx.get("cli"), ctx.get("geo_cache"))
             log.info("history: %s (%d snapshots since %s)", st["snapshot"], st["count"], st["first"])
+            if ctx.get("fundamentals"):
+                history.archive_fundamentals(a.history_dir, ctx["fundamentals"], data["meta"]["generated"])
             pst = governance.append_paper(data, a.history_dir / config.MODEL["paper"]["ledger"])
             log.info("paper ledger: %s", pst)
             if data.get("allocation"):
@@ -154,6 +163,58 @@ def main(argv=None):
         except Exception:  # noqa: BLE001
             log.exception("backtest failed; data.json was still updated")
     return 0
+
+
+def _stock_v2(data, fund, fund_scored, sec_results, demo_fin, vreports, ctx, history_dir):
+    fins = {t: (r or {}).get("financials") for t, r in (sec_results or {}).items()}
+    fins.update(demo_fin or {})
+    archived = history.read_json(Path(history_dir) / "fundamentals.json", {}).get("companies", {})
+    merged = {}
+    for t in set(fins) | set(archived):                    # archived history survives a failed download
+        f = fins.get(t) or {}
+        old = (archived.get(t) or {}).get("history")
+        if f.get("status") == "ok" or old:
+            merged[t] = financials.merge_history(old, f.get("history") if f.get("status") == "ok" else None)
+    if ctx is not None:
+        ctx["fundamentals"] = {t: {"currency": (fins.get(t) or {}).get("currency") or (archived.get(t) or {}).get("currency"), "history": h}
+                               for t, h in merged.items()}
+    rows = [{"ticker": s["ticker"], "sector": s["sector"], "industry": s.get("industry")} for s in data["stocks"]]
+    mom = {s["ticker"]: {"mom_12_1": s.get("mom_12_1"), "mom_6m": s.get("mom_6m")} for s in data["stocks"]}
+    res = stockscore.build_live(rows, fund, fund_scored, {t: {"financials": f} for t, f in fins.items()}, vreports, mom, merged,
+                                data["meta"]["generated"][:10])
+    for s in data["stocks"]:
+        r = res.get(s["ticker"])
+        if not r:
+            continue
+        s["score_v2"], s["rank_v2"] = r["score"], r.get("rank")
+        s["archetype"], s["lifecycle"] = r["archetype"], r["lifecycle"]["label"]
+        s["confidence_v2"] = r["confidence"]["label"]
+        s["data_state_v2"] = r["data_state"]["state"]
+        for f in config.STOCK_V2["factors"]:
+            s[f"v2_{f}"] = (r["factors"].get(f) or {}).get("score")
+    cov = {}
+    for r in res.values():
+        for m in r["metrics"]:
+            c = cov.setdefault(m["id"], {"used_by": 0, "usable": 0})
+            c["used_by"] += 1
+            c["usable"] += int(m.get("status") in stockscore.USABLE and m.get("value") is not None)
+    if ctx is not None:
+        ctx["stock_v2"] = {"generated": data["meta"]["generated"], "model": {"id": "stock-v2", "version": config.STOCK_V2["version"]},
+                           "stocks": {t: _compact(r) for t, r in res.items()}}
+    data["meta"]["stock_model"] = {"production": {"id": "stock-v1", "weights": config.STOCK_WEIGHTS, "note": "drives recommendations and portfolios"},
+                                   "research": stockscore.model_info() | {"metric_coverage": cov,
+                                                                          "financials_available": sum(1 for f in fins.values() if (f or {}).get("status") == "ok")}}
+
+
+def _compact(o):
+    """Drop empty fields and round floats (keeps the per-stock detail file small)."""
+    if isinstance(o, dict):
+        return {k: _compact(v) for k, v in o.items() if v is not None and v != [] and v != ""}
+    if isinstance(o, list):
+        return [_compact(v) for v in o]
+    if isinstance(o, float):
+        return o if (o != o or o in (float("inf"), float("-inf"))) else float(f"{o:.5g}")
+    return o
 
 
 def recommendations_and_portfolios(cdf, idf, px, stocks, regime, sector_weights=None):
@@ -261,6 +322,12 @@ def build(a, ctx: dict | None = None) -> dict:
         filing = geo.filing_as_of((geo_cache.get(st["ticker"]) or {}).get("filings", []), today)
         st["geo"] = geo.exposure(filing, cscores)
         geo_counts["ok" if st["geo"]["status"] == "ok" else "unavailable"] += 1
+    # Phase 6A: industry-aware stock score (stock-v2, research) beside the unchanged production score
+    try:
+        _stock_v2(data, fund, fund_for_scoring, sec_meta.get("results"), fetch_meta.get("sec_financials"), vreports, ctx,
+                  getattr(a, "history_dir", None) or HISTORY_DIR)
+    except Exception:  # noqa: BLE001 - research output must never block the production build
+        log.exception("stock-v2 scoring failed; production stock scores unaffected")
     gm = fetch_meta.get("geo") or {}
     data["meta"]["geography"] = {
         "label": "SEC XBRL geographic revenue segments (annual reports)",
@@ -270,7 +337,7 @@ def build(a, ctx: dict | None = None) -> dict:
         "method": geo.__doc__.split("Exposure model", 1)[1].strip() if "Exposure model" in (geo.__doc__ or "") else None,
     }
     # Phase 4 / M1: explainable country analysis (vs the previous archived snapshot when one exists)
-    prev_date, prev = history.previous_snapshot(HISTORY_DIR, today)
+    prev_date, prev = history.previous_snapshot(getattr(a, "history_dir", None) or HISTORY_DIR, today)
     prev_c = {r["iso3"]: r for r in history.unpack((prev or {}).get("countries"))}
     for c in data["countries"]:
         c["explain"] = explain.explain_country(c, c["iso3"], year, prev_c.get(c["iso3"]), prev_date)

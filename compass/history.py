@@ -33,12 +33,13 @@ COUNTRY_FIELDS = ["iso3", "score", "rank", "coverage", "phase", "quadrant", "inf
                   "unemp_next", "cli", "cli_3m", "cli_asof", "etf_6m", "etf_12_1"]
 SECTOR_FIELDS = ["code", "score", "rank", "tilt", "s_regime", "s_momentum", "s_trend", "mom_6m", "mom_12_1", "trend"]
 INDUSTRY_FIELDS = ["etf", "sector", "score", "rank", "tilt", "mom_6m", "mom_12_1", "trend"]
+STOCK_FIELDS_V2 = ["score_v2", "rank_v2", "archetype", "lifecycle", "confidence_v2"]
 STOCK_FIELDS = ["ticker", "name", "sector", "industry_etf", "country", "score", "rank", "coverage", "s_regime",
                 "s_momentum", "s_quality", "s_value", "s_analyst", "mcap", "tpe", "fpe", "roe", "op_margin",
                 "upside", "rec", "mom_12_1", "mom_6m", "provisional", "vstatus", "excluded", "flags",
                 "raw_price", "raw_fpe", "raw_feps", "raw_roe", "raw_op_margin", "raw_de", "raw_target",
                 "n_analysts", "fund_retrieved_at", "sec_period_end", "sec_filed",
-                "geo_accession", "geo_filed", "geo_alignment", "geo_coverage", "geo_stance"]
+                "geo_accession", "geo_filed", "geo_alignment", "geo_coverage", "geo_stance"] + STOCK_FIELDS_V2
 
 
 def write_json_atomic(path: Path, obj) -> None:
@@ -115,7 +116,8 @@ def make_snapshot(data: dict, day: str) -> dict:
                        "opportunities": ["id", "proxy", "rank", "score", "conviction", "level"]}} if rec else None
     ports = {k: {"w": {p["proxy"]: p["weight"] for p in v["positions"]}, "cash": v["cash"]} for k, v in pfs.items()} or None
     return {"schema": config.HISTORY["schema"], "kind": "archived", "date": day, "generated": m.get("generated"),
-            "model_version": (m.get("model") or {}).get("version"), "weights_hash": (m.get("model") or {}).get("weights_hash"),
+            "model_version": (m.get("model") or {}).get("version"),
+            "stock_model_v2": (((m.get("stock_model") or {}).get("research")) or {}).get("version"), "weights_hash": (m.get("model") or {}).get("weights_hash"),
             "recommendations": recs, "portfolios": ports,
             "research_portfolio": ({"model": (data["allocation"].get("model") or {}), "w": {p["proxy"]: p["weight"] for p in data["allocation"]["portfolio"]["positions"]},
                                     "cash": data["allocation"]["portfolio"]["cash"], "equity": data["allocation"]["risk_appetite"]["equity"]}
@@ -224,3 +226,18 @@ def previous_snapshot(history_dir: Path, before: str) -> tuple[str | None, dict 
         return None, None
     d = max(dates)
     return d, read_json(Path(history_dir) / f"snapshots/{d[:4]}/{d}.json", None)
+
+
+def archive_fundamentals(history_dir: Path, companies: dict, generated: str) -> dict:
+    """Merge today's dated SEC financial history into docs/history/fundamentals.json. Observations are only added,
+    never removed or overwritten (financials.merge_history), so values as originally filed are preserved."""
+    from .financials import merge_history
+    p = Path(history_dir) / "fundamentals.json"
+    cur = read_json(p, {"schema": 1, "companies": {},
+                        "note": "SEC Company Facts values with filing dates (Phase 6A). Append-only; used for point-in-time scoring and Phase 6B."})
+    for t, v in companies.items():
+        old = cur["companies"].get(t) or {}
+        cur["companies"][t] = {"currency": v.get("currency") or old.get("currency"), "history": merge_history(old.get("history"), v.get("history"))}
+    cur["updated"] = generated
+    write_json_atomic(p, cur)
+    return {"companies": len(cur["companies"])}

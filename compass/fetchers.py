@@ -158,7 +158,11 @@ INFO_KEYS = ["shortName", "sector", "country", "marketCap", "forwardPE", "traili
              "targetMeanPrice", "currentPrice", "recommendationMean", "numberOfAnalystOpinions",
              # raw inputs kept for Phase 2 verification
              "sharesOutstanding", "forwardEps", "currency", "financialCurrency", "quoteType",
-             "industry"]
+             "industry",
+             # Phase 6A: same request, extra fields (provider fallbacks; unverified unless matched by SEC)
+             "revenueGrowth", "earningsGrowth", "freeCashflow", "operatingCashflow", "totalCash", "totalDebt",
+             "ebitda", "totalRevenue", "priceToBook", "bookValue", "returnOnAssets", "profitMargins",
+             "enterpriseValue", "beta", "dividendYield", "payoutRatio", "trailingEps"]
 
 
 def fetch_fundamentals(tickers: list[str], pause: float = 0.25, meta: dict | None = None) -> dict[str, dict]:
@@ -220,7 +224,13 @@ def fetch_sec(tickers: list[str], meta: dict | None = None) -> dict[str, dict]:
             out[t] = {"status": "fetch_failed", "cik": cik, "eligible": False, "reason": "Company Facts request failed"}
         else:
             try:
-                out[t] = {"cik": cik, "retrieved_at": utcnow(), **verify.extract_sec_metrics(r.json())}
+                doc = r.json()
+                out[t] = {"cik": cik, "retrieved_at": utcnow(), **verify.extract_sec_metrics(doc)}
+                try:                                       # Phase 6A: dated financials from the same document
+                    from . import financials
+                    out[t]["financials"] = financials.extract(doc)
+                except Exception as e:  # noqa: BLE001
+                    out[t]["financials"] = {"status": "parse_failed", "reason": str(e)[:200]}
             except Exception as e:  # noqa: BLE001
                 out[t] = {"status": "parse_failed", "cik": cik, "eligible": False, "reason": str(e)[:200]}
         time.sleep(config.SEC["pause"])

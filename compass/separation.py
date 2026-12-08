@@ -694,7 +694,8 @@ def decide(r: dict) -> dict:
                  and (c["combined vs selection_only"]["validation"].get("sharpe_diff") or -1) >= -0.05)
     sel_beats_prod = ci_pos("selection_only vs production") and sub_pos("selection_only vs production")
     comb_beats_prod = ci_pos("combined vs production") and sub_pos("combined vs production")
-    grid_supported = (r["sensitivity"].get("reality_check_p") or 1) < 0.05
+    rcp = r["sensitivity"].get("reality_check_p")
+    grid_supported = rcp is not None and rcp < 0.05                  # a bootstrap p of exactly 0 is significant, not missing
     checks = {
         "macro overlay improves the selection engine (Sharpe CI > 0, both subperiods, drawdown not worse)": macro_adds,
         "macro overlay at least reduces risk (vol and drawdown >= 10% lower, Sharpe within 0.05)": macro_adds or risk_only,

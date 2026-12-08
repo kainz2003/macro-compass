@@ -117,3 +117,137 @@ def mock_sector_weights():
         raw = rng.dirichlet(np.ones(len(config.SECTORS)) * 0.8)
         out[etf] = {code: round(float(w), 4) for (code, _, _), w in zip(config.SECTORS, raw)}
     return out
+
+
+def mock_company_facts(ticker: str, industry: str | None, mcap: float, seed: int = 0, years: int = 6, restate: bool = True,
+                       split: tuple | None = None, issuance: float = 0.01) -> dict:
+    """Synthetic SEC Company Facts document (NOT real filings) with the us-gaap tags financials.py reads: annual 10-K
+    durations, quarter-end instants, filing dates, and one restated fiscal year (filed later with a different value)
+    so point-in-time logic can be exercised."""
+    import zlib
+    rng = np.random.default_rng(zlib.crc32(ticker.encode()) + seed)
+    ind = industry or ""
+    bank, ins, reit = ind.startswith("Banks"), ind.startswith("Insurance"), ind.startswith("REIT")
+    rev0 = mcap * rng.uniform(0.15, 0.6)
+    g = rng.normal(0.08, 0.08)
+    margin = float(np.clip(rng.normal(0.18, 0.1), -0.2, 0.5))
+    facts: dict = {}
+
+    def add(tag, unit, row):
+        facts.setdefault(tag, {"units": {}})["units"].setdefault(unit, []).append(row)
+    fy_end = [f"{2026 - years + i}-12-31" for i in range(1, years + 1)]
+    rev = rev0
+    for i, end in enumerate(fy_end):
+        y = int(end[:4])
+        start, filed = f"{y}-01-01", f"{y + 1}-02-20"
+        rev *= 1 + g + rng.normal(0, 0.04)
+        oi = rev * (margin + rng.normal(0, 0.03))
+        ni = oi * 0.78
+        da = rev * 0.06
+        flows = {"Revenues": rev, "OperatingIncomeLoss": oi, "NetIncomeLoss": ni, "GrossProfit": rev * (margin + 0.3),
+                 "NetCashProvidedByUsedInOperatingActivities": ni + da, "PaymentsToAcquirePropertyPlantAndEquipment": rev * 0.05,
+                 "DepreciationDepletionAndAmortization": da, "InterestExpense": rev * 0.01, "ShareBasedCompensation": rev * 0.02,
+                 "ResearchAndDevelopmentExpense": rev * 0.08}
+        if bank:
+            flows = {"Revenues": rev, "NetIncomeLoss": ni, "InterestIncomeExpenseNet": rev * 0.6, "NoninterestIncome": rev * 0.4,
+                     "NoninterestExpense": rev * 0.58, "ProvisionForLoanLeaseAndOtherLosses": rev * 0.06}
+        if ins:
+            flows.update({"PremiumsEarnedNet": rev * 0.9, "PolicyholderBenefitsAndClaimsIncurredNet": rev * 0.9 * rng.uniform(0.55, 0.8)})
+        if reit:
+            flows["GainsLossesOnSalesOfInvestmentRealEstate"] = rev * 0.03
+        for tag, v in flows.items():
+            add(tag, "USD", {"start": start, "end": end, "val": round(v), "form": "10-K", "filed": filed, "fy": y, "fp": "FY"})
+        shares = mcap / 100 * (1 + 0.01 * i)
+        add("EarningsPerShareDiluted", "USD/shares", {"start": start, "end": end, "val": round(ni / shares, 4), "form": "10-K", "filed": filed})
+        add("WeightedAverageNumberOfDilutedSharesOutstanding", "shares", {"start": start, "end": end, "val": round(shares), "form": "10-K", "filed": filed})
+        assets = rev * (12 if bank else 3)
+        equity = assets * (0.1 if bank else 0.45)
+        inst = {"Assets": assets, "Liabilities": assets - equity, "StockholdersEquity": equity, "CashAndCashEquivalentsAtCarryingValue": rev * 0.2,
+                "Goodwill": equity * 0.1, "IntangibleAssetsNetExcludingGoodwill": equity * 0.05}
+        if bank:
+            inst.update({"LoansAndLeasesReceivableNetReportedAmount": assets * 0.55, "Deposits": assets * 0.75, "TierOneRiskBasedCapitalToRiskWeightedAssets": None})
+        else:
+            ltd = rev * rng.uniform(0.1, 1.2)
+            inst.update({"LongTermDebtNoncurrent": ltd * 0.9, "LongTermDebtCurrent": ltd * 0.1, "LongTermDebt": ltd, "InventoryNet": rev * 0.12})
+        for tag, v in inst.items():
+            if v is None:
+                add(tag, "pure", {"end": end, "val": round(float(rng.uniform(0.11, 0.15)), 4), "form": "10-K", "filed": filed})
+            else:
+                add(tag, "USD", {"end": end, "val": round(v), "form": "10-K", "filed": filed})
+    if restate:                                            # fiscal year before last restated in the latest 10-K
+        y = int(fy_end[-2][:4])
+        row = next(r for r in facts["NetIncomeLoss"]["units"]["USD"] if r["end"] == fy_end[-2])
+        add("NetIncomeLoss", "USD", {"start": row["start"], "end": row["end"], "val": round(row["val"] * 0.8), "form": "10-K", "filed": f"{y + 2}-02-20"})
+    # cover-page shares outstanding each quarter (as of ~1 month after quarter end, filed ~3 weeks later). Counts are
+    # as reported: after a split (date, ratio) the raw count jumps by the ratio.
+    sh_rows = []
+    base = mcap / 100
+    y0 = 2026 - years + 1
+    for q in range(4 * years + 1):
+        yy, mm = y0 + (q * 3) // 12, (q * 3) % 12 + 2
+        asof = f"{yy}-{mm:02d}-01"
+        filed = f"{yy}-{mm:02d}-21"
+        n = base * (1 + issuance) ** (q / 4)
+        if split and asof >= split[0]:
+            n *= split[1]
+        sh_rows.append({"end": asof, "val": round(n), "filed": filed, "form": "10-Q" if mm != 2 else "10-K", "accn": f"0000-{yy}-{q:03d}"})
+    dei = {"EntityCommonStockSharesOutstanding": {"units": {"shares": sh_rows}}}
+    return {"entityName": f"{ticker} (synthetic)", "facts": {"us-gaap": facts, "dei": dei}}
+
+
+def mock_sec_results(fund: dict, today=None) -> dict:
+    """Demo SEC results carrying only extracted financials; not SEC-eligible, so Phase 2 verification is unchanged."""
+    from compass import financials
+    from datetime import date
+    today = today or date(2027, 3, 1)
+    return {t: {"status": "demo", "eligible": False, "reason": "synthetic demo data (no SEC request)",
+                "financials": financials.extract(mock_company_facts(t, f.get("industry"), f.get("marketCap") or 5e10), today)}
+            for t, f in fund.items()}
+
+
+def mock_stock_dataset(n_per_ind: int = 7, start: str = "2012-01-31", months: int = 150, seed: int = 0, gamma: float = 0.0,
+                       delist: str | None = None, split: tuple | None = None, macro: bool = True) -> dict:
+    """Synthetic point-in-time stock research dataset (NOT market data): monthly total-return and split-adjusted closes,
+    SEC-like histories with dated filings and cover-page share counts, SPY/ACWI, CAD/USD, T-bill and macro phases.
+    gamma > 0 plants a real effect: stocks that issue fewer shares earn higher subsequent returns."""
+    from compass import financials
+    from compass import research_data as rd
+    from datetime import date
+    rng = np.random.default_rng(seed)
+    inds = [("TECH", "Software - Application"), ("INDU", "Aerospace & Defense"), ("STAP", "Packaged Foods"), ("HLTH", "Medical Devices")]
+    uni, hist, splits = [], {}, {}
+    idx = pd.date_range(start, periods=months, freq="ME")
+    issuance = {}
+    for s, ind in inds:
+        for k in range(n_per_ind):
+            t = f"{ind[:3].upper()}{k}"
+            iss = float(rng.choice([-0.03, -0.01, 0.0, 0.02, 0.05]))
+            issuance[t] = iss
+            sp_ = split if (split and k == 0 and s == "TECH") else None
+            doc = mock_company_facts(t, ind, float(rng.lognormal(24, 0.8)), years=16, split=sp_, issuance=iss, restate=False)
+            hist[t] = financials.extract(doc, date(2027, 3, 1))["history"]
+            uni.append({"ticker": t, "sector": s, "industry": ind, "country": "United States" if k % 3 else "Canada"})
+            if sp_:
+                splits[t] = [sp_]
+    mkt = rng.normal(0.007, 0.04, months)
+    tr, cl = {}, {}
+    for u in uni:
+        t = u["ticker"]
+        r = 0.001 + mkt * rng.uniform(0.8, 1.2) - gamma * issuance[t] + rng.normal(0, 0.05, months)
+        p = 50 * np.cumprod(1 + r)
+        div = np.cumprod(np.full(months, 1 + 0.02 / 12))       # 2% dividend yield: total return beats price
+        tr[t], cl[t] = p, p / div
+    tr, cl = pd.DataFrame(tr, index=idx), pd.DataFrame(cl, index=idx)
+    if delist:
+        tr.loc[pd.Timestamp(delist):, uni[0]["ticker"]] = np.nan
+        cl.loc[pd.Timestamp(delist):, uni[0]["ticker"]] = np.nan
+    bench = {"SPY": pd.Series(100 * np.cumprod(1 + mkt + 0.0015), index=idx), "ACWI": pd.Series(100 * np.cumprod(1 + mkt * 0.9 + 0.001), index=idx)}
+    fx = pd.Series(1.3 + np.cumsum(rng.normal(0, 0.01, months)), index=idx)
+    rf = pd.Series(0.002, index=idx)
+    ms = None
+    if macro:
+        per = idx.to_period("M")
+        g = pd.Series(3 + 2.5 * np.sin(np.arange(months) / 9), index=per)
+        ms = rd.macro_state(g.reindex(pd.period_range(per[0] - 80, per[-1], freq="M")).fillna(3.0), pd.Series(3.0, index=pd.period_range(per[0] - 80, per[-1], freq="M"))).reindex(per)
+    return {"universe": uni, "tr": tr, "close": cl, "splits": splits, "histories": hist, "bench": bench, "fx": fx, "rf": rf, "ms": ms,
+            "issuance": issuance}
