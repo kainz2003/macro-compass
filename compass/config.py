@@ -156,6 +156,18 @@ MODEL = {
     "paper": {"portfolio": "geo-10-conviction", "frequency": "monthly", "ledger": "paper.json"},
 }
 
+# Stage 6 research model: macro allocation (exposure, sector budgets) separated from relative selection. Frozen
+# rules from compass/separation.py PRIMARY; runs in paper mode only and never changes the production weights above.
+RESEARCH_MODEL = {
+    "id": "separated", "version": "0.1.0", "frozen": "2026-12-07", "status": "paper",
+    "exposure": {"signal": "US phase = Contraction", "risk_off_equity": 0.5},
+    "tilt_scale": 0.5,                    # sector budget multiplier = max(0, 1 + 0.5 * production tilt / 2)
+    "select_share": 0.25,                 # top 25% of industries within each sector by relative score (min. one)
+    "relative_weights": {"momentum": 0.5, "trend": 0.5},
+    "max_position": 0.25,
+    "ledger": "paper_research.json",
+}
+
 
 # Sector tilts by business-cycle phase (+2 strong overweight ... -2 strong underweight).
 # Source: the "When to Own What" regime framework (Fidelity/NBER cycle studies).

@@ -96,6 +96,15 @@ Research only: nothing here changes production weights automatically.
 - **Versioning:** `data.meta.model` and each snapshot carry the model version and a hash of all weights.
 - **Paper portfolio:** `docs/history/paper.json` freezes the default portfolio once a month in a hash-chained, append-only ledger. It is replayed into `backtest.json` under `paper`.
 
+## Macro allocation vs relative selection (stage 6, research and paper mode)
+
+Tests whether macro conditions should decide *how much* equity and *which sectors* (allocation), while momentum and trend decide *which industries* (selection), instead of mixing the regime into the industry ranking.
+
+- **Run:** Actions → *factor-research* → `stage=separation`. Needs `FRED_API_KEY`. Writes `docs/research/report_separation_french.md|json` and updates the research registry. Source downloads are retained in the GitHub Actions cache; raw French data is not committed to this public repository.
+- **Design:** pre-registered in `compass/separation.py`. Decisions use walk-forward validation over 1960-01 to 2016-09. The 2016–2026 Phase 5 holdout is reported as previously examined and can only veto. The design includes a 2×2×2 factorial (selection × exposure × sector tilts), production, momentum-only and benchmarks, exact Brinson attribution, results by horizon and regime, 55 overlays with Reality Check and PBO, and an executor verified against `backtest.simulate`.
+- **Live:** `data.allocation` (the *Macro allocation* page) shows equity exposure, sector budgets, the research portfolio with reasons and risks, and relative-strength rankings. It is frozen in `config.RESEARCH_MODEL` and recorded monthly in `docs/history/paper_research.json`. Production weights are unchanged.
+- **Limits:** US industries only, so nothing here establishes country allocation. Industry quality has no long history.
+
 ## Known limits of v1
 
 - **Forecast cadence.** IMF WEO updates twice a year (April and October), so the growth, inflation and labour factors are slow. The CLI (monthly) and market factors (daily) carry the short-term signal.

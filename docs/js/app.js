@@ -257,7 +257,7 @@ async function viewSectors() {
   <p class="sub">Composite = cycle fit 40%, momentum 35% (12-1m 60%, 6m 40%), trend vs 200-day average 25%. Cycle fit weights the US cycle 60% and the other 19 economies 40%. US cycle: <b>${esc(d.regime.us_phase || 'n/a')}</b>.</p>
   <section><h2>Sector heatmap</h2><p class="sub">Scores coloured around 50, returns around zero. Click a sector to drill down.</p><div id="heat"></div></section>
   <section class="sect"><h2>Score history</h2><div id="shist"></div></section>
-  <section class="sect"><h2>Industries</h2><p class="sub">24 industry ETF proxies; cycle fit adds an inflation sensitivity. Click to screen the stocks mapped to an industry.</p><div id="ind"></div></section>
+  <section class="sect"><h2>Industries</h2><p class="sub">24 industry ETF proxies; cycle fit adds an inflation sensitivity. <b>Relative</b> is the research model's momentum-and-trend score with no macro input (<a href="#/allocation">macro allocation</a>). Click to screen the stocks mapped to an industry.</p><div id="ind"></div></section>
   <p class="small sect">${sourcesLine(['prices'])}</p>`;
   table($('#heat'), [
     { key: 'rank', label: '#', num: true, fmt: r => sc(r.rank) }, { key: 'name', label: 'Sector', fmt: r => `<b>${esc(r.name)}</b> <span class="small">${esc(r.etf)}</span>` },
@@ -268,10 +268,12 @@ async function viewSectors() {
   if (ts && ts.dates && ts.dates.length > 1) lineChart(Object.assign($('#shist'), { className: 'fig', style: 'height:240px' }), ss.slice(0, 4).concat(ss.slice(-2)).map((s, i) => ({ label: s.code, dates: ts.dates, values: ts.sectors[s.code] || [], color: i < 4 ? [C.pos, C.slate, C.ink, C.mute][i] : C.neg })), { endLabels: true, ref: 50 });
   else $('#shist').innerHTML = `<p class="small">Archived daily scores accumulate in docs/history from the first pipeline run with Phase 3${ts?.dates?.length ? ` (1 snapshot so far: ${esc(ts.dates[0])})` : ''}. Price-based sector history is in each sector's drilldown.</p>`;
   const counts = {}; d.stocks.forEach(s => { if (s.industry_etf) counts[s.industry_etf] = (counts[s.industry_etf] || 0) + 1; });
+  const rel = Object.fromEntries(((d.allocation || {}).relative_ranking || []).map(r => [r.etf, r.relative_score]));
   table($('#ind'), [
     { key: 'rank', label: '#', num: true, fmt: r => sc(r.rank) }, { key: 'name', label: 'Industry', fmt: r => `<b>${esc(r.name)}</b> <span class="small">${esc(r.etf)}</span>` },
     { key: 'sector', label: 'Sector', fmt: r => esc(SEC[r.sector]) },
     { key: 'score', label: 'Score', num: true, fmt: r => sc(r.score), cls: () => 'hm', style: r => heat(r.score - 50, 30) },
+    { key: 'rel', label: 'Relative', title: 'Research model: momentum and trend only, no macro input (paper mode)', num: true, val: r => rel[r.etf], fmt: r => sc(rel[r.etf]), cls: () => 'hm', style: r => heat(isNum(rel[r.etf]) ? rel[r.etf] - 50 : null, 30) },
     { key: 'tilt', label: 'Tilt', num: true, fmt: r => (r.tilt >= 0 ? '+' : '') + f2(r.tilt), cls: () => 'hm', style: r => heat(r.tilt, 2) },
     ...[['mom_6m', '6m', 0.3], ['mom_12_1', '12-1m', 0.5], ['trend', 'vs 200d', 0.2]].map(([k, l, lim]) => ({ key: k, label: l, num: true, fmt: r => pct(r[k], 1), cls: () => 'hm', style: r => heat(r[k], lim) })),
     { key: 'n', label: 'Stocks', num: true, val: r => counts[r.etf] || 0, fmt: r => counts[r.etf] || 0 }], d.industries, { sort: 'score', href: r => '#/screener?industry=' + r.etf });
@@ -696,7 +698,9 @@ async function viewBacktest(params) {
   <section class="sect grid g21"><div><h2>Contribution by position</h2><p class="small">Sum of each position's contribution to period returns over the window (simple sum, net of nothing).</p><div id="bt-pos"></div></div>
     <div><h2>By sector</h2><div id="bt-sec"></div><h2 style="margin-top:12px">By country</h2><div id="bt-cty"></div><h2 style="margin-top:12px">By conviction at entry</h2><div id="bt-conv"></div></div></section>
   <section class="sect"><h2>Rebalances</h2><div id="bt-per"></div></section>
-  <section class="sect grid g2"><div><h2>Assumptions</h2><dl class="kv" id="bt-ass"></dl></div><div><h2>Limitations</h2><ul class="list small" id="bt-lim"></ul></div></section>`;
+  <section class="sect grid g2"><div><h2>Assumptions</h2><dl class="kv" id="bt-ass"></dl></div><div><h2>Limitations</h2><ul class="list small" id="bt-lim"></ul></div></section>
+  <section class="sect"><h2>Research: macro allocation vs relative selection (1960–2026, US industries)</h2><div id="bt-sep"></div></section>`;
+  sepReport().then(R => { const el = $('#bt-sep'); if (el) evidence(el, R, true); });
   $$('.seg[data-k]').forEach(g => g.onclick = e => { const b = e.target.closest('button'); if (!b || b.disabled) return; BS[g.dataset.k] = g.dataset.k === 'n' ? +b.dataset.v : b.dataset.v; $$('button', g).forEach(x => x.setAttribute('aria-pressed', x === b)); drawBT(); });
   $('#bt-from').onchange = e => { BS.from = e.target.value; drawBT(); }; $('#bt-to').onchange = e => { BS.to = e.target.value; drawBT(); };
   $('#bt-ass').innerHTML = Object.entries(BT.meta.assumptions).map(([k, v]) => `<dt>${esc(k.replace(/_/g, ' '))}</dt><dd>${esc(v)}</dd>`).join('');
@@ -744,6 +748,61 @@ function drawBT() {
     pers.map(p => ({ ...p, xs: bench && di[p.start] != null && di[p.end] != null ? p.ret - (bench[di[p.end]] / bench[di[p.start]] - 1) : null })), { sort: 'signal', dir: -1 });
 }
 
+/* ---------------- macro allocation (stage-6 research model, paper mode) ---------------- */
+let RSEP;
+async function sepReport() { if (RSEP === undefined) RSEP = await getJSON('research/report_separation_french.json', true).catch(() => null); return RSEP; }
+const STRAT = { production: 'Production (composite, top quintile)', momentum_only: 'Momentum only', mom_trend_top_quintile: 'Momentum + trend (top quintile)', selection_only: 'Selection engine only', allocation_only: 'Macro allocation only', combined: 'Combined (allocation + selection)', combined_unconstrained: 'Combined (macro on top-quintile selection)', exposure_only: 'Macro exposure only', tilts_only: 'Macro sector tilts only', selection_exposure: 'Selection + exposure', selection_tilts: 'Selection + tilts', ew_industries: 'Equal-weight industries', ew_sectors: 'Equal-weight sectors (static)', us_market: 'US market' };
+function evidence(el, R, compact) {
+  if (!R) { el.innerHTML = `<p class="small">The historical evidence appears after the <i>factor-research</i> workflow runs with stage <code>separation</code> (docs/research/report_separation_french.json).</p>`; return; }
+  if (R.status !== 'complete') { el.innerHTML = `<p>${esc(R.decision.verdict)}</p><p class="small">${esc(R.reason || '')}</p>`; return; }
+  const w = R.windows, P = R.performance, keys = compact ? ['production', 'momentum_only', 'selection_only', 'allocation_only', 'combined', 'ew_industries', 'us_market'] : Object.keys(P);
+  const row = (k, win) => { const m = P[k][win] || {}; return `<td class="r">${pct(m.cagr, 1)}</td><td class="r">${pctu(m.vol, 1)}</td><td class="r"><b>${f2(m.sharpe)}</b></td><td class="r">${pct(m.max_drawdown, 0)}</td>`; };
+  const cmp = Object.entries(R.comparisons).map(([k, v]) => { const x = v.validation || {}, y = v.previously_examined || {}; const ci = x.sharpe_diff_ci95 || []; return `<tr><td>${esc(k.replace(/_/g, ' '))}</td><td class="r">${isNum(x.sharpe_diff) ? (x.sharpe_diff >= 0 ? '+' : '') + x.sharpe_diff.toFixed(3) : '–'}</td><td class="r small">${isNum(ci[0]) ? ci[0].toFixed(3) + ' to ' + ci[1].toFixed(3) : '–'}</td><td class="r">${pct(x.excess_return_diff_annual, 1)}</td><td class="r">${f2(x.t_hac)}</td><td class="r">${isNum(y.sharpe_diff) ? (y.sharpe_diff >= 0 ? '+' : '') + y.sharpe_diff.toFixed(3) : '–'}</td></tr>`; }).join('');
+  const att = Object.entries(R.attribution).map(([k, a]) => `<tr><td>${esc(STRAT[k] || k)}</td>${['cash_and_exposure', 'allocation', 'selection', 'interaction', 'costs', 'active_total'].map(c => `<td class="r">${pct(a.total[c].annual, 2)}</td>`).join('')}</tr>`).join('');
+  const PH = ['Recovery', 'Expansion', 'Slowdown', 'Contraction'];
+  const reg = Object.entries(R.by_regime).map(([k, v]) => `<tr><td>${esc(STRAT[k] || k)}</td>${PH.map(p => `<td class="r hm" style="${heat(v[p].excess_annual, 0.15)}">${pct(v[p].excess_annual, 1)}</td>`).join('')}</tr>`).join('');
+  const ic = Object.entries(R.engine_a.ic).map(([k, v]) => `<tr><td>${esc(k.replace(/_/g, ' + '))}</td>${['1', '3', '6', '12'].map(h => { const x = v[h].validation; return `<td class="r" title="t ${f1(x.t_hac)}">${isNum(x.mean_ic) ? x.mean_ic.toFixed(3) : '–'}${Math.abs(x.t_hac || 0) > 2 ? '' : ' <span class="small">n.s.</span>'}</td>`; }).join('')}<td class="r">${isNum(v['1'].validation.sector_neutral_ic) ? v['1'].validation.sector_neutral_ic.toFixed(3) : '–'}</td><td class="r">${isNum(v['1'].previously_examined.mean_ic) ? v['1'].previously_examined.mean_ic.toFixed(3) : '–'}</td></tr>`).join('');
+  const hyp = R.engine_b.hypotheses.map(h => `<tr><td>${esc(h.id)}</td><td>${esc(h.text)}</td><td>${h.supported_horizons.length ? badge(h.supported_horizons.map(x => x + 'm').join(', '), 'b-ok') : badge('not supported', 'b-mute')}</td></tr>`).join('');
+  el.innerHTML = `<p><b>${esc(R.decision.verdict)}</b></p>
+    <p class="small">Validation ${esc(w.validation[0])} to ${esc(w.validation[1])} (walk-forward; used for every decision). ${w.previously_examined ? `${esc(w.previously_examined[0])} to ${esc(w.previously_examined[1])} was already examined in Phase 5: shown, never optimised on.` : ''} French 49 US industries (reconstructed, not investable), 10 bp costs, USD. US only: says nothing about country allocation.</p>
+    <div class="scroll"><table><thead><tr><th>Strategy</th><th class="r" colspan="4">Validation: CAGR · vol · Sharpe · max DD</th><th class="r" colspan="4">Previously examined</th></tr></thead><tbody>
+    ${keys.filter(k => P[k]).map(k => `<tr><td>${esc(STRAT[k] || k)}</td>${row(k, 'validation')}${row(k, 'previously_examined')}</tr>`).join('')}</tbody></table></div>
+    ${compact ? `<p class="small"><a href="#/allocation">Full evidence: engines, attribution, regimes →</a></p>` : `
+    <h3>Decision checks</h3><ul class="list small">${Object.entries(R.decision.checks).map(([k, v]) => `<li>${v ? '✔' : '✘'} ${esc(k)}</li>`).join('')}</ul>
+    <h3>Paired comparisons (Sharpe difference, 95% block-bootstrap interval)</h3><div class="scroll"><table><thead><tr><th>Comparison</th><th class="r">Sharpe diff</th><th class="r">95% CI</th><th class="r">Excess ret./yr</th><th class="r">HAC t</th><th class="r">2016–26</th></tr></thead><tbody>${cmp}</tbody></table></div>
+    <h3>Where the return comes from (vs equal-weight industries, % a year)</h3><div class="scroll"><table><thead><tr><th>Strategy</th><th class="r">Cash / exposure</th><th class="r">Sector allocation</th><th class="r">Selection</th><th class="r">Interaction</th><th class="r">Costs</th><th class="r">Total</th></tr></thead><tbody>${att}</tbody></table></div>
+    <h3>Excess return by cycle phase (% a year)</h3><div class="scroll"><table><thead><tr><th>Strategy</th>${PH.map(p => `<th class="r">${p}</th>`).join('')}</tr></thead><tbody>${reg}</tbody></table></div>
+    <h3>Relative selection: information coefficient by horizon</h3><div class="scroll"><table><thead><tr><th>Score</th><th class="r">1m</th><th class="r">3m</th><th class="r">6m</th><th class="r">12m</th><th class="r">Sector-neutral 1m</th><th class="r">2016–26 1m</th></tr></thead><tbody>${ic}</tbody></table></div>
+    <h3>Macro hypotheses</h3><p class="small">Supported means HAC |t| above 2 in the expected direction, with the same sign in 1960–87 and 1988–2016.</p><div class="scroll"><table><tbody>${hyp}</tbody></table></div>
+    <p class="small">Sensitivity: ${R.sensitivity.n_overlays} overlays; best ${esc(R.sensitivity.best)}, Reality Check p ${f2(R.sensitivity.reality_check_p)}, PBO ${f2(R.sensitivity.pbo)}. Engine check against the backtester: ${R.engine_check.identical ? 'identical' : 'differs'}.</p>`}`;
+}
+async function viewAllocation() {
+  const A = S.d.allocation;
+  const R = await sepReport();
+  if (!A) { $('#view').innerHTML = '<h1>Macro allocation</h1><p class="sub">The research allocation appears after the next pipeline run.</p><section id="al-ev"></section>'; evidence($('#al-ev'), R); return; }
+  const ra = A.risk_appetite, pf = A.portfolio, LV = { high: 'b-ok', medium: 'b-slate', low: 'b-mute', none: 'b-mute' };
+  const maxb = Math.max(...A.sectors.map(s => Math.max(s.budget, s.neutral_budget)), 0.01);
+  $('#view').innerHTML = `<h1>Macro allocation: ${pctu(ra.equity)} equity, ${pctu(A.tilts.cyclical)} cyclical, ${pctu(A.tilts.defensive)} defensive</h1>
+  <p class="sub clamp">${badge('research · paper mode', 'b-warn')} Macro conditions decide how much equity to hold and which sectors get bigger budgets. Momentum and trend, with no macro input, decide which industries fill each budget. Model ${esc(A.model.id)} v${esc(A.model.version)}, rules frozen ${esc(A.model.frozen)}. The production model and its weights are unchanged.</p>
+  <div class="kpis"><div class="kpi"><b>${esc(A.regime.us_phase || 'n/a')}</b><span>US phase${A.regime.us_quadrant ? ' · ' + esc(A.regime.us_quadrant) : ''}</span></div><div class="kpi"><b>${pctu(ra.equity)}</b><span>Equity</span></div><div class="kpi"><b>${pctu(ra.cash, 1)}</b><span>Cash</span></div><div class="kpi"><b>${pctu(A.tilts.inflation_sensitive)}</b><span>Energy + materials</span></div></div>
+  <p class="small">${esc(ra.reason)}</p>
+  <section class="grid g2"><div><h2>Sector budgets</h2><p class="sub">Grey: equal-weight-industry budget. Bar: after the macro tilt (multiplier = 1 + ${A.rules.tilt_scale} × tilt / 2).</p><div class="scroll"><table><thead><tr><th>Sector</th><th class="r">Tilt</th><th style="width:38%">Budget</th><th>Filled with</th></tr></thead><tbody>
+    ${A.sectors.map(s => `<tr><td><a href="#/sector/${esc(s.sector)}">${esc(SEC[s.sector])}</a></td><td class="r hm" style="${heat(s.tilt, 2)}">${(s.tilt >= 0 ? '+' : '') + f1(s.tilt)}</td><td><div style="position:relative;height:14px;background:var(--rule)"><i style="position:absolute;left:0;top:0;bottom:0;width:${s.neutral_budget / maxb * 100}%;background:var(--mute);opacity:.35"></i><i style="position:absolute;left:0;top:3px;bottom:3px;width:${s.budget / maxb * 100}%;background:var(--slate)"></i></div><span class="small">${pctu(s.budget, 1)} (neutral ${pctu(s.neutral_budget, 1)})</span></td><td class="small">${s.selected.map(esc).join(', ')} <span class="small">of ${s.industries}</span></td></tr>`).join('')}</tbody></table></div></div>
+  <div><h2>Research model portfolio</h2><p class="sub">Click a position for its reasoning and risks.</p><div class="scroll"><table><thead><tr><th>ETF</th><th>Industry</th><th class="r">Weight</th><th class="r">Relative</th><th>Conviction</th></tr></thead><tbody>
+    ${pf.positions.map((p, i) => `<tr class="click" data-k="a-${i}"><td><b>${esc(p.proxy)}</b></td><td>${esc(p.name)} <span class="small">${esc(SEC[p.sector])} · #${p.sector_rank}/${p.sector_size}</span></td><td class="r">${pctu(p.weight, 1)}</td><td class="r hm" style="${heat(p.relative_score - 50, 30)}">${sc(p.relative_score)}</td><td>${badge(p.level, LV[p.level] || 'b-mute')}</td></tr>
+    <tr id="d-a-${i}" hidden><td></td><td colspan="4" class="small"><b>Why:</b> ${esc(p.why)}<br>12-1m ${pct(p.mom_12_1, 1)} · 6m ${pct(p.mom_6m, 1)} · vs 200d ${pct(p.trend, 1)}<br><b>Risks:</b> ${p.risks.map(esc).join('; ')}</td></tr>`).join('')}
+    <tr><td><b>Cash</b></td><td class="small">T-bills</td><td class="r">${pctu(pf.cash, 1)}</td><td></td><td></td></tr></tbody></table></div></div></section>
+  <section class="sect grid g2"><div><h2>Industry rankings: relative strength vs production</h2><div id="al-rank"></div></div>
+    <div><h2>Geographic context</h2>${A.regional ? `<p class="small">${esc(A.regional.note)}</p><p><b>Strongest</b><br>${A.regional.strongest.map(c => `<a class="pill up" href="#/country/${esc(c.iso3)}">${esc(c.name)} ${sc(c.score)}</a>`).join('')}</p><p><b>Weakest</b><br>${A.regional.weakest.map(c => `<a class="pill dn" href="#/country/${esc(c.iso3)}">${esc(c.name)} ${sc(c.score)}</a>`).join('')}</p><p class="small"><a href="#/recs">Country × industry opportunities →</a></p>` : '<p class="small">No country scores.</p>'}
+    <h2 style="margin-top:12px">Caveats</h2><ul class="list small">${A.caveats.map(c => `<li>${esc(c)}</li>`).join('')}</ul></div></section>
+  <section class="sect"><h2>Historical evidence</h2><div id="al-ev"></div></section>`;
+  table($('#al-rank'), [{ key: 'etf', label: 'ETF', fmt: r => `<b>${esc(r.etf)}</b> <span class="small">${esc(r.name)}</span>` }, { key: 'sector', label: 'Sector', fmt: r => esc(SEC[r.sector]) },
+    { key: 'relative_score', label: 'Relative', num: true, fmt: r => sc(r.relative_score), cls: () => 'hm', style: r => heat(r.relative_score - 50, 30) },
+    { key: 'production_score', label: 'Production', num: true, fmt: r => sc(r.production_score), cls: () => 'hm', style: r => heat(isNum(r.production_score) ? r.production_score - 50 : null, 30) }], A.relative_ranking, { sort: 'relative_score', href: r => '#/screener?industry=' + r.etf });
+  $$('tr.click[data-k]').forEach(tr => tr.onclick = () => { const d = $('#d-' + tr.dataset.k); d.hidden = !d.hidden; });
+  evidence($('#al-ev'), R);
+}
+
 function notFound(what) { $('#view').innerHTML = `<h1>Not found</h1><p class="sub">No ${esc(what)} in the current dataset. <a href="#/overview">Back to the overview</a>.</p>`; }
 
 /* ---------------- router ---------------- */
@@ -762,6 +821,7 @@ async function route() {
     else if (sec === 'stock') arg ? viewStock(decodeURIComponent(arg).toUpperCase()) : viewStockIndex();
     else if (sec === 'quality') await viewQuality();
     else if (sec === 'history') await viewHistory(params);
+    else if (sec === 'allocation') await viewAllocation();
     else if (sec === 'recs') viewRecs();
     else if (sec === 'portfolio') viewPortfolio(params);
     else if (sec === 'backtest') await viewBacktest(params);

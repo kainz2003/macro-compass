@@ -117,6 +117,9 @@ def make_snapshot(data: dict, day: str) -> dict:
     return {"schema": config.HISTORY["schema"], "kind": "archived", "date": day, "generated": m.get("generated"),
             "model_version": (m.get("model") or {}).get("version"), "weights_hash": (m.get("model") or {}).get("weights_hash"),
             "recommendations": recs, "portfolios": ports,
+            "research_portfolio": ({"model": (data["allocation"].get("model") or {}), "w": {p["proxy"]: p["weight"] for p in data["allocation"]["portfolio"]["positions"]},
+                                    "cash": data["allocation"]["portfolio"]["cash"], "equity": data["allocation"]["risk_appetite"]["equity"]}
+                                   if data.get("allocation") else None),
             "price_asof": m.get("price_asof"), "sources": src, "regime": data.get("regime"),
             "countries": columnar(data["countries"], COUNTRY_FIELDS),
             "sectors": columnar(data["sectors"], SECTOR_FIELDS),

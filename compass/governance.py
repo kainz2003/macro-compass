@@ -49,8 +49,9 @@ def verify(ledger: dict) -> tuple[bool, str | None]:
     return True, None
 
 
-def append_paper(data: dict, path: Path) -> dict:
-    """Record this month's paper portfolio once. Returns a status dict; never modifies existing entries."""
+def append_paper(data: dict, path: Path, portfolio: dict | None = None, name: str | None = None, version: str | None = None) -> dict:
+    """Record this month's paper portfolio once. Returns a status dict; never modifies existing entries.
+    Default: the production portfolio named in config.MODEL. Research models pass their own portfolio, name and version."""
     path = Path(path)
     led = read_json(path, {"schema": 1, "entries": [],
                            "note": "Frozen prospective paper portfolio. Append-only; each entry hashes the previous one."})
@@ -64,12 +65,12 @@ def append_paper(data: dict, path: Path) -> dict:
         return {"appended": False, "reason": f"{month} already recorded"}
     if led["entries"] and month < led["entries"][-1]["month"]:
         return {"appended": False, "reason": "date earlier than the last entry"}
-    name = config.MODEL["paper"]["portfolio"]
-    pf = ((data.get("portfolio") or {}).get("portfolios") or {}).get(name)
+    name = name or config.MODEL["paper"]["portfolio"]
+    pf = portfolio if portfolio is not None else ((data.get("portfolio") or {}).get("portfolios") or {}).get(name)
     if not pf:
         return {"appended": False, "reason": f"portfolio {name} not in this run"}
     e = {"month": month, "date": day, "generated": data["meta"]["generated"], "price_asof": data["meta"].get("price_asof"),
-         "model_version": config.MODEL["version"], "weights_hash": weights_hash(), "portfolio": name,
+         "model_version": version or config.MODEL["version"], "weights_hash": weights_hash(), "portfolio": name,
          "weights": {p["proxy"]: p["weight"] for p in pf["positions"]}, "cash": pf["cash"],
          "prev": led["entries"][-1]["hash"] if led["entries"] else GENESIS}
     e["hash"] = _entry_hash(e)
