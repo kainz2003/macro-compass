@@ -51,6 +51,25 @@ Every stock in `data.json` carries a `verification` block, plus `provisional` an
 
 Set the `SEC_USER_AGENT` secret (for example "Your Name you@example.com"): SEC asks automated clients to identify themselves. Tolerances and ranges are in `VERIFICATION` in `compass/config.py`.
 
+## Research platform (Phase 3)
+
+`docs/index.html` is a six-section single-page app (hash routes, no build step). It reads `docs/data.json` and `docs/history/*`:
+
+| Section | Route | Shows |
+|---|---|---|
+| Global overview | `#/overview`, `#/country/USA` | world map, regimes, country rankings, US indicators, country profiles |
+| Sector rankings | `#/sectors`, `#/sector/TECH` | sector and industry heatmaps, score history, drilldowns |
+| Stock screener | `#/screener?sector=ENRG` | filterable and sortable 166-stock table, CSV export |
+| Stock profiles | `#/stock/MSFT` | factor contributions, metrics, analysts, price chart, geography, verification |
+| Data quality | `#/quality` | source coverage and freshness, SEC and metric verification, provisional scores |
+| Regime history | `#/history?t=AAPL&d=2026-06-30` | what the model said about a stock on a date, plus macro trends |
+
+**History archive (`docs/history/`).** Each successful live run writes `snapshots/YYYY/YYYY-MM-DD.json`: a compact columnar copy of that day's published scores, inputs (as scored and as reported), verification, provisional flags, geographic alignment and source timestamps. It also updates `index.json` and `timeseries.json`, the append-only `geo.json`, and rebuilds `prices_weekly.json` and `macro_series.json`. Dates with a snapshot are shown as **archived point-in-time**. Earlier dates are a **partial reconstruction** that uses only prices, annual reports filed by that date, and OECD leading-indicator months published by then (from today's revised vintage). It shows no scores, fundamentals or analyst data.
+
+**Geographic exposure.** Revenue by geography comes from the XBRL geographic segments in the last three annual reports (10-K / 20-F / 40-F). They are mapped to the 20 economies: country members directly, standard regions as equal-weighted groups, company-specific members by name (flagged as inferred). Anything else is reported as unattributed. Headquarters location is never used as a substitute. The formula is in `compass/geo.py` and is mirrored in `docs/js/analysis.js`; the tests check that the two agree. Up to 60 new filings are downloaded per run, so a cold start fills in over a few runs.
+
+Local preview: `python build_data.py --demo --write-history --out /tmp/site/data.json --history-dir /tmp/site/history`, copy `docs/index.html docs/css docs/js docs/world.json` into `/tmp/site`, then run `python -m http.server -d /tmp/site`. Tests: `python -m pytest -q` (the Node parity tests are skipped if `node` is missing). Tests never write to `docs/`.
+
 ## Known limits of v1
 
 - **Forecast cadence.** IMF WEO updates twice a year (April and October), so the growth, inflation and labour factors are slow. The CLI (monthly) and market factors (daily) carry the short-term signal.

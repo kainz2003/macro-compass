@@ -5,9 +5,10 @@ import build_data
 from compass import scoring
 
 
-def test_demo_build_writes_complete_json():
-    assert build_data.main(["--demo"]) == 0
-    d = json.loads((Path(build_data.__file__).parent / "docs" / "data.json").read_text())
+def test_demo_build_writes_complete_json(tmp_path):
+    out = tmp_path / "data.json"                      # never overwrite the live docs/data.json in tests
+    assert build_data.main(["--demo", "--out", str(out), "--history-dir", str(tmp_path / "history")]) == 0
+    d = json.loads(out.read_text())
     assert len(d["countries"]) == 20 and len(d["sectors"]) == 11
     assert len(d["stocks"]) >= 150 and all(0 <= s["score"] <= 100 for s in d["stocks"])
     assert d["meta"]["demo"] is True
