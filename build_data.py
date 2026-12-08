@@ -14,7 +14,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from compass import config, geo, history, scoring, sources, verify
+from compass import backtest, config, explain, geo, governance, history, portfolio, recommend, scoring, sources, verify
 from compass.scoring import num
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
@@ -25,7 +25,8 @@ HISTORY_DIR = Path(__file__).parent / "docs" / "history"
 
 def price_tickers() -> list[str]:
     return sorted({c[3] for c in config.COUNTRIES} | {s[2] for s in config.SECTORS}
-                  | {i[1] for i in config.INDUSTRIES} | {t for v in config.UNIVERSE.values() for t in v})
+                  | {i[1] for i in config.INDUSTRIES} | {t for v in config.UNIVERSE.values() for t in v}
+                  | set(config.EXTRA_PRICE_TICKERS))
 
 
 def stock_tickers() -> list[str]:
@@ -51,7 +52,9 @@ def gather(demo: bool, skip_fund: bool):
         imf, cli, fred, px, fund = mock_all()
         meta = {k: {"attempted_at": now, "retrieved_at": now}
                 for k in ("imf", "oecd_cli", "fred", "prices", "fundamentals")}
+        from tests.mock_data import mock_sector_weights
         meta["geo"] = {"attempted_at": now, "retrieved_at": now, "cache": mock_geo()}
+        meta["sector_weights"] = {"attempted_at": now, "retrieved_at": now, "weights": mock_sector_weights()}
         return imf, cli, fred, px, fund, meta
     from compass import fetchers as f
     meta: dict = {}
@@ -80,6 +83,8 @@ def gather(demo: bool, skip_fund: bool):
         cache = _timed(meta, "geo", f.fetch_geo, ciks, cache, datetime.now(timezone.utc).date().isoformat(),
                        meta=meta.setdefault("geo", {}))
     meta.setdefault("geo", {})["cache"] = cache
+    sw = _timed(meta, "sector_weights", f.fetch_sector_weights, sorted({c[3] for c in config.COUNTRIES}))
+    meta["sector_weights"]["weights"] = sw
     return imf, cli, fred, px, fund, meta
 
 
@@ -129,15 +134,47 @@ def main(argv=None):
         try:
             st = history.archive(data, a.history_dir, ctx.get("px"), ctx.get("cli"), ctx.get("geo_cache"))
             log.info("history: %s (%d snapshots since %s)", st["snapshot"], st["count"], st["first"])
+            pst = governance.append_paper(data, a.history_dir / config.MODEL["paper"]["ledger"])
+            log.info("paper ledger: %s", pst)
         except Exception:  # noqa: BLE001
             log.exception("history archive failed; data.json was still updated")
+        # Phase 4: strategy backtest (reconstructed + archived), written beside data.json
+        try:
+            bt = backtest.run_all(ctx["px"], ctx["cli"], ctx.get("fred"), ctx.get("sector_weights"), a.history_dir)
+            bt["meta"]["generated"] = data["meta"]["generated"]
+            bt["paper"] = governance.paper_track(ctx["px"], a.history_dir / config.MODEL["paper"]["ledger"])
+            history.write_json_atomic(a.out.parent / "backtest.json", history.clean(bt))
+            log.info("backtest: %d signals, first trade %s, %d runs", bt["meta"]["signals"], bt["meta"]["first_trade"], len(bt["runs"]))
+        except Exception:  # noqa: BLE001
+            log.exception("backtest failed; data.json was still updated")
     return 0
+
+
+def recommendations_and_portfolios(cdf, idf, px, stocks, regime, sector_weights=None):
+    phase_cov = float(cdf.phase.notna().mean()) if len(cdf) else 0.0
+    label = f"US {regime.get('us_phase')}" if regime.get("us_phase") else None
+    recs = recommend.industry_recs(idf, stocks, phase_cov, regime.get("global_infl_dir", 0), label)
+    opps = recommend.opportunities(cdf, idf, px, recs, stocks, sector_weights)
+    top_opps = [o for o in opps if o["top10"]]
+    cands = {"industry": [{**r, "proxy": r["etf"], "id": r["etf"], "label": r["name"]} for r in recs[:10]],
+             "geo": top_opps}
+    pfs = {}
+    for u in config.BACKTEST["grid"]["universe"]:
+        for n in config.BACKTEST["grid"]["top"]:
+            for m in config.BACKTEST["grid"]["weighting"]:
+                pfs[f"{u}-{n}-{m}"] = portfolio.build(cands[u][:n], n, m)
+    rec = {"industries": recs, "opportunities": top_opps + [o for o in opps if not o["top10"]][:20],
+           "opportunity_universe": len(opps), "method": recommend.__doc__.strip()}
+    pf = {"portfolios": pfs, "default": "geo-10-conviction", "rules": portfolio.__doc__.strip(),
+          "limits": config.PORTFOLIO, "min_score": config.RECOMMEND["min_score"]}
+    return rec, pf
 
 
 def build(a, ctx: dict | None = None) -> dict:
     imf, cli, fred, px, fund, fetch_meta = gather(a.demo, a.skip_fundamentals)
     if ctx is not None:
-        ctx.update(px=px, cli=cli, geo_cache=(fetch_meta.get("geo") or {}).get("cache"))
+        ctx.update(px=px, cli=cli, fred=fred, geo_cache=(fetch_meta.get("geo") or {}).get("cache"),
+                   sector_weights=(fetch_meta.get("sector_weights") or {}).get("weights"))
     now = datetime.now(timezone.utc)
     year = a.year or now.year
 
@@ -176,6 +213,7 @@ def build(a, ctx: dict | None = None) -> dict:
             "sources": src,
             "freshness": {k: v["freshness"]["status"] for k, v in src.items()},
             "validation": {"rules": config.VALIDATION, "checked_at": sources.utcnow()},
+            "model": governance.model_info(),
             "weights": {"country": config.COUNTRY_WEIGHTS, "sector": config.SECTOR_WEIGHTS,
                         "stock": config.STOCK_WEIGHTS},
             "phase_notes": config.PHASE_NOTE,
@@ -225,6 +263,16 @@ def build(a, ctx: dict | None = None) -> dict:
         "stocks_without_exposure": geo_counts["unavailable"], "stats": gm.get("stats"),
         "method": geo.__doc__.split("Exposure model", 1)[1].strip() if "Exposure model" in (geo.__doc__ or "") else None,
     }
+    # Phase 4 / M1: explainable country analysis (vs the previous archived snapshot when one exists)
+    prev_date, prev = history.previous_snapshot(HISTORY_DIR, today)
+    prev_c = {r["iso3"]: r for r in history.unpack((prev or {}).get("countries"))}
+    for c in data["countries"]:
+        c["explain"] = explain.explain_country(c, c["iso3"], year, prev_c.get(c["iso3"]), prev_date)
+    # Phase 4 / M2-M3: recommendations and model portfolios
+    swm = fetch_meta.get("sector_weights") or {}
+    data["recommendations"], data["portfolio"] = recommendations_and_portfolios(cdf, idf, px, data["stocks"], regime,
+                                                                                swm.get("weights"))
+    data["recommendations"]["sector_weights"] = {"weights": swm.get("weights") or {}, "retrieved_at": swm.get("retrieved_at")}
     data["meta"]["methodology"] = {"phase_tilts": config.PHASE_TILTS, "inflation_tilt": config.INFLATION_TILT,
                                    "exposure": config.EXPOSURE, "geo_regions": {k: list(v) for k, v in config.GEO["regions"].items()},
                                    "geo_keywords": config.GEO["keywords"], "geo_iso2": config.GEO["iso2"],

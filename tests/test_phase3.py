@@ -153,6 +153,7 @@ def test_live_build_writes_archive_to_given_dir_only(tmp_path, monkeypatch):
     for f in ("timeseries.json", "geo.json", "prices_weekly.json", "macro_series.json"):
         assert (hdir / f).exists(), f
     assert sorted(p.name for p in (ROOT / "docs").iterdir()) == before          # live docs/ untouched
+    assert (tmp_path / "backtest.json").exists()                               # written beside --out
 
 
 def test_demo_build_does_not_archive_by_default(tmp_path):
@@ -209,7 +210,9 @@ def test_weekly_prices_are_point_in_time_closes():
     idx = pd.bdate_range("2026-01-05", periods=15)
     px = pd.DataFrame({"AAA": range(1, 16)}, index=idx, dtype=float)
     w = history.weekly_prices(px)
-    assert w["dates"][0] == "2026-01-09" and w["series"]["AAA"][:3] == [5.0, 10.0, 15.0]
+    assert w["dates"][:3] == ["2026-01-09", "2026-01-16", "2026-01-23"] and w["series"]["AAA"][:3] == [5.0, 10.0, 15.0]
+    part = history.weekly_prices(px.iloc[:12])                     # ends Tuesday 2026-01-20
+    assert part["dates"][-1] == "2026-01-20" and part["series"]["AAA"][-1] == 12.0   # never stamped 01-23
 
 
 # ------------------------------------------------------------------ JS analysis core (Node)

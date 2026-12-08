@@ -70,6 +70,32 @@ Set the `SEC_USER_AGENT` secret (for example "Your Name you@example.com"): SEC a
 
 Local preview: `python build_data.py --demo --write-history --out /tmp/site/data.json --history-dir /tmp/site/history`, copy `docs/index.html docs/css docs/js docs/world.json` into `/tmp/site`, then run `python -m http.server -d /tmp/site`. Tests: `python -m pytest -q` (the Node parity tests are skipped if `node` is missing). Tests never write to `docs/`.
 
+## Recommendations, portfolio and backtesting (Phase 4)
+
+Three new sections: **Recommendations** (`#/recs`), **Model portfolio** (`#/portfolio`) and **Backtest** (`#/backtest`). Country profiles also gain a "Why it scores" breakdown: factor contributions, indicators improving or deteriorating, change since the previous snapshot, and industry and asset-class implications.
+
+- `compass/explain.py`: country explanations, built only from scored data. Missing inputs show as "no data".
+- `compass/recommend.py`: top 10 industries (existing composite 80% + constituents' revenue macro 20%) and top 10 country × industry ideas (country macro 35%, local cycle fit 30%, global theme price 20%, held-ETF price 15%). Broad-ETF ideas need the sector to be at least 10% of the country ETF, and their industry signals are scaled by that weight. Regional ETFs (EUFN) are one regional idea. Conviction is separate from the score.
+- `compass/portfolio.py`: equal or conviction weights, one position per ETF, cash for weak signals, caps (position 25%/15%, country and sector 40%), 0.5% rebalance band.
+- `compass/backtest.py`: writes `docs/backtest.json` on each live run. Two modes:
+  - **Reconstruction**: signals rebuilt from prices on or before each month end, plus leading-indicator months published by then (revised vintage). No IMF forecasts or geography.
+  - **Archived**: replays the portfolio weights stored in daily snapshots since Phase 4.
+  - Trades execute at the next day's close, with 10 bp one-way costs and cash earning the T-bill rate.
+  - Prices are adjusted closes (USD total return). A CAD view uses FRED DEXCAUS.
+
+The full method and all weights are in each module's docstring and in `config.py` (`RECOMMEND`, `PORTFOLIO`, `BACKTEST`).
+
+## Factor research and model governance (Phase 5)
+
+Research only: nothing here changes production weights automatically.
+
+- **Run it:** Actions → *factor-research* → Run workflow (`source=french`). It needs the `FRED_API_KEY` secret for ALFRED first-release vintages; without it the cycle-fit factor is reported as untested rather than tested on revised data. Output: `docs/research/report_<source>.md|json`, every run archived in `docs/research/runs/`, and the append-only `docs/research/registry.json` (cumulative count of configurations examined, used by the deflated Sharpe ratio). Locally: `python -m compass.research --source french --out /tmp/research`.
+- **Data:** French 49 US industries (value-weighted, from 1926; reconstructed index proxies, not investable), FF5 + momentum factors, industry BE/ME lagged to July, ALFRED first releases of INDPRO and CPI as a point-in-time cycle proxy. The repo ETF panel (`--source etf`) is investable but only about 5 years long, so it is reported as inconclusive.
+- **Method:** the hypothesis, horizon, metric and benchmark are fixed in `compass/research.py`. Then a 66-point weight grid, expanding walk-forward with purge and embargo, recency schemes and regime shrinkage chosen on inner validation, and the last 120 months held out and evaluated once. Overfitting controls: White's Reality Check (primary), Hansen's SPA, PBO (CSCV), deflated Sharpe, plus HAC t-statistics and block-bootstrap intervals (`compass/stats.py`).
+- **Decision:** `decide()` keeps the production weights unless every check passes. To promote, edit the weights in `compass/config.py`, bump `MODEL.version`, set `effective` and add a changelog line.
+- **Versioning:** `data.meta.model` and each snapshot carry the model version and a hash of all weights.
+- **Paper portfolio:** `docs/history/paper.json` freezes the default portfolio once a month in a hash-chained, append-only ledger. It is replayed into `backtest.json` under `paper`.
+
 ## Known limits of v1
 
 - **Forecast cadence.** IMF WEO updates twice a year (April and October), so the growth, inflation and labour factors are slow. The CLI (monthly) and market factors (daily) carry the short-term signal.

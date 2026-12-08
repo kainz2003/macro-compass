@@ -1,0 +1,53 @@
+name: factor-research
+
+# Manual only. Downloads the Kenneth French library and ALFRED first-release vintages, runs the walk-forward
+# factor research and commits the report and the append-only registry under docs/research. It never edits
+# production weights (compass/config.py); promotion is a manual, reviewed change.
+on:
+  workflow_dispatch:
+    inputs:
+      source:
+        description: "Dataset: french (US industries since 1926) or etf (repo ETF panel)"
+        default: french
+        required: true
+      holdout_months:
+        description: "Final untouched out-of-sample months"
+        default: "120"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data          # shares the data job's group so the two never push at the same time
+  cancel-in-progress: false
+
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Cache downloads (French zips, ALFRED vintages)
+        uses: actions/cache@v4
+        with:
+          path: research/cache
+          key: research-cache-${{ github.run_id }}
+          restore-keys: research-cache-
+      - name: Run research
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}   # required for ALFRED; without it the cycle factor is reported as untested
+        run: python -m compass.research --source ${{ inputs.source }} --holdout-months ${{ inputs.holdout_months }} --out docs/research --cache research/cache
+      - name: Commit report
+        run: |
+          git config user.name  "macro-compass-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add docs/research
+          git diff --cached --quiet || git commit -m "research: ${{ inputs.source }} $(date -u +%F)"
+          git pull --rebase
+          git push

@@ -142,6 +142,20 @@ COUNTRY_WEIGHTS = {"growth": 0.25, "inflation": 0.15, "labor": 0.10, "lead": 0.2
 SECTOR_WEIGHTS = {"regime": 0.40, "momentum": 0.35, "trend": 0.25}
 INDUSTRY_WEIGHTS = {"regime": 0.40, "momentum": 0.35, "trend": 0.25}
 STOCK_WEIGHTS = {"regime": 0.30, "momentum": 0.25, "quality": 0.20, "value": 0.15, "analyst": 0.10}
+# Phase 5 governance: every change to the weights above needs a new version, an effective date and a changelog
+# line. Research output (docs/research) is never applied automatically; promotion is a manual edit here after
+# compass.research.decide() passes and the result has been reviewed.
+MODEL = {
+    "version": "1.0.0",
+    "effective": "2026-12-07",
+    "changelog": [
+        {"version": "1.0.0", "effective": "2026-12-07",
+         "note": "First versioned configuration; weights unchanged since Phase 1. Phase 5 research: retain (inconclusive)."},
+    ],
+    "auto_apply_research": False,
+    "paper": {"portfolio": "geo-10-conviction", "frequency": "monthly", "ledger": "paper.json"},
+}
+
 
 # Sector tilts by business-cycle phase (+2 strong overweight ... -2 strong underweight).
 # Source: the "When to Own What" regime framework (Fidelity/NBER cycle studies).
@@ -279,6 +293,7 @@ GEO = {
         ("korea", "South Korea", ["KOR"]), ("australia", "Australia", ["AUS"]),
         ("switzerland", "Switzerland", ["CHE"]), ("netherlands", "Netherlands", ["NLD"]),
         ("restofasiapacific", "Rest of Asia-Pacific", _APAC), ("asiapacific", "Asia-Pacific", _APAC),
+        ("southeastasia", "Southeast Asia", ["IDN"]),
         ("asia", "Asia", ["JPN", "CHN", "IND", "KOR", "IDN"]), ("emea", "EMEA", _EUROPE + ["SAU", "TUR", "ZAF"]),
         ("europe", "Europe", _EUROPE), ("latinamerica", "Latin America", ["MEX", "BRA"]),
         ("northamerica", "North America", ["USA", "CAN", "MEX"]), ("americas", "Americas", _AMERICAS),
@@ -303,3 +318,68 @@ HISTORY = {
     "cli_start": "2019-01",      # OECD CLI history kept for reconstruction (scores use latest months only)
     "schema": 1,
 }
+
+# ------------------------------------------------------------------ Phase 4: recommendations, portfolio, backtest
+# Extra price series: benchmarks, cash/FX handled via FRED, and country-industry ETFs used as opportunity proxies.
+EXTRA_PRICE_TICKERS = ["ACWI", "KWEB", "CQQQ", "EUFN"]
+FRED_SERIES.update({"DTB3": "3-month Treasury bill rate", "DEXCAUS": "CAD per USD"})
+FRED_FREQUENCY.update({"DTB3": "daily", "DEXCAUS": "daily"})
+
+# Country x industry combinations with a dedicated US-listed ETF. Everything else uses the country's broad
+# ETF (flagged as a broad-market proxy) or, for the US, the industry ETF itself.
+_EU = ["GBR", "DEU", "FRA", "ITA", "ESP", "NLD", "CHE"]
+OPPORTUNITY_ETFS = {("CHN", "FDN"): "KWEB", ("CHN", "IGV"): "CQQQ", ("CHN", "SMH"): "CQQQ", ("CHN", "CIBR"): "CQQQ"}
+# Regional industry ETFs form ONE regional idea: macro and local fit are equal-weighted across member economies,
+# and the position counts as regional (not single-country) exposure.
+REGIONAL_ETFS = {"EUFN": {"code": "EUR", "label": "Europe", "members": _EU, "industries": ["KRE", "IAI", "KIE"]}}
+
+# Asset-class leanings by growth/inflation quadrant (the "When to Own What" framework); a framework
+# mapping shown with every country, not a forecast.
+ASSET_CLASS_BY_QUADRANT = {
+    "Goldilocks": {"Equities": 1, "Government bonds": 1, "Credit": 1, "Commodities": 0, "Cash": -1},
+    "Reflation": {"Equities": 1, "Government bonds": -1, "Credit": 0, "Commodities": 1, "Cash": -1},
+    "Stagflation": {"Equities": -1, "Government bonds": -1, "Credit": -1, "Commodities": 1, "Cash": 1},
+    "Disinflationary slowdown": {"Equities": -1, "Government bonds": 1, "Credit": -1, "Commodities": -1, "Cash": 1},
+}
+
+RECOMMEND = {
+    # industry recommendation = existing industry composite (unchanged weights) blended with the
+    # exposure-weighted macro score of its constituents' reported revenue, when >= min_geo_industries have it
+    "industry_weights": {"composite": 0.8, "geo_macro": 0.2},
+    "min_geo_industries": 3,
+    # country x industry opportunity score
+    "opportunity_weights": {"country_macro": 0.35, "local_fit": 0.30, "theme_price": 0.20, "proxy_price": 0.15},
+    "max_per_country": 2, "max_per_industry": 3,      # diversity rules for the opportunity top 10
+    # a country x industry idea held through a broad country ETF is eligible only if the industry's sector is
+    # at least this share of that ETF (Yahoo fund sector weights); US and dedicated-ETF combos always eligible
+    "min_materiality": 0.10,
+    "full_materiality": 0.30,     # sector weight at which industry-specific signals count in full
+    # conviction (position sizing input, separate from the score)
+    "conviction_scale": 30.0,     # points above 50 for full signal strength
+    "high": 0.45, "medium": 0.20,
+    "min_score": 55.0,            # below this a candidate gets no capital
+}
+
+PORTFOLIO = {
+    "max_position": {5: 0.25, 10: 0.15},   # per-position cap by portfolio size
+    "max_country": 0.40, "max_sector": 0.40,
+    "full_conviction": 0.45,     # conviction at which a position receives its full 1/N slot
+    "max_slot_multiple": 1.5,    # high conviction may take up to 1.5x its slot (before caps)
+    "rebalance_band": 0.005,     # trades smaller than 0.5% of NAV are skipped
+}
+
+BACKTEST = {
+    "cost_bps": 10.0,            # one-way cost per unit of turnover (commission + half spread), in basis points
+    "execution_lag_days": 1,     # signal at the close of day t, trade at the close of the next trading day
+    "cli_publication_lag_days": 45,
+    "default_years": 2,
+    "benchmarks": ["SPY", "ACWI"],
+    "grid": {"universe": ["industry", "geo"], "top": [5, 10], "weighting": ["conviction", "equal"],
+             "rebalance": ["monthly", "quarterly"]},
+}
+
+# Yahoo fund sector-weighting keys -> our sector codes
+YF_FUND_SECTOR = {"technology": "TECH", "communication_services": "COMM", "consumer_cyclical": "DISC",
+                  "consumer_defensive": "STAP", "healthcare": "HLTH", "financial_services": "FINL",
+                  "industrials": "INDU", "basic_materials": "MATL", "energy": "ENRG", "utilities": "UTIL",
+                  "realestate": "REIT"}

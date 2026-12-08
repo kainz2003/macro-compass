@@ -318,3 +318,21 @@ def fetch_geo(ciks: dict[str, int], cache: dict, today: str, meta: dict | None =
     log.info("SEC geography: %d companies checked, %d new filings, %d pending, %d failures",
              stats["checked"], stats["new_filings"], stats["pending"], len(stats["failed"]))
     return cache
+
+
+# ---------------------------------------------------------------- country ETF sector weights (materiality)
+def fetch_sector_weights(etfs: list[str]) -> dict[str, dict[str, float]]:
+    """{etf: {sector_code: weight}} from Yahoo fund data; fails soft per ETF (missing ETFs simply absent)."""
+    import yfinance as yf
+    out = {}
+    for t in etfs:
+        try:
+            sw = yf.Ticker(t).funds_data.sector_weightings or {}
+            w = {config.YF_FUND_SECTOR[k]: float(v) for k, v in sw.items() if k in config.YF_FUND_SECTOR and v is not None}
+            if w and sum(w.values()) > 0.5:
+                out[t] = w
+        except Exception as e:  # noqa: BLE001
+            log.warning("sector weights failed %s: %s", t, e)
+        time.sleep(0.2)
+    log.info("country ETF sector weights: %d/%d", len(out), len(etfs))
+    return out
