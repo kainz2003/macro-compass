@@ -232,6 +232,7 @@ function viewCountry(iso) {
     <div><h2>Leading indicator</h2><p class="sub">OECD CLI, amplitude adjusted (100 = trend), last 24 months</p><div class="fig" id="clich" style="height:200px"></div>
       <h2 style="margin-top:14px">Equity market (${esc(c.etf)} vs SPY)</h2><div id="etfch"></div></div>
   </section>
+  ${explainSection(c)}
   <section class="sect grid g2">
     <div><h2>Largest reported revenue exposure</h2><p class="sub">Companies reporting ${esc(c.name)} as a separate geographic revenue segment in their latest annual report</p><div id="exp"></div></div>
     <div><h2>Headquartered here</h2><p class="sub">Headquarters only; not a measure of economic exposure</p><div id="hq"></div></div>
@@ -244,7 +245,8 @@ function viewCountry(iso) {
   priceChart($('#etfch'), [c.etf, 'SPY'].filter((v, i, a) => a.indexOf(v) === i));
   const sl = [{ key: 'ticker', label: 'Ticker', fmt: r => `<b>${esc(r.ticker)}</b>` }, { key: 'name', label: 'Company' }, { key: 'score', label: 'Score', num: true, fmt: r => sc(r.score) }];
   table($('#exp'), [...sl, { key: 'share', label: 'Revenue share', num: true, fmt: r => pctu(r.share) }], exposed, { sort: 'share', href: r => '#/stock/' + r.ticker, empty: 'No company in the universe reports this country as a separate segment (or geographic data has not been collected yet).' });
-  table($('#hq'), sl, hq, { sort: 'score', href: r => '#/stock/' + r.ticker, empty: 'No stocks in the universe are headquartered here.' });
+  table($('#hq'), sl, [...hq].sort((a, b) => b.score - a.score).slice(0, 15), { sort: 'score', href: r => '#/stock/' + r.ticker, empty: 'No stocks in the universe are headquartered here.' });
+  if (hq.length > 15) $('#hq').insertAdjacentHTML('beforeend', `<p class="small"><a href="#/screener?country=${encodeURIComponent(c.name)}">All ${hq.length} in the screener →</a></p>`);
 }
 
 /* ======================= 2. SECTOR RANKINGS ======================= */
@@ -594,6 +596,154 @@ function panels(A, B, Cc, it, lim, cur, d) {
       <p class="small"><a href="#/stock/${esc(cur.ticker)}">Current profile of ${esc(cur.ticker)} →</a></p></div></section>`;
 }
 
+/* ======================= Phase 4: explanations, recommendations, portfolio, backtest ======================= */
+const LVL = { high: 'b-ok', medium: 'b-slate', low: 'b-mute', none: 'b-mute' };
+const convBar = (c, lvl) => `<div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center"><div class="stack" title="conviction ${f2(c)}"><i style="width:${Math.min(100, (c || 0) * 100)}%;background:${lvl === 'high' ? C.pos : lvl === 'medium' ? C.slate : C.mute}"></i></div>${badge(lvl || 'none', LVL[lvl] || 'b-mute')}</div>`;
+const dirBadge = d => d == null ? badge('no data', 'b-warn') : badge(d, d === 'improving' ? 'b-ok' : d === 'deteriorating' ? 'b-bad' : 'b-mute');
+const lean = v => v > 0 ? '<span class="up">▲ favoured</span>' : v < 0 ? '<span class="dn">▼ avoid</span>' : '<span class="flat">● neutral</span>';
+
+function explainSection(c) {
+  const e = c.explain;
+  if (!e) return '<p class="small">Explanations appear after the next pipeline run.</p>';
+  const v = e.vs_previous, im = e.implications || {};
+  return `<section class="sect"><h2>Why ${esc(c.name)} scores ${sc(c.score)}</h2><p class="sub clamp">${esc(e.summary)}</p>
+  <div class="grid g2"><div><h3>Contribution to the composite</h3><p class="small">Points above or below 50 from each factor (weight × distance from average, re-weighted over factors with data).</p>
+    <div class="scroll"><table><thead><tr><th>Factor</th><th class="r">Weight</th><th class="r">Score</th><th style="width:38%">vs average</th><th class="r">Points</th></tr></thead><tbody>
+    ${e.contributions.map(r => `<tr><td>${esc(r.label)}</td><td class="r">${pctu(r.weight)}</td><td class="r">${sc(r.score)}</td><td>${dbar(r.points, 10)}</td><td class="r">${r.points == null ? 'no data' : (r.points >= 0 ? '+' : '') + r.points.toFixed(1)}</td></tr>`).join('')}</tbody></table></div>
+    <h3 style="margin-top:12px">Change since the previous archived snapshot</h3>
+    ${v?.available ? `<p class="small">vs ${esc(v.date)}: score ${(v.score >= 0 ? '+' : '') + f1(v.score)}, rank ${v.rank == null ? '–' : (v.rank <= 0 ? 'up ' + Math.abs(v.rank) : 'down ' + v.rank)}${v.phase_changed ? `, phase ${esc(v.phase_from)} → ${esc(v.phase_to)}` : ', phase unchanged'}. Factor changes: ${Object.entries(v.factors || {}).filter(([, x]) => x != null).map(([k, x]) => `${esc(k)} ${(x >= 0 ? '+' : '') + x.toFixed(1)}`).join(', ') || 'n/a'}.</p>` : `<p class="small">${esc(v?.note || 'No previous observation.')}</p>`}</div>
+  <div><h3>Indicators: improving or deteriorating</h3><div class="scroll"><table><thead><tr><th>Indicator</th><th class="r">Value</th><th class="r">Change</th><th>Direction</th></tr></thead><tbody>
+    ${e.indicators.map(r => `<tr><td>${esc(r.indicator)}<br><span class="small">${esc(r.source)}${r.change_basis ? ' · change ' + esc(r.change_basis) : ''}</span></td><td class="r">${r.value == null ? '–' : r.unit === 'ratio-1' ? pct(r.value, 1) : f2(r.value) + (r.unit === '%' ? '%' : r.unit === 'pp' ? 'pp' : '')}</td><td class="r">${r.change == null ? '–' : r.unit === 'ratio-1' ? pct(r.change) : (r.change >= 0 ? '+' : '') + f2(r.change)}</td><td>${['improving', 'deteriorating', 'stable'].includes(r.direction) || r.direction == null ? dirBadge(r.direction) : badge(r.direction, 'b-mute')}</td></tr>`).join('')}</tbody></table></div>
+    <p class="small">Coverage ${pctu(e.coverage)} · confidence ${esc(e.confidence)}${e.missing_factors.length ? ' · not scored: ' + e.missing_factors.map(esc).join(', ') : ''}${e.missing_indicators.length ? ' · missing: ' + e.missing_indicators.map(esc).join('; ') : ''}.</p></div></div>
+  <div class="grid g2" style="margin-top:12px"><div><h3>Industry implications in ${esc(c.name)}</h3><p class="small">Local fit = sector tilt for this phase + inflation sensitivity × inflation direction.</p>
+    <p>${(im.industries_best || []).map(r => `<a class="pill up" href="#/screener?industry=${esc(r.etf)}">${esc(r.name)} ${(r.fit >= 0 ? '+' : '') + f1(r.fit)}</a>`).join('')}</p>
+    <p>${(im.industries_worst || []).map(r => `<a class="pill dn" href="#/screener?industry=${esc(r.etf)}">${esc(r.name)} ${(r.fit >= 0 ? '+' : '') + f1(r.fit)}</a>`).join('')}</p></div>
+  <div><h3>Asset-class leanings (${esc(c.quadrant || 'regime n/a')})</h3>${im.asset_classes ? `<table><tbody>${Object.entries(im.asset_classes).map(([k, x]) => `<tr><td>${esc(k)}</td><td>${lean(x)}</td></tr>`).join('')}</tbody></table><p class="small">Framework mapping for this growth/inflation quadrant, not a forecast.</p>` : '<p class="small">No regime, so no asset-class mapping.</p>'}</div></div></section>`;
+}
+
+function pfWeight(key, proxy) { const pf = S.d.portfolio?.portfolios?.[key]; const p = pf?.positions.find(x => x.proxy === proxy); return p ? p.weight : null; }
+
+function viewRecs() {
+  const R = S.d.recommendations;
+  if (!R) return void ($('#view').innerHTML = '<h1>Recommendations</h1><p class="sub">Recommendations appear after the next pipeline run.</p>');
+  const inds = R.industries.slice(0, 10), opps = R.opportunities.filter(o => o.top10);
+  const comp = (v) => `<td class="hm" style="${heat(isNum(v) ? v - 50 : null, 30)}">${sc(v)}</td>`;
+  $('#view').innerHTML = `<h1>${esc(inds[0]?.name || '–')} is the top industry; ${esc(opps[0]?.label || '–')} the top country-industry idea</h1>
+  <p class="sub clamp">Scores rank how attractive an idea is. Conviction (0 to 1) sizes positions: it is the score's strength, scaled by how many signals agree and how complete the data is. Click a row for the reasons and risks.</p>
+  <section><h2>Top 10 industries</h2><div class="scroll"><table id="rt-i"><thead><tr><th class="r">#</th><th>Industry</th><th>Sector</th><th class="r">Score</th><th style="width:16%">Conviction</th><th class="r" title="existing composite">Comp.</th><th class="r">Cycle</th><th class="r">Mom.</th><th class="r">Trend</th><th class="r" title="constituents' revenue macro">Geo</th><th class="r">In portfolio</th></tr></thead><tbody>
+  ${inds.map(r => `<tr class="click" data-k="i-${esc(r.etf)}"><td class="r">${r.rank}</td><td><b>${esc(r.name)}</b> <span class="small">${esc(r.etf)}</span></td><td>${esc(SEC[r.sector])}</td><td class="r"><b>${f1(r.score)}</b></td><td>${convBar(r.conviction, r.level)}</td>${comp(r.components.composite)}${comp(r.components.regime)}${comp(r.components.momentum)}${comp(r.components.trend)}${comp(r.components.geo_macro)}<td class="r">${pctu(pfWeight('industry-10-conviction', r.etf), 1)}</td></tr>
+    <tr id="d-i-${esc(r.etf)}" hidden><td></td><td colspan="10"><div class="grid g2"><div><b>Why</b><ul class="list small">${r.supports.map(x => `<li>${esc(x)}</li>`).join('') || '<li>No component scores 60 or more.</li>'}</ul></div><div><b>Risks and gaps</b><ul class="list small">${r.risks.map(x => `<li>${esc(x)}</li>`).join('') || '<li>None flagged.</li>'}</ul></div></div>
+    <p class="small">Agreement ${pctu(r.agreement)} · reliability ${pctu(r.reliability)} · inflation sensitivity ${r.inputs.inflation_beta > 0 ? 'benefits from rising inflation' : r.inputs.inflation_beta < 0 ? 'hurt by rising inflation' : 'neutral'} · <a href="#/screener?industry=${esc(r.etf)}">stocks</a> · <a href="#/sector/${esc(r.sector)}">sector</a> · <a href="#/backtest?u=industry&focus=${esc(r.etf)}">historical performance</a></p></td></tr>`).join('')}</tbody></table></div></section>
+  <section class="sect"><h2>Top 10 country × industry opportunities</h2><p class="sub clamp">Each idea combines the country's macro score, how the industry fits that country's own cycle, the global industry price signal and the price signal of the ETF you would actually hold. One idea per ETF, at most two per country and three per industry. Out of ${R.opportunity_universe} eligible combinations.</p>
+  <div class="scroll"><table><thead><tr><th class="r">#</th><th>Opportunity</th><th>Proxy</th><th class="r">Score</th><th style="width:16%">Conviction</th><th class="r">Country</th><th class="r">Local fit</th><th class="r">Theme</th><th class="r">Proxy</th><th class="r">In portfolio</th></tr></thead><tbody>
+  ${opps.map((o, i) => `<tr class="click" data-k="o-${i}"><td class="r">${i + 1}</td><td><b>${esc(o.label)}</b></td><td><b>${esc(o.proxy)}</b><br><span class="small">${esc(o.proxy_type)}${o.inputs.materiality != null ? ` · ${pctu(o.inputs.materiality)} sector weight` : ''}</span></td><td class="r"><b>${f1(o.score)}</b></td><td>${convBar(o.conviction, o.level)}</td>${comp(o.components.country_macro)}${comp(o.components.local_fit)}${comp(o.components.theme_price)}${comp(o.components.proxy_price)}<td class="r">${pctu(pfWeight('geo-10-conviction', o.proxy), 1)}</td></tr>
+    <tr id="d-o-${i}" hidden><td></td><td colspan="9"><div class="grid g2"><div><b>Why this combination</b><ul class="list small">${(o.why || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div><div><b>Risks and gaps</b><ul class="list small">${(o.risks || []).map(x => `<li>${esc(x)}</li>`).join('') || '<li>None flagged.</li>'}</ul></div></div>
+    <p class="small">${country(o.iso3) ? `<a href="#/country/${esc(o.iso3)}">${esc(o.country)} profile</a> · ` : ''}<a href="#/screener?industry=${esc(o.etf)}">${esc(o.industry)} stocks</a> · <a href="#/backtest?u=geo&focus=${esc(o.proxy)}">historical performance of ${esc(o.proxy)}</a></p></td></tr>`).join('')}</tbody></table></div></section>
+  <details class="sect"><summary><b>Method</b></summary><pre class="small" style="white-space:pre-wrap">${esc(R.method)}</pre></details>`;
+  $$('tr.click[data-k]').forEach(tr => tr.onclick = () => { const d = $('#d-' + tr.dataset.k); d.hidden = !d.hidden; });
+}
+
+let PF = { u: 'geo', n: 10, m: 'conviction' };
+function viewPortfolio(params) {
+  const P = S.d.portfolio;
+  if (!P) return void ($('#view').innerHTML = '<h1>Model portfolio</h1><p class="sub">The model portfolio appears after the next pipeline run.</p>');
+  for (const k of ['u', 'n', 'm']) if (params.get(k)) PF[k] = k === 'n' ? +params.get(k) : params.get(k);
+  const seg = (k, opts) => `<div class="seg" data-k="${k}">${opts.map(([v, l]) => `<button aria-pressed="${PF[k] == v}" data-v="${v}">${l}</button>`).join('')}</div>`;
+  const pf = P.portfolios[`${PF.u}-${PF.n}-${PF.m}`], eq = P.portfolios[`${PF.u}-${PF.n}-equal`], cv = P.portfolios[`${PF.u}-${PF.n}-conviction`];
+  const maxw = Math.max(...pf.positions.map(p => p.weight), 0.01);
+  const stack = (obj, names) => `<div class="stack" style="height:16px">${Object.entries(obj).map(([k, w], i) => `<i title="${esc(names(k))} ${pctu(w, 1)}" style="width:${w * 100}%;background:${[C.slate, C.pos, C.red, C.ink, C.mute][i % 5]};border-right:1px solid var(--bg)"></i>`).join('')}<i title="cash" style="width:${pf.cash * 100}%;background:var(--none)"></i></div><p class="small">${Object.entries(obj).map(([k, w]) => `${esc(names(k))} ${pctu(w, 1)}`).join(' · ')}${pf.cash > 0.0005 ? ` · cash ${pctu(pf.cash, 1)}` : ''}</p>`;
+  $('#view').innerHTML = `<h1>Model portfolio: ${pf.positions.length} positions, ${pctu(pf.invested)} invested</h1>
+  <p class="sub clamp">A hypothetical portfolio built from today's recommendations. The score picks the ideas; conviction sizes them. Weak signals leave part of their slot in cash, and caps limit concentration. Not investment advice.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:12px">${seg('u', [['geo', 'Country × industry'], ['industry', 'Industries']])}${seg('n', [[10, 'Top 10'], [5, 'Top 5']])}${seg('m', [['conviction', 'Conviction-weighted'], ['equal', 'Equal-weighted']])}</div>
+  <div class="kpis"><div class="kpi"><b>${pf.positions.length}/${pf.n}</b><span>Positions filled</span></div><div class="kpi"><b>${pctu(pf.cash, 1)}</b><span>Cash</span></div>
+    <div class="kpi"><b>${pctu(Math.max(...pf.positions.map(p => p.weight), 0), 1)}</b><span>Largest position (cap ${pctu(P.limits.max_position[pf.n])})</span></div><div class="kpi"><b>${pf.capped.length}</b><span>Caps binding</span></div></div>
+  <section class="grid g21"><div><h2>Positions</h2><div class="scroll"><table><thead><tr><th>Instrument</th><th>Idea</th><th class="r">Score</th><th>Conviction</th><th style="width:22%">Weight</th><th class="r">Conviction-wtd</th><th class="r">Equal-wtd</th></tr></thead><tbody>
+    ${pf.positions.map(p => `<tr><td><b>${esc(p.proxy)}</b></td><td>${esc(p.label)}${p.iso3 ? `<br>${country(p.iso3) ? `<a class="small" href="#/country/${esc(p.iso3)}">${esc(S.names[p.iso3] || p.iso3)}</a>` : `<span class="small">${esc(S.names[p.iso3] || p.iso3)}</span>`}` : ''} <span class="small">${esc(SEC[p.sector] || '')}</span></td><td class="r">${f1(p.score)}</td><td>${badge(p.level || 'none', LVL[p.level] || 'b-mute')}</td>
+      <td><div class="stack"><i style="width:${p.weight / maxw * 100}%;background:${C.slate}"></i></div></td><td class="r">${pctu(cv.positions.find(x => x.proxy === p.proxy)?.weight, 1)}</td><td class="r">${pctu(eq.positions.find(x => x.proxy === p.proxy)?.weight, 1)}</td></tr>`).join('') || '<tr><td colspan="7" class="small">No idea clears the minimum score: 100% cash.</td></tr>'}
+    <tr><td colspan="5"><b>Cash</b></td><td class="r">${pctu(cv.cash, 1)}</td><td class="r">${pctu(eq.cash, 1)}</td></tr></tbody></table></div>
+    ${pf.merged.length ? `<p class="small">Merged (same instrument): ${pf.merged.map(m => esc(m.id + ': ' + m.reason)).join('; ')}</p>` : ''}${pf.capped.length ? `<p class="small">Caps binding: ${pf.capped.map(esc).join(', ')}</p>` : ''}
+    <p><a class="btn ghost" style="text-decoration:none;display:inline-block" href="#/backtest?u=${PF.u}&n=${PF.n}&m=${PF.m}">Backtest this portfolio →</a></p></div>
+  <div><h2>Exposures</h2><h3>By country</h3>${Object.keys(pf.by_country).length ? stack(pf.by_country, k => S.names[k] || k) : '<p class="small">Industry ETFs (US/global listings): no single-country exposure.</p>'}
+    <h3 style="margin-top:10px">By sector</h3>${stack(pf.by_sector, k => SEC[k] || k)}
+    <h3 style="margin-top:10px">Limits</h3><dl class="kv"><dt>Max position</dt><dd>${pctu(P.limits.max_position[pf.n])}</dd><dt>Max country / sector</dt><dd>${pctu(P.limits.max_country)} / ${pctu(P.limits.max_sector)}</dd><dt>Min score to invest</dt><dd>${P.min_score}</dd><dt>Full slot at conviction</dt><dd>${P.limits.full_conviction}</dd><dt>Rebalance band</dt><dd>${pctu(P.limits.rebalance_band, 1)}</dd></dl></div></section>
+  <details class="sect"><summary><b>Construction and rebalancing rules</b></summary><pre class="small" style="white-space:pre-wrap">${esc(P.rules)}</pre></details>`;
+  $$('.seg[data-k]').forEach(g => g.onclick = e => { const b = e.target.closest('button'); if (!b) return; PF[g.dataset.k] = g.dataset.k === 'n' ? +b.dataset.v : b.dataset.v; viewPortfolio(new URLSearchParams()); });
+}
+
+let BT = null, BS = { mode: 'recon', u: 'industry', n: 10, m: 'conviction', f: 'monthly', b: 'SPY', ccy: 'USD', from: null, to: null, focus: null };
+async function viewBacktest(params) {
+  if (!BT) BT = await getJSON('backtest.json', true).catch(() => null);
+  if (!BT) return void ($('#view').innerHTML = '<h1>Strategy backtester</h1><p class="sub">docs/backtest.json appears after the next pipeline run.</p>');
+  for (const k of ['u', 'm', 'f', 'b', 'focus']) if (params.get(k)) BS[k] = params.get(k);
+  if (params.get('n')) BS.n = +params.get('n');
+  const D = BT.dates, last = D[D.length - 1];
+  if (!BS.to) BS.to = last;
+  if (!BS.from) { const d = new Date(last); d.setUTCFullYear(d.getUTCFullYear() - 2); BS.from = d.toISOString().slice(0, 10) < D[0] ? D[0] : d.toISOString().slice(0, 10); }
+  const benches = Object.keys(BT.benchmarks).filter(k => BT.benchmarks[k]);
+  if (!benches.includes(BS.b)) BS.b = benches[0];
+  const seg = (k, opts) => `<div class="seg" data-k="${k}">${opts.map(([v, l, dis]) => `<button aria-pressed="${BS[k] == v}" data-v="${v}" ${dis ? 'disabled title="' + esc(dis) + '"' : ''}>${l}</button>`).join('')}</div>`;
+  const arc = BT.archived || {};
+  $('#view').innerHTML = `<h1 id="bt-h">Strategy backtester</h1><p class="sub clamp" id="bt-sub"></p>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end">
+    ${seg('mode', [['recon', 'Historical reconstruction'], ['arch', 'Archived point-in-time', arc.periods ? '' : 'No completed archived periods yet']])}
+    ${seg('u', [['industry', 'Industries'], ['geo', 'Country × industry']])}${seg('n', [[10, 'Top 10'], [5, 'Top 5']])}${seg('m', [['conviction', 'Conviction'], ['equal', 'Equal']])}${seg('f', [['monthly', 'Monthly'], ['quarterly', 'Quarterly']])}
+    ${seg('b', benches.map(b => [b, { SPY: 'S&P 500 (SPY)', ACWI: 'Global (ACWI)', 'EW-INDUSTRIES': 'Equal-weight industries' }[b] || b]))}
+    ${seg('ccy', [['USD', 'USD'], ['CAD', 'CAD', BT.fx_cad_per_usd ? '' : 'No CAD/USD series']])}
+    <label class="small">From<br><input type="date" id="bt-from" value="${BS.from}" min="${D[0]}" max="${last}" style="border:1px solid var(--rule);padding:5px;background:var(--bg)"></label>
+    <label class="small">To<br><input type="date" id="bt-to" value="${BS.to}" min="${D[0]}" max="${last}" style="border:1px solid var(--rule);padding:5px;background:var(--bg)"></label></div>
+  <div id="bt-mode"></div><div class="kpis" id="bt-k"></div>
+  <section class="grid g2"><div><h2>Equity curve</h2><div class="fig" id="bt-eq" style="height:280px"></div></div><div><h2>Drawdown</h2><div class="fig" id="bt-dd" style="height:280px"></div></div></section>
+  <section class="sect grid g21"><div><h2>Contribution by position</h2><p class="small">Sum of each position's contribution to period returns over the window (simple sum, net of nothing).</p><div id="bt-pos"></div></div>
+    <div><h2>By sector</h2><div id="bt-sec"></div><h2 style="margin-top:12px">By country</h2><div id="bt-cty"></div><h2 style="margin-top:12px">By conviction at entry</h2><div id="bt-conv"></div></div></section>
+  <section class="sect"><h2>Rebalances</h2><div id="bt-per"></div></section>
+  <section class="sect grid g2"><div><h2>Assumptions</h2><dl class="kv" id="bt-ass"></dl></div><div><h2>Limitations</h2><ul class="list small" id="bt-lim"></ul></div></section>`;
+  $$('.seg[data-k]').forEach(g => g.onclick = e => { const b = e.target.closest('button'); if (!b || b.disabled) return; BS[g.dataset.k] = g.dataset.k === 'n' ? +b.dataset.v : b.dataset.v; $$('button', g).forEach(x => x.setAttribute('aria-pressed', x === b)); drawBT(); });
+  $('#bt-from').onchange = e => { BS.from = e.target.value; drawBT(); }; $('#bt-to').onchange = e => { BS.to = e.target.value; drawBT(); };
+  $('#bt-ass').innerHTML = Object.entries(BT.meta.assumptions).map(([k, v]) => `<dt>${esc(k.replace(/_/g, ' '))}</dt><dd>${esc(v)}</dd>`).join('');
+  $('#bt-lim').innerHTML = BT.meta.limitations.map(l => `<li>${esc(l)}</li>`).join('');
+  drawBT();
+}
+function drawBT() {
+  const key = `${BS.u}-${BS.n}-${BS.m}-${BS.f}`, arch = BS.mode === 'arch';
+  const src = arch ? BT.archived?.runs?.[key] : BT.runs[key];
+  const dates = arch ? src?.dates || [] : BT.dates;
+  $('#bt-mode').innerHTML = arch ? `<p><span class="mode arch">Archived point-in-time</span> <span class="small">Recommendations the site actually published, replayed with the same execution rules. ${esc(BT.archived?.note || '')}</span></p>`
+    : `<p><span class="mode recon">Historical reconstruction</span> <span class="small">Signals rebuilt from prices and revised leading indicators available at each date. These are not recommendations the site published at the time.</span></p>`;
+  if (!src || !dates.length) { $('#bt-k').innerHTML = `<div class="kpi"><b>–</b><span>${arch ? `No archived run for these settings yet (archive since ${esc(BT.archived?.first || 'n/a')})` : 'No data'}</span></div>`; ['#bt-eq', '#bt-dd', '#bt-pos', '#bt-sec', '#bt-conv', '#bt-cty', '#bt-per'].forEach(s => $(s).innerHTML = ''); return; }
+  const bAll = arch ? null : BT.benchmarks[BS.b];
+  const w = MCA.windowIdx(dates, BS.from, BS.to); if (!w) return;
+  const [a, b] = w, ds = dates.slice(a, b + 1);
+  const fxa = !arch && BS.ccy === 'CAD' && BT.fx_cad_per_usd ? BT.fx_cad_per_usd : null;
+  const conv = (arr, i0) => { if (!arr) return null; const first = arr.slice(i0, b + 1).find(v => v != null); return arr.slice(i0, b + 1).map((v, j) => v == null || first == null ? null : (v / first) * (fxa ? fxa[i0 + j] / fxa[i0] : 1)); };
+  const nav = conv(src.nav, a), bench = conv(bAll, a), cash = BT.cash_index && !arch ? BT.cash_index.slice(a, b + 1) : null;
+  const m = MCA.btMetrics(ds, nav, bench, cash);
+  const di = Object.fromEntries(ds.map((d, i) => [d, i]));
+  const pers = (src.periods || []).filter(p => !p.open && p.start >= ds[0] && p.end <= ds[ds.length - 1]);
+  let beat = 0, nb = 0; pers.forEach(p => { if (bench && di[p.start] != null && di[p.end] != null) { nb++; if (p.ret > bench[di[p.end]] / bench[di[p.start]] - 1) beat++; } });
+  const turn = pers.reduce((s, p) => s + p.turnover, 0), cost = pers.reduce((s, p) => s + p.cost, 0), avgCash = pers.length ? pers.reduce((s, p) => s + (p.info?.cash ?? (1 - Object.values(p.weights).reduce((x, y) => x + y, 0))), 0) / pers.length : null;
+  const bname = { SPY: 'S&P 500', ACWI: 'global equities', 'EW-INDUSTRIES': 'the equal-weight industry basket' }[BS.b] || BS.b;
+  $('#bt-h').textContent = m && m.excess_cagr != null ? `${m.excess_cagr >= 0 ? 'Beat' : 'Lagged'} ${bname} by ${pctu(Math.abs(m.excess_cagr), 1)} a year, ${ds[0]} to ${ds[ds.length - 1]}` : 'Strategy backtester';
+  $('#bt-sub').textContent = `${BS.u === 'geo' ? 'Country × industry' : 'Industry'} top ${BS.n}, ${BS.m}-weighted, rebalanced ${BS.f}, in ${fxa ? 'CAD' : 'USD'}. Actual test period ${ds[0]} to ${ds[ds.length - 1]} (${f1(m?.years)} years, ${pers.length} completed rebalances). Data begins ${BT.dates[0]}; first signal ${BT.meta.first_signal}.`;
+  const k = (v, l, f = pct) => `<div class="kpi"><b>${f(v)}</b><span>${l}</span></div>`;
+  $('#bt-k').innerHTML = !m ? '<div class="kpi"><b>–</b><span>Window too short</span></div>' : k(m.total_return, `Total return (${bname} ${pct(m.bench_total)})`, x => pct(x, 1)) + k(m.cagr, `CAGR (${bname} ${pct(m.bench_cagr, 1)})`, x => pct(x, 1)) + k(m.excess_cagr, 'Excess CAGR', x => pct(x, 1)) + k(m.volatility, 'Volatility', x => pctu(x, 1)) + k(m.sharpe, `Sharpe (rf ${pctu(m.rf, 1)})`, f2) + k(m.max_drawdown, 'Max drawdown', x => pct(x, 1)) + k(nb ? beat / nb : null, `Periods beating ${BS.b} (${beat}/${nb})`, x => pctu(x)) + k(pers.length ? turn / pers.length : null, `Turnover per rebalance · costs ${pctu(cost, 2)}`, x => pctu(x)) + k(avgCash, 'Average cash', x => pctu(x));
+  lineChart($('#bt-eq'), [{ label: 'Strategy', dates: ds, values: nav, color: C.slate, width: 2 }].concat(bench ? [{ label: BS.b, dates: ds, values: bench, color: C.mute }] : []), { endLabels: true, ref: 1, yfmt: v => (v * 100 - 100).toFixed(0) + '%' });
+  lineChart($('#bt-dd'), [{ label: 'Strategy', dates: ds, values: MCA.drawdown(nav), color: C.red, width: 1.6 }].concat(bench ? [{ label: BS.b, dates: ds, values: MCA.drawdown(bench), color: C.mute }] : []), { endLabels: true, yfmt: v => (v * 100).toFixed(0) + '%' });
+  const agg = {}, bySec = {}, byCty = {}, byConv = {};
+  pers.forEach(p => Object.entries(p.contrib || {}).forEach(([t, c]) => {
+    const inf = p.info?.pos?.[t] || [t, null, null, null, null];
+    const a2 = agg[t] = agg[t] || { t, label: inf[0], periods: 0, c: 0 }; a2.c += c; a2.periods++;
+    const sk = SEC[inf[2]] || 'n/a', ck = S.names[inf[1]] || (inf[1] ? inf[1] : 'US/global ETF'), cv = inf[4] == null ? 'n/a' : inf[4] >= 0.45 ? 'high' : inf[4] >= 0.2 ? 'medium' : 'low';
+    bySec[sk] = (bySec[sk] || 0) + c; byCty[ck] = (byCty[ck] || 0) + c; byConv[cv] = (byConv[cv] || 0) + c; }));
+  const rows = o => Object.entries(o).map(([k2, v]) => ({ k: k2, v })).sort((x, y) => y.v - x.v);
+  table($('#bt-pos'), [{ key: 't', label: 'ETF', fmt: r => `<b ${r.t === BS.focus ? `style="color:${C.red}"` : ''}>${esc(r.t)}</b>` }, { key: 'label', label: 'Idea', fmt: r => `<span class="cell">${esc(r.label)}</span>` }, { key: 'periods', label: 'Periods', num: true }, { key: 'c', label: 'Contribution', num: true, fmt: r => pct(r.c, 1), cls: () => 'hm', style: r => heat(r.c, 0.1) }], Object.values(agg), { sort: 'c' });
+  const small = (el, o) => table(el, [{ key: 'k', label: '' }, { key: 'v', label: 'Contribution', num: true, fmt: r => pct(r.v, 1), cls: () => 'hm', style: r => heat(r.v, 0.15) }], rows(o), { sort: 'v' });
+  small($('#bt-sec'), bySec); small($('#bt-cty'), byCty); small($('#bt-conv'), byConv);
+  table($('#bt-per'), [{ key: 'signal', label: 'Signal' }, { key: 'start', label: 'Traded' }, { key: 'end', label: 'Until' }, { key: 'ret', label: 'Return', num: true, fmt: r => pct(r.ret, 1) },
+    { key: 'xs', label: `vs ${BS.b}`, num: true, val: r => r.xs, fmt: r => pct(r.xs, 1), cls: () => 'hm', style: r => heat(r.xs, 0.05) }, { key: 'turnover', label: 'Turnover', num: true, fmt: r => pctu(r.turnover) },
+    { key: 'cash', label: 'Cash', num: true, val: r => r.info?.cash, fmt: r => pctu(r.info?.cash) }, { key: 'h', label: 'Holdings', fmt: r => `<span class="small">${Object.entries(r.weights).sort((x, y) => y[1] - x[1]).slice(0, 5).map(([t, w2]) => `${esc(t)} ${pctu(w2)}`).join(', ')}</span>` }],
+    pers.map(p => ({ ...p, xs: bench && di[p.start] != null && di[p.end] != null ? p.ret - (bench[di[p.end]] / bench[di[p.start]] - 1) : null })), { sort: 'signal', dir: -1 });
+}
+
 function notFound(what) { $('#view').innerHTML = `<h1>Not found</h1><p class="sub">No ${esc(what)} in the current dataset. <a href="#/overview">Back to the overview</a>.</p>`; }
 
 /* ---------------- router ---------------- */
@@ -612,6 +762,9 @@ async function route() {
     else if (sec === 'stock') arg ? viewStock(decodeURIComponent(arg).toUpperCase()) : viewStockIndex();
     else if (sec === 'quality') await viewQuality();
     else if (sec === 'history') await viewHistory(params);
+    else if (sec === 'recs') viewRecs();
+    else if (sec === 'portfolio') viewPortfolio(params);
+    else if (sec === 'backtest') await viewBacktest(params);
     else notFound('section ' + sec);
   } catch (e) { console.error(e); $('#view').innerHTML = `<div class="warnbox">Could not render this view: ${esc(e.message)}</div>`; }
   if (!params.has('keep')) scrollTo(0, 0);
@@ -621,7 +774,7 @@ async function route() {
   try {
     colours();
     [S.d, S.world] = await Promise.all([getJSON('data.json'), getJSON('world.json')]);
-    S.names = Object.fromEntries(S.d.countries.map(c => [c.iso3, c.name]));
+    S.names = { EUR: 'Europe (regional)', ...Object.fromEntries(S.d.countries.map(c => [c.iso3, c.name])) };
     const m = S.d.meta;
     $('#asof').innerHTML = `${m.demo ? badge('demo data', 'b-warn') + ' ' : ''}Updated ${esc((m.generated || '').replace('T', ' ').replace('Z', ' UTC'))}`;
     addEventListener('hashchange', route);

@@ -106,3 +106,14 @@ def mock_geo():
                    [("country:US", 10.5), ("demo:InternationalOperatedMarketsMember", 13.0),
                     ("demo:InternationalDevelopmentalLicensedMarketsMember", 2.5)])]},
     }
+
+
+def mock_sector_weights():
+    """Synthetic country-ETF sector weights (NOT real fund data) for demo builds and tests."""
+    import numpy as np
+    rng = np.random.default_rng(11)
+    out = {}
+    for iso, _n, _name, etf, _c in config.COUNTRIES:
+        raw = rng.dirichlet(np.ones(len(config.SECTORS)) * 0.8)
+        out[etf] = {code: round(float(w), 4) for (code, _, _), w in zip(config.SECTORS, raw)}
+    return out

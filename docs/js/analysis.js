@@ -164,6 +164,32 @@
 
   function classifyScore(s, cfg) { if (s == null) return 'unknown'; return s >= cfg.supportive ? 'favourable' : s <= cfg.challenging ? 'unfavourable' : 'neutral'; }
 
-  return { unpack, latestOnOrBefore, filingAsOf, mapMember, exposure, phaseExposure, priceAsOf, weeklyReturn,
+  /* ---------------- backtest window metrics (mirror compass/backtest.metrics) ---------------- */
+  function windowIdx(dates, from, to) {
+    let a = -1, b = -1;
+    for (let i = 0; i < dates.length; i++) { if (a < 0 && dates[i] >= from) a = i; if (dates[i] <= to) b = i; }
+    return a < 0 || b < a ? null : [a, b];
+  }
+  function btMetrics(dates, nav, bench, cashIdx) {
+    const pts = []; for (let i = 0; i < nav.length; i++) if (nav[i] != null) pts.push(i);
+    if (pts.length < 2) return null;
+    const i0 = pts[0], i1 = pts[pts.length - 1];
+    const years = (new Date(dates[i1]) - new Date(dates[i0])) / (365.25 * 864e5);
+    const tot = nav[i1] / nav[i0] - 1, cagr = years > 0 ? Math.pow(1 + tot, 1 / years) - 1 : null;
+    const r = []; for (let k = 1; k < pts.length; k++) r.push(nav[pts[k]] / nav[pts[k - 1]] - 1);
+    const mean = r.reduce((a, b) => a + b, 0) / r.length;
+    const vol = r.length > 2 ? Math.sqrt(r.reduce((a, b) => a + (b - mean) ** 2, 0) / (r.length - 1)) * Math.sqrt(252) : null;
+    let peak = -Infinity, mdd = 0; for (const i of pts) { peak = Math.max(peak, nav[i]); mdd = Math.min(mdd, nav[i] / peak - 1); }
+    let rf = 0; if (cashIdx && cashIdx[i0] && cashIdx[i1] && years > 0) rf = Math.pow(cashIdx[i1] / cashIdx[i0], 1 / years) - 1;
+    const out = { total_return: tot, cagr, volatility: vol, sharpe: cagr != null && vol ? (cagr - rf) / vol : null, max_drawdown: mdd, years, rf };
+    if (bench && bench[i0] != null && bench[i1] != null) {
+      const bt = bench[i1] / bench[i0] - 1, bc = years > 0 ? Math.pow(1 + bt, 1 / years) - 1 : null;
+      out.bench_total = bt; out.bench_cagr = bc; out.excess_cagr = cagr != null && bc != null ? cagr - bc : null;
+    }
+    return out;
+  }
+  function drawdown(nav) { let peak = -Infinity; return nav.map(v => { if (v == null) return null; peak = Math.max(peak, v); return v / peak - 1; }); }
+
+  return { windowIdx, btMetrics, drawdown, unpack, latestOnOrBefore, filingAsOf, mapMember, exposure, phaseExposure, priceAsOf, weeklyReturn,
            cliAsOf, phaseFromCli, globalTilts, rankOf, interpret, classifyScore, addDays, FAVOURABLE, PUB_LAG_DAYS };
 });

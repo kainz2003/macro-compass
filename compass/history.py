@@ -54,6 +54,20 @@ def write_json_atomic(path: Path, obj) -> None:
         raise
 
 
+def clean(o):
+    """Recursively replace NaN/inf with None and numpy scalars with Python numbers (strict JSON)."""
+    import math
+    if isinstance(o, dict):
+        return {str(k): clean(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple)):
+        return [clean(v) for v in o]
+    if hasattr(o, "item") and not isinstance(o, (str, bytes)):
+        o = o.item()
+    if isinstance(o, float) and (math.isnan(o) or math.isinf(o)):
+        return None
+    return o
+
+
 def read_json(path: Path, default):
     try:
         return json.loads(Path(path).read_text())
@@ -92,7 +106,17 @@ def make_snapshot(data: dict, day: str) -> dict:
     sec = (m.get("verification") or {}).get("sec_source") or {}
     src["sec_companyfacts"] = {"retrieved_at": sec.get("retrieved_at"), "latest_filing": sec.get("latest_filing"),
                                "coverage_pct": sec.get("coverage_pct")}
+    rec = data.get("recommendations") or {}
+    pfs = (data.get("portfolio") or {}).get("portfolios") or {}
+    recs = {"industries": [[r["etf"], r["rank"], r["score"], r["conviction"], r["level"]] for r in rec.get("industries", [])],
+            "opportunities": [[o["id"], o["proxy"], o["rank"], o["score"], o["conviction"], o["level"]]
+                              for o in rec.get("opportunities", []) if o.get("top10")],
+            "fields": {"industries": ["etf", "rank", "score", "conviction", "level"],
+                       "opportunities": ["id", "proxy", "rank", "score", "conviction", "level"]}} if rec else None
+    ports = {k: {"w": {p["proxy"]: p["weight"] for p in v["positions"]}, "cash": v["cash"]} for k, v in pfs.items()} or None
     return {"schema": config.HISTORY["schema"], "kind": "archived", "date": day, "generated": m.get("generated"),
+            "model_version": (m.get("model") or {}).get("version"), "weights_hash": (m.get("model") or {}).get("weights_hash"),
+            "recommendations": recs, "portfolios": ports,
             "price_asof": m.get("price_asof"), "sources": src, "regime": data.get("regime"),
             "countries": columnar(data["countries"], COUNTRY_FIELDS),
             "sectors": columnar(data["sectors"], SECTOR_FIELDS),
@@ -134,12 +158,15 @@ def weekly_prices(px: pd.DataFrame) -> dict:
     if px is None or px.empty:
         return {"dates": [], "series": {}}
     w = px.ffill().resample("W-FRI").last()
-    w = w.loc[w.index <= px.index[-1] + pd.Timedelta(days=6)]
+    # Stamp each week with the date of its last actual close (a partial week is NOT dated forward to Friday).
+    actual = px.index.to_series().resample("W-FRI").last()
+    w.index = pd.DatetimeIndex(actual.reindex(w.index).values)
+    w = w.loc[w.index.notna()]
     series = {}
     for t in w.columns:
         col = w[t]
         series[t] = [None if pd.isna(v) else float(f"{v:.5g}") for v in col.values]
-    return {"asof": str(px.index[-1].date()), "frequency": "weekly (Friday close, adjusted)",
+    return {"asof": str(px.index[-1].date()), "frequency": "weekly (last close of each week, adjusted)",
             "dates": [d.strftime("%Y-%m-%d") for d in w.index], "series": series}
 
 
@@ -178,3 +205,19 @@ def archive(data: dict, history_dir: Path, px: pd.DataFrame | None = None, cli: 
                    "Dates before 'first' can only be partially reconstructed."}
     write_json_atomic(h / "index.json", idx)
     return {"snapshot": snap_rel, "count": len(dates), "first": dates[0]}
+
+
+def unpack(table: dict | None) -> list[dict]:
+    if not table:
+        return []
+    return [dict(zip(table["fields"], r)) for r in table["rows"]]
+
+
+def previous_snapshot(history_dir: Path, before: str) -> tuple[str | None, dict | None]:
+    """Latest archived snapshot dated strictly before `before` (ISO date), or (None, None)."""
+    idx = read_json(Path(history_dir) / "index.json", {})
+    dates = [d for d in idx.get("dates", []) if d < before]
+    if not dates:
+        return None, None
+    d = max(dates)
+    return d, read_json(Path(history_dir) / f"snapshots/{d[:4]}/{d}.json", None)
