@@ -75,7 +75,7 @@ def parse_french_csv(text: str) -> dict[str, pd.DataFrame]:
             if header:
                 rows.append([cells[0]] + cells[1:len(header) + 1])
             continue
-        if line.startswith(",") and len(cells) > 2:          # header row
+        if line.startswith(",") and len(cells) >= 2 and any(cells[1:]):          # header row
             flush()
             header, rows = [c for c in cells[1:] if c], []
             continue
