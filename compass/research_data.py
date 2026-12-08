@@ -215,3 +215,82 @@ def coverage(name: str, obj, kind: str, pit: str, investable: bool, note: str = 
     return {"variable": name, "available": len(idx) > 0, "first": str(idx[0]) if len(idx) else None,
             "last": str(idx[-1]) if len(idx) else None, "observations": int(len(idx)), "missing_share": round(miss, 4),
             "kind": kind, "point_in_time": pit, "investable": investable, "note": note}
+
+
+# ------------------------------------------------------------------ macro state (point in time) for the allocation engine
+STRENGTH = {"Contraction": 0, "Recovery": 1, "Slowdown": 1, "Expansion": 2}
+
+
+def macro_state(growth_yoy: pd.Series, infl_yoy: pd.Series, trend_months: int = 120) -> pd.DataFrame:
+    """Static state and transition variables, all known at each month end (inputs are first-release YoY values).
+    gap          activity YoY minus its trailing 10-year median (level; stands in for CLI vs 100)
+    chg3         3-month change in activity YoY (direction; CLI 3-month change)
+    phase        production phase rule on (gap, chg3); quadrant = production growth/inflation quadrant
+    downgrade    cycle strength (Expansion 2, Recovery/Slowdown 1, Contraction 0) fell versus 3 months earlier
+    changed      phase differs from 3 months earlier"""
+    from .scoring import quadrant
+    reg = regime_from_yoy(growth_yoy, infl_yoy, trend_months)
+    gap = growth_yoy - growth_yoy.rolling(trend_months, min_periods=60).median()
+    chg = growth_yoy - growth_yoy.shift(3)
+    st = reg.phase.map(STRENGTH)
+    quad = [quadrant(bool(c > 0), int(i)) if (pd.notna(c) and pd.notna(i) and p is not None) else None
+            for c, i, p in zip(chg, reg.infl_dir, reg.phase)]
+    out = pd.DataFrame({"growth_yoy": growth_yoy, "infl_yoy": infl_yoy, "gap": gap, "chg3": chg, "phase": reg.phase,
+                        "infl_dir": reg.infl_dir, "quadrant": quad,
+                        "downgrade": (st < st.shift(3)).where(st.notna() & st.shift(3).notna()),
+                        "changed": (reg.phase != reg.phase.shift(3)).where(reg.phase.notna() & reg.phase.shift(3).notna())},
+                       index=growth_yoy.index)
+    return out
+
+
+def load_macro(cache: Path, month_ends: pd.DatetimeIndex, months: pd.PeriodIndex) -> tuple[pd.Series, pd.Series] | None:
+    ind, cpi = alfred_first_release("INDPRO", cache), alfred_first_release("CPIAUCSL", cache)
+    if ind is None or cpi is None:
+        return None
+    gy, iy = yoy_as_of(ind, month_ends), yoy_as_of(cpi, month_ends)
+    gy.index, iy.index = months, months
+    return gy.rename("growth_yoy"), iy.rename("infl_yoy")
+
+
+# ------------------------------------------------------------------ compact, hashed research snapshot (committed)
+SNAPSHOT_FILES = {"returns": "industry49_returns.csv.gz", "factors": "ff_factors.csv.gz", "bm": "industry49_beme.csv.gz",
+                  "macro": "macro_first_release.csv.gz"}
+
+
+def save_snapshot(d: Path, rets: pd.DataFrame, factors: pd.DataFrame, bm: pd.DataFrame | None, macro: pd.DataFrame | None,
+                  provenance: dict) -> dict:
+    """Write the monthly research panel as gzipped CSV plus a manifest of SHA-256 hashes, so later runs (and anyone
+    reviewing them) use byte-identical inputs without re-downloading. Returns the manifest."""
+    import gzip
+    d = Path(d)
+    d.mkdir(parents=True, exist_ok=True)
+    man = {"schema": 1, "provenance": provenance, "files": {}}
+    for k, df in (("returns", rets), ("factors", factors), ("bm", bm), ("macro", macro)):
+        if df is None:
+            continue
+        raw = df.to_csv(float_format="%.6g").encode()
+        (d / SNAPSHOT_FILES[k]).write_bytes(gzip.compress(raw, mtime=0))
+        idx = df.dropna(how="all").index
+        man["files"][k] = {"file": SNAPSHOT_FILES[k], "sha256": hashlib.sha256(raw).hexdigest(), "rows": len(df),
+                           "first": str(idx[0]) if len(idx) else None, "last": str(idx[-1]) if len(idx) else None}
+    (d / "manifest.json").write_text(json.dumps(man, indent=1))
+    return man
+
+
+def load_snapshot(d: Path) -> dict | None:
+    """Read and verify a snapshot; raises on a hash mismatch (never silently uses altered data)."""
+    import gzip
+    d = Path(d)
+    if not (d / "manifest.json").exists():
+        return None
+    man = json.loads((d / "manifest.json").read_text())
+    out = {"manifest": man}
+    for k, meta in man["files"].items():
+        raw = gzip.decompress((d / meta["file"]).read_bytes())
+        if hashlib.sha256(raw).hexdigest() != meta["sha256"]:
+            raise ValueError(f"snapshot file {meta['file']} does not match its manifest hash")
+        df = pd.read_csv(io.BytesIO(raw), index_col=0)
+        freq = "Y" if k == "bm" else "M"
+        df.index = pd.PeriodIndex(df.index.astype(str), freq=freq)
+        out[k] = df
+    return out

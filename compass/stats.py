@@ -176,6 +176,8 @@ def politis_white_block(x) -> float:
     mmax = int(math.ceil(math.sqrt(n))) + kn
     c = 2.0 * math.sqrt(math.log10(n) / n)
     v = x @ x / n
+    if v <= 0:                                         # constant series (e.g. two identical strategies): no dependence
+        return 1.0
     rho = np.array([(x[k:] @ x[:-k]) / n / v for k in range(1, mmax + 1)])
     m_hat = 0
     for k in range(mmax - kn + 1):                     # first lag followed by kn insignificant autocorrelations
@@ -236,3 +238,52 @@ def spa_test(diff: np.ndarray, reps: int = 1000, mean_block: float | None = None
     rc_p = float((stat_rc >= v_rc).mean())
     return {"spa_p": spa_p, "rc_p": rc_p, "t_spa": t_spa, "n_models": K, "T": T, "reps": reps, "mean_block": mean_block,
             "best_model": int(np.argmax(dbar))}
+
+
+def ols_hac(y, X, lags: int | None = None) -> dict | None:
+    """OLS with Newey-West (Bartlett) standard errors. X excludes the constant (added here).
+    Returns coefficients, HAC t-statistics and n; None when the sample is too short."""
+    y = np.asarray(y, float)
+    X = np.asarray(X, float).reshape(len(y), -1)
+    ok = ~np.isnan(y) & ~np.isnan(X).any(1)
+    y, X = y[ok], X[ok]
+    n, k = len(y), X.shape[1] + 1
+    if n < max(MIN_OBS, k + 10):
+        return None
+    A = np.column_stack([np.ones(n), X])
+    AtA_inv = np.linalg.pinv(A.T @ A)
+    b = AtA_inv @ A.T @ y
+    u = y - A @ b
+    L = andrews_lags(u) if lags is None else int(lags)
+    g = A * u[:, None]
+    S = g.T @ g
+    for l in range(1, L + 1):
+        w = 1 - l / (L + 1)
+        G = g[l:].T @ g[:-l]
+        S += w * (G + G.T)
+    V = AtA_inv @ S @ AtA_inv
+    se = np.sqrt(np.maximum(np.diag(V), 1e-300))
+    return {"coef": b.tolist(), "t": (b / se).tolist(), "n": int(n), "lags": L}
+
+
+def sharpe_diff_ci(a, b, periods: int = 12, reps: int = 1000, alpha: float = 0.05, seed: int = 7) -> dict:
+    """Paired stationary-bootstrap interval for Sharpe(a) - Sharpe(b) (excess returns, same months)."""
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    ok = ~np.isnan(a) & ~np.isnan(b)
+    a, b = a[ok], b[ok]
+    n = len(a)
+
+    def sr(x):
+        s = x.std(ddof=1)
+        return x.mean() / s * np.sqrt(periods) if s > 0 else np.nan
+    est = sr(a) - sr(b) if n > 2 else None
+    if n < MIN_OBS:
+        return {"estimate": est, "lo": None, "hi": None, "n": n, "note": "sample too short"}
+    blk = auto_block(a - b)
+    idx = stationary_bootstrap_idx(n, blk, np.random.default_rng(seed), reps)
+    A, B = a[idx], b[idx]
+    sa = A.mean(1) / A.std(1, ddof=1) * np.sqrt(periods)
+    sb = B.mean(1) / B.std(1, ddof=1) * np.sqrt(periods)
+    d = sa - sb
+    return {"estimate": float(est), "lo": float(np.nanquantile(d, alpha / 2)), "hi": float(np.nanquantile(d, 1 - alpha / 2)),
+            "p_le_0": float(np.mean(d <= 0)), "n": n, "mean_block": float(blk)}

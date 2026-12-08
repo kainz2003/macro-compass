@@ -14,7 +14,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from compass import backtest, config, explain, geo, governance, history, portfolio, recommend, scoring, sources, verify
+from compass import allocation, backtest, config, explain, geo, governance, history, portfolio, recommend, scoring, sources, verify
 from compass.scoring import num
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
@@ -136,6 +136,11 @@ def main(argv=None):
             log.info("history: %s (%d snapshots since %s)", st["snapshot"], st["count"], st["first"])
             pst = governance.append_paper(data, a.history_dir / config.MODEL["paper"]["ledger"])
             log.info("paper ledger: %s", pst)
+            if data.get("allocation"):
+                rm = config.RESEARCH_MODEL
+                rst = governance.append_paper(data, a.history_dir / rm["ledger"], data["allocation"]["portfolio"],
+                                              f"{rm['id']}-research", rm["version"])
+                log.info("research paper ledger: %s", rst)
         except Exception:  # noqa: BLE001
             log.exception("history archive failed; data.json was still updated")
         # Phase 4: strategy backtest (reconstructed + archived), written beside data.json
@@ -143,6 +148,7 @@ def main(argv=None):
             bt = backtest.run_all(ctx["px"], ctx["cli"], ctx.get("fred"), ctx.get("sector_weights"), a.history_dir)
             bt["meta"]["generated"] = data["meta"]["generated"]
             bt["paper"] = governance.paper_track(ctx["px"], a.history_dir / config.MODEL["paper"]["ledger"])
+            bt["paper_research"] = governance.paper_track(ctx["px"], a.history_dir / config.RESEARCH_MODEL["ledger"])
             history.write_json_atomic(a.out.parent / "backtest.json", history.clean(bt))
             log.info("backtest: %d signals, first trade %s, %d runs", bt["meta"]["signals"], bt["meta"]["first_trade"], len(bt["runs"]))
         except Exception:  # noqa: BLE001
@@ -273,6 +279,11 @@ def build(a, ctx: dict | None = None) -> dict:
     data["recommendations"], data["portfolio"] = recommendations_and_portfolios(cdf, idf, px, data["stocks"], regime,
                                                                                 swm.get("weights"))
     data["recommendations"]["sector_weights"] = {"weights": swm.get("weights") or {}, "retrieved_at": swm.get("retrieved_at")}
+    # Stage 6 research model (paper mode): macro allocation separated from relative selection
+    try:
+        data["allocation"] = allocation.build(idf, regime, cdf)
+    except Exception:  # noqa: BLE001 - research output must never block the production build
+        log.exception("research allocation failed; production output unaffected")
     data["meta"]["methodology"] = {"phase_tilts": config.PHASE_TILTS, "inflation_tilt": config.INFLATION_TILT,
                                    "exposure": config.EXPOSURE, "geo_regions": {k: list(v) for k, v in config.GEO["regions"].items()},
                                    "geo_keywords": config.GEO["keywords"], "geo_iso2": config.GEO["iso2"],

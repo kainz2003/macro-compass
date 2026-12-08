@@ -6,6 +6,10 @@ name: factor-research
 on:
   workflow_dispatch:
     inputs:
+      stage:
+        description: "factors (Phase 5 weight validation) or separation (macro allocation vs relative selection)"
+        default: separation
+        required: true
       source:
         description: "Dataset: french (US industries since 1926) or etf (repo ETF panel)"
         default: french
@@ -42,12 +46,18 @@ jobs:
       - name: Run research
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}   # required for ALFRED; without it the cycle factor is reported as untested
-        run: python -m compass.research --source ${{ inputs.source }} --holdout-months ${{ inputs.holdout_months }} --out docs/research --cache research/cache
+        run: |
+          if [ "${{ inputs.stage }}" = "separation" ]; then
+            # keep source downloads in the GitHub Actions cache; do not commit the raw French panel to the public repository
+            python -m compass.separation --source french --out docs/research --cache research/cache
+          else
+            python -m compass.research --source ${{ inputs.source }} --holdout-months ${{ inputs.holdout_months }} --out docs/research --cache research/cache
+          fi
       - name: Commit report
         run: |
           git config user.name  "macro-compass-bot"
           git config user.email "actions@users.noreply.github.com"
           git add docs/research
-          git diff --cached --quiet || git commit -m "research: ${{ inputs.source }} $(date -u +%F)"
+          git diff --cached --quiet || git commit -m "research: ${{ inputs.stage }} ${{ inputs.source }} $(date -u +%F)"
           git pull --rebase
           git push
