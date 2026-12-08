@@ -1,0 +1,86 @@
+# Stock-v2 metric catalogue
+
+Generated from `compass/metrics.py` and `compass/config.py` (model 2.0.0). Direction +1 = higher is better, -1 = lower is better, 0 = informational. Anchors: value scored 0 -> value scored 100 on the absolute scale. Scope: broadest peer level at which the metric is still compared.
+
+| Metric | Factor | Dir. | Unit | Definition | Source | Limitations | Anchors | Scope |
+|---|---|---|---|---|---|---|---|---|
+| `roe` Return on equity | quality | +1 | ratio | TTM net income / average shareholders' equity (start and end of the TTM period). | sec; provider fallback | Distorted by buybacks and negative or tiny equity (then not meaningful). | 0.0 -> 0.18 | universe |
+| `rotce` Return on tangible common equity | quality | +1 | ratio | TTM net income / (equity - goodwill - other intangibles), latest balance sheet. | sec | Uses total equity (preferred stock not removed); end-of-period denominator. | 0.05 -> 0.18 | archetype |
+| `roic` Return on invested capital | quality | +1 | ratio | TTM operating income x (1 - 21%) / (equity + debt - cash), latest balance sheet. | sec | Statutory US tax rate assumed; leases excluded; not meaningful when invested capital <= 0. | 0.03 -> 0.2 | universe |
+| `gross_margin` Gross margin | quality | +1 | ratio | TTM gross profit / TTM revenue. | sec; provider fallback | Cost classification differs across companies. | 0.2 -> 0.6 | archetype |
+| `op_margin` Operating margin | quality | +1 | ratio | TTM operating income / TTM revenue. | sec; provider fallback | Not reported by most banks, insurers and REITs. | 0.0 -> 0.25 | archetype |
+| `fcf_margin` Free-cash-flow margin | quality | +1 | ratio | (TTM operating cash flow - capital expenditure) / TTM revenue. | sec; provider fallback | Capex tag may exclude capitalised software or acquired assets. | 0.0 -> 0.2 | archetype |
+| `ebitda_margin` EBITDA margin (cost-position proxy) | operating | +1 | ratio | (TTM operating income + depreciation and amortisation) / TTM revenue. | sec | Proxy for unit-cost position; true cash costs or AISC are not in standard filings data. | 0.15 -> 0.45 | archetype |
+| `sbc_to_revenue` Stock compensation / revenue | quality | -1 | ratio | TTM share-based compensation / TTM revenue. | sec | Real cost that GAAP-adjusted measures often exclude. | 0.2 -> 0.03 | archetype |
+| `dilution` Share-count change (1y) | quality | -1 | ratio | Diluted weighted-average shares, latest fiscal year / prior fiscal year - 1. | sec | Acquisitions paid in stock show as dilution. | 0.05 -> -0.02 | universe |
+| `earnings_variability` Earnings variability | quality | -1 | ratio | Std. dev. / mean absolute value of annual net income, last 4-6 fiscal years. | sec | Needs >= 4 fiscal years; one-off items inflate it. | 1.0 -> 0.1 | universe |
+| `rev_growth` Revenue growth (1y) | growth | +1 | ratio | Latest fiscal-year revenue / prior fiscal year - 1 (provider: latest quarter vs year earlier). | sec; provider fallback | Acquisitions and currency are not stripped out. | 0.0 -> 0.15 | universe |
+| `eps_growth` EPS growth (1y) | growth | +1 | ratio | Diluted EPS, latest fiscal year / prior fiscal year - 1; undefined when the prior EPS <= 0. | sec; provider fallback | One-off items; undefined from a loss base. | 0.0 -> 0.15 | universe |
+| `premium_growth` Premium growth (1y) | growth | +1 | ratio | Net premiums earned, latest fiscal year / prior - 1. | sec | Includes rate and exposure growth together. | 0.0 -> 0.1 | archetype |
+| `ffo_growth` FFO growth (1y, approximate) | growth | +1 | ratio | Approximate FFO (net income + D&A - gains on property sales), FY vs prior FY. | sec | Approximation of NAREIT FFO: total (not real-estate-only) D&A; gains taken only where tagged. | 0.0 -> 0.06 | archetype |
+| `earnings_yield` Earnings yield (E/P) | valuation | +1 | ratio | TTM net income / market capitalisation (inverse of trailing P/E; negative for losses). | sec + market cap | Cyclical peaks flatter it; see normalised yield. | 0.0 -> 0.07 | archetype |
+| `fwd_earnings_yield` Forward earnings yield | valuation | +1 | ratio | Consensus forward EPS / price (inverse of forward P/E). | estimate | Analyst estimate: cannot be verified; excluded when fewer than the Phase 2 minimum analysts. | 0.02 -> 0.08 | archetype |
+| `normalized_earnings_yield` Normalised earnings yield | valuation | +1 | ratio | Average annual net income over the last 3-5 fiscal years / market cap. | sec | Backward-looking; ignores growth and share-count changes. | 0.03 -> 0.08 | archetype |
+| `fcf_yield` Free-cash-flow yield | valuation | +1 | ratio | (TTM operating cash flow - capex) / market capitalisation. | sec; provider fallback | Working-capital swings. | 0.0 -> 0.06 | archetype |
+| `ebitda_ev` EBITDA / enterprise value | valuation | +1 | ratio | TTM EBITDA / (market cap + debt - cash). | sec | Leases and minorities not included in EV. | 0.05 -> 0.15 | archetype |
+| `ev_sales_yield` Revenue / enterprise value | valuation | +1 | ratio | TTM revenue / (market cap + debt - cash). For pre-profit businesses. | sec | Ignores margins entirely. | 0.05 -> 0.3 | archetype |
+| `book_yield` Book-to-price | valuation | +1 | ratio | Shareholders' equity / market cap (inverse of P/B). | sec | Book value accounting differs by country. | 0.3 -> 1.0 | archetype |
+| `tangible_book_yield` Tangible book-to-price | valuation | +1 | ratio | (Equity - goodwill - intangibles) / market cap (inverse of P/TBV). | sec | Total equity incl. preferred. | 0.4 -> 1.0 | archetype |
+| `ffo_yield` FFO yield (approximate) | valuation | +1 | ratio | Approximate FFO / market cap (inverse of P/FFO). | sec | See FFO growth; AFFO (maintenance capex) is not available. | 0.04 -> 0.08 | archetype |
+| `net_debt_ebitda` Net debt / EBITDA | balance | -1 | x | (Debt - cash) / TTM EBITDA. Negative = net cash. Net debt with negative EBITDA ranks worst. | sec; provider fallback | Leases excluded; debt tags vary (method recorded). | 4.0 -> 0.5 | universe |
+| `interest_coverage` Interest coverage | balance | +1 | x | TTM operating income / TTM interest expense. | sec | Not meaningful without interest expense. | 2.0 -> 10.0 | universe |
+| `equity_to_assets` Equity / assets | balance | +1 | ratio | Shareholders' equity / total assets (simple leverage and solvency proxy). | sec | Not a regulatory capital measure. | 0.06 -> 0.15 | archetype |
+| `capital_ratio` CET1 (or Tier 1) capital ratio | balance | +1 | ratio | Common equity tier 1 / risk-weighted assets; Tier 1 ratio where CET1 is not tagged. | sec | Tagged by few filers; tag used is recorded. | 0.09 -> 0.13 | archetype |
+| `cash_runway` Cash runway | balance | +1 | years | Cash / annual free-cash-flow burn; 10 years (cap) when free cash flow is positive. | sec | Ignores committed financing and marketable securities beyond cash. | 1.5 -> 4.0 | archetype |
+| `nii_to_assets` Net interest income / assets | operating | +1 | ratio | TTM net interest income / average total assets (proxy for net interest margin). | sec | True NIM uses interest-earning assets. | 0.01 -> 0.03 | archetype |
+| `cost_of_risk` Credit cost (provision / loans) | operating | -1 | ratio | TTM provision for credit losses / loans. | sec | Provisions are forward-looking under CECL; non-performing loans are not tagged consistently. | 0.015 -> 0.002 | archetype |
+| `efficiency_ratio` Efficiency ratio | operating | -1 | ratio | TTM non-interest expense / (net interest income + non-interest income). | sec | Mix of businesses (wealth, markets) changes it. | 0.75 -> 0.5 | archetype |
+| `loss_ratio` Loss ratio | operating | -1 | ratio | TTM claims and benefits incurred / net premiums earned. | sec | The combined ratio (adds expenses) is not tagged consistently; life insurers not comparable. | 0.8 -> 0.6 | archetype |
+| `inventory_trend` Inventory vs revenue growth | operating | -1 | ratio | Inventory growth minus revenue growth, latest fiscal year (inventory building ahead of sales is a warning). | sec | Strategic stockpiling looks the same as weak demand. | 0.3 -> -0.05 | archetype |
+| `rpo_coverage` Remaining performance obligations / revenue | operating | +1 | x | RPO (contracted, not yet recognised revenue) / TTM revenue: a recurring-revenue proxy. | sec | Not every company reports RPO; subscription mix and retention are not available. | 0.5 -> 1.5 | archetype |
+| `mom_12_1` 12-1 month return | momentum | +1 | return | Price return from 12 to 1 month ago (production definition). | prices | Reverses around regime changes. | – | universe |
+| `mom_6m` 6-month return | momentum | +1 | return | Price return over 6 months (production definition). | prices |  | – | universe |
+| `gross_profitability` Gross profitability | experimental | +1 | ratio | Fiscal-year gross profit / average total assets (start and end of the year). | sec | Not applicable to banks, insurers, fee-based financials and REITs (no comparable gross profit). | – | archetype |
+| `accruals` Accruals | experimental | -1 | ratio | (Fiscal-year net income - operating cash flow) / average total assets; high accruals = low earnings quality. | sec | Not applicable to banks, insurers and fee-based financials (lending and deposit flows run through operating cash flow). | – | archetype |
+| `asset_growth` Asset growth | experimental | -1 | ratio | Total assets at fiscal year end / prior year end - 1. | sec | Acquisitions inflate it (flagged when goodwill rises by more than 10% of prior assets); not applicable to financials, where it is loan growth. | – | archetype |
+| `net_issuance_12m` Net share issuance (12m) | experimental | -1 | ratio | Split-adjusted shares outstanding now / 12 months earlier - 1 (point-in-time counts, not diluted averages). | sec (cover page / balance sheet) | Distinct from stock-compensation dilution; stock-funded acquisitions count as issuance. | – | universe |
+| `net_issuance_36m` Net share issuance (36m) | experimental | -1 | ratio | Split-adjusted shares outstanding now / 36 months earlier - 1. | sec (cover page / balance sheet) | As for 12m. | – | universe |
+| `rnd_intensity` R&D / revenue | info | +0 | ratio | TTM research and development / TTM revenue. | sec | Informational: higher is neither better nor worse. | – | archetype |
+| `capex_intensity` Capex / revenue | info | +0 | ratio | TTM capital expenditure / TTM revenue. | sec | Informational; used for lifecycle classification. | – | archetype |
+
+## Archetype weights
+
+| Archetype | Quality | Growth | Momentum | Valuation | Balance sheet | Operating | Metrics | Rationale |
+|---|---|---|---|---|---|---|---|---|
+| Bank | 20% | 10% | 15% | 20% | 15% | 20% | roe, rotce, eps_growth, tangible_book_yield, earnings_yield, fwd_earnings_yield, capital_ratio, equity_to_assets, nii_to_assets, cost_of_risk, efficiency_ratio, dilution, mom_12_1, mom_6m | Returns on (tangible) equity, capital strength, credit costs and price versus tangible book drive bank value; operating margin and EV multiples are meaningless for a balance-sheet business. |
+| Insurer | 25% | 10% | 15% | 20% | 10% | 20% | roe, premium_growth, eps_growth, book_yield, earnings_yield, fwd_earnings_yield, equity_to_assets, loss_ratio, dilution, mom_12_1, mom_6m | Underwriting quality (loss ratio), return on equity, premium growth and price to book. |
+| Fee-based / capital-markets financial | 30% | 20% | 20% | 20% | 10% | 0% | roe, op_margin, rev_growth, eps_growth, earnings_yield, fwd_earnings_yield, equity_to_assets, dilution, mom_12_1, mom_6m | Asset-light franchises (payments, exchanges, asset managers, brokers): profitability, growth and earnings valuation. |
+| Software and IT services | 25% | 25% | 20% | 15% | 5% | 10% | rev_growth, gross_margin, op_margin, fcf_margin, roic, sbc_to_revenue, dilution, fcf_yield, fwd_earnings_yield, net_debt_ebitda, rpo_coverage, mom_12_1, mom_6m | Recurring growth, gross and free-cash-flow margins, returns on capital and dilution from stock pay. |
+| Semiconductors | 25% | 15% | 20% | 15% | 10% | 15% | rev_growth, gross_margin, op_margin, roic, earnings_variability, inventory_trend, fcf_yield, fwd_earnings_yield, normalized_earnings_yield, net_debt_ebitda, mom_12_1, mom_6m | A cyclical, capital-heavy industry: margins and returns through the cycle, inventory discipline, valuation on normalised as well as current earnings. |
+| Technology hardware | 30% | 15% | 20% | 20% | 15% | 0% | rev_growth, gross_margin, op_margin, roic, fcf_margin, fcf_yield, earnings_yield, fwd_earnings_yield, net_debt_ebitda, mom_12_1, mom_6m | Margins, returns on capital and cash conversion; valuation on earnings and free cash flow. |
+| Internet and media | 25% | 25% | 20% | 20% | 10% | 0% | rev_growth, op_margin, fcf_margin, roic, dilution, fcf_yield, fwd_earnings_yield, net_debt_ebitda, mom_12_1, mom_6m | Growth with operating leverage and cash generation. |
+| Telecom | 20% | 10% | 15% | 25% | 30% | 0% | rev_growth, op_margin, fcf_margin, fcf_yield, earnings_yield, net_debt_ebitda, interest_coverage, mom_12_1, mom_6m | Mature, capital-intensive and leveraged: free-cash-flow yield and balance-sheet risk dominate. |
+| Pharmaceuticals | 30% | 20% | 15% | 20% | 15% | 0% | rev_growth, eps_growth, op_margin, fcf_margin, roic, fcf_yield, earnings_yield, fwd_earnings_yield, net_debt_ebitda, mom_12_1, mom_6m | Profitability and cash flow of the marketed portfolio; pipeline and patent data are not available reliably. |
+| Biotechnology | 10% | 25% | 25% | 15% | 25% | 0% | rev_growth, op_margin, cash_runway, ev_sales_yield, earnings_yield, dilution, mom_12_1, mom_6m | Many are pre-profit: growth, funding runway and dilution matter more than current earnings multiples. |
+| Medical technology and healthcare services | 30% | 20% | 20% | 20% | 10% | 0% | rev_growth, gross_margin, op_margin, roic, earnings_variability, fcf_yield, earnings_yield, fwd_earnings_yield, net_debt_ebitda, mom_12_1, mom_6m | Steady growth, margins and returns on capital. |
+| Mining and metals | 15% | 10% | 20% | 25% | 20% | 10% | roic, ebitda_margin, rev_growth, normalized_earnings_yield, fcf_yield, ebitda_ev, net_debt_ebitda, earnings_variability, mom_12_1, mom_6m | Commodity price takers: cost position (EBITDA margin as proxy), leverage and valuation on normalised earnings. Production, reserves and AISC are not in standard filings data. |
+| Chemicals and materials | 25% | 10% | 20% | 25% | 20% | 0% | roic, ebitda_margin, op_margin, rev_growth, earnings_variability, normalized_earnings_yield, fcf_yield, ebitda_ev, net_debt_ebitda, mom_12_1, mom_6m | Cyclical, asset-heavy: returns on capital, margins through the cycle, leverage. |
+| Oil and gas producers and services | 15% | 10% | 20% | 25% | 20% | 10% | roic, ebitda_margin, rev_growth, normalized_earnings_yield, fcf_yield, ebitda_ev, net_debt_ebitda, earnings_variability, mom_12_1, mom_6m | Commodity exposure: free-cash-flow yield, leverage and normalised earnings. Reserves and production costs are not available. |
+| Midstream and refining | 20% | 5% | 15% | 30% | 30% | 0% | roic, earnings_variability, fcf_yield, ebitda_ev, earnings_yield, net_debt_ebitda, interest_coverage, mom_12_1, mom_6m | Fee or margin businesses with heavy debt: cash yield and leverage. |
+| Utility | 25% | 15% | 15% | 20% | 25% | 0% | roe, earnings_variability, eps_growth, earnings_yield, net_debt_ebitda, interest_coverage, mom_12_1, mom_6m | Regulated returns (ROE), earnings stability, rate-base growth (EPS growth as proxy) and leverage. |
+| REIT | 10% | 20% | 15% | 30% | 25% | 0% | ffo_yield, ffo_growth, net_debt_ebitda, interest_coverage, dilution, mom_12_1, mom_6m | Cash earnings (FFO, approximated from filings) and leverage. AFFO, NAV, occupancy and same-store NOI are not available in standard filings data, so they are omitted rather than proxied. |
+| Consumer staples | 35% | 15% | 15% | 20% | 15% | 0% | roic, gross_margin, op_margin, earnings_variability, rev_growth, fcf_yield, earnings_yield, net_debt_ebitda, interest_coverage, mom_12_1, mom_6m | Brand strength shows in margins, returns on capital and stability. |
+| Consumer discretionary | 25% | 20% | 20% | 20% | 15% | 0% | rev_growth, op_margin, roic, fcf_yield, earnings_yield, fwd_earnings_yield, net_debt_ebitda, mom_12_1, mom_6m | Demand-sensitive: growth, margins, returns on capital and leverage. |
+| Industrials | 30% | 15% | 20% | 20% | 15% | 0% | roic, op_margin, rev_growth, eps_growth, fcf_margin, fcf_yield, earnings_yield, ebitda_ev, net_debt_ebitda, interest_coverage, mom_12_1, mom_6m | Returns on capital, margins, cash conversion and valuation. |
+
+## Requested but not available (not proxied)
+
+- **bank**: non-performing loans (not tagged consistently); CET1 for filers that do not tag it
+- **insurer**: combined ratio; statutory solvency (RBC)
+- **software**: subscription mix; net revenue retention
+- **semiconductors**: cyclical earnings exposure beyond earnings variability
+- **mining**: production volumes; realised prices; cash costs / AISC; reserve life
+- **energy_upstream**: production growth; reserves and replacement; production costs
+- **reit**: AFFO; NAV discount/premium; occupancy; same-property NOI; debt maturity profile
+- **pharma**: pipeline; patent expiries and product concentration
+- **biotech**: pipeline stage

@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       stage:
-        description: "factors (Phase 5 weight validation) or separation (macro allocation vs relative selection)"
+        description: "factors (Phase 5 weights), separation (macro vs relative selection) or stocks (Phase 6A stock research and top-10 backtests)"
         default: separation
         required: true
       source:
@@ -29,7 +29,7 @@ concurrency:
 jobs:
   research:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -46,8 +46,13 @@ jobs:
       - name: Run research
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}   # required for ALFRED; without it the cycle factor is reported as untested
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }} # stage stocks: SEC asks automated clients to identify themselves
         run: |
-          if [ "${{ inputs.stage }}" = "separation" ]; then
+          if [ "${{ inputs.stage }}" = "stocks" ]; then
+            # Yahoo prices (split-adjusted + total return + splits), SEC Company Facts merged with docs/history/fundamentals.json,
+            # FRED CAD/USD and T-bill, ALFRED first-release macro. Raw downloads stay in the Actions cache (not committed).
+            python -m compass.stockresearch --out docs/research --cache research/cache --history-dir docs/history
+          elif [ "${{ inputs.stage }}" = "separation" ]; then
             # keep source downloads in the GitHub Actions cache; do not commit the raw French panel to the public repository
             python -m compass.separation --source french --out docs/research --cache research/cache
           else

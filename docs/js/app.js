@@ -50,13 +50,16 @@ function table(el, cols, rows, opt = {}) {
   let key = opt.sort || null, dir = opt.dir || -1;
   const draw = () => {
     const col = cols.find(c => c.key === key);
-    const data = col ? [...rows].sort((a, b) => {
+    let data = col ? [...rows].sort((a, b) => {
       const va = col.val ? col.val(a) : a[col.key], vb = col.val ? col.val(b) : b[col.key];
       if (va == null && vb == null) return 0; if (va == null) return 1; if (vb == null) return -1;
       return (va > vb ? 1 : va < vb ? -1 : 0) * dir;
     }) : rows;
+    const full = data.length, shown = opt.limit && !opt._all ? data.slice(0, opt.limit) : data;
+    data = shown;
     el.innerHTML = `<div class="scroll"><table><thead><tr>${cols.map(c => `<th class="sort ${c.num ? 'r' : ''}" data-k="${c.key}" ${c.key === key ? `aria-sort="${dir > 0 ? 'ascending' : 'descending'}"` : ''} title="${esc(c.title || 'Sort')}">${esc(c.label)}${c.key === key ? (dir > 0 ? ' ↑' : ' ↓') : ''}</th>`).join('')}</tr></thead>
-      <tbody>${data.map((r, i) => `<tr class="${opt.href ? 'click' : ''}" ${opt.href ? `data-h="${esc(opt.href(r))}"` : ''}>${cols.map(c => `<td class="${c.cls ? c.cls(r) : c.num ? 'r' : ''}" ${c.style ? `style="${c.style(r)}"` : ''}>${c.fmt ? c.fmt(r, i) : esc(r[c.key])}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="${cols.length}" class="small">${esc(opt.empty || 'No rows')}</td></tr>`}</tbody></table></div>`;
+      <tbody>${data.map((r, i) => `<tr class="${opt.href ? 'click' : ''}" ${opt.href ? `data-h="${esc(opt.href(r))}"` : ''}>${cols.map(c => `<td class="${c.cls ? c.cls(r) : c.num ? 'r' : ''}" ${c.style ? `style="${c.style(r)}"` : ''}>${c.fmt ? c.fmt(r, i) : esc(r[c.key])}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="${cols.length}" class="small">${esc(opt.empty || 'No rows')}</td></tr>`}</tbody></table></div>${full > data.length ? `<p class="small">Showing ${data.length} of ${full} rows (sorted). <button class="btn ghost tmore">Show all ${full}</button></p>` : ''}`;
+    const more = $('.tmore', el); if (more) more.onclick = () => { opt._all = true; draw(); };
     $$('th.sort', el).forEach(th => th.onclick = () => { const k = th.dataset.k; dir = k === key ? -dir : (cols.find(c => c.key === k).num ? -1 : 1); key = k; draw(); });
     if (opt.href) $$('tr.click', el).forEach(tr => tr.onclick = () => { location.hash = tr.dataset.h; });
     if (opt.onDraw) opt.onDraw(data);
@@ -296,6 +299,8 @@ function viewSector(code) {
 }
 
 /* ======================= 3. STOCK SCREENER ======================= */
+const ARCH = a => ((S.d.meta.stock_model || {}).research?.archetypes?.[a]?.label) || a || '–';
+const V2F = { quality: 'Quality', growth: 'Growth', momentum: 'Momentum', valuation: 'Valuation', balance: 'Balance sheet', operating: 'Industry operating' };
 function screenerCols() {
   return [
     { key: 'rank', label: '#', num: true, fmt: r => sc(r.rank) },
@@ -305,25 +310,29 @@ function screenerCols() {
     { key: 'industry', label: 'Industry', fmt: r => `<span class="cell" title="${esc(r.industry || '')}">${esc(r.industry || '–')}</span>` },
     { key: 'country', label: 'HQ', fmt: r => `<span class="cell">${esc(r.country || '–')}</span>` },
     { key: 'score', label: 'Score', num: true, fmt: r => sc(r.score), cls: () => 'hm', style: r => heat(isNum(r.score) ? r.score - 50 : null, 25) },
+    { key: 'score_v2', label: 'v2', title: 'Industry-aware score (stock-v2, research; not used by recommendations)', num: true, fmt: r => sc(r.score_v2), cls: () => 'hm', style: r => heat(isNum(r.score_v2) ? r.score_v2 - 50 : null, 25) },
     ...['momentum', 'quality', 'value', 'analyst'].map(k => ({ key: 's_' + k, label: k[0].toUpperCase() + k.slice(1, 4) + '.', title: FACT[k], num: true, fmt: r => sc(r['s_' + k]), cls: () => 'hm', style: r => heat(isNum(r['s_' + k]) ? r['s_' + k] - 50 : null, 35) })),
     { key: 'mcap', label: 'Mkt cap', num: true, fmt: r => money(r.mcap) },
     { key: 'tpe', label: 'P/E', num: true, fmt: r => mult(r.tpe) },
     { key: 'fpe', label: 'Fwd P/E', num: true, fmt: r => mult(r.fpe) },
     { key: 'roe', label: 'ROE', num: true, fmt: r => pctu(r.roe) },
     { key: 'op_margin', label: 'Op. margin', num: true, fmt: r => pctu(r.op_margin) },
+    { key: 'archetype', label: 'Archetype', fmt: r => `<span class="cell">${esc(ARCH(r.archetype))}</span>` },
+    { key: 'lifecycle', label: 'Lifecycle', fmt: r => `<span class="cell">${esc(r.lifecycle || '–')}</span>` },
+    { key: 'confidence_v2', label: 'v2 conf.', val: r => ({ high: 3, medium: 2, low: 1 }[r.confidence_v2] || 0), fmt: r => r.confidence_v2 ? badge(r.confidence_v2, { high: 'b-ok', medium: 'b-slate', low: 'b-warn' }[r.confidence_v2]) : '–' },
     { key: 'vstatus', label: 'Verification', val: r => r.verification?.status, fmt: r => stBadge(r.verification?.status) },
     { key: 'prov', label: 'Score', val: r => r.provisional ? 1 : 0, fmt: r => r.provisional ? badge('provisional', 'b-warn') : badge('final', 'b-ok') }];
 }
 let SF = null;
 function viewScreener(params) {
   const d = S.d;
-  const fresh = { q: '', sector: '', industry: '', country: '', exposure: '', minScore: '', minMom: '', minQual: '', minVal: '', minAn: '', mcapMin: '', mcapMax: '', peMax: '', fpeMax: '', roeMin: '', omMin: '', vstatus: '', prov: '' };
+  const fresh = { q: '', sector: '', industry: '', country: '', exposure: '', minScore: '', minMom: '', minQual: '', minVal: '', minAn: '', mcapMin: '', mcapMax: '', peMax: '', fpeMax: '', roeMin: '', omMin: '', vstatus: '', prov: '', minV2: '', arch: '', life: '', conf: '', minV2q: '', minV2v: '' };
   if (!SF || params.toString()) SF = { ...fresh };
   for (const [k, v] of params) if (k in SF) SF[k] = v;
   const opts = (vals, cur) => vals.map(([v, l]) => `<option value="${esc(v)}" ${v === cur ? 'selected' : ''}>${esc(l)}</option>`).join('');
   const hqs = [...new Set(d.stocks.map(s => s.country).filter(Boolean))].sort();
   const num = (id, label, ph) => `<label>${label}<input id="f-${id}" inputmode="decimal" value="${esc(SF[id])}" placeholder="${ph}"></label>`;
-  $('#view').innerHTML = `<h1>Stock screener</h1><p class="sub">${d.stocks.length} stocks scored. Composite = sector cycle fit 30%, momentum 25%, quality 20%, value 15%, analyst 10%. Quality and value are compared within each sector. Inputs flagged as anomalous are excluded and the score is marked provisional.</p>
+  $('#view').innerHTML = `<h1>Stock screener</h1><p class="sub">${d.stocks.length} stocks scored. Composite = sector cycle fit 30%, momentum 25%, quality 20%, value 15%, analyst 10%. Quality and value are compared within each sector. <b>v2</b> is the industry-aware research score (peer-relative, industry-specific metrics); it does not drive recommendations. Inputs flagged as anomalous are excluded and the score is marked provisional.</p>
   <section class="grid" style="grid-template-columns:minmax(0,15em) minmax(0,1fr)" id="scr">
     <details open class="filters" id="fbox"><summary class="small" style="cursor:pointer">Filters</summary><div class="filters" style="margin-top:8px">
       <label>Ticker or company<input id="f-q" value="${esc(SF.q)}" placeholder="e.g. NVDA or bank"></label>
@@ -338,6 +347,11 @@ function viewScreener(params) {
       <div class="range">${num('peMax', 'P/E ≤', '')}${num('fpeMax', 'Fwd P/E ≤', '')}</div>
       ${num('omMin', 'Min operating margin %', '')}
       <label>Verification<select id="f-vstatus"><option value="">Any</option>${opts([['verified', 'Verified'], ['partial', 'Partially verified'], ['unverified', 'Unverified'], ['anomalous', 'Has anomalies'], ['missing', 'Missing']], SF.vstatus)}</select></label>
+      <details ${SF.minV2 || SF.arch || SF.life || SF.conf || SF.minV2q || SF.minV2v ? 'open' : ''}><summary class="small" style="cursor:pointer">Industry-aware score (v2, research)</summary>
+      <label>Archetype<select id="f-arch"><option value="">All</option>${opts([...new Set(d.stocks.map(s => s.archetype).filter(Boolean))].map(a => [a, ARCH(a)]).sort((a, b) => a[1].localeCompare(b[1])), SF.arch)}</select></label>
+      <label>Lifecycle<select id="f-life"><option value="">All</option>${opts([...new Set(d.stocks.map(s => s.lifecycle).filter(Boolean))].sort().map(x => [x, x]), SF.life)}</select></label>
+      <label>v2 confidence<select id="f-conf"><option value="">Any</option>${opts([['high', 'High'], ['medium', 'Medium or better'], ['low', 'Any (incl. low)']], SF.conf)}</select></label>
+      <div class="range">${num('minV2', 'Min v2 score', '0')}${num('minV2q', 'Min v2 quality', '0')}</div>${num('minV2v', 'Min v2 valuation', '0')}</details>
       <label>Score status<select id="f-prov"><option value="">Any</option>${opts([['final', 'Final'], ['provisional', 'Provisional']], SF.prov)}</select></label>
       <div style="display:flex;gap:8px"><button class="btn ghost" id="f-reset">Reset</button><button class="btn ghost" id="f-csv">Download CSV</button></div></div></details>
     <div><p class="small" id="count"></p><div id="stbl"></div></div>
@@ -360,6 +374,11 @@ function viewScreener(params) {
       if (!ge(s.roe, n(f.roeMin) == null ? null : n(f.roeMin) / 100) || !ge(s.op_margin, n(f.omMin) == null ? null : n(f.omMin) / 100)) return false;
       if (f.vstatus && s.verification?.status !== f.vstatus) return false;
       if (f.prov && (f.prov === 'provisional') !== !!s.provisional) return false;
+      if (f.arch && s.archetype !== f.arch) return false;
+      if (f.life && s.lifecycle !== f.life) return false;
+      if (f.conf === 'high' && s.confidence_v2 !== 'high') return false;
+      if (f.conf === 'medium' && !['high', 'medium'].includes(s.confidence_v2)) return false;
+      if (!ge(s.score_v2, n(f.minV2)) || !ge(s.v2_quality, n(f.minV2q)) || !ge(s.v2_valuation, n(f.minV2v))) return false;
       return true;
     });
     $('#count').textContent = `${shown.length} of ${d.stocks.length} stocks match. Click a row for the full profile; click a heading to sort.`;
@@ -368,7 +387,7 @@ function viewScreener(params) {
   $$('[id^="f-"]').forEach(el => { if (el.tagName === 'BUTTON') return; el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', () => { SF[el.id.slice(2)] = el.value; apply(); }); });
   $('#f-reset').onclick = () => { SF = { ...fresh }; location.hash = '#/screener'; viewScreener(new URLSearchParams()); };
   $('#f-csv').onclick = () => {
-    const cols = ['rank', 'ticker', 'name', 'sector', 'industry', 'country', 'score', 's_regime', 's_momentum', 's_quality', 's_value', 's_analyst', 'mcap', 'tpe', 'fpe', 'roe', 'op_margin', 'upside', 'provisional'];
+    const cols = ['rank', 'ticker', 'name', 'sector', 'industry', 'country', 'score', 'score_v2', 'archetype', 'lifecycle', 'confidence_v2', 'v2_quality', 'v2_growth', 'v2_momentum', 'v2_valuation', 'v2_balance', 'v2_operating', 's_regime', 's_momentum', 's_quality', 's_value', 's_analyst', 'mcap', 'tpe', 'fpe', 'roe', 'op_margin', 'upside', 'provisional'];
     const csv = [cols.join(',')].concat(shown.map(s => cols.map(c => { const v = s[c]; return typeof v === 'string' ? `"${v.replace(/"/g, '""')}"` : v ?? ''; }).join(','))).join('\n');
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'macro-compass-screen.csv'; a.click();
   };
@@ -422,6 +441,7 @@ function viewStock(t) {
     <div><h2>Quality</h2><dl class="kv"><dt>ROE (scored)</dt><dd>${pctu(s.roe, 1)}</dd><dt>ROE (SEC TTM)</dt><dd>${pctu(rep.roe?.sec, 1)}</dd><dt>Operating margin (scored)</dt><dd>${pctu(s.op_margin, 1)}</dd><dt>Operating margin (SEC TTM)</dt><dd>${pctu(rep.op_margin?.sec, 1)}</dd><dt>Debt / equity</dt><dd>${isNum(raw.debt_to_equity) ? raw.debt_to_equity.toFixed(0) + '%' : '–'}</dd><dt>6-month return</dt><dd>${pct(s.mom_6m)}</dd></dl></div>
     <div><h2>Analyst coverage</h2><dl class="kv"><dt>Analysts</dt><dd>${isNum(at.analyst_count) ? at.analyst_count : '–'}</dd><dt>Mean target</dt><dd>${isNum(at.target) ? '$' + at.target.toFixed(2) : '–'}</dd><dt>Implied upside</dt><dd>${pct(at.upside)}</dd><dt>Recommendation (1 = buy)</dt><dd>${f2(raw.recommendation_mean)}</dd><dt>Target used in score</dt><dd>${at.reliable ? 'yes' : 'no'}</dd><dt>Recommendation used</dt><dd>${at.recommendation_used ? 'yes' : 'no'}</dd></dl><p class="small">${esc(at.note || 'Consensus estimates cannot be verified against filings; used only with 5+ analysts.')}</p></div>
   </section>
+  <section class="sect" id="v2sec"><h2>Industry-aware score (stock-v2, research)</h2><p class="small">Loading…</p></section>
   <section class="sect grid g2">
     <div><h2>Geographic revenue exposure</h2><p class="sub">From the latest annual report's geographic segments, mapped to the 20 economies' current macro scores</p>${exposureTable(s.geo)}
       <p class="small"><a href="#/history?t=${esc(s.ticker)}">Analyse ${esc(s.ticker)} on a past date →</a></p></div>
@@ -434,6 +454,33 @@ function viewStock(t) {
       <p class="small">SEC: ${v.sec?.eligible ? `CIK ${esc(v.sec.cik)}, ${esc(v.sec.entity || '')}, latest period ${esc(v.sec.latest_period_end || 'n/a')}${v.sec.stale_filing ? ' (stale)' : ''}` : esc(v.sec?.reason || 'not checked')}. Provider data retrieved ${esc(raw.retrieved_at || 'n/a')}.</p></div>
   </section>`;
   priceChart($('#pch'), [s.ticker, sec?.etf, 'SPY'].filter(Boolean));
+  stockV2Section(s);
+}
+let SV2;
+async function stockV2Section(s) {
+  if (SV2 === undefined) SV2 = await getJSON('stock_v2.json', true).catch(() => null);
+  const el = $('#v2sec'); if (!el) return;
+  const r = SV2?.stocks?.[s.ticker];
+  if (!r) { el.innerHTML = `<h2>Industry-aware score (stock-v2, research)</h2><p class="small">Not available for ${esc(s.ticker)} in this build (docs/stock_v2.json appears after the next pipeline run).</p>`; return; }
+  const F = r.factors || {}, C = r.contributions || {}, fk = Object.keys(F);
+  const fmtv = m => { const v = m.value; if (!isNum(v)) return m.note && m.note.includes('ranked worst') ? 'n.m.' : '–'; return m.unit === 'x' ? v.toFixed(1) + 'x' : m.unit === 'years' ? v.toFixed(1) + 'y' : (v * 100).toFixed(1) + '%'; };
+  const st = m => badge(m.status || 'missing', { verified: 'b-ok', reported: 'b-ok', approximate: 'b-slate', unverified: 'b-mute', estimate: 'b-mute', anomalous: 'b-bad', missing: 'b-warn', not_point_in_time: 'b-warn' }[m.status] || 'b-mute');
+  const sum = fk.reduce((a, k) => a + (C[k] || 0), 0);
+  el.innerHTML = `<h2>Industry-aware score (stock-v2, research): ${sc(r.score)}</h2>
+    <p class="sub clamp">${badge('research', 'b-warn')} Scored against its ${esc(r.archetype_label.toLowerCase())} peers with industry-specific metrics and weights. Shown beside the production score (${sc(s.score)}), which still drives recommendations and portfolios.</p>
+    <div class="kpis"><div class="kpi"><b>${sc(r.score)}</b><span>v2 score · #${r.rank || '–'} (${pctu((r.universe_pct || 0) / 100)} of universe below)</span></div><div class="kpi"><b>${esc(r.archetype_label)}</b><span>Archetype (${esc(r.archetype_confidence)} confidence)</span></div>
+      <div class="kpi"><b>${esc(r.lifecycle.label)}</b><span>Lifecycle (${esc(r.lifecycle.confidence)})</span></div><div class="kpi"><b>${badge(r.confidence.label, { high: 'b-ok', medium: 'b-slate', low: 'b-warn' }[r.confidence.label])}</b><span>Scoring confidence ${f2(r.confidence.score)}</span></div></div>
+    <p>${esc(r.why)}</p>
+    <div class="grid g2"><div><h3>Factors</h3><div class="scroll"><table><thead><tr><th>Factor</th><th class="r">Weight</th><th class="r">Peer</th><th class="r">Absolute</th><th class="r">Score</th><th style="width:30%">Points vs 50</th></tr></thead><tbody>
+      ${fk.map(k => `<tr><td>${esc(V2F[k])}<br><span class="small">${esc(F[k].basis)}</span></td><td class="r">${pctu(F[k].weight)}</td><td class="r">${sc(F[k].relative)}</td><td class="r">${sc(F[k].absolute)}</td><td class="r"><b>${sc(F[k].score)}</b></td><td>${dbar(C[k], 12)} <span class="small">${(C[k] >= 0 ? '+' : '') + f1(C[k])}</span></td></tr>`).join('')}
+      <tr><td><b>Total</b></td><td class="r">${pctu(r.coverage)}</td><td></td><td></td><td class="r"><b>${sc(r.score)}</b></td><td class="small">50 ${(sum >= 0 ? '+ ' : '− ') + Math.abs(sum).toFixed(1)}</td></tr></tbody></table></div>
+      <p class="small"><b>Why these weights:</b> ${esc(r.weights_rationale)}</p><p class="small"><b>Lifecycle:</b> ${esc(r.lifecycle.reason)}</p><p class="small"><b>Archetype:</b> ${esc(r.archetype_reason)}</p></div>
+    <div><h3>Peers: ${esc(r.peer_group)}</h3><p>${(r.peers || []).map(p => stock(p) ? `<a class="pill" href="#/stock/${esc(p)}">${esc(p)} ${sc(SV2.stocks[p]?.score)}</a>` : `<span class="pill">${esc(p)}</span>`).join('') || '<span class="small">No same-industry peers in the universe; metrics fall back to the archetype or sector.</span>'}</p>
+      <h3>Confidence</h3><dl class="kv"><dt>Factor weight with data</dt><dd>${pctu(r.confidence.components.factor_coverage)}</dd><dt>Metrics from filings or prices</dt><dd>${pctu(r.confidence.components.from_filings)}</dd><dt>Peer-group adequacy</dt><dd>${f2(r.confidence.components.peer_adequacy)}</dd><dt>Classification</dt><dd>${f2(r.confidence.components.classification)}</dd></dl>
+      ${(r.unavailable_metrics || []).length ? `<p class="small"><b>Not available (no reliable free source, not proxied):</b> ${r.unavailable_metrics.map(esc).join('; ')}.</p>` : ''}</div></div>
+    <h3>Metrics</h3><div class="scroll"><table><thead><tr><th>Metric</th><th>Factor</th><th class="r">Value</th><th class="r">Peer median</th><th class="r">Peer pct.</th><th>Peers</th><th class="r">Peer</th><th class="r">Abs.</th><th>Status</th><th>Period / filed</th></tr></thead><tbody>
+      ${(r.metrics || []).map(m => `<tr><td>${esc(m.label)}${m.note ? `<br><span class="small">${esc(m.note)}</span>` : ''}</td><td class="small">${esc(V2F[m.factor] || 'info')}</td><td class="r">${fmtv(m)}</td><td class="r">${isNum(m.peer_median) ? fmtv({ ...m, value: m.peer_median }) : '–'}</td><td class="r">${isNum(m.peer_pct) ? m.peer_pct.toFixed(0) : '–'}</td><td class="small">${m.peer_level ? esc(m.peer_level) + ' · ' + m.peer_n : '–'}${m.shrinkage ? '<br>' + esc(m.shrinkage) : ''}</td><td class="r">${sc(m.relative)}</td><td class="r">${sc(m.absolute)}</td><td>${st(m)}<br><span class="small">${esc(m.source || '')}</span></td><td class="small">${esc(m.basis || '')}${m.period_end ? ' to ' + esc(m.period_end) : ''}${m.filed ? '<br>filed ' + esc(m.filed) : ''}</td></tr>`).join('')}</tbody></table></div>
+    <p class="small">Peer = robust z within the narrowest group with ${esc(String((S.d.meta.stock_model?.research?.settings || {}).min_peers || 5))}+ comparable companies (industry, then archetype, sector, universe, never beyond the metric's scope), mapped 50 + 20z. Absolute = value against fixed anchors. Model ${esc(SV2.model?.id)} v${esc(SV2.model?.version)}.</p>`;
 }
 
 /* ======================= 5. DATA QUALITY ======================= */
@@ -803,6 +850,127 @@ async function viewAllocation() {
   evidence($('#al-ev'), R);
 }
 
+/* ---------------- Phase 6A stock research: factor tests, recommendation accuracy, monthly top-10 backtester ---------------- */
+let SR = { sid: 'v2_equal', ccy: 'USD', from: '', to: '', q: '', view: 'periods' }, SRD;
+async function viewStockResearch(params) {
+  if (SRD === undefined) SRD = await Promise.all([getJSON('research/stock_backtest.json', true).catch(() => null), getJSON('research/stock_research.json', true).catch(() => null)]);
+  const [B, R] = SRD;
+  for (const k of ['sid', 'ccy', 'from', 'to']) if (params.get(k)) SR[k] = params.get(k);
+  if (!B && !R) { $('#view').innerHTML = `<h1>Stock research</h1><p class="sub">${badge('research', 'b-warn')} Outputs appear after the <i>factor-research</i> workflow runs with stage <code>stocks</code> (docs/research/stock_backtest.json and stock_research.json). Nothing here affects production recommendations.</p>`; return; }
+  const meta = (B || R).meta || {};
+  $('#view').innerHTML = `<h1>Stock research: stock-v2, candidate factors and monthly top-10 backtests</h1>
+  <p class="sub clamp">${badge('research · paper', 'b-warn')} ${badge(meta.universe_type || 'current universe', 'b-bad')} ${esc(meta.costs || 'No trading costs assumed.')} Every historical month is re-scored with only information available then; today's ranking is never applied to the past. Production recommendations and the live model portfolio are separate and unchanged.</p>
+  <p class="small">${[['sr-bt', 'Portfolio backtest'], ['sr-fac', 'Candidate factors'], ['sr-acc', 'Recommendation accuracy'], ['sr-lim', 'Limitations']].map(([id, l]) => `<a href="javascript:void 0" data-go="${id}">${l}</a>`).join(' · ')}</p>
+  <section id="sr-bt"></section><section class="sect" id="sr-fac"></section><section class="sect" id="sr-acc"></section>
+  <section class="sect" id="sr-lim"><h2>Data and universe limitations</h2><ul class="list small">${(meta.limitations || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></section>`;
+  $$('[data-go]').forEach(a => a.onclick = () => $('#' + a.dataset.go).scrollIntoView({ behavior: 'smooth' }));
+  if (B) srBacktest(B); else $('#sr-bt').innerHTML = '<p class="small">No portfolio backtest in this run.</p>';
+  srFactors(R); srAccuracy(R);
+}
+function srBacktest(B) {
+  const months = B.months, ids = Object.keys(B.strategies);
+  if (!ids.includes(SR.sid)) SR.sid = ids[0];
+  if (!SR.from) SR.from = months[0]; if (!SR.to) SR.to = months[months.length - 1];
+  const opts = ids.map(k => `<option value="${esc(k)}" ${k === SR.sid ? 'selected' : ''}>${esc(B.strategies[k].label)}</option>`).join('');
+  $('#sr-bt').innerHTML = `<h2>Monthly top-10 portfolio backtest</h2>
+    <div class="filters" style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end">
+      <label style="min-width:22em">Strategy<select id="sr-sid">${opts}</select></label>
+      <label>Start<input type="date" id="sr-from" value="${SR.from}" min="${months[0]}" max="${months[months.length - 1]}"></label>
+      <label>End<input type="date" id="sr-to" value="${SR.to}" min="${months[0]}" max="${months[months.length - 1]}"></label>
+      <label>Currency<select id="sr-ccy"><option value="USD">USD</option><option value="CAD" ${SR.ccy === 'CAD' ? 'selected' : ''} ${B.fx_cad_per_usd ? '' : 'disabled'}>CAD</option></select></label></div>
+    <p class="small" id="sr-range"></p><div class="kpis" id="sr-k"></div>
+    <h3>Cumulative total return (rebased to 100)</h3><div class="fig" id="sr-eq" style="height:300px"></div>
+    <h3>Holdings held in this range</h3><p class="small" id="sr-hsub"></p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end"><label class="small">Filter ticker<input id="sr-q" value="${esc(SR.q)}" placeholder="e.g. NVDA" style="border:1px solid var(--rule);padding:4px"></label>
+      <label class="small">Rows<select id="sr-view"><option value="periods">Continuous holding periods</option><option value="monthly" ${SR.view === 'monthly' ? 'selected' : ''}>One row per stock per month</option></select></label></div>
+    <div id="sr-hold"></div><div id="sr-exits" class="small"></div>
+    <div class="grid g2"><div><h3>Drawdown</h3><div class="fig" id="sr-dd" style="height:220px"></div></div><div><h3>Statistics</h3><div id="sr-stats"></div></div></div>
+    <div class="grid g2"><div><h3>Annual returns</h3><div id="sr-yr"></div></div><div><h3>Attribution vs equal-weight universe (full history, % a year)</h3><div id="sr-att"></div></div></div>`;
+  const go = () => { SR.sid = $('#sr-sid').value; SR.from = $('#sr-from').value; SR.to = $('#sr-to').value; SR.ccy = $('#sr-ccy').value; SR.q = $('#sr-q').value; srDraw(B); };
+  ['sr-sid', 'sr-from', 'sr-to', 'sr-ccy', 'sr-view'].forEach(id => $('#' + id).onchange = () => { SR.view = $('#sr-view').value; go(); }); $('#sr-q').oninput = go;
+  srDraw(B);
+}
+function srDraw(B) {
+  const S = B.strategies[SR.sid], months = B.months;
+  const sel = MCA.strategyRange(months, SR.from, SR.to, S.inception && S.inception > months[0] ? S.inception : null);
+  if (sel.error) { $('#sr-range').innerHTML = `<span class="warnbox" style="display:inline-block">${esc(sel.error)}</span>`; return; }
+  const conv = r => SR.ccy === 'CAD' && B.fx_cad_per_usd ? MCA.toCAD(r, B.fx_cad_per_usd) : r;
+  const ret = conv(S.ret), spy = B.benchmarks.SPY ? conv(B.benchmarks.SPY) : null, acwi = B.benchmarks.ACWI ? conv(B.benchmarks.ACWI) : null;
+  const rf = SR.ccy === 'USD' ? B.rf : null;
+  const dates = months.slice(sel.i0, sel.i1 + 1);
+  $('#sr-range').innerHTML = `${sel.inceptionApplied ? `<span class="warnbox" style="display:inline-block">Strategy inception ${esc(S.inception)}: its factors were selected on train + validation data and frozen on ${esc(S.frozen_at)}, so it has no holdings or returns before then. The selected range starts earlier; the effective start is the inception date (benchmarks rebased there too).</span><br>` : ''}${S.inception && S.inception > months[0] ? `Strategy inception ${esc(S.inception)} (first return ${esc(S.first_return_month || '–')}). ` : ''}Requested ${esc(SR.from || '–')} to ${esc(SR.to || '–')}; effective <b>${esc(sel.effStart)}</b> (first rebalance) to <b>${esc(sel.effEnd)}</b> (last valuation), ${sel.i1 - sel.i0} months. Available history ${esc(months[0])} to ${esc(months[months.length - 1])}. ${esc(B.meta.costs || '')} ${SR.ccy === 'CAD' ? 'CAD: portfolio and benchmarks converted with the same month-end CAD/USD rate; Sharpe uses no risk-free rate in CAD.' : ''}`;
+  const st = MCA.rangeStats(ret, sel.i0, sel.i1, rf, spy), sa = acwi ? MCA.rangeStats(ret, sel.i0, sel.i1, rf, acwi) : {};
+  const bs = spy ? MCA.rangeStats(spy, sel.i0, sel.i1, rf) : {}, ba = acwi ? MCA.rangeStats(acwi, sel.i0, sel.i1, rf) : {};
+  $('#sr-k').innerHTML = `<div class="kpi"><b>${pct(st.total_return)}</b><span>Total return</span></div><div class="kpi"><b>${pct(st.cagr, 1)}</b><span>CAGR (SPY ${pct(bs.cagr, 1)}, ACWI ${pct(ba.cagr, 1)})</span></div>
+    <div class="kpi"><b>${f2(st.sharpe)}</b><span>Sharpe</span></div><div class="kpi"><b>${pct(st.max_drawdown)}</b><span>Max drawdown</span></div><div class="kpi"><b>${pct(st.excess_cagr, 1)}</b><span>Excess CAGR vs SPY</span></div><div class="kpi"><b>${pct(sa.excess_cagr, 1)}</b><span>vs ACWI</span></div>`;
+  const nav = MCA.rebased(ret, sel.i0, sel.i1);
+  const ser = [{ label: 'Strategy', dates, values: nav, color: C.slate, width: 2 }];
+  if (spy) ser.push({ label: 'SPY', dates, values: MCA.rebased(spy, sel.i0, sel.i1), color: C.mute });
+  if (acwi) ser.push({ label: 'ACWI', dates, values: MCA.rebased(acwi, sel.i0, sel.i1), color: C.ink, width: 1 });
+  lineChart($('#sr-eq'), ser, { endLabels: true, ref: 100, yfmt: v => v.toFixed(0) });
+  lineChart($('#sr-dd'), ser.map(x => ({ ...x, values: MCA.drawdown(x.values) })), { endLabels: true, yfmt: v => (v * 100).toFixed(0) + '%' });
+  const F = B.fields, ix = Object.fromEntries(F.map((f, i) => [f, i]));
+  const rows = MCA.holdingsInRange(S.holdings, sel.effStart, sel.effEnd);
+  const ch = MCA.holdingChanges(rows), q = (SR.q || '').trim().toUpperCase();
+  const objs = (SR.view === 'monthly' ? rows.map((r, k) => ({ ...Object.fromEntries(F.map((f, i) => [f, r[i]])), status: ch.status[k], months: 1 }))
+    : MCA.consolidate(rows).map(r => ({ ...r, status: r.start === sel.effStart ? 'held' : 'entered' }))).filter(r => !q || r.ticker.includes(q));
+  $('#sr-hsub').textContent = `${S.conviction_inputs === 'v1' && S.method === 'conviction' ? 'Conviction sizing uses stock-v1 inputs (momentum, v1 quality and value, v1 coverage). ' : ''}${rows.length} position-months between ${sel.effStart} and ${sel.effEnd}${SR.view === 'monthly' ? ' (one row per stock per monthly holding interval)' : ` merged into ${objs.length} continuous holding periods (switch to monthly rows for each rebalance)`}. Returns are total returns in USD; prices are split-adjusted closes. Model: ${S.model_version}.`;
+  const nw = v => `<span style="white-space:nowrap">${esc(v)}</span>`;
+  table($('#sr-hold'), [{ key: 'start', label: 'Held from', fmt: r => nw(r.start) }, { key: 'end', label: 'Until (exit / next rebalance)', fmt: r => nw(r.end) }, { key: 'ticker', label: 'Ticker', fmt: r => `<b>${esc(r.ticker)}</b> <span class="small">${esc((B.names || {})[r.ticker] || '')}</span>` },
+    { key: 'status', label: 'Change', fmt: r => r.status === 'entered' ? badge('entered', 'b-ok') : badge(SR.view === 'monthly' ? 'held' : 'held at start', 'b-mute') },
+    { key: 'months', label: 'Months', num: true, fmt: r => r.months },
+    { key: 'weight', label: SR.view === 'monthly' ? 'Weight' : 'Avg weight', num: true, fmt: r => pctu(r.weight, 1) }, { key: 'rank', label: 'Rank at entry', num: true, fmt: r => r.rank ?? '–' }, { key: 'score', label: 'Score at entry', num: true, fmt: r => f1(r.score) },
+    { key: 'entry_close', label: 'Entry price', num: true, fmt: r => isNum(r.entry_close) ? '$' + r.entry_close.toFixed(2) : '–' }, { key: 'exit_close', label: 'Exit price', num: true, fmt: r => isNum(r.exit_close) ? '$' + r.exit_close.toFixed(2) : '–' },
+    { key: 'total_return', label: 'Total return', num: true, fmt: r => pct(r.total_return, 1), cls: () => 'hm', style: r => heat(r.total_return, 0.25) },
+    { key: 'contribution', label: 'Contribution', num: true, fmt: r => isNum(r.contribution) ? (r.contribution * 100).toFixed(2) + ' pp' : '–' },
+    { key: 'note', label: 'Note', fmt: r => esc(r.note || '') }], objs, { sort: 'start', dir: -1, limit: 60, empty: 'No holdings in this range.' });
+  const ex = Object.entries(ch.exits).filter(([, v]) => v.length);
+  $('#sr-exits').innerHTML = ex.length ? `<details><summary>Exits at each rebalance (${ex.length} rebalances with exits)</summary>${ex.map(([d, v]) => `<div>${esc(d)}: ${v.map(esc).join(', ')}</div>`).join('')}</details>` : '';
+  const row = (l, a, b, c, f) => `<tr><td>${l}</td><td class="r">${f(a)}</td><td class="r">${f(b)}</td><td class="r">${f(c)}</td></tr>`;
+  const turn = []; const expo = []; for (let i = sel.i0 + 1; i <= sel.i1; i++) { if (S.turnover[i] != null) turn.push(S.turnover[i]); if (S.exposure[i] != null) expo.push(S.exposure[i]); }
+  const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+  const maxw = {}; for (const r of rows) maxw[r[ix.start]] = Math.max(maxw[r[ix.start]] || 0, r[ix.weight]);
+  $('#sr-stats').innerHTML = `<div class="scroll"><table><thead><tr><th></th><th class="r">Strategy</th><th class="r">SPY</th><th class="r">ACWI</th></tr></thead><tbody>
+    ${row('Total return', st.total_return, bs.total_return, ba.total_return, x => pct(x, 1))}${row('CAGR', st.cagr, bs.cagr, ba.cagr, x => pct(x, 1))}${row('Volatility', st.vol, bs.vol, ba.vol, x => pctu(x, 1))}
+    ${row('Sharpe', st.sharpe, bs.sharpe, ba.sharpe, f2)}${row('Sortino', st.sortino, bs.sortino, ba.sortino, f2)}${row('Max drawdown', st.max_drawdown, bs.max_drawdown, ba.max_drawdown, x => pct(x, 1))}
+    ${row('Calmar', st.calmar, bs.calmar, ba.calmar, f2)}${row('Monthly win rate', st.win_rate, bs.win_rate, ba.win_rate, x => pctu(x))}
+    <tr><td>Beta / alpha vs SPY</td><td class="r">${isNum(st.beta) ? f2(st.beta) + ' / ' + pct(st.alpha_annual, 1) : '<span class="small">needs 36 months</span>'}</td><td></td><td></td></tr>
+    <tr><td>Turnover (one-way, per year)</td><td class="r">${isNum(avg(turn)) ? (avg(turn) * 12 * 100).toFixed(0) + '%' : '–'}</td><td></td><td></td></tr>
+    <tr><td>Average equity exposure</td><td class="r">${pctu(avg(expo))}</td><td></td><td></td></tr>
+    <tr><td>Average largest position</td><td class="r">${pctu(avg(Object.values(maxw)), 1)}</td><td></td><td></td></tr></tbody></table></div>`;
+  const yr = MCA.annualReturns(months, ret, sel.i0, sel.i1), ys = spy ? MCA.annualReturns(months, spy, sel.i0, sel.i1) : {}, ya = acwi ? MCA.annualReturns(months, acwi, sel.i0, sel.i1) : {};
+  $('#sr-yr').innerHTML = `<div class="scroll"><table><thead><tr><th>Year</th><th class="r">Strategy</th><th class="r">SPY</th><th class="r">ACWI</th></tr></thead><tbody>${Object.keys(yr).map(y => `<tr><td>${y}</td><td class="r hm" style="${heat(yr[y], 0.3)}">${pct(yr[y], 1)}</td><td class="r">${pct(ys[y], 1)}</td><td class="r">${pct(ya[y], 1)}</td></tr>`).join('')}</tbody></table></div><p class="small">Partial years cover only the selected months.</p>`;
+  const A = S.attribution?.total;
+  $('#sr-att').innerHTML = A ? `<div class="scroll"><table><tbody>${[['cash_and_exposure', 'Market exposure / cash'], ['allocation', 'Sector allocation'], ['selection', 'Stock selection within sectors'], ['interaction', 'Interaction'], ['active_total', 'Total vs equal-weight universe']].map(([k, l]) => `<tr><td>${l}</td><td class="r">${pct(A[k]?.annual, 2)}</td><td class="r small">t ${f1(A[k]?.t_hac)}</td></tr>`).join('')}</tbody></table></div><p class="small">Full history, not the selected range. Industry and stock selection are not separated (industry classifications are today's).</p>` : '';
+}
+function srFactors(R) {
+  const el = $('#sr-fac'); const F = R?.factor_research;
+  if (!F) { el.innerHTML = '<h2>Candidate factors</h2><p class="small">No factor research in this run' + (R?.meta?.reason ? ': ' + esc(R.meta.reason) : '.') + '</p>'; return; }
+  const CL = { validated: 'b-ok', promising: 'b-slate', inconclusive: 'b-mute', rejected: 'b-bad' };
+  const AQ = F.factors.asset_growth?.acquisition_sensitivity;
+  const fz = F.frozen || {}, he = fz.holdout_evaluation || {}, V = he['validation (selection period, in-sample IC only)'], Hh = he['holdout (final, once)'];
+  const icx = x => isNum(x?.mean_ic) ? x.mean_ic.toFixed(3) : '–';
+  el.innerHTML = `<h2>Candidate factors (not part of stock-v2)</h2><p class="sub clamp">Segments: train ${esc(F.segments.train?.join(' to '))}, validation ${esc(F.segments.validation?.join(' to '))}, untouched holdout ${esc(F.segments.holdout?.join(' to '))}. Factors are scored industry-neutral (within comparable peers). Holm correction across ${F.n_tests} validation tests. Primary horizon 3 months. Nothing is promoted automatically.</p>
+    <div class="warnbox" style="background:none"><b>Frozen combination</b>: selected on train + validation only (${esc((fz.selected_using || []).join(' to '))}), frozen ${esc(fz.frozen_at || '')}: ${(fz.factors || []).length ? fz.factors.map(esc).join(', ') + ` at ${pctu(fz.weight_each)} each` : 'no factor selected; stock-v2 unchanged'}.
+      ${V && Hh ? `<br>3-month IC, frozen vs stock-v2: validation ${icx(V.ic_3m_frozen)} vs ${icx(V.ic_3m_v2)}; <b>holdout (evaluated once)</b> ${icx(Hh.ic_3m_frozen)} vs ${icx(Hh.ic_3m_v2)}. Holdout results never change the factor set or weights.` : esc(he.result || '')}</div>
+    <div class="scroll"><table><thead><tr><th>Factor</th><th>Class</th><th class="r">Coverage</th>${[1, 3, 6, 12].map(h => `<th class="r">Val. IC ${h}m</th>`).join('')}<th class="r">Global IC 3m</th><th class="r">Holdout IC 3m <span class="small">(diagnostic)</span></th><th class="r">FM t (holdout)</th><th class="r">Spread /yr (holdout)</th><th class="r">Top-quintile return</th></tr></thead><tbody>
+    ${Object.entries(F.factors).map(([k, v]) => `<tr><td><b>${esc(v.label)}</b><br><span class="small">${esc(v.definition)}</span></td><td>${badge(v.classification.class, CL[v.classification.class])} ${v.selection?.selected ? badge('in frozen set', 'b-ok') : ''}<br><span class="small">${esc(v.classification.reason)}</span></td><td class="r">${pctu(v.coverage)}</td>
+      ${[1, 3, 6, 12].map(h => { const x = v.horizons[h]?.validation || {}; return `<td class="r" title="t ${f1(x.t_hac)}, Holm p ${f2(x.p_holm)}">${isNum(x.mean_ic) ? x.mean_ic.toFixed(3) : '–'}<br><span class="small">p ${f2(x.p_holm)}</span></td>`; }).join('')}
+      <td class="r">${isNum(v.neutral_vs_global?.[3]?.ic_global) ? v.neutral_vs_global[3].ic_global.toFixed(3) : '–'}${v.neutral_vs_global?.[3]?.material ? '<br><span class="small">material</span>' : ''}</td>
+      <td class="r">${isNum(v.horizons[3]?.holdout?.mean_ic) ? v.horizons[3].holdout.mean_ic.toFixed(3) : '–'}</td><td class="r">${f1(v.horizons[3]?.fama_macbeth?.holdout?.t_hac)}</td><td class="r">${pct(v.horizons[3]?.spread_annual?.holdout, 1)}</td><td class="r">${pct(v.portfolio?.annual_return, 1)}</td></tr>`).join('')}</tbody></table></div>
+    ${AQ ? `<h3>Asset growth: acquisition sensitivity (diagnostic)</h3><p class="small">${pctu(AQ.flagged_share, 1)} of observations are acquisition-flagged (goodwill up by more than 10% of prior assets). The main factor keeps them; this table shows whether they drive the result. Coverage: all ${pctu(AQ.all_observations.coverage)}, excluding acquisitions ${pctu(AQ.excluding_acquisitions.coverage)}.</p>
+      <div class="scroll"><table><thead><tr><th>Horizon</th><th class="r">IC all (t)</th><th class="r">IC excl. acquisitions (t)</th><th class="r">Spread difference /yr</th><th>Material</th></tr></thead><tbody>
+      ${Object.entries(AQ.difference).map(([h, d]) => `<tr><td>${h}m</td><td class="r">${isNum(d.ic_all) ? d.ic_all.toFixed(3) : '–'} (${f1(d.t_all)})</td><td class="r">${isNum(d.ic_ex_acquisitions) ? d.ic_ex_acquisitions.toFixed(3) : '–'} (${f1(d.t_ex_acquisitions)})</td><td class="r">${pct(d.spread_difference, 1)}</td><td>${d.material == null ? '–' : d.material ? 'yes' : 'no'}</td></tr>`).join('')}</tbody></table></div>` : ''}`;
+}
+function srAccuracy(R) {
+  const el = $('#sr-acc'); const A = R?.accuracy;
+  if (!A) { el.innerHTML = '<h2>Recommendation accuracy</h2><p class="small">Not available in this run.</p>'; return; }
+  el.innerHTML = `<h2>Recommendation accuracy (each month's top 10, scored with information available then)</h2><p class="sub clamp">Measures individual recommendations, not a portfolio. Only completed horizons are counted; incomplete months are shown separately.</p>
+    ${Object.entries(A).map(([m, a]) => `<h3>${m === 'v2' ? 'stock-v2' : 'stock-v1 (partial reconstruction)'}</h3><div class="scroll"><table><thead><tr><th>Horizon</th><th class="r">Completed months</th><th class="r">Incomplete</th><th class="r">Recs</th><th class="r">Mean</th><th class="r">Median</th><th class="r">Hit rate</th><th class="r">vs SPY (95% CI)</th><th class="r">vs ACWI</th><th class="r">Rank IC (t)</th></tr></thead><tbody>
+      ${Object.entries(a.horizons).map(([h, x]) => { const s = x.excess_vs_SPY || {}, c = x.excess_vs_ACWI || {}, ic = a.rank_ic[h] || {}; return `<tr><td>${h}m</td><td class="r">${x.completed_months}</td><td class="r">${x.incomplete_months}</td><td class="r">${x.recommendations}</td><td class="r">${pct(x.mean, 1)}</td><td class="r">${pct(x.median, 1)}</td><td class="r">${pctu(x.hit_rate)}</td><td class="r">${pct(s.mean, 1)}${s.ci95 ? `<br><span class="small">${pct(s.ci95[0], 1)} to ${pct(s.ci95[1], 1)}</span>` : ''}</td><td class="r">${pct(c.mean, 1)}</td><td class="r">${isNum(ic.mean_ic) ? ic.mean_ic.toFixed(3) : '–'} (${f1(ic.t_hac)})</td></tr>`; }).join('')}</tbody></table></div>
+      ${a.deciles?.[3] ? `<p class="small">Average 3-month return by score decile (1 = lowest): ${Object.entries(a.deciles[3]).map(([d, v]) => `${d}: ${pct(v, 1)}`).join(' · ')}</p>` : ''}`).join('')}`;
+}
+
 function notFound(what) { $('#view').innerHTML = `<h1>Not found</h1><p class="sub">No ${esc(what)} in the current dataset. <a href="#/overview">Back to the overview</a>.</p>`; }
 
 /* ---------------- router ---------------- */
@@ -825,6 +993,7 @@ async function route() {
     else if (sec === 'recs') viewRecs();
     else if (sec === 'portfolio') viewPortfolio(params);
     else if (sec === 'backtest') await viewBacktest(params);
+    else if (sec === 'stockresearch') await viewStockResearch(params);
     else notFound('section ' + sec);
   } catch (e) { console.error(e); $('#view').innerHTML = `<div class="warnbox">Could not render this view: ${esc(e.message)}</div>`; }
   if (!params.has('keep')) scrollTo(0, 0);

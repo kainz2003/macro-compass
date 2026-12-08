@@ -188,8 +188,92 @@
     }
     return out;
   }
+
+  /* ---------------- Phase 6A monthly stock backtests: date ranges and statistics (mirror stockresearch.perf_stats) ---------------- */
+  /* months[i] = month-end date; ret[i] = return earned over month i by the holdings chosen at months[i-1]. A range starts at the
+     first rebalance on or after `start` (NAV 100 there) and ends at the last valuation on or before `end`. */
+  function rangeSelect(months, start, end) {
+    if (!months || !months.length) return { error: 'No backtest history available.' };
+    if (start && end && start > end) return { error: 'The start date must be before the end date.' };
+    const first = months[0], last = months[months.length - 1];
+    if (end && end < first) return { error: `No history before ${first}.` };
+    if (start && start > last) return { error: `No history after ${last}.` };
+    let i0 = months.findIndex(m => m >= (start || first)); let i1 = -1;
+    for (let i = 0; i < months.length; i++) if (months[i] <= (end || last)) i1 = i;
+    if (i0 < 0 || i1 <= i0) return { error: 'The range must contain at least one full month after the first rebalance.' };
+    return { i0, i1, effStart: months[i0], effEnd: months[i1], requested: [start || null, end || null],
+             clipped: (start && start < first) || (end && end > last) || false };
+  }
+  function strategyRange(months, start, end, inception) {
+    /* a strategy with an inception date (frozen combination) cannot start before it: the effective start moves to inception */
+    const late = inception && (!start || start < inception);
+    const sel = rangeSelect(months, late ? inception : start, end);
+    if (!sel.error) { sel.inceptionApplied = !!late; sel.inception = inception || null; }
+    else if (late && end && end < inception) sel.error = `This strategy starts on ${inception} (its factors were frozen then); choose an end date after it.`;
+    return sel;
+  }
+  function toCAD(ret, fx) {   /* fx = CAD per USD at each month end; same conversion for portfolio and benchmarks */
+    return ret.map((r, i) => (r == null || i === 0 || fx == null || fx[i] == null || fx[i - 1] == null) ? (i === 0 ? r : null) : (1 + r) * fx[i] / fx[i - 1] - 1);
+  }
+  function rebased(ret, i0, i1) {
+    const out = [100]; let v = 100;
+    for (let i = i0 + 1; i <= i1; i++) { v = ret[i] == null ? v : v * (1 + ret[i]); out.push(v); }
+    return out;
+  }
+  function rangeStats(ret, i0, i1, rf, bench) {
+    const r = [], f = [], b = [];
+    for (let i = i0 + 1; i <= i1; i++) if (ret[i] != null) { r.push(ret[i]); f.push(rf && rf[i] != null ? rf[i] : 0); b.push(bench ? bench[i] : null); }
+    const n = r.length; if (n < 2) return { months: n };
+    const mean = a => a.reduce((x, y) => x + y, 0) / a.length;
+    const sd = a => { const m = mean(a); return Math.sqrt(a.reduce((x, y) => x + (y - m) ** 2, 0) / (a.length - 1)); };
+    let nav = 1, peak = 1, mdd = 0; for (const x of r) { nav *= 1 + x; peak = Math.max(peak, nav); mdd = Math.min(mdd, nav / peak - 1); }
+    const ex = r.map((x, i) => x - f[i]), yrs = n / 12, cagr = Math.pow(nav, 1 / yrs) - 1;
+    const dn = ex.filter(x => x < 0), dd = Math.sqrt(dn.reduce((a, x) => a + x * x, 0) / ex.length) * Math.sqrt(12);
+    const out = { months: n, total_return: nav - 1, cagr, vol: sd(r) * Math.sqrt(12), sharpe: sd(ex) > 0 ? mean(ex) / sd(ex) * Math.sqrt(12) : null,
+                  sortino: dn.length ? mean(ex) * 12 / dd : null, max_drawdown: mdd, calmar: mdd < 0 ? cagr / -mdd : null, win_rate: r.filter(x => x > 0).length / n };
+    const pairs = b.map((x, i) => x == null ? null : i).filter(i => i != null);
+    if (pairs.length) {
+      let bn = 1; for (const i of pairs) bn *= 1 + b[i];
+      out.bench_total = bn - 1; out.excess_cagr = cagr - (Math.pow(bn, 12 / pairs.length) - 1);
+      if (pairs.length >= 36) {
+        const e = pairs.map(i => ex[i]), be = pairs.map(i => b[i] - f[i]), me = mean(e), mb = mean(be);
+        const cov = e.reduce((a, x, k) => a + (x - me) * (be[k] - mb), 0) / (e.length - 1), vb = sd(be) ** 2;
+        out.beta = cov / vb; out.alpha_annual = (me - out.beta * mb) * 12;
+      }
+    }
+    return out;
+  }
+  function annualReturns(months, ret, i0, i1) {
+    const y = {}; for (let i = i0 + 1; i <= i1; i++) if (ret[i] != null) { const k = months[i].slice(0, 4); y[k] = (y[k] == null ? 1 : y[k]) * (1 + ret[i]); }
+    return Object.fromEntries(Object.entries(y).map(([k, v]) => [k, v - 1]));
+  }
+  function holdingsInRange(rows, effStart, effEnd) {   /* rows: [start, end, ticker, ...]; intervals fully inside the range */
+    return rows.filter(r => r[0] >= effStart && r[1] <= effEnd);
+  }
+  function consolidate(rows) {   /* merge continuous monthly intervals of the same stock; monthly rows stay available */
+    const by = {}; for (const r of rows) (by[r[2]] = by[r[2]] || []).push(r);
+    const out = [];
+    for (const [t, rs] of Object.entries(by)) {
+      rs.sort((a, b) => a[0] < b[0] ? -1 : 1);
+      let cur = null;
+      for (const r of rs) {
+        if (cur && cur.end === r[0]) { cur.end = r[1]; cur.w.push(r[3]); cur.exit = r[7]; cur.g = cur.g == null || r[8] == null ? null : cur.g * (1 + r[8]); cur.c += r[9] || 0; cur.n += 1; if (r[10]) cur.note = r[10]; }
+        else { if (cur) out.push(cur); cur = { start: r[0], end: r[1], ticker: t, w: [r[3]], rank: r[4], score: r[5], entry: r[6], exit: r[7], g: r[8] == null ? null : 1 + r[8], c: r[9] || 0, n: 1, note: r[10] }; }
+      }
+      if (cur) out.push(cur);
+    }
+    return out.map(c => ({ start: c.start, end: c.end, ticker: c.ticker, weight: c.w.reduce((a, b) => a + b, 0) / c.w.length, rank: c.rank, score: c.score,
+                           entry_close: c.entry, exit_close: c.exit, total_return: c.g == null ? null : c.g - 1, contribution: c.c, months: c.n, note: c.note }));
+  }
+  function holdingChanges(rows) {   /* status per row: 'entered' | 'held'; exits per rebalance date */
+    const byStart = {}; for (const r of rows) (byStart[r[0]] = byStart[r[0]] || new Set()).add(r[2]);
+    const dates = Object.keys(byStart).sort(), exits = {};
+    const status = rows.map(r => { const k = dates.indexOf(r[0]); return k > 0 && byStart[dates[k - 1]].has(r[2]) ? 'held' : 'entered'; });
+    dates.forEach((d, k) => { if (k > 0) exits[d] = [...byStart[dates[k - 1]]].filter(t => !byStart[d].has(t)); });
+    return { status, exits };
+  }
   function drawdown(nav) { let peak = -Infinity; return nav.map(v => { if (v == null) return null; peak = Math.max(peak, v); return v / peak - 1; }); }
 
-  return { windowIdx, btMetrics, drawdown, unpack, latestOnOrBefore, filingAsOf, mapMember, exposure, phaseExposure, priceAsOf, weeklyReturn,
+  return { rangeSelect, strategyRange, toCAD, rebased, rangeStats, annualReturns, holdingsInRange, holdingChanges, consolidate, windowIdx, btMetrics, drawdown, unpack, latestOnOrBefore, filingAsOf, mapMember, exposure, phaseExposure, priceAsOf, weeklyReturn,
            cliAsOf, phaseFromCli, globalTilts, rankOf, interpret, classifyScore, addDays, FAVOURABLE, PUB_LAG_DAYS };
 });
