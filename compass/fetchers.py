@@ -157,7 +157,8 @@ INFO_KEYS = ["shortName", "sector", "country", "marketCap", "forwardPE", "traili
              "returnOnEquity", "operatingMargins", "grossMargins", "debtToEquity",
              "targetMeanPrice", "currentPrice", "recommendationMean", "numberOfAnalystOpinions",
              # raw inputs kept for Phase 2 verification
-             "sharesOutstanding", "forwardEps", "currency", "financialCurrency", "quoteType"]
+             "sharesOutstanding", "forwardEps", "currency", "financialCurrency", "quoteType",
+             "industry"]
 
 
 def fetch_fundamentals(tickers: list[str], pause: float = 0.25, meta: dict | None = None) -> dict[str, dict]:
@@ -225,3 +226,95 @@ def fetch_sec(tickers: list[str], meta: dict | None = None) -> dict[str, dict]:
         time.sleep(config.SEC["pause"])
     log.info("SEC: %d/%d tickers eligible", sum(1 for v in out.values() if v.get("eligible")), len(tickers))
     return out
+
+
+# ---------------------------------------------------------------- SEC geographic revenue (XBRL instances)
+SEC_SUBMISSIONS_URL = "https://data.sec.gov/submissions/CIK{cik:010d}.json"
+SEC_ARCHIVE_URL = "https://www.sec.gov/Archives/edgar/data/{cik}/{acc}/"
+
+
+def _pick_instance(names: list[str]) -> str | None:
+    """XBRL instance in a filing folder: inline-XBRL extract (*_htm.xml) first, else a plain instance."""
+    htm = [n for n in names if n.endswith("_htm.xml")]
+    if htm:
+        return htm[0]
+    skip = ("_cal.xml", "_def.xml", "_lab.xml", "_pre.xml", "FilingSummary.xml", "MetaLinks.json")
+    xml = [n for n in names if n.endswith(".xml") and not n.endswith(skip)]
+    return xml[0] if xml else None
+
+
+def fetch_geo(ciks: dict[str, int], cache: dict, today: str, meta: dict | None = None) -> dict:
+    """Update the geographic-revenue cache {ticker: {cik, checked_at, annual_index, filings}}.
+
+    1. At most every GEO["recheck_days"], ask EDGAR for each company's latest annual reports (cheap).
+    2. Download XBRL instances not yet cached, latest report first across all companies, capped at
+       GEO["max_new_per_run"] per run so a cold start fills in over a few daily runs.
+    Each filing keeps accession, form, filing date, acceptance time and period end, so later analyses can
+    select the exposure that had been published by any given date."""
+    from datetime import date as _date
+
+    from . import geo
+    headers = {"User-Agent": os.environ.get("SEC_USER_AGENT") or config.SEC["user_agent"],
+               "Accept-Encoding": "gzip, deflate"}
+    cfg = config.GEO
+    stats = {"checked": 0, "new_filings": 0, "failed": [], "pending": 0}
+    if meta is not None:
+        meta["stats"] = stats
+    for t, cik in sorted(ciks.items()):
+        ent = cache.setdefault(t, {"cik": cik, "filings": []})
+        ent["cik"] = cik
+        last = ent.get("checked_at")
+        if last and (_date.fromisoformat(today) - _date.fromisoformat(last[:10])).days < cfg["recheck_days"]:
+            continue
+        r = _get(SEC_SUBMISSIONS_URL.format(cik=cik), headers=headers, tries=2)
+        time.sleep(config.SEC["pause"])
+        if not r:
+            stats["failed"].append(t)
+            continue
+        try:
+            rec = r.json()["filings"]["recent"]
+            rows = [dict(zip(rec.keys(), vals)) for vals in zip(*rec.values())]
+        except Exception:  # noqa: BLE001
+            stats["failed"].append(t)
+            continue
+        stats["checked"] += 1
+        ent["annual_index"] = [{"accession": x["accessionNumber"], "form": x.get("form"), "filed": x.get("filingDate"),
+                                "accepted": x.get("acceptanceDateTime"), "period_end": x.get("reportDate")}
+                               for x in rows if x.get("form") in cfg["annual_forms"]][: cfg["max_filings"]]
+        ent["checked_at"] = today
+    queue = []
+    for t, ent in cache.items():
+        have = {f["accession"] for f in ent.get("filings", [])}
+        for pos, x in enumerate(ent.get("annual_index", [])):
+            if x["accession"] not in have:
+                queue.append((pos, t, x))
+    queue.sort(key=lambda q: (q[0], q[1]))
+    stats["pending"] = max(0, len(queue) - cfg["max_new_per_run"])
+    for pos, t, x in queue[: cfg["max_new_per_run"]]:
+        ent, cik = cache[t], cache[t]["cik"]
+        base = SEC_ARCHIVE_URL.format(cik=cik, acc=x["accession"].replace("-", ""))
+        idx = _get(base + "index.json", headers=headers, tries=2)
+        time.sleep(config.SEC["pause"])
+        if not idx:
+            stats["failed"].append(t)
+            continue
+        name = _pick_instance([i["name"] for i in idx.json().get("directory", {}).get("item", [])])
+        rec_out = {**x, "source": base + name if name else base}
+        if not name:
+            rec_out["status"] = "no_xbrl_instance"
+        else:
+            doc = _get(base + name, headers=headers, tries=2, timeout=90)
+            time.sleep(config.SEC["pause"])
+            if not doc:
+                stats["failed"].append(t)
+                continue                          # retried next run; nothing cached
+            try:
+                rec_out.update(geo.parse_instance(doc.content))
+            except Exception as e:  # noqa: BLE001
+                rec_out.update(status="parse_failed", reason=str(e)[:200])
+        ent.setdefault("filings", []).append(rec_out)
+        ent["filings"].sort(key=lambda f: f.get("filed") or "", reverse=True)
+        stats["new_filings"] += 1
+    log.info("SEC geography: %d companies checked, %d new filings, %d pending, %d failures",
+             stats["checked"], stats["new_filings"], stats["pending"], len(stats["failed"]))
+    return cache

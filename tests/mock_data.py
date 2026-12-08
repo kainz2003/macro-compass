@@ -58,6 +58,12 @@ def mock_all(seed: int = 7):
                        for t in tickers})
 
     fund = {}
+    demo_ind = {"TECH": ["Semiconductors", "Software - Application"], "COMM": ["Internet Content & Information", "Entertainment"],
+                "DISC": ["Specialty Retail", "Restaurants"], "STAP": ["Packaged Foods", "Discount Stores"],
+                "HLTH": ["Biotechnology", "Medical Devices"], "FINL": ["Banks - Diversified", "Capital Markets"],
+                "INDU": ["Aerospace & Defense", "Railroads"], "MATL": ["Specialty Chemicals", "Gold"],
+                "ENRG": ["Oil & Gas E&P", "Oil & Gas Integrated"], "UTIL": ["Utilities - Regulated Electric", "Utilities - Renewable"],
+                "REIT": ["REIT - Specialty", "REIT - Industrial"]}
     for sec, ticks in config.UNIVERSE.items():
         yf_sec = {v: k for k, v in config.YF_SECTOR.items()}[sec]
         for t in ticks:
@@ -67,8 +73,36 @@ def mock_all(seed: int = 7):
                        "marketCap": mcap, "forwardPE": fpe,
                        "sharesOutstanding": mcap / price, "forwardEps": price / fpe,
                        "currency": "USD", "financialCurrency": "USD",
+                       "industry": demo_ind[sec][len(fund) % 2],
                        "returnOnEquity": float(rng.normal(0.18, 0.12)), "operatingMargins": float(rng.normal(0.2, 0.1)),
                        "debtToEquity": float(rng.uniform(10, 250)),
                        "targetMeanPrice": price * float(rng.normal(1.1, 0.1)), "currentPrice": price,
                        "recommendationMean": float(rng.uniform(1.5, 3.2)), "numberOfAnalystOpinions": 25}
     return {"data": imf, "vintage": "SYNTHETIC DEMO DATA"}, cli, fred, px, fund
+
+
+def mock_geo():
+    """Synthetic geographic-revenue filings (NOT real company data) for demo/preview builds."""
+    def filing(acc, filed, period, segs):
+        tot = sum(v for _, v in segs)
+        return {"accession": acc, "form": "10-K", "filed": filed, "accepted": filed + "T16:05:00.000Z",
+                "period_end": period, "status": "ok", "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+                "fy_end": period, "total_revenue": tot, "reconciled": True, "source": "synthetic demo filing",
+                "segments": [{"member": m, "value": v, "share": round(v / tot, 6)} for m, v in segs]}
+    return {
+        "AAPL": {"cik": 0, "checked_at": "2026-12-01", "filings": [
+            filing("demo-aapl-2026", "2026-10-30", "2026-09-26",
+                   [("country:US", 160.0), ("demo:GreaterChinaMember", 64.0), ("srt:EuropeMember", 100.0),
+                    ("country:JP", 28.0), ("demo:RestOfAsiaPacificMember", 30.0)]),
+            filing("demo-aapl-2025", "2025-10-31", "2025-09-27",
+                   [("country:US", 150.0), ("demo:GreaterChinaMember", 70.0), ("srt:EuropeMember", 95.0),
+                    ("country:JP", 25.0), ("demo:RestOfAsiaPacificMember", 28.0)])]},
+        "CAT": {"cik": 0, "checked_at": "2026-12-01", "filings": [
+            filing("demo-cat-2025", "2026-02-14", "2025-12-31",
+                   [("country:US", 30.0), ("srt:LatinAmericaMember", 6.0), ("srt:EuropeMiddleEastAndAfricaMember", 12.0),
+                    ("srt:AsiaPacificMember", 9.0)])]},
+        "MCD": {"cik": 0, "checked_at": "2026-12-01", "filings": [
+            filing("demo-mcd-2025", "2026-02-20", "2025-12-31",
+                   [("country:US", 10.5), ("demo:InternationalOperatedMarketsMember", 13.0),
+                    ("demo:InternationalDevelopmentalLicensedMarketsMember", 2.5)])]},
+    }

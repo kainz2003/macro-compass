@@ -4,264 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Macro Compass</title>
-<meta name="claude:search" content="A world-map dashboard that ranks 20 major economies, the 11 equity sectors, two dozen industries and a top-ten stock list from macro data (IMF forecasts, OECD leading indicators, FRED US data) and market prices. Click a country on the choropleth to see its cycle phase, inflation regime, factor scores and favoured sectors. Laid out like a financial newspaper's graphics desk: red tab, serif headline, ruled panels.">
+<meta name="claude:search" content="An interactive macro and equity research platform: a world map of 20 economies with cycle regimes, sector and industry heatmaps, a sortable 166-stock screener, stock profiles that explain every score, a data-quality console and a time-travel view that shows what the model said about a stock on a past date. Styled like a financial newspaper's markets pages: red tab, serif headlines, ruled panels.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
-<style>
-/* VOICE work: a macro desk's morning dashboard
-   IDEA the front page of a weekly economics paper's markets section, recomputed daily
-   PICTURE the world choropleth of composite country scores, clickable, with metric switch
-   COLOUR white ground, ink #121212, red #e3120b accent, slate #2e6f8e scale, pale #e3ecf0 panels
-   TYPE Source Serif 4 600 display + Inter text
-   LAYOUT laptop: headline, then map 2/3 + country panel 1/3; bands of sectors / industries / US macro; top-ten table. phone: stacked, map first */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#e9eef1);--mute:light-dark(#5b6670,#9aa8b2);--rule:light-dark(#d5dde2,#2a3a44);--panel:light-dark(#e3ecf0,#172630);--red:light-dark(#e3120b,#ff5a4f);--slate:light-dark(#2e6f8e,#6fb3d2);--lo:light-dark(#e58a80,#a8473f);--mid:light-dark(#d3dce1,#3a4d58);--hi:light-dark(#1f5f7d,#7cc3e3);--none:light-dark(#f6f7f8,#141d22)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-.band{padding:22px max(4vw,16px);max-width:1320px;margin:0 auto}
-.tab{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:13px;padding:4px 10px}
-h1{font:600 clamp(28px,3.6vw,44px)/1.08 "Source Serif 4",Georgia,serif;letter-spacing:-.02em;margin:12px 0 6px;max-width:30ch}
-h2{font:600 22px/1.15 "Source Serif 4",Georgia,serif;letter-spacing:-.01em;margin:0 0 4px}
-.sub{color:var(--mute);margin:0 0 4px;font-size:15px}
-.note{border-left:4px solid var(--red);background:var(--panel);padding:8px 12px;margin:12px 0 0;font-size:14px}
-.top{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;border-top:1px solid var(--ink);padding-top:14px;margin-top:14px}
-.fig{position:relative;min-height:300px}
-.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-.map path.c{stroke:var(--bg);stroke-width:.6;cursor:pointer}
-.map path.c:hover{stroke:var(--ink);stroke-width:1.2}
-.map path.sel{stroke:var(--red)!important;stroke-width:2!important}
-.map path.na{fill:var(--none);stroke:var(--bg);stroke-width:.4}
-.seg{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 8px}
-.seg button,.chips button{font:500 13px Inter,sans-serif;border:1px solid var(--rule);background:var(--bg);color:var(--ink);padding:6px 10px;cursor:pointer;min-height:34px}
-.seg button[aria-pressed=true],.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.legend{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
-.legend i{display:block;width:160px;height:10px}
-.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 8px;display:none;white-space:nowrap;z-index:2}
-.panel{background:var(--panel);padding:16px}
-.big{font:600 56px/1 "Source Serif 4",Georgia,serif;letter-spacing:-.02em}
-.kv{display:grid;grid-template-columns:auto auto auto;gap:2px 14px;font-size:14px;margin:10px 0;font-variant-numeric:tabular-nums}
-.kv span:nth-child(3n+1){color:var(--mute)}
-.bars{display:grid;gap:6px;margin:8px 0}
-.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.6em;align-items:center;gap:8px;font-size:14px}
-.bar b{display:block;height:10px;background:var(--slate)}
-.bar .t{background:color-mix(in srgb,var(--slate) 15%,transparent);height:10px;position:relative}
-.bar .t::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;border-left:1px solid var(--mute)}
-.bar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
-.pill{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border:1px solid currentColor;margin:2px 4px 2px 0}
-.up{color:var(--slate)}.dn{color:var(--red)}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;border-top:1px solid var(--ink);padding-top:14px}
-.rows{display:grid;gap:5px;margin-top:8px}
-.crank{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;grid-auto-flow:column;grid-template-rows:repeat(10,auto)}
-.row{display:grid;grid-template-columns:1.4em minmax(0,11em) minmax(0,1fr) 2.4em;align-items:center;gap:8px;font-size:14px;cursor:default}
-.row.click{cursor:pointer}.row.click:hover{background:var(--panel)}
-.row .n{color:var(--mute);font-variant-numeric:tabular-nums}
-.row .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row .t{height:9px;background:color-mix(in srgb,var(--slate) 12%,transparent)}
-.row .t b{display:block;height:9px;background:var(--slate)}
-.row.hl .t b{background:var(--red)}
-.row em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
-.mac{display:grid;grid-template-columns:.7em minmax(0,1fr) 64px 4.2em;gap:8px;align-items:center;font-size:14px;padding:5px 0;border-bottom:1px solid var(--rule)}
-.mac i{width:9px;height:9px;border-radius:50%;display:block}
-.mac small{display:block;color:var(--mute);font-size:13px;line-height:1.3}
-.mac em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.mac svg{width:64px;height:22px}
-.scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:14px}
-th{text-align:left;font-weight:600;font-size:13px;color:var(--mute);border-bottom:1px solid var(--ink);padding:6px 8px}
-td{border-bottom:1px solid var(--rule);padding:7px 8px;vertical-align:top}
-td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-td .sc{display:inline-block;height:8px;background:var(--slate);vertical-align:middle;margin-right:6px}
-.chips{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 10px}
-.why{color:var(--mute);font-size:13px}
-.method{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:18px;font-size:14px;color:var(--mute);border-top:1px solid var(--rule);padding-top:12px}
-.method b{color:var(--ink)}
-#load{color:var(--mute);font-size:14px}
-@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.crank{grid-template-columns:minmax(0,1fr);grid-auto-flow:row;grid-template-rows:none}.big{font-size:44px}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0}.stack td::before{content:attr(data-l);color:var(--mute)}.legend i{width:100px}}
-</style>
+<link rel="stylesheet" href="css/app.css">
 </head>
 <body>
-<div class="band">
-  <span class="tab">Macro Compass</span>
-  <h1 id="headline">Ranking 20 economies, 11 sectors and the stocks that fit the cycle</h1>
-  <p class="sub" id="dek">Loading data…</p>
-  <p id="load"></p>
-  <div id="demo" class="note" hidden>Preview on <b>synthetic data</b>: every number on this page is generated to test the pipeline and layout, not real. The GitHub Action replaces it with live IMF, OECD, FRED and Yahoo Finance data on its first run.</div>
-
-  <section class="top">
-    <div>
-      <div class="seg" id="metric" role="group" aria-label="Map metric"></div>
-      <div class="fig map" id="mapbox"><svg id="map" role="img" aria-label="World map of country scores"></svg><div class="tip" id="tip"></div></div>
-      <div class="legend"><span>Weaker</span><i id="lg"></i><span>Stronger</span><span style="margin-left:auto">Grey: not covered</span></div>
-      <h2 style="margin-top:14px;font-size:18px">Country ranking</h2>
-      <div class="rows crank" id="crank"></div>
-    </div>
-    <aside class="panel" id="cpanel" aria-live="polite"></aside>
-  </section>
-</div>
-
-<div class="band">
-  <section class="grid3">
-    <div><h2>Sectors</h2><p class="sub">Cycle fit 40%, momentum 35%, trend 25%</p><div class="rows" id="sectors"></div></div>
-    <div><h2>Industries</h2><p class="sub">Top 12 of 24 industry ETFs</p><div class="rows" id="inds"></div></div>
-    <div><h2>US macro signals</h2><p class="sub">FRED, latest print, 24-month trace</p><div id="macro"></div></div>
-  </section>
-</div>
-
-<div class="band">
-  <section style="border-top:1px solid var(--ink);padding-top:14px">
-    <h2 id="tt">Top ten companies</h2>
-    <p class="sub">Composite of sector cycle fit 30%, 12-1m momentum 25%, quality 20%, value 15% and analyst view 10%. Quality and value are scored within each sector.</p>
-    <div class="chips" id="chips" role="group" aria-label="Sector filter"></div>
-    <div class="scroll"><table class="stack"><thead><tr><th class="r">#</th><th>Company</th><th>Sector</th><th>Score</th><th class="r">12-1m</th><th class="r">Fwd P/E</th><th class="r">Target</th><th>Why it ranks</th></tr></thead><tbody id="stocks"></tbody></table></div>
-  </section>
-</div>
-
-<div class="band"><div class="method" id="method"></div></div>
-
+<header class="top">
+  <div class="topin">
+    <a class="tab" href="#/overview">Macro Compass</a>
+    <nav class="sec" aria-label="Sections">
+      <a href="#/overview" data-s="overview">Global overview</a>
+      <a href="#/sectors" data-s="sectors">Sector rankings</a>
+      <a href="#/screener" data-s="screener">Stock screener</a>
+      <a href="#/stock" data-s="stock">Stock profiles</a>
+      <a href="#/quality" data-s="quality">Data quality</a>
+      <a href="#/history" data-s="history">Regime history</a>
+    </nav>
+    <span class="asof" id="asof"></span>
+  </div>
+</header>
+<main id="view"><p id="loading">Loading Macro Compass…</p></main>
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
-<script>
-{
-const $ = s => document.querySelector(s);
-const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const f1 = v => v == null ? '–' : (+v).toFixed(1);
-const pct = v => v == null ? '–' : (v >= 0 ? '+' : '') + (v * 100).toFixed(0) + '%';
-const sc = v => v == null ? '–' : Math.round(v);
-const SEC = {TECH:'Technology',COMM:'Comm. services',DISC:'Discretionary',STAP:'Staples',HLTH:'Health care',FINL:'Financials',INDU:'Industrials',MATL:'Materials',ENRG:'Energy',UTIL:'Utilities',REIT:'Real estate'};
-const METRICS = [['score','Composite'],['s_growth','Growth'],['s_inflation','Inflation'],['s_labor','Labour'],['s_lead','Leading'],['s_market','Market']];
-const QUAD = {Goldilocks:'growth up, inflation down',Reflation:'growth up, inflation up',Stagflation:'growth down, inflation up','Disinflationary slowdown':'growth down, inflation down'};
-let D, world, byNum = {}, metric = 'score', sel = null, sector = 'ALL';
-
-async function getJSON(url, label) {
-  const r = await fetch(url);
-  if (!r.ok) throw new Error(label + ': HTTP ' + r.status);
-  const rd = r.body.getReader(); let n = 0; const parts = [];
-  for (;;) { const {done, value} = await rd.read(); if (done) break; parts.push(value); n += value.length; $('#load').textContent = `Loading ${label}… ${(n/1024).toFixed(0)} KB`; }
-  return JSON.parse(new TextDecoder().decode(await new Blob(parts).arrayBuffer()));
-}
-
-function probe(v) { const s = document.createElement('span'); s.style.color = `var(${v})`; document.body.appendChild(s); const c = getComputedStyle(s).color; s.remove(); return c; }
-let scale;
-function makeScale() { scale = d3.scaleLinear().domain([25, 50, 75]).range([probe('--lo'), probe('--mid'), probe('--hi')]).interpolate(d3.interpolateRgb).clamp(true);
-  $('#lg').style.background = `linear-gradient(90deg,${scale(25)},${scale(50)},${scale(75)})`; }
-
-function drawMap() {
-  const box = $('#mapbox'), svg = $('#map'), W = box.clientWidth;
-  box.style.height = Math.max(240, Math.round(W * 0.5)) + 'px';
-  const H = box.clientHeight;
-  const feats = topojson.feature(world, world.objects.countries).features.filter(f => f.id !== '010');
-  const proj = d3.geoNaturalEarth1().fitExtent([[4, 4], [W - 4, H - 4]], {type: 'FeatureCollection', features: feats});
-  const path = d3.geoPath(proj);
-  svg.innerHTML = feats.map(f => { const c = byNum[f.id]; const v = c && c[metric];
-    return c ? `<path class="c${sel === c.iso3 ? ' sel' : ''}" data-iso="${esc(c.iso3)}" d="${path(f)}" fill="${v == null ? probe('--none') : scale(v)}"></path>` : `<path class="na" d="${path(f)}"></path>`; }).join('');
-  const s = svg.querySelector('.sel'); if (s) svg.appendChild(s);
-}
-
-function bar(label, v) { const w = v == null ? 0 : Math.max(2, v); return `<div class="bar"><span>${esc(label)}</span><span class="t"><b style="width:${w}%"></b></span><em>${sc(v)}</em></div>`; }
-
-function panel(iso) {
-  const c = D.countries.find(x => x.iso3 === iso); if (!c) return;
-  sel = iso;
-  const t = Object.entries(c.tilts || {}).sort((a, b) => b[1] - a[1]);
-  const fav = t.filter(x => x[1] > 0.5).slice(0, 3), avoid = t.filter(x => x[1] < -0.5).slice(-3).reverse();
-  const yr = D.meta.year;
-  $('#cpanel').innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><h2>${esc(c.name)}</h2><span class="sub">#${sc(c.rank)} of ${D.countries.length}</span></div>
-    <div style="display:flex;align-items:baseline;gap:12px"><span class="big">${sc(c.score)}</span><span class="sub">composite<br>coverage ${Math.round((c.coverage || 0) * 100)}%</span></div>
-    <p style="margin:8px 0 4px"><b>${esc(c.phase || 'Phase n/a')}</b>${c.quadrant ? ` · ${esc(c.quadrant)} <span class="sub">(${esc(QUAD[c.quadrant])})</span>` : ''}</p>
-    <p class="sub" style="font-size:14px">${esc(D.meta.phase_notes[c.phase] || '')}</p>
-    <div class="bars">${bar('Growth', c.s_growth)}${bar('Inflation', c.s_inflation)}${bar('Labour', c.s_labor)}${bar('Leading', c.s_lead)}${bar('Market', c.s_market)}</div>
-    <div class="kv"><span></span><span><b>${yr}</b></span><span><b>${yr + 1}</b></span>
-      <span>Real GDP %</span><span>${f1(c.gdp_cur)}</span><span>${f1(c.gdp_next)}</span>
-      <span>CPI %</span><span>${f1(c.cpi_cur)}</span><span>${f1(c.cpi_next)}</span>
-      <span>Unemployment %</span><span>${f1(c.unemp_cur)}</span><span>${f1(c.unemp_next)}</span>
-      <span>OECD CLI</span><span>${f1(c.cli)}</span><span>${c.cli_3m == null ? '–' : (c.cli_3m >= 0 ? '+' : '') + c.cli_3m.toFixed(2) + ' 3m'}</span>
-      <span>${esc(c.etf)} 12-1m</span><span>${pct(c.etf_12_1)}</span><span>6m ${pct(c.etf_6m)}</span></div>
-    <div><span class="sub">Favour</span><br>${fav.map(x => `<span class="pill up">${esc(SEC[x[0]])}</span>`).join('') || '<span class="sub">no strong tilt</span>'}</div>
-    <div style="margin-top:6px"><span class="sub">Underweight</span><br>${avoid.map(x => `<span class="pill dn">${esc(SEC[x[0]])}</span>`).join('') || '<span class="sub">none</span>'}</div>`;
-  drawMap(); countryRows();
-}
-
-function rows(el, items, opt = {}) {
-  el.innerHTML = items.map((x, i) => `<div class="row${opt.click ? ' click' : ''}${opt.hl && opt.hl(x) ? ' hl' : ''}" ${opt.click ? `data-iso="${esc(x.iso3)}" tabindex="0"` : ''} title="${esc(opt.title ? opt.title(x) : '')}">
-    <span class="n">${i + 1}</span><span class="nm">${esc(opt.name(x))}</span><span class="t"><b style="width:${Math.max(2, x.score || 0)}%"></b></span><em>${sc(x.score)}</em></div>`).join('');
-}
-function countryRows() {
-  rows($('#crank'), D.countries, {click: 1, name: c => `${c.name} · ${c.phase || ''}`, hl: c => c.iso3 === sel, title: c => `growth ${sc(c.s_growth)} · inflation ${sc(c.s_inflation)} · leading ${sc(c.s_lead)} · market ${sc(c.s_market)}`});
-}
-
-function macro() {
-  $('#macro').innerHTML = D.us_macro.map(m => {
-    const s = (m.spark || []).filter(v => v != null); let pl = '';
-    if (s.length > 1) { const lo = Math.min(...s), hi = Math.max(...s), r = hi - lo || 1;
-      pl = s.map((v, i) => `${(i / (s.length - 1) * 62 + 1).toFixed(1)},${(20 - (v - lo) / r * 18).toFixed(1)}`).join(' '); }
-    const col = m.signal > 0 ? 'var(--slate)' : m.signal < 0 ? 'var(--red)' : 'var(--mute)';
-    const val = m.value == null ? '–' : m.unit === '$' ? '$' + m.value.toFixed(0) : (m.unit === 'k' ? m.value.toFixed(0) + 'k' : m.value.toFixed(m.unit === 'pp' ? 2 : 1) + (m.unit === '%' ? '%' : m.unit === 'pp' ? 'pp' : ''));
-    return `<div class="mac"><i style="background:${col}" title="${m.signal > 0 ? 'supportive' : m.signal < 0 ? 'warning' : 'neutral'}"></i><span>${esc(m.label)}<small>${esc(m.note)}</small></span><svg viewBox="0 0 64 22" preserveAspectRatio="none"><polyline points="${pl}" fill="none" stroke="${col}" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg><em>${esc(val)}</em></div>`;
-  }).join('');
-}
-
-function stocks() {
-  const list = D.stocks.filter(s => sector === 'ALL' || s.sector === sector).slice(0, 10);
-  $('#tt').textContent = sector === 'ALL' ? 'Top ten companies' : `Top ten in ${SEC[sector]}`;
-  $('#stocks').innerHTML = list.map((s, i) => `<tr>
-    <td class="r" data-l="Rank">${i + 1}</td>
-    <td data-l="Company"><b>${esc(s.ticker)}</b> <span class="why">${esc(s.name)}</span></td>
-    <td data-l="Sector">${esc(SEC[s.sector] || s.sector)}</td>
-    <td data-l="Score" style="white-space:nowrap"><span class="sc" style="width:${Math.round((s.score || 0) * 0.6)}px"></span>${sc(s.score)}</td>
-    <td class="r" data-l="12-1m">${pct(s.mom_12_1)}</td>
-    <td class="r" data-l="Fwd P/E">${s.fpe == null ? '–' : s.fpe.toFixed(1) + 'x'}</td>
-    <td class="r" data-l="Target">${pct(s.upside)}</td>
-    <td class="why" data-l="Why">${esc(s.why)}</td></tr>`).join('') || '<tr><td colspan="8">No stocks scored for this sector.</td></tr>';
-}
-
-function render() {
-  const m = D.meta, top = D.countries[0], ts = D.sectors[0], r = D.regime;
-  $('#demo').hidden = !m.demo;
-  $('#headline').textContent = `${top.name} leads the 20-economy ranking; ${ts.name} tops the sectors`;
-  $('#dek').textContent = `US cycle: ${r.us_phase || 'n/a'}${r.us_quadrant ? ' · ' + r.us_quadrant : ''}. Of 20 economies, ${Object.entries(r.phase_counts).map(([k, v]) => v + ' ' + k.toLowerCase()).join(', ')}. Updated ${m.generated.replace('T', ' ')} UTC, prices to ${m.price_asof || 'n/a'}, ${m.imf_vintage || 'IMF WEO'}.`;
-  $('#load').textContent = '';
-  $('#metric').innerHTML = METRICS.map(([k, l]) => `<button id="m-${k}" data-m="${k}" aria-pressed="${k === metric}">${l}</button>`).join('');
-  $('#chips').innerHTML = [['ALL', 'All sectors'], ...Object.entries(SEC)].map(([k, l]) => `<button id="sec-${k}" data-s="${k}" aria-pressed="${k === sector}">${esc(l)}</button>`).join('');
-  rows($('#sectors'), D.sectors, {name: s => SEC[s.code] || s.name, title: s => `cycle fit ${sc(s.s_regime)} · momentum ${sc(s.s_momentum)} · trend ${sc(s.s_trend)} · 12-1m ${pct(s.mom_12_1)}`, hl: s => s.rank === 1});
-  rows($('#inds'), D.industries.slice(0, 12), {name: s => `${s.name} (${s.etf})`, title: s => `${SEC[s.sector]} · 12-1m ${pct(s.mom_12_1)} · 6m ${pct(s.mom_6m)}`, hl: s => s.rank === 1});
-  macro(); stocks();
-  const c = D.coverage || m.coverage;
-  $('#method').innerHTML = `
-    <div><b>Countries.</b> Growth 25% (IMF ${m.year + 1} real GDP forecast, vs own 10-year trend, acceleration), inflation 15% (distance from target, direction), labour 10% (forecast change in unemployment), leading 25% (OECD CLI level vs 100 and 3-month change), market 25% (country ETF momentum and trend). Scores are cross-sectional: 50 is the 20-country average.</div>
-    <div><b>Cycle and regime.</b> Phase comes from the CLI: below 100 and rising is recovery, above and rising expansion, above and falling slowdown, below and falling contraction. Sector tilts follow the phase, plus an inflation overlay. Global sector fit weights the US 60% and the other 19 economies 40%.</div>
-    <div><b>Coverage this run.</b> IMF ${Object.values(c.imf).join('/')} countries (growth/CPI/unemployment), OECD CLI ${c.oecd_cli}, FRED ${c.fred} series, prices ${c.prices} tickers, fundamentals ${c.fundamentals}. Missing factors are dropped and the rest re-weighted. Screening output, not investment advice.</div>`;
-  panel(sel || top.iso3);
-}
-
-function wire() {
-  $('#metric').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; metric = b.dataset.m; document.querySelectorAll('#metric button').forEach(x => x.setAttribute('aria-pressed', x === b)); drawMap(); });
-  $('#chips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; sector = b.dataset.s; document.querySelectorAll('#chips button').forEach(x => x.setAttribute('aria-pressed', x === b)); stocks(); });
-  const tip = $('#tip'), box = $('#mapbox');
-  $('#map').addEventListener('click', e => { const p = e.target.closest('path.c'); if (p) panel(p.dataset.iso); });
-  $('#crank').addEventListener('click', e => { const r = e.target.closest('.row'); if (r) panel(r.dataset.iso); });
-  $('#crank').addEventListener('keydown', e => { const r = e.target.closest('.row'); if (r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); panel(r.dataset.iso); } });
-  $('#map').addEventListener('mousemove', e => { const p = e.target.closest('path.c'); if (!p) { tip.style.display = 'none'; return; }
-    const c = D.countries.find(x => x.iso3 === p.dataset.iso), r = box.getBoundingClientRect(), lab = METRICS.find(m => m[0] === metric)[1];
-    tip.textContent = `${c.name}: ${lab} ${sc(c[metric])} · ${c.phase || ''}`; tip.style.display = 'block';
-    const x = e.clientX - r.left + 12; tip.style.left = Math.min(x, r.width - tip.offsetWidth - 4) + 'px'; tip.style.top = (e.clientY - r.top + 12) + 'px'; });
-  $('#map').addEventListener('mouseleave', () => tip.style.display = 'none');
-  const ro = new ResizeObserver(() => drawMap()); ro.observe(box);
-  const re = () => { makeScale(); drawMap(); };
-  new MutationObserver(re).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', re);
-}
-
-(async () => {
-  try {
-    [D, world] = await Promise.all([getJSON('data.json', 'data'), getJSON('world.json', 'map')]);
-    D.countries.forEach(c => byNum[c.iso_num] = c);
-    makeScale(); wire(); render();
-  } catch (e) { $('#load').textContent = 'Could not load data: ' + e.message; }
-})();
-}
-</script>
+<script src="js/analysis.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>

@@ -224,3 +224,82 @@ SEC = {
     "user_agent": "macro-compass/1.0 (+https://github.com)",
     "pause": 0.15,                # seconds between requests (SEC limit is 10 requests/second)
 }
+
+# ------------------------------------------------------------------ Phase 3: industries, geography, history
+# Yahoo "industry" string -> one of the 24 industry ETF proxies above. Unmapped industries fall back
+# to their sector proxy (no industry ETF is claimed for them).
+INDUSTRY_MAP = {
+    "Semiconductors": "SMH", "Semiconductor Equipment & Materials": "SMH",
+    "Software - Infrastructure": "IGV", "Software - Application": "IGV",
+    "Biotechnology": "XBI", "Medical Devices": "IHI", "Medical Instruments & Supplies": "IHI",
+    "Drug Manufacturers - General": "IHE", "Drug Manufacturers - Specialty & Generic": "IHE",
+    "Banks - Regional": "KRE", "Capital Markets": "IAI", "Financial Data & Stock Exchanges": "IAI",
+    "Insurance - Property & Casualty": "KIE", "Insurance - Diversified": "KIE", "Insurance - Life": "KIE",
+    "Insurance - Reinsurance": "KIE", "Insurance Brokers": "KIE",
+    "Aerospace & Defense": "ITA", "Railroads": "IYT", "Integrated Freight & Logistics": "IYT",
+    "Trucking": "IYT", "Airlines": "IYT",
+    "Engineering & Construction": "PAVE", "Building Products & Equipment": "PAVE",
+    "Building Materials": "PAVE", "Infrastructure Operations": "PAVE",
+    "Residential Construction": "XHB", "Home Improvement Retail": "XHB",
+    "Specialty Retail": "XRT", "Discount Stores": "XRT", "Apparel Retail": "XRT", "Department Stores": "XRT",
+    "Internet Retail": "FDN", "Internet Content & Information": "FDN",
+    "Other Industrial Metals & Mining": "XME", "Steel": "XME", "Copper": "COPX", "Gold": "GDX",
+    "Oil & Gas E&P": "XOP", "Oil & Gas Integrated": "XOP", "Oil & Gas Refining & Marketing": "XOP",
+    "Oil & Gas Equipment & Services": "OIH", "Uranium": "URA", "Utilities - Renewable": "ICLN",
+    "Beverages - Non-Alcoholic": "PBJ", "Beverages - Wineries & Distilleries": "PBJ",
+    "Beverages - Brewers": "PBJ", "Packaged Foods": "PBJ", "Confectioners": "PBJ", "Food Distribution": "PBJ",
+    "REIT - Specialty": "SRVR",
+}
+
+# Geographic revenue exposure (SEC XBRL segment facts) -> the 20 covered economies.
+_EUROPE = ["GBR", "DEU", "FRA", "ITA", "ESP", "NLD", "CHE"]
+_APAC = ["JPN", "CHN", "IND", "KOR", "AUS", "IDN"]
+_AMERICAS = ["USA", "CAN", "MEX", "BRA"]
+GEO = {
+    "iso2": {"US": "USA", "CA": "CAN", "MX": "MEX", "BR": "BRA", "GB": "GBR", "DE": "DEU", "FR": "FRA",
+             "IT": "ITA", "ES": "ESP", "NL": "NLD", "CH": "CHE", "JP": "JPN", "CN": "CHN", "IN": "IND",
+             "KR": "KOR", "AU": "AUS", "ID": "IDN", "SA": "SAU", "TR": "TUR", "ZA": "ZAF"},
+    # standard (srt / us-gaap) region members: label, covered economies (equal-weighted proxy)
+    "regions": {
+        "AmericasMember": ("Americas", _AMERICAS), "NorthAmericaMember": ("North America", ["USA", "CAN", "MEX"]),
+        "LatinAmericaMember": ("Latin America", ["MEX", "BRA"]), "SouthAmericaMember": ("South America", ["BRA"]),
+        "EuropeMember": ("Europe", _EUROPE),
+        "EuropeMiddleEastAndAfricaMember": ("EMEA", _EUROPE + ["SAU", "TUR", "ZAF"]),
+        "EMEAMember": ("EMEA", _EUROPE + ["SAU", "TUR", "ZAF"]),
+        "AsiaPacificMember": ("Asia-Pacific", _APAC), "AsiaMember": ("Asia", ["JPN", "CHN", "IND", "KOR", "IDN"]),
+        "MiddleEastMember": ("Middle East", ["SAU", "TUR"]), "AfricaMember": ("Africa", ["ZAF"]),
+        "NonUsMember": ("Outside the US", [c for c in _AMERICAS + _EUROPE + _APAC + ["SAU", "TUR", "ZAF"] if c != "USA"]),
+    },
+    # company-specific members, matched on the member name (first match wins); labelled as inferred
+    "keywords": [
+        ("unitedstates", "United States", ["USA"]), ("greaterchina", "Greater China", ["CHN"]),
+        ("china", "China", ["CHN"]), ("japan", "Japan", ["JPN"]), ("unitedkingdom", "United Kingdom", ["GBR"]),
+        ("germany", "Germany", ["DEU"]), ("france", "France", ["FRA"]), ("canada", "Canada", ["CAN"]),
+        ("mexico", "Mexico", ["MEX"]), ("brazil", "Brazil", ["BRA"]), ("india", "India", ["IND"]),
+        ("korea", "South Korea", ["KOR"]), ("australia", "Australia", ["AUS"]),
+        ("switzerland", "Switzerland", ["CHE"]), ("netherlands", "Netherlands", ["NLD"]),
+        ("restofasiapacific", "Rest of Asia-Pacific", _APAC), ("asiapacific", "Asia-Pacific", _APAC),
+        ("asia", "Asia", ["JPN", "CHN", "IND", "KOR", "IDN"]), ("emea", "EMEA", _EUROPE + ["SAU", "TUR", "ZAF"]),
+        ("europe", "Europe", _EUROPE), ("latinamerica", "Latin America", ["MEX", "BRA"]),
+        ("northamerica", "North America", ["USA", "CAN", "MEX"]), ("americas", "Americas", _AMERICAS),
+    ],
+    "concepts": ["Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax",
+                 "RevenueFromContractWithCustomerIncludingAssessedTax", "SalesRevenueNet",
+                 "Revenue", "RevenueFromContractsWithCustomers"],          # last two: ifrs-full
+    "axes": ["StatementGeographicalAxis", "GeographicalAreasAxis"],
+    "annual_forms": ["10-K", "20-F", "40-F"],
+    "max_filings": 3,            # latest annual reports kept per company (point-in-time exposure history)
+    "recheck_days": 7,           # how often EDGAR is asked for a newer annual report
+    "max_new_per_run": 60,       # XBRL instances downloaded per run (latest reports first)
+    "reconcile_tol": 0.015,      # segment subset must sum to total revenue within 1.5%
+}
+
+# Exposure-weighted macro alignment (country composite scores are cross-sectional: 50 = average).
+EXPOSURE = {"supportive": 55.0, "challenging": 45.0, "high_coverage": 0.8, "medium_coverage": 0.5,
+            "max_broad_share_high": 0.3}
+
+HISTORY = {
+    "price_period": "5y",        # daily prices fetched (scoring still uses only the latest 252 days)
+    "cli_start": "2019-01",      # OECD CLI history kept for reconstruction (scores use latest months only)
+    "schema": 1,
+}

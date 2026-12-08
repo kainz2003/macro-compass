@@ -14,12 +14,13 @@ from pathlib import Path
 
 import pandas as pd
 
-from compass import config, scoring, sources, verify
+from compass import config, geo, history, scoring, sources, verify
 from compass.scoring import num
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
 log = logging.getLogger("compass")
 OUT = Path(__file__).parent / "docs" / "data.json"
+HISTORY_DIR = Path(__file__).parent / "docs" / "history"
 
 
 def price_tickers() -> list[str]:
@@ -46,16 +47,19 @@ def gather(demo: bool, skip_fund: bool):
     if demo:
         from tests.mock_data import mock_all
         now = sources.utcnow()
+        from tests.mock_data import mock_geo
         imf, cli, fred, px, fund = mock_all()
         meta = {k: {"attempted_at": now, "retrieved_at": now}
                 for k in ("imf", "oecd_cli", "fred", "prices", "fundamentals")}
+        meta["geo"] = {"attempted_at": now, "retrieved_at": now, "cache": mock_geo()}
         return imf, cli, fred, px, fund, meta
     from compass import fetchers as f
     meta: dict = {}
     imf = _timed(meta, "imf", f.fetch_imf)
-    cli = _timed(meta, "oecd_cli", f.fetch_oecd_cli, meta=meta.setdefault("oecd_cli", {}))
+    cli = _timed(meta, "oecd_cli", f.fetch_oecd_cli, start=config.HISTORY["cli_start"],
+                 meta=meta.setdefault("oecd_cli", {}))
     fred = _timed(meta, "fred", f.fetch_fred, meta=meta.setdefault("fred", {}))
-    px = _timed(meta, "prices", f.fetch_prices, price_tickers())
+    px = _timed(meta, "prices", f.fetch_prices, price_tickers(), period=config.HISTORY["price_period"])
     if skip_fund:
         fund = {}
         meta["fundamentals"] = {"attempted_at": None, "retrieved_at": None, "skipped": True}
@@ -69,6 +73,13 @@ def gather(demo: bool, skip_fund: bool):
     else:
         meta["sec"] = {"attempted_at": None, "retrieved_at": None, "results": None,
                        "reason": "disabled in config" if not config.SEC["enabled"] else "fundamentals skipped"}
+    # Geographic revenue: cached per annual filing in docs/history/geo.json, refreshed incrementally.
+    cache = history.read_json(HISTORY_DIR / "geo.json", {}).get("companies", {})
+    ciks = {t: r["cik"] for t, r in (meta["sec"].get("results") or {}).items() if r.get("cik")}
+    if ciks:
+        cache = _timed(meta, "geo", f.fetch_geo, ciks, cache, datetime.now(timezone.utc).date().isoformat(),
+                       meta=meta.setdefault("geo", {}))
+    meta.setdefault("geo", {})["cache"] = cache
     return imf, cli, fred, px, fund, meta
 
 
@@ -84,15 +95,20 @@ def records(df: pd.DataFrame, cols: list[str], index_name: str) -> list[dict]:
 
 
 def main(argv=None):
+    global HISTORY_DIR
     ap = argparse.ArgumentParser()
     ap.add_argument("--demo", action="store_true")
     ap.add_argument("--skip-fundamentals", action="store_true")
     ap.add_argument("--year", type=int, default=None, help="forecast base year (default: current)")
     ap.add_argument("--out", type=Path, default=OUT, help="output path (default: docs/data.json)")
+    ap.add_argument("--history-dir", type=Path, default=HISTORY_DIR, help="archive folder (default: docs/history)")
+    ap.add_argument("--write-history", action="store_true", help="also archive demo builds (preview only)")
     a = ap.parse_args(argv)
+    HISTORY_DIR = a.history_dir
 
+    ctx: dict = {}
     try:
-        data = build(a)
+        data = build(a, ctx)
         sources.write_atomic(data, a.out)
     except sources.ValidationError as e:
         log.error("validation failed, keeping previous %s: %s", a.out, e.errors)
@@ -108,11 +124,20 @@ def main(argv=None):
     vs, sec = m["verification"]["summary"], m["verification"]["sec_source"]
     log.info("verification %s; provisional scores %d/%d; SEC %s: %s/%s eligible filers verified",
              vs["by_status"], vs["provisional"], vs["stocks"], sec["status"], sec["valid"], sec["eligible"])
+    # Archive only what was validated and published; an archive failure never touches data.json.
+    if not a.demo or a.write_history:
+        try:
+            st = history.archive(data, a.history_dir, ctx.get("px"), ctx.get("cli"), ctx.get("geo_cache"))
+            log.info("history: %s (%d snapshots since %s)", st["snapshot"], st["count"], st["first"])
+        except Exception:  # noqa: BLE001
+            log.exception("history archive failed; data.json was still updated")
     return 0
 
 
-def build(a) -> dict:
+def build(a, ctx: dict | None = None) -> dict:
     imf, cli, fred, px, fund, fetch_meta = gather(a.demo, a.skip_fundamentals)
+    if ctx is not None:
+        ctx.update(px=px, cli=cli, geo_cache=(fetch_meta.get("geo") or {}).get("cache"))
     now = datetime.now(timezone.utc)
     year = a.year or now.year
 
@@ -179,6 +204,31 @@ def build(a) -> dict:
         st["provisional"] = bool(reasons)
         st["provisional_reasons"] = reasons
         st["verification"] = rep
+    # Phase 3: industry proxy, trailing P/E (display only) and exposure-weighted macro alignment.
+    cscores = {c["iso3"]: c.get("score") for c in data["countries"]}
+    geo_cache = (fetch_meta.get("geo") or {}).get("cache") or {}
+    today = now.date().isoformat()
+    geo_counts = {"ok": 0, "unavailable": 0}
+    for st in data["stocks"]:
+        raw = fund.get(st["ticker"]) or {}
+        st["industry"] = raw.get("industry")
+        st["industry_etf"] = config.INDUSTRY_MAP.get(raw.get("industry") or "")
+        st["tpe"] = num(raw.get("trailingPE"))
+        filing = geo.filing_as_of((geo_cache.get(st["ticker"]) or {}).get("filings", []), today)
+        st["geo"] = geo.exposure(filing, cscores)
+        geo_counts["ok" if st["geo"]["status"] == "ok" else "unavailable"] += 1
+    gm = fetch_meta.get("geo") or {}
+    data["meta"]["geography"] = {
+        "label": "SEC XBRL geographic revenue segments (annual reports)",
+        "attempted_at": gm.get("attempted_at"), "retrieved_at": gm.get("retrieved_at"),
+        "companies_cached": len(geo_cache), "stocks_with_exposure": geo_counts["ok"],
+        "stocks_without_exposure": geo_counts["unavailable"], "stats": gm.get("stats"),
+        "method": geo.__doc__.split("Exposure model", 1)[1].strip() if "Exposure model" in (geo.__doc__ or "") else None,
+    }
+    data["meta"]["methodology"] = {"phase_tilts": config.PHASE_TILTS, "inflation_tilt": config.INFLATION_TILT,
+                                   "exposure": config.EXPOSURE, "geo_regions": {k: list(v) for k, v in config.GEO["regions"].items()},
+                                   "geo_keywords": config.GEO["keywords"], "geo_iso2": config.GEO["iso2"],
+                                   "industry_map": config.INDUSTRY_MAP}
     data["meta"]["verification"] = {
         "summary": {**vsummary, "provisional": sum(1 for st in data["stocks"] if st["provisional"])},
         "sec_source": verify.sec_source_report(sec_meta.get("results"), tickers, now.date(), sec_meta),
