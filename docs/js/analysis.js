@@ -181,7 +181,14 @@
     const vol = r.length > 2 ? Math.sqrt(r.reduce((a, b) => a + (b - mean) ** 2, 0) / (r.length - 1)) * Math.sqrt(252) : null;
     let peak = -Infinity, mdd = 0; for (const i of pts) { peak = Math.max(peak, nav[i]); mdd = Math.min(mdd, nav[i] / peak - 1); }
     let rf = 0; if (cashIdx && cashIdx[i0] && cashIdx[i1] && years > 0) rf = Math.pow(cashIdx[i1] / cashIdx[i0], 1 / years) - 1;
-    const out = { total_return: tot, cagr, volatility: vol, sharpe: cagr != null && vol ? (cagr - rf) / vol : null, max_drawdown: mdd, years, rf };
+    const srt = [...r].sort((a, b) => a - b), nt = Math.max(1, Math.floor(0.05 * srt.length)), es95 = srt.slice(0, nt).reduce((a, b) => a + b, 0) / nt;
+    let pk = -Infinity, pkI = i0, under = 0, longest = 0, troughV = Infinity, troughI = null, recDays = null;
+    for (const i of pts) { if (nav[i] >= pk) { pk = nav[i]; pkI = i; under = 0; } else { under++; longest = Math.max(longest, under); } }
+    // time to recover from the maximum drawdown (trading days from trough back to the prior peak), null if not yet recovered
+    { let p2 = -Infinity, pI = i0, best = 0, bPk = null, bTr = null; for (const i of pts) { if (nav[i] > p2) { p2 = nav[i]; pI = i; } const dd = nav[i] / p2 - 1; if (dd < best) { best = dd; bPk = pI; bTr = i; } }
+      if (bTr != null) { const lvl = nav[bPk]; const j = pts.find(i => i > bTr && nav[i] >= lvl); recDays = j == null ? null : pts.indexOf(j) - pts.indexOf(bTr); troughI = bTr; } }
+    const out = { total_return: tot, cagr, volatility: vol, sharpe: cagr != null && vol ? (cagr - rf) / vol : null, max_drawdown: mdd, years, rf,
+      es95_daily: es95, longest_underwater_days: longest, recovery_days: recDays, trough_date: troughI == null ? null : dates[troughI], hit_rate_daily: r.filter(x => x > 0).length / r.length };
     if (bench && bench[i0] != null && bench[i1] != null) {
       const bt = bench[i1] / bench[i0] - 1, bc = years > 0 ? Math.pow(1 + bt, 1 / years) - 1 : null;
       out.bench_total = bt; out.bench_cagr = bc; out.excess_cagr = cagr != null && bc != null ? cagr - bc : null;
@@ -272,8 +279,96 @@
     dates.forEach((d, k) => { if (k > 0) exits[d] = [...byStart[dates[k - 1]]].filter(t => !byStart[d].has(t)); });
     return { status, exits };
   }
+  /* ---------------- Phase 6B valuation (mirror of compass/valuation.py core formulas; edited assumptions recompute here) ---------------- */
+  function dcfFcff(p) {
+    const n = p.years || 10; let rev = p.revenue0, pv = 0;
+    for (let t = 1; t <= n; t++) {
+      const g = p.g0 + (p.g_terminal - p.g0) * (t - 1) / Math.max(1, n - 1), nw = rev * (1 + g), ebit = nw * p.margin;
+      const fcff = ebit * (1 - p.tax) + nw * p.da_pct - nw * p.capex_pct - (nw - rev) * p.nwc_pct;
+      pv += fcff * Math.pow(1 + p.wacc, -t); rev = nw;
+    }
+    const tv = rev * (1 + p.g_terminal) * p.margin * (1 - p.tax) * (1 - p.g_terminal / p.ronic) / (p.wacc - p.g_terminal);
+    return { ev: pv + tv * Math.pow(1 + p.wacc, -n), pv_explicit: pv, pv_terminal: tv * Math.pow(1 + p.wacc, -n) };
+  }
+  function valuePerShare(q) {   /* q = inputs_js from the valuation report, possibly edited */
+    if (!q) return null;
+    if (q.kind === 'ri') return q.coe > q.g ? q.book * (q.roe - q.g) / (q.coe - q.g) / q.shares : null;
+    if (q.kind === 'cap') return q.coe > q.g ? q.cf * (1 + q.g) / (q.coe - q.g) / q.shares : null;
+    if (q.wacc <= q.g_terminal) return null;
+    const r = Object.assign({}, q, { ronic: q.roic_base == null ? q.wacc : Math.max(q.wacc, Math.min(q.roic_base, q.wacc + 0.10)) });
+    return (dcfFcff(r).ev - q.debt + q.cash - q.minority) / q.shares;
+  }
+
+  /* ---------------- Phase 6B revision: dates, score history, costs, constituents ---------------- */
+  const DAY = 864e5;
+  function axisFormat(spanDays) { return spanDays <= 120 ? '%d %b' : spanDays <= 800 ? '%b %y' : '%Y'; }
+  function rangeFrom(last, code) {   /* ISO start of a 1Y/3Y/5Y/10Y window ending at `last`; MAX/ALL -> null */
+    const n = { '1Y': 1, '3Y': 3, '5Y': 5, '10Y': 10 }[code]; if (!n) return null;
+    const d = new Date(last + 'T00:00:00Z'); d.setUTCFullYear(d.getUTCFullYear() - n); return d.toISOString().slice(0, 10);
+  }
+  function rangeAvailable(first, last, code) {   /* a range is offered only if the data cover at least 90% of it */
+    if (code === 'MAX' || code === 'ALL') return !!first;
+    if (code === 'S2000') return !!first && first <= '2000-01-31';
+    const from = rangeFrom(last, code); return !!first && (new Date(last) - new Date(first)) >= 0.9 * (new Date(last) - new Date(from));
+  }
+  function seriesPoints(dates, values, from, to) {   /* observed points only: nulls stay gaps, nothing is carried forward */
+    const out = []; (dates || []).forEach((d, i) => { const v = values ? values[i] : null; if (v != null && isFinite(v) && (!from || d >= from) && (!to || d <= to)) out.push([d, v]); });
+    return out;
+  }
+  function completedMonths(months, generated) {   /* months whose month-end is on or before the generation date */
+    const g = (generated || '').slice(0, 10); if (!g) return months.length;
+    let n = months.length; while (n > 0 && months[n - 1] > g) n--; return n;
+  }
+  function navAtCost(nav, dates, periods, bps, baseBps) {
+    /* costs are charged multiplicatively at each trade: NAV *= 1 - turnover x rate. Re-price every trade at `bps`. */
+    if (!nav) return null; const f = new Array(nav.length).fill(1), di = {}; dates.forEach((d, i) => di[d] = i);
+    let k = 1; const evs = (periods || []).map(p => [di[p.start], (1 - p.turnover * bps / 1e4) / (1 - p.turnover * baseBps / 1e4)]).filter(e => e[0] != null).sort((a, b) => a[0] - b[0]);
+    let j = 0; for (let i = 0; i < nav.length; i++) { while (j < evs.length && evs[j][0] <= i) { k *= evs[j][1]; j++; } f[i] = k; }
+    return nav.map((v, i) => v == null ? null : v * f[i]);
+  }
+  function periodOn(periods, date) { return (periods || []).find(p => p.start <= date && date < p.end) || (periods || []).find(p => p.start <= date && date <= p.end) || null; }
+  function holdingsOn(periods, date) {
+    /* ETF backtest: what the portfolio held on `date`, with each position's holding spell, entry/exit prices, contribution
+       over the spell, score at entry and the reason it was later removed. */
+    const P = periods || [], i = P.findIndex(p => p.start <= date && (date < p.end || (p.open && date <= p.end)));
+    if (i < 0) return null;
+    const p = P[i], rows = [];
+    for (const t of Object.keys(p.weights)) {
+      let a = i; while (a > 0 && P[a - 1].weights[t] != null) a--;
+      let b = i; while (b < P.length - 1 && P[b + 1].weights[t] != null) b++;
+      const contrib = P.slice(a, b + 1).reduce((s, q) => s + (q.contrib?.[t] || 0), 0);
+      const pos = (P[a].info?.pos || {})[t] || [], cur = (p.info?.pos || {})[t] || [];
+      const nx = P[b + 1], open = !nx;
+      let reason = null;
+      if (nx) { const r = (nx.info?.ranks || {})[t], n = nx.info?.n;
+        reason = r ? `ranked #${r[0]} (score ${r[1] == null ? 'n/a' : r[1].toFixed(0)}) at the ${nx.signal} signal; top ${n || '?'} held` : `ranked below #${2 * (n || 5)} at the ${nx.signal} signal`; }
+      rows.push({ ticker: t, label: cur[0] || pos[0] || t, iso3: cur[1] ?? null, sector: cur[2] ?? null, weight: p.weights[t],
+        score: cur[3] ?? null, conviction: cur[4] ?? null, entry_score: pos[3] ?? null, entry_date: P[a].start, exit_date: open ? null : nx.start,
+        entry_px: (P[a].px?.[t] || [])[0] ?? null, exit_px: open ? null : ((P[b].px?.[t] || [])[1] ?? null), last_px: (P[b].px?.[t] || [])[1] ?? null,
+        spell_contrib: contrib, period_contrib: p.contrib?.[t] ?? null, still_held: open, removal_reason: reason });
+    }
+    rows.sort((x, y) => y.weight - x.weight);
+    return { period: p, rows, cash: p.info?.cash ?? Math.max(0, 1 - Object.values(p.weights).reduce((x, y) => x + y, 0)) };
+  }
+  function stockHoldingsOn(holdings, months, date) {
+    /* stock research: rows [start, end, ticker, weight, rank, score, entry, exit, ret, contrib, note] for the month containing date */
+    const H = holdings || [], row = H.find(h => h[0] <= date && date < h[1]) || H.find(h => h[0] < date && date <= h[1]); if (!row) return null;
+    const s0 = row[0], live = H.filter(h => h[0] === s0), byT = {};
+    H.forEach(h => (byT[h[2]] = byT[h[2]] || []).push(h));
+    const nextStart = months[months.indexOf(s0) + 1];
+    return { start: s0, end: row[1], rows: live.map(h => {
+      const sp = byT[h[2]].sort((a, b) => a[0] < b[0] ? -1 : 1); let a = sp.indexOf(h), b = a;
+      while (a > 0 && sp[a - 1][1] === sp[a][0]) a--; while (b < sp.length - 1 && sp[b + 1][0] === sp[b][1]) b++;
+      const contrib = sp.slice(a, b + 1).reduce((s, x) => s + (x[9] || 0), 0);
+      const exitD = b < sp.length - 1 || sp[b][1] !== months[months.length - 1] ? sp[b][1] : null;
+      return { ticker: h[2], weight: h[3], rank: h[4], score: h[5], entry_date: sp[a][0], entry_px: sp[a][6], exit_date: exitD, exit_px: exitD ? sp[b][7] : null,
+        month_return: h[8], month_contrib: h[9], spell_contrib: contrib, note: h[10] || null,
+        removal_reason: exitD ? (sp[b][10] || `not in the top 10 at the ${exitD} rebalance`) : null };
+    }).sort((x, y) => (x.rank || 99) - (y.rank || 99)), next: nextStart || null };
+  }
+
   function drawdown(nav) { let peak = -Infinity; return nav.map(v => { if (v == null) return null; peak = Math.max(peak, v); return v / peak - 1; }); }
 
-  return { rangeSelect, strategyRange, toCAD, rebased, rangeStats, annualReturns, holdingsInRange, holdingChanges, consolidate, windowIdx, btMetrics, drawdown, unpack, latestOnOrBefore, filingAsOf, mapMember, exposure, phaseExposure, priceAsOf, weeklyReturn,
+  return { axisFormat, rangeFrom, rangeAvailable, seriesPoints, completedMonths, navAtCost, periodOn, holdingsOn, stockHoldingsOn, dcfFcff, valuePerShare, rangeSelect, strategyRange, toCAD, rebased, rangeStats, annualReturns, holdingsInRange, holdingChanges, consolidate, windowIdx, btMetrics, drawdown, unpack, latestOnOrBefore, filingAsOf, mapMember, exposure, phaseExposure, priceAsOf, weeklyReturn,
            cliAsOf, phaseFromCli, globalTilts, rankOf, interpret, classifyScore, addDays, FAVOURABLE, PUB_LAG_DAYS };
 });

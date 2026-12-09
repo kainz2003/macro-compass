@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       stage:
-        description: "factors (Phase 5 weights), separation (macro vs relative selection) or stocks (Phase 6A stock research and top-10 backtests)"
+        description: "factors (Phase 5 weights), separation (macro vs relative selection), stocks (Phase 6A stock research and top-10 backtests), audit (Phase 6B backtest audit, cost and drawdown report) or global (Phase 6B free global macro + company-universe collection)"
         default: separation
         required: true
       source:
@@ -47,8 +47,16 @@ jobs:
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}   # required for ALFRED; without it the cycle factor is reported as untested
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }} # stage stocks: SEC asks automated clients to identify themselves
+          OPENFIGI_API_KEY: ${{ secrets.OPENFIGI_API_KEY }} # stage global: 100 jobs/request instead of 10; never written to outputs
         run: |
-          if [ "${{ inputs.stage }}" = "stocks" ]; then
+          if [ "${{ inputs.stage }}" = "global" ]; then
+            # free sources only (IMF, World Bank, OECD, BIS, Yahoo, iShares holdings, OpenFIGI, GLEIF, SEC); raw files stay in the cache
+            python -m compass.globalcollect --out docs/research/global --cache research/cache/global
+          elif [ "${{ inputs.stage }}" = "audit" ]; then
+            # reads docs/backtest.json and docs/research/stock_backtest.json; writes docs/research/phase6b_audit.json and, with --long,
+            # the long free-data reconstruction docs/research/backtest_long.json (same rules, max Yahoo history, OECD CLI from 1990)
+            python -m compass.btaudit --docs docs --out docs/research/phase6b_audit.json --long
+          elif [ "${{ inputs.stage }}" = "stocks" ]; then
             # Yahoo prices (split-adjusted + total return + splits), SEC Company Facts merged with docs/history/fundamentals.json,
             # FRED CAD/USD and T-bill, ALFRED first-release macro. Raw downloads stay in the Actions cache (not committed).
             python -m compass.stockresearch --out docs/research --cache research/cache --history-dir docs/history

@@ -6,6 +6,7 @@ import io
 import json
 import logging
 import os
+import re
 import time
 
 import pandas as pd
@@ -25,7 +26,9 @@ def _get(url: str, *, params=None, timeout=30, tries=3, headers=None) -> request
                 return r
             log.warning("HTTP %s from %s", r.status_code, url)
         except requests.RequestException as e:
-            log.warning("request failed (%s/%s) %s: %s", i + 1, tries, url, e)
+            # exception text can echo the full URL including query parameters: strip credentials before logging
+            msg = re.sub(r"(api_key|apikey|api_token)=[^&\s]+", r"\1=REDACTED", str(e), flags=re.I)
+            log.warning("request failed (%s/%s) %s: %s", i + 1, tries, url, msg)
         time.sleep(2 * (i + 1))
     return None
 

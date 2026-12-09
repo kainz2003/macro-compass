@@ -943,6 +943,15 @@ def markdown(r: dict) -> str:
 
 
 # ------------------------------------------------------------------ data (GitHub Actions only: Yahoo, SEC, FRED)
+def month_end(d: pd.DataFrame, last_day) -> pd.DataFrame:
+    """Month-end values; an incomplete final month (data stop before its last business day) is dropped, so a
+    partial month is never labelled as a month-end."""
+    m = d.resample("ME").last()
+    if len(m) and pd.Timestamp(last_day) < pd.offsets.BMonthEnd().rollforward(m.index[-1].replace(day=1)):
+        m = m.iloc[:-1]
+    return m
+
+
 def fetch_dataset(cache: Path, history_dir: Path, start: str = "2009-01-01") -> dict:
     """Downloads prices (split-adjusted close, total-return close, split events) for the universe and SPY/ACWI, SEC
     Company Facts (merged with the append-only archive), CAD/USD and 3-month T-bill from FRED, and ALFRED first-release
@@ -959,8 +968,8 @@ def fetch_dataset(cache: Path, history_dir: Path, start: str = "2009-01-01") -> 
             if k in df:
                 frames[k].append(df[k])
     adj, close, spl = (pd.concat(frames[k], axis=1) for k in ("Adj Close", "Close", "Stock Splits"))
-    me = lambda d: d.resample("ME").last()  # noqa: E731
-    tr, cl = me(adj), me(close)
+    last_day = adj.dropna(how="all").index.max()
+    tr, cl = month_end(adj, last_day), month_end(close, last_day)
     splits = {t: [(str(d.date()), float(v)) for d, v in spl[t].items() if v and v > 0] for t in spl.columns if t in spl}
     fund = fetchers.fetch_fundamentals([u["ticker"] for u in uni])
     for u in uni:

@@ -336,6 +336,9 @@ HISTORY = {
 EXTRA_PRICE_TICKERS = ["ACWI", "KWEB", "CQQQ", "EUFN"]
 FRED_SERIES.update({"DTB3": "3-month Treasury bill rate", "DEXCAUS": "CAD per USD"})
 FRED_FREQUENCY.update({"DTB3": "daily", "DEXCAUS": "daily"})
+# Phase 6B: 10-year Treasury yield, the risk-free rate for research valuations (not used by production scores)
+FRED_SERIES.update({"DGS10": "10-year Treasury yield"})
+FRED_FREQUENCY.update({"DGS10": "daily"})
 
 # Country x industry combinations with a dedicated US-listed ETF. Everything else uses the country's broad
 # ETF (flagged as a broad-market proxy) or, for the US, the industry ETF itself.

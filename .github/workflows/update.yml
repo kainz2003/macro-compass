@@ -32,6 +32,6 @@ jobs:
         run: |
           git config user.name  "macro-compass-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add docs/data.json docs/history docs/backtest.json docs/stock_v2.json
+          git add docs/data.json docs/history docs/backtest.json docs/score_history.json docs/companies
           git diff --cached --quiet || git commit -m "data: refresh $(date -u +%F)"
           git push
