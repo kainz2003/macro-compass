@@ -1,1 +1,1 @@
-{"schema":1,"first":"2026-12-08","last":"2026-12-08","count":1,"dates":["2026-12-08"],"pattern":"snapshots/{yyyy}/{date}.json","note":"Snapshots are the pipeline's published output on each date (genuine point-in-time). Dates before 'first' can only be partially reconstructed."}
+{"schema":1,"first":"2026-12-08","last":"2026-12-09","count":2,"dates":["2026-12-08","2026-12-09"],"pattern":"snapshots/{yyyy}/{date}.json","note":"Snapshots are the pipeline's published output on each date (genuine point-in-time). Dates before 'first' can only be partially reconstructed."}
