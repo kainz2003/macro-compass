@@ -234,7 +234,10 @@ def test_archive_fundamentals_is_append_only(tmp_path):
 def _build(tmp_path, name, monkeypatch=None, break_v2=False):
     import build_data
     if break_v2:
-        monkeypatch.setattr(ss, "build_live", lambda *a, **k: (_ for _ in ()).throw(RuntimeError("boom")))
+        from compass import narrative
+        boom = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("boom"))  # noqa: E731
+        monkeypatch.setattr(ss, "build_live", boom)
+        monkeypatch.setattr(narrative, "factor_detail", boom)             # Phase 6B revision layers switched off too
     out = tmp_path / name / "data.json"
     out.parent.mkdir()
     hd = tmp_path / name / "hist"
@@ -248,8 +251,11 @@ def test_v2_is_added_without_changing_production_outputs(tmp_path, monkeypatch):
     s = d["stocks"][0]
     assert {"score_v2", "archetype", "lifecycle", "confidence_v2", "v2_quality"} <= set(s)
     assert d["meta"]["stock_model"]["research"]["id"] == "stock-v2" and d["meta"]["stock_model"]["production"]["id"] == "stock-v1"
-    v2 = json.loads((a / "stock_v2.json").read_text())
-    assert v2["model"]["version"] == config.STOCK_V2["version"] and s["ticker"] in v2["stocks"]
+    idx = json.loads((a / "companies" / "index.json").read_text())
+    co = json.loads((a / "companies" / f"{s['ticker']}.json").read_text())
+    assert s["ticker"] in idx["companies"] and co["stock_v2"]["score"] is not None
+    assert d["meta"]["stock_model"]["research"]["version"] == config.STOCK_V2["version"]
+    assert {"fundamentals", "valuation"} <= set(co) and "val_status" in s
     assert (a / "hist" / "fundamentals.json").exists()
     b = _build(tmp_path, "without", monkeypatch, break_v2=True)
     e = json.loads((b / "data.json").read_text())
@@ -260,10 +266,14 @@ def test_v2_is_added_without_changing_production_outputs(tmp_path, monkeypatch):
         x["recommendations"]["sector_weights"].pop("retrieved_at", None)
     assert d["recommendations"] == e["recommendations"] and d["portfolio"] == e["portfolio"]
     assert d["allocation"] == e["allocation"] and d["regime"] == e["regime"]          # macro allocation untouched
+    assert "narrative" in d["countries"][0]["explain"] and "narrative" not in e["countries"][0]["explain"]
+    strip = lambda c: {k: v for k, v in c.items() if k != "explain"} | {"explain": {k: v for k, v in c["explain"].items() if k not in ("factors", "narrative")}}  # noqa: E731
+    assert [strip(c) for c in d["countries"]] == [strip(c) for c in e["countries"]]  # country scores and old explanations identical
+    assert d["sectors"] == e["sectors"] and d["industries"] == e["industries"]
     bt1, bt2 = (json.loads((x / "backtest.json").read_text()) for x in (a, b))
     assert bt1["runs"] == bt2["runs"] and bt1["benchmarks"] == bt2["benchmarks"]       # backtests untouched
 
 
 def test_metric_documentation_is_current():
     from pathlib import Path
-    assert (Path(__file__).parent.parent / "STOCK_METRICS.md").read_text() == mt.markdown(), "regenerate: python -m compass.metrics > STOCK_METRICS.md"
+    assert (Path(__file__).parent.parent / "STOCK_METRICS.md").read_text(encoding="utf-8") == mt.markdown(), "regenerate: python -m compass.metrics > STOCK_METRICS.md"

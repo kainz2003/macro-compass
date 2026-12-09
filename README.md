@@ -114,7 +114,7 @@ Scores each stock against comparable companies, using metrics and weights suited
 - **Scoring:** robust peer scores (median/MAD) within the narrowest group with at least 5 comparable companies, falling back within each metric's scope. These are blended with absolute anchors, so the best of a weak peer group isn't scored as strong. Each stock also gets a lifecycle class with its reason, confidence, factor contributions and an explanation.
 - **Output:**
   - `data.json` stock fields: `score_v2`, `archetype`, `lifecycle`, `confidence_v2`, `v2_*`.
-  - `docs/stock_v2.json`: per-stock detail for the profile page.
+  - `docs/companies/<TICKER>.json`: per-stock detail (stock-v2, industry fundamentals, valuation), loaded lazily by the profile page; `docs/companies/index.json` holds the summary.
   - `meta.stock_model`: version and method.
 - **Point in time:** `stockscore.build_pit(..., asof)` uses only filings dated on or before the date. Provider fields and estimates are flagged `not_point_in_time`.
 - **Not changed:** recommendations, portfolios, macro and backtests still use the production score (`stock-v1`).
@@ -134,6 +134,59 @@ Scores each stock against comparable companies, using metrics and weights suited
   - **Current-universe simulation:** today's 166 stocks only, so survivorship bias.
   - stock-v1 is only partly reconstructed: forward P/E and analyst inputs have no history.
 
+## Industry fundamentals, valuation and the global research layer (Phase 6B, research)
+
+All of this sits beside production. It does not change stock-v1, recommendations, portfolios, macro allocation or backtests. The details are in `PHASE6B_REPORT.md` and `PROVIDERS.md`.
+
+- **Earnings quality** (`compass/kpis.py`): accruals is shown on each profile with its value, industry percentile, 3/5/10-year trend and confidence. The real Phase 6A evidence is read from `docs/research/stock_research.json`, along with its limits. It is not in any score, because the frozen v2+accruals portfolio did not beat v2.
+- **Industry Fundamentals & Financial Health** (`compass/kpis.py`): every KPI documents its formula, unit, direction, significance, applicability, source, reference range and limitations.
+  - Peer table: company, peer median, percentile and assessment.
+  - Trends over 3, 5 and 10 years, marked improving, stable or deteriorating. A trend counts only when the change is material and its sign agrees with the actual start-to-end change.
+  - Interpretation lines trace back to their numbers. Missing data is labelled as missing.
+- **Valuation engine** (`compass/valuation.py`, mirrored in `docs/js/analysis.js`):
+  - The method is chosen by company type:
+    - FCFF DCF, normalised for cyclicals;
+    - residual income for banks and insurers (tangible book for banks);
+    - FFO capitalisation for REITs;
+    - normalised FCF for miners and upstream energy;
+    - revenue multiples for loss-makers.
+  - Each valuation shows the enterprise-to-equity bridge, bear/base/bull cases, sensitivity grids, editable assumptions and peer-multiple cross-checks.
+  - Its confidence rating is kept separate from the quality score.
+  - A company that cannot be valued reliably is reported as `not_valued`, with the reason.
+  - Invariants are tested: a higher WACC never raises value, a higher terminal growth rate never lowers it, and more net debt always lowers equity value.
+- **Global layer:**
+  - `compass/securities.py`: a security master with internal ids, ISIN/LEI check digits, CIK and MIC. It links ADRs to their primary listing, handles ticker reuse by date, detects duplicates, and keeps delisted listings in the point-in-time membership.
+  - `compass/providers.py`: interchangeable adapters for SEC, Yahoo, EODHD, FMP, CRSP/WRDS and GLEIF. Keys are read only from environment secrets. A missing provider raises an error naming the dependency.
+  - `compass/globaldata.py`: the 30-economy registry, a 1,000-company planning allocation, GAAP/IFRS and point-in-time FX normalisation, the macro catalogue, layered regimes from published-by-date inputs, an append-only vintage store and out-of-sample leading-indicator tests.
+- **Backtest audit** (`compass/btaudit.py`; Actions → *factor-research* → `stage=audit`) writes `docs/research/phase6b_audit.json`. It covers:
+  - the country × industry window audit: concentration, drawdowns, cash, costs reconciled to turnover × 10 bp, and contributions;
+  - gross, 10 bp, 25 bp and 50 bp runs for the stock strategies, plus the break-even cost;
+  - expected shortfall and recovery times, and calendar stress episodes;
+  - delisting-assumption sensitivity, labelled ETF actual vs proxy extension, walk-forward splits and the prospective-validation register.
+- **Site:**
+  - Profile sections: *Industry Fundamentals & Financial Health*, *Earnings quality* and *Valuation*.
+  - New pages: *Industry fundamentals* (`#/industry/<archetype>`) and *Coverage* (`#/coverage`).
+  - The screener gains an *Upside* column.
+  - The extra files under `docs/companies/` load lazily.
+- **Blocked by data:**
+  - Non-US companies, delisted-inclusive universes and backtests before about 2009–2011 need a licensed provider (`EODHD_API_KEY`, `FMP_API_KEY` or WRDS). See `PROVIDERS.md` for licence limits on public display.
+
+### Phase 6B revision
+
+- **Score history.** Charts on the sector, industry, country and regime pages show archived published snapshots as solid lines and reconstructed month-end scores (`docs/score_history.json`, from the backtest signals) as dashed lines.
+  - Ranges: 1Y/3Y/5Y/MAX. A range is offered only when the data cover it.
+  - You can compare up to 8 series.
+  - Axis labels follow the span (days, months or years), so a week of daily snapshots is no longer labelled "Dec 26" six times.
+  - The latest score is never copied backwards.
+- **Backtests.**
+  - Portfolio on any date: holdings, weights, entry and exit dates and prices, contribution over the holding period, signal score, and why each position was removed.
+  - Gross, 10, 25 and 50 bp cost settings, with the ETF backtest re-priced exactly at each trade.
+  - Period shortcuts; expected shortfall and recovery time; data-class badges (actual, survivorship-limited, reconstructed, proxy, synthetic).
+  - A multiple-testing warning (deflated Sharpe, PBO) from the audit.
+  - An optional long free-data reconstruction (`docs/research/backtest_long.json`).
+- **Explanations.** Each country page opens with an analytical overview covering regime, score, supports, drags, asset classes, industries with their transmission channel, and risks. Each factor expands into its full derivation: raw input, status, cross-country mean and z-score, cap, weight and points. Stock profiles open with a company overview that separates company data from model interpretation. Everything comes from `compass/narrative.py`, with no LLM, and is regenerated on every build.
+- **Global data** (`compass/globalcollect.py`; Actions → *factor-research* → `stage=global`): macro data for 30 economies and an ACWI-based company universe resolved through OpenFIGI, GLEIF and SEC. It reports provenance and per-economy coverage. Keys come from `FRED_API_KEY` and `OPENFIGI_API_KEY` secrets. See `DATA_SOURCES.md`.
+
 ## Known limits of v1
 
 - **Forecast cadence.** IMF WEO updates twice a year (April and October), so the growth, inflation and labour factors are slow. The CLI (monthly) and market factors (daily) carry the short-term signal.
@@ -152,6 +205,10 @@ Economist consensus via monthly CPI/PMI from DBnomics per country; local-currenc
 compass/config.py     countries, ETFs, universe, weights, tilt tables
 compass/fetchers.py   IMF, OECD/DBnomics, FRED, yfinance (all fail soft)
 compass/scoring.py    regimes, composites, "why it ranks" text
+compass/kpis.py       industry KPIs, peers, trends, earnings quality (Phase 6B)
+compass/valuation.py  valuation engine (Phase 6B)
+compass/securities.py security master; compass/providers.py data adapters; compass/globaldata.py 30-economy layer
+compass/btaudit.py    backtest audit, costs, delistings, proxies, walk-forward
 build_data.py         orchestrates -> docs/data.json
 docs/index.html       dashboard (D3 + topojson from jsDelivr), docs/world.json map
 tests/                synthetic data + pytest

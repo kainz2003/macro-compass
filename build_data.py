@@ -14,7 +14,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from compass import allocation, backtest, config, explain, financials, geo, governance, history, stockscore, portfolio, recommend, scoring, sources, verify
+from compass import allocation, backtest, config, explain, financials, geo, globaldata, governance, history, kpis, narrative, providers, securities, stockscore, valuation, portfolio, recommend, scoring, sources, verify
 from compass.scoring import num
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
@@ -123,11 +123,22 @@ def main(argv=None):
     except Exception:  # noqa: BLE001 - any build failure must leave the last good file in place
         log.exception("build failed, keeping previous %s", a.out)
         return 1
-    if ctx.get("stock_v2"):                                 # Phase 6A detail, beside data.json (loaded by stock profiles)
+    if ctx.get("companies"):                                # Phase 6A/6B detail: one lazily loaded file per company
         try:
-            history.write_json_atomic(a.out.parent / "stock_v2.json", history.clean(ctx["stock_v2"]))
+            cdir = a.out.parent / "companies"
+            cdir.mkdir(parents=True, exist_ok=True)
+            idx = {}
+            for t, c in ctx["companies"].items():
+                history.write_json_atomic(cdir / f"{t}.json", history.clean(_compact(c)))
+                v, f2 = c.get("valuation") or {}, c["stock_v2"]
+                idx[t] = {"score_v2": f2.get("score"), "val_status": v.get("status"), "value_per_share": v.get("value_per_share"),
+                          "upside": v.get("upside"), "method": v.get("method")}
+            history.write_json_atomic(cdir / "index.json", history.clean({"generated": data["meta"]["generated"], "companies": idx}))
+            for k in ("industries", "coverage"):
+                if ctx.get(k):
+                    history.write_json_atomic(cdir / f"{k}.json", history.clean(_compact(ctx[k])))
         except Exception:  # noqa: BLE001
-            log.exception("stock_v2.json not written")
+            log.exception("company files not written")
     m = data["meta"]
     log.info("wrote %s (%.0f KB) coverage=%s", a.out, a.out.stat().st_size / 1024, m["coverage"])
     for k, v in m["sources"].items():
@@ -158,7 +169,11 @@ def main(argv=None):
             bt["meta"]["generated"] = data["meta"]["generated"]
             bt["paper"] = governance.paper_track(ctx["px"], a.history_dir / config.MODEL["paper"]["ledger"])
             bt["paper_research"] = governance.paper_track(ctx["px"], a.history_dir / config.RESEARCH_MODEL["ledger"])
+            sh = bt.pop("score_history", None)
             history.write_json_atomic(a.out.parent / "backtest.json", history.clean(bt))
+            if sh:   # reconstructed month-end scores, separate so score charts need not load the backtest
+                sh["generated"] = data["meta"]["generated"]
+                history.write_json_atomic(a.out.parent / "score_history.json", history.clean(sh))
             log.info("backtest: %d signals, first trade %s, %d runs", bt["meta"]["signals"], bt["meta"]["first_trade"], len(bt["runs"]))
         except Exception:  # noqa: BLE001
             log.exception("backtest failed; data.json was still updated")
@@ -180,8 +195,10 @@ def _stock_v2(data, fund, fund_scored, sec_results, demo_fin, vreports, ctx, his
                                for t, h in merged.items()}
     rows = [{"ticker": s["ticker"], "sector": s["sector"], "industry": s.get("industry")} for s in data["stocks"]]
     mom = {s["ticker"]: {"mom_12_1": s.get("mom_12_1"), "mom_6m": s.get("mom_6m")} for s in data["stocks"]}
+    Is = {}
     res = stockscore.build_live(rows, fund, fund_scored, {t: {"financials": f} for t, f in fins.items()}, vreports, mom, merged,
-                                data["meta"]["generated"][:10])
+                                data["meta"]["generated"][:10], inputs_out=Is)
+    _phase6b(data, res, Is, rows, merged, fund, ctx, history_dir)
     for s in data["stocks"]:
         r = res.get(s["ticker"])
         if not r:
@@ -199,11 +216,98 @@ def _stock_v2(data, fund, fund_scored, sec_results, demo_fin, vreports, ctx, his
             c["used_by"] += 1
             c["usable"] += int(m.get("status") in stockscore.USABLE and m.get("value") is not None)
     if ctx is not None:
-        ctx["stock_v2"] = {"generated": data["meta"]["generated"], "model": {"id": "stock-v2", "version": config.STOCK_V2["version"]},
-                           "stocks": {t: _compact(r) for t, r in res.items()}}
+        ctx["stock_v2"] = {t: r for t, r in res.items()}
     data["meta"]["stock_model"] = {"production": {"id": "stock-v1", "weights": config.STOCK_WEIGHTS, "note": "drives recommendations and portfolios"},
                                    "research": stockscore.model_info() | {"metric_coverage": cov,
                                                                           "financials_available": sum(1 for f in fins.values() if (f or {}).get("status") == "ok")}}
+
+
+def _phase6b(data, res, Is, rows, merged, fund, ctx, history_dir):
+    """Industry fundamentals, earnings quality and valuation per company (research; production untouched)."""
+    if ctx is None:
+        return
+    try:
+        sr = history.read_json(Path(history_dir).parent / "research" / "stock_research.json", None)
+        kp = kpis.build_all(res, Is, rows, merged, kpis.research_summary(sr))
+    except Exception:  # noqa: BLE001
+        log.exception("industry fundamentals failed")
+        kp = {}
+    px, fred = ctx.get("px"), ctx.get("fred") or {}
+    prices = {t: float(px[t].dropna().iloc[-1]) for t in res if px is not None and t in px and px[t].notna().any()}
+    s10 = fred.get("DGS10") if isinstance(fred, dict) else None
+    try:
+        rf = float(s10.dropna().iloc[-1]) / 100 if s10 is not None and len(s10.dropna()) else None
+    except Exception:  # noqa: BLE001
+        rf = None
+    try:
+        vals = valuation.value_all(res, Is, prices, {"rf": rf, "date": data["meta"]["generated"][:10]},
+                                   {r["ticker"]: r.get("industry") for r in rows}, {t: (fund.get(t) or {}).get("beta") for t in res})
+    except Exception:  # noqa: BLE001
+        log.exception("valuation failed")
+        vals = {}
+    for s in data["stocks"]:
+        v = vals.get(s["ticker"]) or {}
+        s["val_status"] = v.get("status")
+        if v.get("status") == "valued":
+            s["val_upside"], s["val_method"], s["val_conf"] = round(v["upside"], 4), v["method"], v["confidence"]["label"]
+        eq = (kp.get(s["ticker"]) or {}).get("earnings_quality") or {}
+        s["accruals"] = eq.get("accruals")
+    ctx["companies"] = {t: {"ticker": t, "generated": data["meta"]["generated"], "stock_v2": res[t], "fundamentals": kp.get(t), "valuation": vals.get(t)}
+                        for t in res}
+    inds_by_etf = {r["etf"]: r for r in data.get("industries") or []}
+    for s in data["stocks"]:
+        co = ctx["companies"].get(s["ticker"])
+        if co is not None:
+            try:
+                co["overview"] = narrative.company_narrative(s, co, inds_by_etf, data.get("regime") or {})
+            except Exception:  # noqa: BLE001
+                log.exception("overview failed for %s", s["ticker"])
+    try:
+        ctx["industries"] = _industry_pages(data["stocks"], ctx["companies"])
+        master = securities.from_current_universe(data["stocks"], ctx.get("ciks"))
+        ctx["coverage"] = globaldata.coverage(master, [{"ticker": t, "price": p} for t, p in prices.items()], ctx["companies"],
+                                              providers.status(), data["meta"]["generated"][:10])
+    except Exception:  # noqa: BLE001
+        log.exception("industry pages / coverage not built")
+    data["meta"]["valuation_model"] = {"id": "valuation-6b", "version": "0.1.0", "status": "research", "rf": rf,
+                                       "valued": sum(1 for v in vals.values() if v.get("status") == "valued"), "companies": len(vals),
+                                       "method": valuation.__doc__.split("METHOD SELECTION")[1].strip()[:1500],
+                                       "kpi_catalogue": kpis.catalogue()}
+
+
+def _industry_pages(stocks, companies) -> dict:
+    """Per archetype: members, KPI medians/IQR from company values, trend tallies and the valuation distribution."""
+    out = {}
+    for s in stocks:
+        c = companies.get(s["ticker"]) or {}
+        f = c.get("fundamentals") or {}
+        a = f.get("archetype")
+        if not a:
+            continue
+        g = out.setdefault(a, {"archetype": a, "label": f.get("archetype_label"), "what_matters": f.get("what_matters"), "members": [],
+                               "_k": {}, "_t": {}, "_u": [], "valued": 0, "not_valued": 0})
+        v = c.get("valuation") or {}
+        g["members"].append({"ticker": s["ticker"], "name": s.get("name"), "industry": s.get("industry"), "score_v2": (c.get("stock_v2") or {}).get("score"),
+                             "upside": v.get("upside"), "method": v.get("method"), "val_status": v.get("status")})
+        g["valued" if v.get("status") == "valued" else "not_valued"] += 1
+        if v.get("upside") is not None:
+            g["_u"].append(v["upside"])
+        for k in f.get("kpis") or []:
+            if k.get("value") is not None:
+                g["_k"].setdefault(k["id"], {"label": k["label"], "unit": k["unit"], "v": []})["v"].append(k["value"])
+        for tid, tr in (f.get("trends") or {}).items():
+            st = (tr.get("y5") or {}).get("state")
+            if st:
+                g["_t"].setdefault(tid, {"label": tr["label"], "improving": 0, "stable": 0, "deteriorating": 0})[st] += 1
+    for g in out.values():
+        g["kpis"] = [{"id": k, "label": d["label"], "unit": d["unit"], "n": len(d["v"]), "median": float(pd.Series(d["v"]).median()),
+                      "p25": float(pd.Series(d["v"]).quantile(.25)), "p75": float(pd.Series(d["v"]).quantile(.75))}
+                     for k, d in g.pop("_k").items() if len(d["v"]) >= 3]
+        g["trends_5y"] = list(g.pop("_t").values())
+        u = g.pop("_u")
+        g["valuation"] = {"n": len(u), "median_upside": float(pd.Series(u).median()) if u else None,
+                          "share_above_value": float(sum(x < 0 for x in u) / len(u)) if u else None}
+    return out
 
 
 def _compact(o):
@@ -241,7 +345,8 @@ def build(a, ctx: dict | None = None) -> dict:
     imf, cli, fred, px, fund, fetch_meta = gather(a.demo, a.skip_fundamentals)
     if ctx is not None:
         ctx.update(px=px, cli=cli, fred=fred, geo_cache=(fetch_meta.get("geo") or {}).get("cache"),
-                   sector_weights=(fetch_meta.get("sector_weights") or {}).get("weights"))
+                   sector_weights=(fetch_meta.get("sector_weights") or {}).get("weights"),
+                   ciks={t: r["cik"] for t, r in ((fetch_meta.get("sec") or {}).get("results") or {}).items() if r.get("cik")})
     now = datetime.now(timezone.utc)
     year = a.year or now.year
 
@@ -339,8 +444,20 @@ def build(a, ctx: dict | None = None) -> dict:
     # Phase 4 / M1: explainable country analysis (vs the previous archived snapshot when one exists)
     prev_date, prev = history.previous_snapshot(getattr(a, "history_dir", None) or HISTORY_DIR, today)
     prev_c = {r["iso3"]: r for r in history.unpack((prev or {}).get("countries"))}
+    try:
+        fdet = narrative.factor_detail(data["countries"])
+    except Exception:  # noqa: BLE001  presentation layer: never allowed to break the production build
+        log.exception("country factor detail failed")
+        fdet = {}
     for c in data["countries"]:
         c["explain"] = explain.explain_country(c, c["iso3"], year, prev_c.get(c["iso3"]), prev_date)
+        # Phase 6B revision: per-factor methodology and a reproducible analytical overview (presentation only)
+        if c["iso3"] in fdet:
+            try:
+                c["explain"]["factors"] = fdet[c["iso3"]]
+                c["explain"]["narrative"] = narrative.country_narrative(c, fdet[c["iso3"]], year)
+            except Exception:  # noqa: BLE001
+                log.exception("narrative failed for %s", c["iso3"])
     # Phase 4 / M2-M3: recommendations and model portfolios
     swm = fetch_meta.get("sector_weights") or {}
     data["recommendations"], data["portfolio"] = recommendations_and_portfolios(cdf, idf, px, data["stocks"], regime,

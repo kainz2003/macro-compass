@@ -319,7 +319,7 @@ def data_state(fin: dict | None, provider: dict | None, today: str) -> dict:
 
 
 def build_live(rows: list[dict], fund_raw: dict, fund_scored: dict, sec_results: dict | None, vreports: dict,
-               mom: dict[str, dict], histories: dict | None = None, today: str | None = None) -> dict:
+               mom: dict[str, dict], histories: dict | None = None, today: str | None = None, inputs_out: dict | None = None) -> dict:
     """Live scores. fund_scored = Phase 2 screened provider values (anomalous already removed); histories = archived
     dated SEC history merged with today's download (so restated and original values are both known). When today's
     download failed but an archive exists, the archive is used (fiscal-year basis) and labelled."""
@@ -339,6 +339,8 @@ def build_live(rows: list[dict], fund_raw: dict, fund_scored: dict, sec_results:
         I = mt.inputs_live(fund_scored.get(t) or {}, fund_raw.get(t) or {}, fin, vreports.get(t), mom.get(t) or {})
         mm[t], Is[t] = mt.compute(I), I
         states[t] = data_state(fin, fund_scored.get(t), today)
+    if inputs_out is not None:
+        inputs_out.update(Is)
     res = score_all(rows, mm)
     for t, v in res.items():
         v["data_state"] = states[t]

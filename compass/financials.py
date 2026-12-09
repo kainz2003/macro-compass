@@ -33,8 +33,10 @@ ITEMS = {
     "sbc": ("flow", MONEY, ["ShareBasedCompensation", "AllocatedShareBasedCompensationExpense"]),
     "dividends": ("flow", MONEY, ["PaymentsOfDividendsCommonStock", "PaymentsOfDividends"]),
     "buybacks": ("flow", MONEY, ["PaymentsForRepurchaseOfCommonStock"]),
+    "cost_of_revenue": ("flow", MONEY, ["CostOfRevenue", "CostOfGoodsAndServicesSold"]),
     # banks
     "nii": ("flow", MONEY, ["InterestIncomeExpenseNet"]),
+    "net_charge_offs": ("flow", MONEY, ["FinancingReceivableAllowanceForCreditLossWriteoffAfterRecovery", "AllowanceForLoanAndLeaseLossesWriteOffsNet"]),
     "provision": ("flow", MONEY, ["ProvisionForLoanLeaseAndOtherLosses", "ProvisionForLoanAndLeaseLosses", "FinancingReceivableCreditLossExpenseReversal"]),
     "noninterest_income": ("flow", MONEY, ["NoninterestIncome"]),
     "noninterest_expense": ("flow", MONEY, ["NoninterestExpense"]),
@@ -65,6 +67,11 @@ ITEMS = {
     "loans": ("instant", MONEY, ["LoansAndLeasesReceivableNetReportedAmount", "FinancingReceivableExcludingAccruedInterestAfterAllowanceForCreditLoss",
                                  "LoansAndLeasesReceivableNetOfDeferredIncome"]),
     "deposits": ("instant", MONEY, ["Deposits"]),
+    "nonaccrual_loans": ("instant", MONEY, ["FinancingReceivableExcludingAccruedInterestNonaccrual", "FinancingReceivableRecordedInvestmentNonaccrualStatus"]),
+    "receivables": ("instant", MONEY, ["AccountsReceivableNetCurrent"]),
+    "payables": ("instant", MONEY, ["AccountsPayableCurrent"]),
+    "minority_interest": ("instant", MONEY, ["MinorityInterest"]),
+    "operating_lease_liability": ("instant", MONEY, ["OperatingLeaseLiability"]),
     "rpo": ("instant", MONEY, ["RevenueRemainingPerformanceObligation"]),
     # point-in-time shares outstanding: cover-page count (as of a date shortly before filing), then balance-sheet count
     "shares_outstanding": ("instant", SHARES, ["dei:EntityCommonStockSharesOutstanding", "CommonStockSharesOutstanding"]),

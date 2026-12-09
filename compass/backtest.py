@@ -66,9 +66,22 @@ def signals_at(t, px: pd.DataFrame, cli: dict, sector_weights: dict | None = Non
     phase_cov = float(cdf.phase.notna().mean())
     recs = recommend.industry_recs(idf, None, phase_cov, 0)
     opps = recommend.opportunities(cdf, idf, p, recs, None, sector_weights)
+    sdf = scoring.score_sectors(p, glob)
     return {"date": str(t.date()), "industry": [{**r, "proxy": r["etf"], "id": r["etf"], "label": r["name"]} for r in recs[:10]],
             "geo": [o for o in opps if o["top10"]], "phases": {k: v for k, v in cdf.phase.items() if v},
-            "us_phase": cdf.phase.get("USA")}
+            "us_phase": cdf.phase.get("USA"),
+            # full reconstructed cross-section, kept for score history and removal reasons
+            "scores": {"industries": _sc(idf.score), "countries": _sc(cdf.score), "sectors": _sc(sdf.score)},
+            "ranks": {"industry": {r["etf"]: [i + 1, _r(r.get("score"))] for i, r in enumerate(recs)},
+                      "geo": {o["proxy"]: [i + 1, _r(o.get("score"))] for i, o in enumerate(opps)}}}
+
+
+def _r(v):
+    return None if v is None or pd.isna(v) else round(float(v), 2)
+
+
+def _sc(s: pd.Series) -> dict:
+    return {k: _r(v) for k, v in s.items()}
 
 
 # ------------------------------------------------------------------ simulation core
@@ -88,7 +101,12 @@ def simulate(px: pd.DataFrame, targets: list[tuple], rf_daily: pd.Series | None 
             execs.append((idx[i], sd, w, info))
     if not execs:
         return {"dates": [], "nav": [], "periods": []}
-    rets = px.reindex(idx).pct_change(fill_method=None)
+    lvl = px.reindex(idx)
+    rets = lvl.pct_change(fill_method=None)
+
+    def _px(k, d):
+        v = lvl.at[d, k] if k in lvl.columns else np.nan
+        return None if pd.isna(v) else round(float(v), 4)
     rf = (rf_daily.reindex(idx).ffill().fillna(0.0) if rf_daily is not None else pd.Series(0.0, index=idx))
     start = pos[execs[0][0]]
     nav, cur, out_dates, out_nav, periods = 1.0, {}, [], [], []
@@ -112,6 +130,7 @@ def simulate(px: pd.DataFrame, targets: list[tuple], rf_daily: pd.Series | None 
             if per is not None:
                 per["end"] = str(d.date())
                 per["ret"] = nav / per["nav0"] - 1
+                per["px"] = {k: [v, _px(k, d)] for k, v in per["px"].items()}
                 periods.append(per)
             new, turnover = dict(cur), 0.0
             for k in set(cur) | set(tgt):
@@ -126,12 +145,13 @@ def simulate(px: pd.DataFrame, targets: list[tuple], rf_daily: pd.Series | None 
             cur = new
             per = {"signal": str(pd.Timestamp(sd).date()), "start": str(d.date()), "nav0": nav_pre, "nav_scale": nav / nav_pre,
                    "weights": {k: round(v, 6) for k, v in cur.items()}, "turnover": round(turnover, 6),
-                   "cost": round(cost, 8), "contrib": {}, "info": info}
+                   "cost": round(cost, 8), "contrib": {}, "info": info, "px": {k: _px(k, d) for k in cur}}
         out_dates.append(str(d.date()))
         out_nav.append(nav)
     if per is not None:
         per["end"] = out_dates[-1]
         per["ret"] = nav / per["nav0"] - 1
+        per["px"] = {k: [v, _px(k, idx[-1])] for k, v in per["px"].items()}
         per["open"] = True
         periods.append(per)
     for p_ in periods:
@@ -199,7 +219,8 @@ def run_all(px: pd.DataFrame, cli: dict, fred: dict | None = None, sector_weight
                         pf = portfolio.build(sgl[u][:n], n, m)
                         info = {p["proxy"]: [p["label"], p.get("iso3"), p.get("sector"), p.get("score"), p.get("conviction")]
                                 for p in pf["positions"]}
-                        tg.append((d, portfolio.weights(pf), {"pos": info, "cash": pf["cash"], "us_phase": sgl["us_phase"]}))
+                        tg.append((d, portfolio.weights(pf), {"pos": info, "cash": pf["cash"], "us_phase": sgl["us_phase"], "n": n,
+                                                              "ranks": {k: v for k, v in sgl["ranks"][u].items() if v[0] <= 2 * n}}))
                     runs[f"{u}-{n}-{m}-{f}"] = simulate(px, tg, rf_daily)
     dates = max((r["dates"] for r in runs.values()), key=len, default=[])
     benches = {b: buy_and_hold(px, b, dates) for b in B["benchmarks"]}
@@ -222,6 +243,14 @@ def run_all(px: pd.DataFrame, cli: dict, fred: dict | None = None, sector_weight
     fx_ser = [None if pd.isna(v) else round(float(v), 5) for v in fx.reindex(pd.DatetimeIndex(dates)).ffill().values] if (fx is not None and dates) else None
     archived = archived_track(px, history_dir, rf_daily) if history_dir else {"periods": 0, "note": "no archive directory"}
     first_sig = next(iter(sig), None)
+    sh_dates = list(sig)
+    score_history = {"basis": "reconstructed", "dates": sh_dates,
+                     "note": ("Month-end scores recomputed with information available at each date: prices, and OECD leading indicators "
+                              "(today's revised vintage) lagged 45 days. No IMF forecasts, so country levels are not comparable with "
+                              "the published composite; use for direction and ranking, not level.")}
+    for grp in ("industries", "countries", "sectors"):
+        keys = sorted({k for v in sig.values() for k in v["scores"][grp]})
+        score_history[grp] = {k: [sig[d]["scores"][grp].get(k) for d in sh_dates] for k in keys}
     return {
         "meta": {"mode": "reconstruction", "price_start": str(px.index[0].date()) if len(px) else None,
                  "price_end": str(px.index[-1].date()) if len(px) else None, "first_signal": first_sig,
@@ -241,7 +270,7 @@ def run_all(px: pd.DataFrame, cli: dict, fred: dict | None = None, sector_weight
                  "method": __doc__.strip()},
         "dates": dates, "benchmarks": benches, "cash_index": rf_idx, "fx_cad_per_usd": fx_ser,
         "runs": {k: {"nav": v["nav"], "periods": v["periods"], "summary": v["summary"]} for k, v in runs.items()},
-        "archived": archived}
+        "archived": archived, "score_history": score_history}
 
 
 def archived_track(px: pd.DataFrame, history_dir, rf_daily=None) -> dict:
