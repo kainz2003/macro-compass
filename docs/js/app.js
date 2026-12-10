@@ -1204,8 +1204,28 @@ async function viewCoverage() {
   if (GMC === undefined) [GMC, GUN] = await Promise.all([getJSON('research/global/macro_coverage.json', true).catch(() => null), getJSON('research/global/universe.json', true).catch(() => null)]);
   if (!COV) return notFound('coverage report');
   const T = COV.totals;
+  const GU = GUN?.coverage;
+  const globalEconomies = GMC?.economies?.length ?? 0;
+  const productionEconomies = GMC?.economies?.filter(e => e.production).length ?? 0;
   $('#view').innerHTML = `<h1>Coverage</h1><p class="sub">Planned global universe (${T.target} companies, 30 economies) against what this build actually holds, by listing venue. Targets are planning numbers, to be replaced by measured float-adjusted market cap once a licensed global provider is configured.</p>
-    <div class="kpis">${[['Members', T.members], ['With fundamentals', T.fundamentals], ['With prices', T.prices], ['Valued', T.valued]].map(([a, b]) => `<div><span class="small">${a}</span><br><b>${b} / ${T.target}</b></div>`).join('')}</div>
+    <section class="sect">
+  <h2>Global research coverage</h2>
+  <div class="kpis">
+    ${[
+      ['Economies covered', globalEconomies],
+      ['Production economies', productionEconomies],
+      ['Companies identified', GU?.identified],
+      ['Valid FIGI identifiers', GU?.valid_identifiers],
+      ['Price coverage', GU?.price_coverage],
+      ['Backtest-ready', GU?.backtest_ready]
+    ].map(([a, b]) => `<div><span class="small">${a}</span><br><b>${b ?? 'Not available'}</b></div>`).join('')}
+  </div>
+  <p class="small">Global research coverage is separate from the production investment universe. Backtest-ready companies remain subject to survivorship limitations.</p>
+</section>
+<section class="sect">
+  <h2>Production data coverage</h2>
+  <div class="kpis">${[['Members', T.members], ['With fundamentals', T.fundamentals], ['With prices', T.prices], ['Valued', T.valued]].map(([a, b]) => `<div><span class="small">${a}</span><br><b>${b} / ${T.target}</b></div>`).join('')}</div>
+</section>
     <section class="sect"><h2>Global company universe (research)</h2><div id="guni"></div></section>
     <section class="sect"><h2>Macro data by economy (research, free sources)</h2><div id="gmac"></div></section>
     <section class="sect"><h2>Production build by economy</h2><div id="covt"></div></section>

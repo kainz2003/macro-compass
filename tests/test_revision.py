@@ -399,7 +399,7 @@ def test_repository_outputs_contain_no_credentials():
 def test_frontend_parses_and_wires_new_pages():
     for f in ("docs/js/app.js", "docs/js/analysis.js"):
         subprocess.run([NODE, "--check", str(ROOT / f)], check=True)
-    app = (ROOT / "docs/js/app.js").read_text()
+    app = (ROOT / "docs/js/app.js").read_text(encoding="utf-8")
     for fn in ("scoreHistory(", "narrativeBlock(", "factorTable(", "overviewSection(", "drawHold(", "srHold(", "score_history.json", "research/global/macro_coverage.json"):
         assert fn in app, fn
     css = (ROOT / "docs/css/app.css").read_text()

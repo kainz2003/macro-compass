@@ -349,3 +349,89 @@ def fetch_sector_weights(etfs: list[str]) -> dict[str, dict[str, float]]:
         time.sleep(0.2)
     log.info("country ETF sector weights: %d/%d", len(out), len(etfs))
     return out
+
+
+# ---------------------------------------------------------------- Yahoo earnings + statements (Events & Earnings)
+YF_STATEMENT_ROWS = {
+    "income": {"revenue": ["Total Revenue", "Operating Revenue"], "operating_income": ["Operating Income"],
+               "net_income": ["Net Income Common Stockholders", "Net Income"], "eps_diluted": ["Diluted EPS"]},
+    "balance": {"assets": ["Total Assets"], "liabilities": ["Total Liabilities Net Minority Interest"],
+                "equity": ["Stockholders Equity", "Common Stock Equity"], "cash": ["Cash And Cash Equivalents"], "total_debt": ["Total Debt"]},
+    "cashflow": {"ocf": ["Operating Cash Flow"], "capex": ["Capital Expenditure"], "fcf": ["Free Cash Flow"]},
+}
+
+
+def _yf_frame(df) -> dict:
+    """Statement DataFrame (rows = line items, columns = period ends) -> {item: {period_end: value}}. NaN is dropped,
+    never turned into zero; an item Yahoo does not return is simply absent."""
+    out: dict = {}
+    if df is None or getattr(df, "empty", True):
+        return out
+    for group in YF_STATEMENT_ROWS.values():
+        for item, rows in group.items():
+            row = next((r for r in rows if r in df.index), None)
+            if row is None:
+                continue
+            vals = {}
+            for col, v in df.loc[row].items():
+                try:
+                    f = float(v)
+                except (TypeError, ValueError):
+                    continue
+                if f == f:                                   # not NaN
+                    vals[pd.Timestamp(col).date().isoformat()] = f
+            if vals:
+                out[item] = vals
+    return out
+
+
+def _num_or_none(v):
+    try:
+        f = float(v)
+    except (TypeError, ValueError):
+        return None
+    return f if f == f else None
+
+
+def fetch_earnings_yf(symbols: list[str], ticker=None, tries: int = 3, pause: float = 0.4, sleep=time.sleep) -> dict[str, dict]:
+    """{symbol: earnings calendar, reported-vs-estimate history and quarterly/annual statements} from Yahoo (unofficial,
+    unverified, no redistribution licence). Fails soft per symbol after `tries` attempts: status "fetch_failed" and
+    nothing else, so a failed request can never overwrite stored data."""
+    from .sources import utcnow
+    if ticker is None:
+        import yfinance as yf
+        ticker = yf.Ticker
+    out = {}
+    for s in symbols:
+        last = None
+        for i in range(tries):
+            try:
+                t = ticker(s)
+                stm = {"quarterly": {}, "annual": {}}
+                for kind, attrs in (("quarterly", ("quarterly_income_stmt", "quarterly_balance_sheet", "quarterly_cashflow")),
+                                    ("annual", ("income_stmt", "balance_sheet", "cashflow"))):
+                    for a in attrs:
+                        stm[kind].update(_yf_frame(getattr(t, a, None)))
+                cal = getattr(t, "calendar", None) or {}
+                dates = [pd.Timestamp(d).date().isoformat() for d in (cal.get("Earnings Date") or []) if d is not None]
+                hist = []
+                eh = t.get_earnings_dates(limit=8)
+                if eh is not None and not eh.empty:
+                    for d, r in eh.iterrows():
+                        hist.append({"date": pd.Timestamp(d).date().isoformat(), "eps_estimate": _num_or_none(r.get("EPS Estimate")),
+                                     "eps_actual": _num_or_none(r.get("Reported EPS")), "surprise_pct": _num_or_none(r.get("Surprise(%)"))})
+                if not stm["quarterly"] and not stm["annual"] and not hist and not dates:
+                    raise ValueError("Yahoo returned no statements and no earnings data")
+                out[s] = {"status": "ok", "source": "Yahoo Finance (unofficial; not verified)", "retrieved_at": utcnow(),
+                          "calendar": {"next_earnings": dates, "eps_average": _num_or_none(cal.get("Earnings Average")),
+                                       "revenue_average": _num_or_none(cal.get("Revenue Average"))},
+                          "earnings_history": hist, "statements": stm}
+                break
+            except Exception as e:  # noqa: BLE001
+                last = str(e)[:200]
+                log.warning("Yahoo earnings %s attempt %d/%d failed: %s", s, i + 1, tries, last)
+                sleep(2 * (i + 1))
+        else:
+            out[s] = {"status": "fetch_failed", "reason": last}
+        sleep(pause)
+    return out

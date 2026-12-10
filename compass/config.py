@@ -243,6 +243,19 @@ VERIFICATION = {
     "provisional_min_coverage": 0.8,  # stock scores built on less factor weight than this are provisional
 }
 
+# Events & Earnings pipeline (compass.earnings; workflow .github/workflows/earnings.yml)
+EARNINGS = {
+    "days_ahead": 14,                  # "upcoming" window
+    "days_back": 7,                    # "recently reported" window
+    "rotation_days": 5,                # scheduled runs re-check every company at least this often (991 / 5 ~ 200 a day)
+    "max_per_run": 250,                # hard cap on symbols per run unless scope=full is requested explicitly
+    "reconcile_tolerance": 0.02,       # Yahoo vs SEC, same period: within 2% = reconciled
+    # Yahoo has no redistribution licence (PROVIDERS.md). Raw Yahoo statements, estimates, surprises and calendar dates are
+    # kept in the private store (Actions cache, never committed or published) unless this is switched on deliberately.
+    "publish_yahoo_fields": False,
+    "private_dir": "research/cache/earnings",   # override with EARNINGS_PRIVATE_DIR
+}
+
 SEC = {
     "enabled": True,
     # SEC asks automated clients to identify themselves with a contact; set SEC_USER_AGENT

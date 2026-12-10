@@ -1,0 +1,100 @@
+name: events-earnings
+
+# Events & Earnings: earnings detection, statement refresh (Yahoo + SEC), official reconciliation, TTM, valuation
+# snapshots and docs/events.json. Raw Yahoo data stays in the Actions cache (no redistribution licence) and is never
+# committed. The production build (and so the valuation engine) is re-run only when official new filings touch
+# production companies. See compass/earnings.py.
+on:
+  schedule:
+    - cron: "41 22 * * 1-5"   # weekdays 22:41 UTC (17:41 Toronto): after US after-close releases, before tomorrow's update.yml
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: "sample (representative US + international), tickers, due (upcoming/stale first, capped) or full (all 991)"
+        default: sample
+        required: true
+      limit:
+        description: "Maximum companies for sample/due"
+        default: "20"
+        required: true
+      tickers:
+        description: "Comma-separated tickers when scope=tickers (e.g. AAPL,SAP,7203)"
+        default: ""
+        required: false
+      commit:
+        description: "Commit the public outputs (false = dry run: compute, log and summarise only)"
+        default: "false"
+        required: true
+
+permissions:
+  contents: write            # only used by the commit step, which is skipped on dry runs
+
+concurrency:
+  group: update-data         # shared with update.yml and research.yml: never two writers at once
+  cancel-in-progress: false
+
+jobs:
+  earnings:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      EARNINGS_PRIVATE_DIR: research/cache/earnings
+      SCOPE: ${{ github.event_name == 'schedule' && 'due' || inputs.scope }}
+      LIMIT: ${{ github.event_name == 'schedule' && '200' || inputs.limit }}
+      DO_COMMIT: ${{ github.event_name == 'schedule' && 'true' || inputs.commit }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Restore private store (Yahoo data; cache only, never committed)
+        uses: actions/cache@v4
+        with:
+          path: research/cache/earnings
+          key: earnings-store-${{ github.run_id }}
+          restore-keys: earnings-store-
+      - name: Collect (earnings calendars, statements, SEC filings, reconciliation, TTM)
+        id: collect
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          TICKERS: ${{ inputs.tickers }}       # passed through env, never interpolated into the script
+        run: |
+          set -euo pipefail
+          python -m compass.earnings collect --scope "$SCOPE" --limit "$LIMIT" --tickers "${TICKERS:-}"
+      - name: Rebuild production data (valuations) only if official new filings touch production companies
+        if: steps.collect.outputs.rebuild == 'true'
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: |
+          set -euo pipefail
+          python -m compass.baseline capture docs > /tmp/before.json
+          python build_data.py
+          python -m compass.baseline capture docs > /tmp/after.json
+          python -m compass.baseline compare /tmp/before.json /tmp/after.json > /tmp/diff.json
+          mv /tmp/diff.json docs/research/last_run_diff.json
+      - name: Finalize (valuation snapshots, events data)
+        run: |
+          set -euo pipefail
+          python -m compass.earnings finalize
+      - name: Commit public outputs
+        if: env.DO_COMMIT == 'true'
+        run: |
+          set -euo pipefail
+          git config user.name  "macro-compass-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add docs/events.json docs/history/earnings_snapshots.json docs/history/fundamentals_universe.json docs/history/valuations.json
+          if [ "${{ steps.collect.outputs.rebuild }}" = "true" ]; then
+            git add docs/data.json docs/history docs/backtest.json docs/score_history.json docs/companies docs/research/last_run_diff.json
+          fi
+          git status --short
+          # guard: nothing from the private store may ever be staged
+          if git diff --cached --name-only | grep -q '^research/cache/'; then echo "private data staged; aborting"; exit 1; fi
+          git diff --cached --quiet || git commit -m "earnings: ${SCOPE} $(date -u +%F)"
+          git pull --rebase
+          git push
+      - name: Dry-run note
+        if: env.DO_COMMIT != 'true'
+        run: echo "Dry run - outputs computed but not committed." >> "$GITHUB_STEP_SUMMARY"
