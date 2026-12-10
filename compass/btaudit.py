@@ -380,9 +380,6 @@ def main(argv=None):
     return 0
 
 
-if __name__ == "__main__":
-    raise SystemExit(main())
-
 
 # ------------------------------------------------------------------ long reconstruction (research stage)
 def long_reconstruction(out: Path, start_px: str = "1996-01-01", cli_start: str = "1990-01") -> dict:
@@ -413,3 +410,8 @@ def long_reconstruction(out: Path, start_px: str = "1996-01-01", cli_start: str 
     if sh:
         (out / "score_history_long.json").write_text(_json.dumps(sh, default=str, separators=(",", ":")))
     return {"first_trade": bt["meta"]["first_trade"], "signals": bt["meta"]["signals"]}
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+
