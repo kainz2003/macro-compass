@@ -1,0 +1,4498 @@
+{
+ "audit_ci": {
+  "run": "geo-5-conviction-monthly",
+  "window": [
+   "2024-12-09",
+   "2026-12-07"
+  ],
+  "years": 1.993,
+  "total_return": 0.550714829834233,
+  "cagr": 0.24621541720343387,
+  "spy_total": 0.22012020870591287,
+  "spy_cagr": 0.10496791181052045,
+  "periods_held": 25,
+  "trades_in_window": 24,
+  "rebalances_after_initial": 23,
+  "daily": {
+   "periods": 499,
+   "total_return": 0.5507148298342381,
+   "cagr": 0.24801710846213187,
+   "vol": 0.21806916701980664,
+   "sharpe": 1.1256329885534477,
+   "var_95": -0.019633590506184705,
+   "expected_shortfall_95": -0.033855190943941176,
+   "worst_period": -0.077674140743619,
+   "best_period": 0.08010965789246693,
+   "hit_rate": 0.561122244488978,
+   "max_drawdown": -0.18181402633395938,
+   "longest_underwater_periods": 130,
+   "max_drawdown_episode": {
+    "peak": "2025-03-17",
+    "trough": "2025-04-08",
+    "recovered": "2025-06-05",
+    "periods_to_recover": 40
+   }
+  },
+  "completed_periods_metrics": {
+   "periods": 23,
+   "total_return": 0.6112051647428021,
+   "cagr": 0.28256298493126764,
+   "vol": 0.18540800923846507,
+   "sharpe": 1.443289275384936,
+   "var_95": -0.0464905,
+   "expected_shortfall_95": -0.073486,
+   "worst_period": -0.100361,
+   "best_period": 0.133854,
+   "hit_rate": 0.6521739130434783,
+   "max_drawdown": -0.10036100000000014,
+   "longest_underwater_periods": 6,
+   "max_drawdown_episode": {
+    "peak": "2026-03-02",
+    "trough": "2026-04-01",
+    "recovered": "2026-05-01",
+    "periods_to_recover": 1
+   }
+  },
+  "completed_periods": 23,
+  "costs": {
+   "assumed_bps_per_unit_turnover": 10.0,
+   "sum_reported": 0.00873866,
+   "sum_turnover_x_rate": 0.00873867,
+   "completed_periods_cost": 0.00806393,
+   "completed_periods_turnover": 8.063937,
+   "open_period_cost": 0.00067473,
+   "reconciles": true,
+   "compounded_drag": -0.008702600731224641,
+   "total_turnover": 8.73867,
+   "avg_turnover_per_trade": 0.36411125000000005,
+   "explanation": "Turnover is the sum of absolute weight changes (buys + sells as a share of NAV); each unit of turnover is charged 10 bp, so total cost = total turnover x 10 bp. The initial purchase counts as turnover."
+  },
+  "concentration": {
+   "holdings_per_period": 5.0,
+   "max_single_weight": 0.25,
+   "avg_max_weight": 0.18365427999999998,
+   "avg_hhi_invested": 0.20987953689337285,
+   "effective_n_invested": 4.768723285692986,
+   "periods_held_by_ticker": {
+    "EWY": 13,
+    "EZA": 12,
+    "EWP": 9,
+    "SMH": 8,
+    "EWZ": 7,
+    "GDX": 7,
+    "CQQQ": 7,
+    "CIBR": 6,
+    "EWJ": 6,
+    "EWG": 6
+   }
+  },
+  "cash": {
+   "avg_weight": 0.29151744,
+   "max_weight": 0.6,
+   "contribution": 0.023051943384644284
+  },
+  "contributions": {
+   "by_ticker": {
+    "EWY": 0.17328,
+    "EZA": 0.05864,
+    "EWP": 0.05723,
+    "SMH": 0.05076,
+    "EWI": 0.03931,
+    "GDX": 0.03894,
+    "KWEB": 0.02863,
+    "CIBR": 0.02622,
+    "CQQQ": 0.02084,
+    "EWW": 0.01866,
+    "EWG": 0.01693,
+    "COPX": 0.01071,
+    "EUFN": 0.00458,
+    "IGV": 0.00181,
+    "XME": 0.00069,
+    "EWL": 0.00046,
+    "EWJ": -0.00185,
+    "EWN": -0.00491,
+    "IAI": -0.00841,
+    "EWC": -0.00894,
+    "EWZ": -0.01008,
+    "OIH": -0.01478,
+    "KRE": -0.01611
+   },
+   "top5_sum": 0.37922600000000006,
+   "sum_all": 0.4826250000000002,
+   "top5_share_of_arithmetic_sum": 0.7857570577570576
+  },
+  "currency": "All holdings are US-listed USD ETFs; returns embed each country's currency move against USD (no hedging). A local-currency vs FX decomposition needs local index total returns, which are not in this dataset.",
+  "tickers": [
+   "EWY",
+   "EZA",
+   "EWP",
+   "SMH",
+   "EWI",
+   "GDX",
+   "KWEB",
+   "CIBR",
+   "CQQQ",
+   "EWW",
+   "EWG",
+   "COPX",
+   "EUFN",
+   "IGV",
+   "XME",
+   "EWL",
+   "EWJ",
+   "EWN",
+   "IAI",
+   "EWC",
+   "EWZ",
+   "OIH",
+   "KRE"
+  ],
+  "label": "reconstructed research backtest (ETF prices, signals rebuilt from point-in-time CLI with a publication lag); not live performance"
+ },
+ "feasibility": [
+  {
+   "component": "US stock prices, current universe",
+   "free": "2000 (Yahoo)",
+   "licensed": "1925 (CRSP)",
+   "constraint": "Yahoo has no delisted tickers: survivorship-biased"
+  },
+  {
+   "component": "US stock prices incl. delisted",
+   "free": "not available free",
+   "licensed": "2000 (EODHD/FMP delisted lists; coverage to verify) / 1925 (CRSP DLRET)",
+   "constraint": "needs EODHD_API_KEY, FMP_API_KEY or WRDS"
+  },
+  {
+   "component": "US fundamentals, point in time",
+   "free": "2009-2011 (SEC XBRL company facts with filing dates)",
+   "licensed": "1960s (Compustat PIT via WRDS)",
+   "constraint": "XBRL mandatory for large filers from 2009, all filers 2011"
+  },
+  {
+   "component": "Non-US fundamentals",
+   "free": "not available free",
+   "licensed": "2000 (EODHD; restated, not point in time)",
+   "constraint": "restated snapshots risk look-ahead; needs a lag haircut and PIT checks"
+  },
+  {
+   "component": "Country ETFs (actual)",
+   "free": "1996 (EWJ, EWG, EWU... launched Mar 1996); EWY 2000, EWZ 2000, EWC 1996, INDA 2012, MCHI 2011, KSA 2015",
+   "licensed": "same",
+   "constraint": "inception dates; earlier = proxy"
+  },
+  {
+   "component": "Industry ETFs (actual)",
+   "free": "1998-2006 (SPDR sectors Dec 1998; most industry ETFs 2006)",
+   "licensed": "same",
+   "constraint": "inception dates; earlier = proxy"
+  },
+  {
+   "component": "US industry proxy returns",
+   "free": "1926 (Ken French 49 industries)",
+   "licensed": "same",
+   "constraint": "proxy, not investable; labelled"
+  },
+  {
+   "component": "Country index proxies",
+   "free": "1970 (MSCI via licence) / ~1990s (OECD share price indices, monthly, price only)",
+   "licensed": "1970 (MSCI licence)",
+   "constraint": "free proxies are price-only"
+  },
+  {
+   "component": "OECD CLI",
+   "free": "1960s for G7; most others 1970s-1990s (revised data)",
+   "licensed": "same",
+   "constraint": "first-release vintages only from the OECD revisions database / archive"
+  },
+  {
+   "component": "US macro vintages",
+   "free": "1960s (ALFRED)",
+   "licensed": "same",
+   "constraint": "FRED_API_KEY"
+  },
+  {
+   "component": "Non-US macro vintages",
+   "free": "first archive date (from this project's VintageStore)",
+   "licensed": "partial (OECD MEI revisions)",
+   "constraint": "revised data before archive start creates look-ahead"
+  }
+ ],
+ "prospective": {
+  "used_periods": [
+   [
+    "2011-01",
+    "2022-12",
+    "development and validation (Phase 6A)"
+   ],
+   [
+    "2023-01",
+    "2026-11",
+    "holdout, now consumed"
+   ]
+  ],
+  "prospective_start": "2026-12-31",
+  "rule": "Models, weights and the accruals indicator definition are frozen at 2026-12-08 (stock-v2 3.x, valuation-6b 0.1.0). Signals are written to the existing append-only prospective signal record (no orders, no broker) each month from 2026-12-31; evaluation happens only after at least 24 monthly observations (first look 2028-12) and any change to a frozen model starts a new prospective clock."
+ },
+ "selection_bias": {
+  "variants": 16,
+  "weeks": 204,
+  "from": "2023-01-13",
+  "to": "2026-12-04",
+  "best": "geo-5-equal-monthly",
+  "best_sharpe_annual": 0.9640661253940416,
+  "median_sharpe_annual": 0.8564765872262977,
+  "deflated_sharpe": {
+   "dsr": 0.949032222355084,
+   "sr0_period": 0.013824810589724696,
+   "sr_period": 0.1336919172325428,
+   "n_trials": 16,
+   "n_obs": 204
+  },
+  "pbo": {
+   "pbo": 0.8571428571428571,
+   "n_combinations": 70,
+   "n_splits": 8,
+   "n_configs": 16,
+   "logit_median": -1.1786549963416462
+  },
+  "reading": "DSR is the probability that the best variant's true Sharpe exceeds the maximum expected from 16 tries by luck; PBO is the share of half-sample splits where the in-sample winner lands in the bottom half out of sample. Both treat the 16 variants as the whole search, which understates the true number of choices made."
+ },
+ "audit_ci_all_runs": {
+  "industry-5-conviction-monthly": {
+   "total_return": 0.4300597150337282,
+   "cagr": 0.19658577205654804,
+   "rebalances_after_initial": 23
+  },
+  "industry-5-conviction-quarterly": {
+   "total_return": 0.43299542511437195,
+   "cagr": 0.19781757069915362,
+   "rebalances_after_initial": 7
+  },
+  "industry-5-equal-monthly": {
+   "total_return": 0.4309571981791691,
+   "cagr": 0.19696248185741716,
+   "rebalances_after_initial": 23
+  },
+  "industry-5-equal-quarterly": {
+   "total_return": 0.39952310880302067,
+   "cagr": 0.1836973887278497,
+   "rebalances_after_initial": 7
+  },
+  "industry-10-conviction-monthly": {
+   "total_return": 0.21544001106518262,
+   "cagr": 0.10283935265377009,
+   "rebalances_after_initial": 23
+  },
+  "industry-10-conviction-quarterly": {
+   "total_return": 0.2575928211055749,
+   "cagr": 0.1218658763036291,
+   "rebalances_after_initial": 7
+  },
+  "industry-10-equal-monthly": {
+   "total_return": 0.21509124264497492,
+   "cagr": 0.10268056900533384,
+   "rebalances_after_initial": 23
+  },
+  "industry-10-equal-quarterly": {
+   "total_return": 0.2532806557405509,
+   "cagr": 0.11993423435165096,
+   "rebalances_after_initial": 7
+  },
+  "geo-5-conviction-monthly": {
+   "total_return": 0.550714829834233,
+   "cagr": 0.24621541720343387,
+   "rebalances_after_initial": 23
+  },
+  "geo-5-conviction-quarterly": {
+   "total_return": 0.5351854681590709,
+   "cagr": 0.2399382849699634,
+   "rebalances_after_initial": 7
+  },
+  "geo-5-equal-monthly": {
+   "total_return": 0.6219937226154004,
+   "cagr": 0.27463325769600533,
+   "rebalances_after_initial": 23
+  },
+  "geo-5-equal-quarterly": {
+   "total_return": 0.6377411932332318,
+   "cagr": 0.2808270842734941,
+   "rebalances_after_initial": 7
+  },
+  "geo-10-conviction-monthly": {
+   "total_return": 0.39357504115650666,
+   "cagr": 0.18117067549439625,
+   "rebalances_after_initial": 23
+  },
+  "geo-10-conviction-quarterly": {
+   "total_return": 0.39945327978389145,
+   "cagr": 0.1836677567390146,
+   "rebalances_after_initial": 7
+  },
+  "geo-10-equal-monthly": {
+   "total_return": 0.4746639637395853,
+   "cagr": 0.21516761095557002,
+   "rebalances_after_initial": 23
+  },
+  "geo-10-equal-quarterly": {
+   "total_return": 0.48511913639928905,
+   "cagr": 0.2194824845155141,
+   "rebalances_after_initial": 7
+  }
+ },
+ "stock_costs": {
+  "_excluded_incomplete_months": [],
+  "v1_equal": {
+   "label": "stock-v1 (partial reconstruction), equal-weighted",
+   "full": {
+    "0bp": {
+     "periods": 190,
+     "total_return": 14.697578181107206,
+     "cagr": 0.18994331338438797,
+     "vol": 0.18056433142229933,
+     "sharpe": 1.0603342634744544,
+     "var_95": -0.0808313,
+     "expected_shortfall_95": -0.1107286,
+     "worst_period": -0.143463,
+     "best_period": 0.181731,
+     "hit_rate": 0.6578947368421053,
+     "max_drawdown": -0.2672351167274638,
+     "longest_underwater_periods": 30,
+     "max_drawdown_episode": {
+      "peak": "2018-07-31",
+      "trough": "2020-03-31",
+      "recovered": "2021-02-28",
+      "periods_to_recover": 11
+     },
+     "cost_drag_total": 0.0
+    },
+    "10bp": {
+     "periods": 190,
+     "total_return": 12.43017852714494,
+     "cagr": 0.17827664826789902,
+     "vol": 0.1807810739712628,
+     "sharpe": 1.0040977014604981,
+     "var_95": -0.08109379685,
+     "expected_shortfall_95": -0.1118500661,
+     "worst_period": -0.144866388,
+     "best_period": 0.181101313,
+     "hit_rate": 0.6578947368421053,
+     "max_drawdown": -0.28208361067783516,
+     "longest_underwater_periods": 30,
+     "max_drawdown_episode": {
+      "peak": "2018-07-31",
+      "trough": "2020-03-31",
+      "recovered": "2021-02-28",
+      "periods_to_recover": 11
+     },
+     "cost_drag_total": 0.15733086999999998
+    },
+    "25bp": {
+     "periods": 190,
+     "total_return": 9.624443867924409,
+     "cagr": 0.16096556734764822,
+     "vol": 0.18114079335206523,
+     "sharpe": 0.9198194838906057,
+     "var_95": -0.08148754212499999,
+     "expected_shortfall_95": -0.11353226525,
+     "worst_period": -0.14697147000000002,
+     "best_period": 0.1801567825,
+     "hit_rate": 0.631578947368421,
+     "max_drawdown": -0.30383392763112294,
+     "longest_underwater_periods": 32,
+     "max_drawdown_episode": {
+      "peak": "2018-07-31",
+      "trough": "2020-03-31",
+      "recovered": "2021-04-30",
+      "periods_to_recover": 13
+     },
+     "cost_drag_total": 0.39332717500000003
+    },
+    "50bp": {
+     "periods": 190,
+     "total_return": 6.182576471234007,
+     "cagr": 0.1326112170387923,
+     "vol": 0.18183198104124698,
+     "sharpe": 0.7797039548542434,
+     "var_95": -0.0823016915,
+     "expected_shortfall_95": -0.11633593049999999,
+     "worst_period": -0.15047994,
+     "best_period": 0.178582565,
+     "hit_rate": 0.6210526315789474,
+     "max_drawdown": -0.33873147807299775,
+     "longest_underwater_periods": 33,
+     "max_drawdown_episode": {
+      "peak": "2018-07-31",
+      "trough": "2020-03-31",
+      "recovered": "2021-05-31",
+      "periods_to_recover": 14
+     },
+     "cost_drag_total": 0.7866543500000001
+    },
+    "break_even_bps": 174.8
+   },
+   "holdout": {
+    "0bp": {
+     "periods": 47,
+     "total_return": 1.495805369032181,
+     "cagr": 0.26303533776933175,
+     "vol": 0.1910235403553275,
+     "sharpe": 1.328233758109911,
+     "var_95": -0.0712951,
+     "expected_shortfall_95": -0.10686333333333332,
+     "worst_period": -0.133569,
+     "best_period": 0.123843,
+     "hit_rate": 0.6808510638297872,
+     "max_drawdown": -0.2338185324240002,
+     "longest_underwater_periods": 3,
+     "max_drawdown_episode": {
+      "peak": "2026-09-30",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.0
+    },
+    "10bp": {
+     "periods": 47,
+     "total_return": 1.4062394623211163,
+     "cagr": 0.25130479662051797,
+     "vol": 0.19124108160318237,
+     "sharpe": 1.2773052085319125,
+     "var_95": -0.07256494740000001,
+     "expected_shortfall_95": -0.10816077066666667,
+     "worst_period": -0.135381102,
+     "best_period": 0.122825141,
+     "hit_rate": 0.6808510638297872,
+     "max_drawdown": -0.23582469731013755,
+     "longest_underwater_periods": 3,
+     "max_drawdown_episode": {
+      "peak": "2026-09-30",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.037015184
+    },
+    "25bp": {
+     "periods": 47,
+     "total_return": 1.2777057163610515,
+     "cagr": 0.23388869720504668,
+     "vol": 0.19159790688107473,
+     "sharpe": 1.200937971858688,
+     "var_95": -0.0744697185,
+     "expected_shortfall_95": -0.11010692666666666,
+     "worst_period": -0.138099255,
+     "best_period": 0.1212983525,
+     "hit_rate": 0.6595744680851063,
+     "max_drawdown": -0.23883077156266685,
+     "longest_underwater_periods": 3,
+     "max_drawdown_episode": {
+      "peak": "2026-09-30",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.09253796
+    },
+    "50bp": {
+     "periods": 47,
+     "total_return": 1.0781298243117416,
+     "cagr": 0.20533541483005768,
+     "vol": 0.19227346849307156,
+     "sharpe": 1.0738376445218094,
+     "var_95": -0.07764433700000001,
+     "expected_shortfall_95": -0.11335052000000001,
+     "worst_period": -0.14262951,
+     "best_period": 0.11875370499999999,
+     "hit_rate": 0.6595744680851063,
+     "max_drawdown": -0.2438324337790777,
+     "longest_underwater_periods": 3,
+     "max_drawdown_episode": {
+      "peak": "2026-09-30",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.18507592
+    },
+    "break_even_bps": 246.9
+   },
+   "avg_monthly_turnover": 0.8280572105263156,
+   "episodes": [
+    {
+     "episode": "2011 euro-area crisis",
+     "from": "2011-05",
+     "to": "2011-09",
+     "months": 5,
+     "return": -0.16179524306773652,
+     "benchmark": -0.16221379854829499
+    },
+    {
+     "episode": "2015-16 growth scare",
+     "from": "2015-06",
+     "to": "2016-02",
+     "months": 9,
+     "return": 0.053045429608880035,
+     "benchmark": -0.06850369798840983
+    },
+    {
+     "episode": "2018 Q4 tightening sell-off",
+     "from": "2018-10",
+     "to": "2018-12",
+     "months": 3,
+     "return": -0.22888795351657643,
+     "benchmark": -0.13532068264066754
+    },
+    {
+     "episode": "2020 COVID crash",
+     "from": "2020-02",
+     "to": "2020-03",
+     "months": 2,
+     "return": -0.20997719604800003,
+     "benchmark": -0.194152383248
+    },
+    {
+     "episode": "2020-21 recovery",
+     "from": "2020-04",
+     "to": "2021-12",
+     "months": 21,
+     "return": 0.5857696250864217,
+     "benchmark": 0.8910283940083579
+    },
+    {
+     "episode": "2022 inflation bear market",
+     "from": "2022-01",
+     "to": "2022-09",
+     "months": 9,
+     "return": -0.022682223210070518,
+     "benchmark": -0.23927134270110106
+    },
+    {
+     "episode": "2023-26 holdout",
+     "from": "2023-01",
+     "to": "2026-11",
+     "months": 47,
+     "return": 1.495805369032181,
+     "benchmark": 1.009271944861176
+    }
+   ]
+  },
+  "v1_conviction": {
+   "label": "stock-v1 (partial reconstruction), conviction-weighted",
+   "full": {
+    "0bp": {
+     "periods": 190,
+     "total_return": 14.911943076064711,
+     "cagr": 0.1909631071435729,
+     "vol": 0.15330273627831645,
+     "sharpe": 1.2244712948841925,
+     "var_95": -0.05464525,
+     "expected_shortfall_95": -0.08764380000000001,
+     "worst_period": -0.128106,
+     "best_period": 0.118747,
+     "hit_rate": 0.6684210526315789,
+     "max_drawdown": -0.19914356365000008,
+     "longest_underwater_periods": 13,
+     "max_drawdown_episode": {
+      "peak": "2020-01-31",
+      "trough": "2020-03-31",
+      "recovered": "2020-12-31",
+      "periods_to_recover": 9
+     },
+     "cost_drag_total": 0.0
+    },
+    "10bp": {
+     "periods": 190,
+     "total_return": 12.849693619294268,
+     "cagr": 0.18056786578417583,
+     "vol": 0.1534141606935094,
+     "sharpe": 1.1657935920986393,
+     "var_95": -0.05506832255,
+     "expected_shortfall_95": -0.0883885742,
+     "worst_period": -0.130070308,
+     "best_period": 0.11785142900000001,
+     "hit_rate": 0.6421052631578947,
+     "max_drawdown": -0.20125842239349412,
+     "longest_underwater_periods": 14,
+     "max_drawdown_episode": {
+      "peak": "2020-01-31",
+      "trough": "2020-03-31",
+      "recovered": "2020-12-31",
+      "periods_to_recover": 9
+     },
+     "cost_drag_total": 0.14037128000000001
+    },
+    "25bp": {
+     "periods": 190,
+     "total_return": 10.243490098903328,
+     "cagr": 0.1651254901719439,
+     "vol": 0.15361105531549765,
+     "sharpe": 1.0777278584812136,
+     "var_95": -0.056778746,
+     "expected_shortfall_95": -0.08967643250000001,
+     "worst_period": -0.13301677,
+     "best_period": 0.1165080725,
+     "hit_rate": 0.6421052631578947,
+     "max_drawdown": -0.2044280805556834,
+     "longest_underwater_periods": 14,
+     "max_drawdown_episode": {
+      "peak": "2020-01-31",
+      "trough": "2020-03-31",
+      "recovered": "2020-12-31",
+      "periods_to_recover": 9
+     },
+     "cost_drag_total": 0.3509282
+    },
+    "50bp": {
+     "periods": 190,
+     "total_return": 6.937729959766599,
+     "cagr": 0.13978496926696882,
+     "vol": 0.15401821419876965,
+     "sharpe": 0.9309744832086646,
+     "var_95": -0.05990178025,
+     "expected_shortfall_95": -0.09185526499999999,
+     "worst_period": -0.13792754,
+     "best_period": 0.11473143000000001,
+     "hit_rate": 0.631578947368421,
+     "max_drawdown": -0.2276638500805761,
+     "longest_underwater_periods": 30,
+     "max_drawdown_episode": {
+      "peak": "2018-09-30",
+      "trough": "2020-03-31",
+      "recovered": "2021-04-30",
+      "periods_to_recover": 13
+     },
+     "cost_drag_total": 0.7018564
+    },
+    "break_even_bps": 197.4
+   },
+   "holdout": {
+    "0bp": {
+     "periods": 47,
+     "total_return": 1.6699361308375433,
+     "cagr": 0.2849725190864425,
+     "vol": 0.16230221366478162,
+     "sharpe": 1.6389582568534664,
+     "var_95": -0.053925100000000004,
+     "expected_shortfall_95": -0.06370166666666667,
+     "worst_period": -0.071231,
+     "best_period": 0.118747,
+     "hit_rate": 0.7021276595744681,
+     "max_drawdown": -0.12225756886000005,
+     "longest_underwater_periods": 3,
+     "max_drawdown_episode": {
+      "peak": "2026-09-30",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.0
+    },
+    "10bp": {
+     "periods": 47,
+     "total_return": 1.5837770229605712,
+     "cagr": 0.2742557555044769,
+     "vol": 0.16225419849327638,
+     "sharpe": 1.586757634384922,
+     "var_95": -0.0544078874,
+     "expected_shortfall_95": -0.06418199200000001,
+     "worst_period": -0.072198266,
+     "best_period": 0.11785142900000001,
+     "hit_rate": 0.6595744680851063,
+     "max_drawdown": -0.12322861761354797,
+     "longest_underwater_periods": 3,
+     "max_drawdown_episode": {
+      "peak": "2026-09-30",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.033481488
+    },
+    "25bp": {
+     "periods": 47,
+     "total_return": 1.4595759454114248,
+     "cagr": 0.25832870274232866,
+     "vol": 0.1622100692086742,
+     "sharpe": 1.50813936416973,
+     "var_95": -0.0551836465,
+     "expected_shortfall_95": -0.06494546166666666,
+     "worst_period": -0.073649165,
+     "best_period": 0.1165080725,
+     "hit_rate": 0.6595744680851063,
+     "max_drawdown": -0.12468496819772645,
+     "longest_underwater_periods": 3,
+     "max_drawdown_episode": {
+      "peak": "2026-09-30",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.08370372000000002
+    },
+    "50bp": {
+     "periods": 47,
+     "total_return": 1.2653356183018771,
+     "cagr": 0.2321742859474949,
+     "vol": 0.16221095765637908,
+     "sharpe": 1.3763819122383827,
+     "var_95": -0.057795393,
+     "expected_shortfall_95": -0.06731692333333333,
+     "worst_period": -0.07606733,
+     "best_period": 0.114269145,
+     "hit_rate": 0.6595744680851063,
+     "max_drawdown": -0.12711162571497592,
+     "longest_underwater_periods": 3,
+     "max_drawdown_episode": {
+      "peak": "2026-09-30",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.16740744000000005
+    },
+    "break_even_bps": 295.2
+   },
+   "avg_monthly_turnover": 0.7387962105263157,
+   "episodes": [
+    {
+     "episode": "2011 euro-area crisis",
+     "from": "2011-05",
+     "to": "2011-09",
+     "months": 5,
+     "return": -0.16083826203363094,
+     "benchmark": -0.16221379854829499
+    },
+    {
+     "episode": "2015-16 growth scare",
+     "from": "2015-06",
+     "to": "2016-02",
+     "months": 9,
+     "return": 0.06251332806883747,
+     "benchmark": -0.06850369798840983
+    },
+    {
+     "episode": "2018 Q4 tightening sell-off",
+     "from": "2018-10",
+     "to": "2018-12",
+     "months": 3,
+     "return": -0.16051248931276807,
+     "benchmark": -0.13532068264066754
+    },
+    {
+     "episode": "2020 COVID crash",
+     "from": "2020-02",
+     "to": "2020-03",
+     "months": 2,
+     "return": -0.19914356364999997,
+     "benchmark": -0.194152383248
+    },
+    {
+     "episode": "2020-21 recovery",
+     "from": "2020-04",
+     "to": "2021-12",
+     "months": 21,
+     "return": 0.46535280950686486,
+     "benchmark": 0.8910283940083579
+    },
+    {
+     "episode": "2022 inflation bear market",
+     "from": "2022-01",
+     "to": "2022-09",
+     "months": 9,
+     "return": -0.025607549659010354,
+     "benchmark": -0.23927134270110106
+    },
+    {
+     "episode": "2023-26 holdout",
+     "from": "2023-01",
+     "to": "2026-11",
+     "months": 47,
+     "return": 1.6699361308375433,
+     "benchmark": 1.009271944861176
+    }
+   ]
+  },
+  "v2_equal": {
+   "label": "stock-v2 2.0.0, equal-weighted",
+   "full": {
+    "0bp": {
+     "periods": 190,
+     "total_return": 13.342671994003933,
+     "cagr": 0.18317863803537437,
+     "vol": 0.15831095737698545,
+     "sharpe": 1.147759632854097,
+     "var_95": -0.05861685,
+     "expected_shortfall_95": -0.0810926,
+     "worst_period": -0.136759,
+     "best_period": 0.188266,
+     "hit_rate": 0.6789473684210526,
+     "max_drawdown": -0.2546344945061503,
+     "longest_underwater_periods": 11,
+     "max_drawdown_episode": {
+      "peak": "2019-12-31",
+      "trough": "2020-03-31",
+      "recovered": "2020-12-31",
+      "periods_to_recover": 9
+     },
+     "cost_drag_total": 0.0
+    },
+    "10bp": {
+     "periods": 190,
+     "total_return": 11.790407265071975,
+     "cagr": 0.17465001003261693,
+     "vol": 0.15822558563897376,
+     "sharpe": 1.1019951924373723,
+     "var_95": -0.0590665436,
+     "expected_shortfall_95": -0.0817461846,
+     "worst_period": -0.13817248599999998,
+     "best_period": 0.187414952,
+     "hit_rate": 0.6736842105263158,
+     "max_drawdown": -0.2568770249195773,
+     "longest_underwater_periods": 12,
+     "max_drawdown_episode": {
+      "peak": "2019-12-31",
+      "trough": "2020-03-31",
+      "recovered": "2020-12-31",
+      "periods_to_recover": 9
+     },
+     "cost_drag_total": 0.116202284
+    },
+    "25bp": {
+     "periods": 190,
+     "total_return": 9.769591712765427,
+     "cagr": 0.16196094441511444,
+     "vol": 0.15810711627824572,
+     "sharpe": 1.0331931990693974,
+     "var_95": -0.059741084,
+     "expected_shortfall_95": -0.08272656149999999,
+     "worst_period": -0.14029271499999998,
+     "best_period": 0.18613838,
+     "hit_rate": 0.6631578947368421,
+     "max_drawdown": -0.2602333681785206,
+     "longest_underwater_periods": 12,
+     "max_drawdown_episode": {
+      "peak": "2019-12-31",
+      "trough": "2020-03-31",
+      "recovered": "2020-12-31",
+      "periods_to_recover": 9
+     },
+     "cost_drag_total": 0.29050571000000003
+    },
+    "50bp": {
+     "periods": 190,
+     "total_return": 7.082504097067227,
+     "cagr": 0.14108682369326475,
+     "vol": 0.1579352983795055,
+     "sharpe": 0.9181447700316193,
+     "var_95": -0.060865318,
+     "expected_shortfall_95": -0.084360523,
+     "worst_period": -0.14382643,
+     "best_period": 0.18401076,
+     "hit_rate": 0.6526315789473685,
+     "max_drawdown": -0.2658074262149931,
+     "longest_underwater_periods": 18,
+     "max_drawdown_episode": {
+      "peak": "2019-12-31",
+      "trough": "2020-03-31",
+      "recovered": "2021-02-28",
+      "periods_to_recover": 11
+     },
+     "cost_drag_total": 0.5810114200000001
+    },
+    "break_even_bps": 230.7
+   },
+   "holdout": {
+    "0bp": {
+     "periods": 47,
+     "total_return": 1.4493379822881218,
+     "cagr": 0.2569893190008712,
+     "vol": 0.15140882354519944,
+     "sharpe": 1.5974813111551682,
+     "var_95": -0.051482599999999996,
+     "expected_shortfall_95": -0.06150366666666667,
+     "worst_period": -0.07223,
+     "best_period": 0.158983,
+     "hit_rate": 0.723404255319149,
+     "max_drawdown": -0.09909033142848966,
+     "longest_underwater_periods": 3,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.0
+    },
+    "10bp": {
+     "periods": 47,
+     "total_return": 1.3788589749975788,
+     "cagr": 0.24765391965326877,
+     "vol": 0.15131993494202353,
+     "sharpe": 1.5481846600866664,
+     "var_95": -0.0521288118,
+     "expected_shortfall_95": -0.06220038166666667,
+     "worst_period": -0.073241704,
+     "best_period": 0.158554452,
+     "hit_rate": 0.723404255319149,
+     "max_drawdown": -0.10088799741823495,
+     "longest_underwater_periods": 3,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.029772792000000003
+    },
+    "25bp": {
+     "periods": 47,
+     "total_return": 1.2768363559168185,
+     "cagr": 0.23376843660463953,
+     "vol": 0.15119513960013123,
+     "sharpe": 1.4740477555008604,
+     "var_95": -0.0530981295,
+     "expected_shortfall_95": -0.06324545416666667,
+     "worst_period": -0.07475926000000001,
+     "best_period": 0.15791163000000003,
+     "hit_rate": 0.723404255319149,
+     "max_drawdown": -0.10358012714448894,
+     "longest_underwater_periods": 3,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.07443198
+    },
+    "50bp": {
+     "periods": 47,
+     "total_return": 1.1162093948625236,
+     "cagr": 0.21093645686055984,
+     "vol": 0.15100997562621626,
+     "sharpe": 1.3500097959593769,
+     "var_95": -0.054713659,
+     "expected_shortfall_95": -0.06498724166666667,
+     "worst_period": -0.07728852,
+     "best_period": 0.15684026,
+     "hit_rate": 0.7021276595744681,
+     "max_drawdown": -0.10805537086246197,
+     "longest_underwater_periods": 3,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.14886396
+    },
+    "break_even_bps": 303.6
+   },
+   "avg_monthly_turnover": 0.6115909684210528,
+   "episodes": [
+    {
+     "episode": "2011 euro-area crisis",
+     "from": "2011-05",
+     "to": "2011-09",
+     "months": 5,
+     "return": -0.12592895939594528,
+     "benchmark": -0.16221379854829499
+    },
+    {
+     "episode": "2015-16 growth scare",
+     "from": "2015-06",
+     "to": "2016-02",
+     "months": 9,
+     "return": -0.06198050323227178,
+     "benchmark": -0.06850369798840983
+    },
+    {
+     "episode": "2018 Q4 tightening sell-off",
+     "from": "2018-10",
+     "to": "2018-12",
+     "months": 3,
+     "return": -0.14266624390927318,
+     "benchmark": -0.13532068264066754
+    },
+    {
+     "episode": "2020 COVID crash",
+     "from": "2020-02",
+     "to": "2020-03",
+     "months": 2,
+     "return": -0.210560062813,
+     "benchmark": -0.194152383248
+    },
+    {
+     "episode": "2020-21 recovery",
+     "from": "2020-04",
+     "to": "2021-12",
+     "months": 21,
+     "return": 0.9318861806928564,
+     "benchmark": 0.8910283940083579
+    },
+    {
+     "episode": "2022 inflation bear market",
+     "from": "2022-01",
+     "to": "2022-09",
+     "months": 9,
+     "return": -0.1022194118118096,
+     "benchmark": -0.23927134270110106
+    },
+    {
+     "episode": "2023-26 holdout",
+     "from": "2023-01",
+     "to": "2026-11",
+     "months": 47,
+     "return": 1.4493379822881218,
+     "benchmark": 1.009271944861176
+    }
+   ]
+  },
+  "v2_conviction": {
+   "label": "stock-v2 2.0.0, conviction-weighted",
+   "full": {
+    "0bp": {
+     "periods": 190,
+     "total_return": 12.318773392737482,
+     "cagr": 0.1776569338136813,
+     "vol": 0.1575677855210852,
+     "sharpe": 1.1225793156713206,
+     "var_95": -0.06591499999999999,
+     "expected_shortfall_95": -0.0823335,
+     "worst_period": -0.135678,
+     "best_period": 0.178169,
+     "hit_rate": 0.6684210526315789,
+     "max_drawdown": -0.2586857726266294,
+     "longest_underwater_periods": 12,
+     "max_drawdown_episode": {
+      "peak": "2019-12-31",
+      "trough": "2020-03-31",
+      "recovered": "2020-12-31",
+      "periods_to_recover": 9
+     },
+     "cost_drag_total": 0.0
+    },
+    "10bp": {
+     "periods": 190,
+     "total_return": 10.873399103848534,
+     "cagr": 0.16914371381377213,
+     "vol": 0.15749201486138675,
+     "sharpe": 1.0764130267125296,
+     "var_95": -0.06636402479999999,
+     "expected_shortfall_95": -0.0829760472,
+     "worst_period": -0.13709134,
+     "best_period": 0.177232072,
+     "hit_rate": 0.6684210526315789,
+     "max_drawdown": -0.2608735944880357,
+     "longest_underwater_periods": 12,
+     "max_drawdown_episode": {
+      "peak": "2019-12-31",
+      "trough": "2020-03-31",
+      "recovered": "2020-12-31",
+      "periods_to_recover": 9
+     },
+     "cost_drag_total": 0.11646810700000002
+    },
+    "25bp": {
+     "periods": 190,
+     "total_return": 8.992510380905738,
+     "cagr": 0.15647791528935318,
+     "vol": 0.15738784848546875,
+     "sharpe": 1.0070195206428234,
+     "var_95": -0.067037562,
+     "expected_shortfall_95": -0.083939868,
+     "worst_period": -0.13921134999999998,
+     "best_period": 0.17582667999999999,
+     "hit_rate": 0.6631578947368421,
+     "max_drawdown": -0.26414827210712677,
+     "longest_underwater_periods": 13,
+     "max_drawdown_episode": {
+      "peak": "2019-12-31",
+      "trough": "2020-03-31",
+      "recovered": "2020-12-31",
+      "periods_to_recover": 9
+     },
+     "cost_drag_total": 0.29117026749999997
+    },
+    "50bp": {
+     "periods": 190,
+     "total_return": 6.49311010826191,
+     "cagr": 0.13564297243058787,
+     "vol": 0.15723959784874023,
+     "sharpe": 0.8910156000675717,
+     "var_95": -0.06815046599999999,
+     "expected_shortfall_95": -0.085546236,
+     "worst_period": -0.1427447,
+     "best_period": 0.17348436,
+     "hit_rate": 0.6526315789473685,
+     "max_drawdown": -0.2695872776121848,
+     "longest_underwater_periods": 17,
+     "max_drawdown_episode": {
+      "peak": "2019-12-31",
+      "trough": "2020-03-31",
+      "recovered": "2021-02-28",
+      "periods_to_recover": 11
+     },
+     "cost_drag_total": 0.5823405349999999
+    },
+    "break_even_bps": 223.7
+   },
+   "holdout": {
+    "0bp": {
+     "periods": 47,
+     "total_return": 1.3820411098516057,
+     "cagr": 0.24807982315676602,
+     "vol": 0.1465585020167039,
+     "sharpe": 1.596726112875874,
+     "var_95": -0.0550646,
+     "expected_shortfall_95": -0.06463266666666667,
+     "worst_period": -0.071845,
+     "best_period": 0.146274,
+     "hit_rate": 0.7446808510638298,
+     "max_drawdown": -0.10368792406562155,
+     "longest_underwater_periods": 3,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.0
+    },
+    "10bp": {
+     "periods": 47,
+     "total_return": 1.3135447798127298,
+     "cagr": 0.23881691295409646,
+     "vol": 0.14651178468013548,
+     "sharpe": 1.5454576832401976,
+     "var_95": -0.055696805099999996,
+     "expected_shortfall_95": -0.06532489200000001,
+     "worst_period": -0.072870947,
+     "best_period": 0.145906665,
+     "hit_rate": 0.7446808510638298,
+     "max_drawdown": -0.10548910196390193,
+     "longest_underwater_periods": 3,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.029711927000000003
+    },
+    "25bp": {
+     "periods": 47,
+     "total_return": 1.2143896721543301,
+     "cagr": 0.22503915376158234,
+     "vol": 0.1464506475467739,
+     "sharpe": 1.4684040736530408,
+     "var_95": -0.05664511275,
+     "expected_shortfall_95": -0.06636323,
+     "worst_period": -0.0744098675,
+     "best_period": 0.14535566249999998,
+     "hit_rate": 0.7446808510638298,
+     "max_drawdown": -0.10818642509928755,
+     "longest_underwater_periods": 3,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.0742798175
+    },
+    "50bp": {
+     "periods": 47,
+     "total_return": 1.0582710241092603,
+     "cagr": 0.20238405080542599,
+     "vol": 0.1463726210470079,
+     "sharpe": 1.339619843226021,
+     "var_95": -0.058225625499999996,
+     "expected_shortfall_95": -0.06809379333333333,
+     "worst_period": -0.076974735,
+     "best_period": 0.14443732499999998,
+     "hit_rate": 0.7446808510638298,
+     "max_drawdown": -0.11267012644362562,
+     "longest_underwater_periods": 3,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.148559635
+    },
+    "break_even_bps": 294.5
+   },
+   "avg_monthly_turnover": 0.6129900368421053,
+   "episodes": [
+    {
+     "episode": "2011 euro-area crisis",
+     "from": "2011-05",
+     "to": "2011-09",
+     "months": 5,
+     "return": -0.12592895939594528,
+     "benchmark": -0.16221379854829499
+    },
+    {
+     "episode": "2015-16 growth scare",
+     "from": "2015-06",
+     "to": "2016-02",
+     "months": 9,
+     "return": -0.06420909485944093,
+     "benchmark": -0.06850369798840983
+    },
+    {
+     "episode": "2018 Q4 tightening sell-off",
+     "from": "2018-10",
+     "to": "2018-12",
+     "months": 3,
+     "return": -0.14313876337237397,
+     "benchmark": -0.13532068264066754
+    },
+    {
+     "episode": "2020 COVID crash",
+     "from": "2020-02",
+     "to": "2020-03",
+     "months": 2,
+     "return": -0.20937614397399995,
+     "benchmark": -0.194152383248
+    },
+    {
+     "episode": "2020-21 recovery",
+     "from": "2020-04",
+     "to": "2021-12",
+     "months": 21,
+     "return": 0.9199307005752075,
+     "benchmark": 0.8910283940083579
+    },
+    {
+     "episode": "2022 inflation bear market",
+     "from": "2022-01",
+     "to": "2022-09",
+     "months": 9,
+     "return": -0.14602182265438735,
+     "benchmark": -0.23927134270110106
+    },
+    {
+     "episode": "2023-26 holdout",
+     "from": "2023-01",
+     "to": "2026-11",
+     "months": 47,
+     "return": 1.3820411098516057,
+     "benchmark": 1.009271944861176
+    }
+   ]
+  },
+  "v2+gross_profitability_equal": {
+   "label": "stock-v2 + gross profitability (10% fixed, industry-neutral), equal-weighted",
+   "full": {
+    "0bp": {
+     "periods": 190,
+     "total_return": 10.94574323819806,
+     "cagr": 0.16959234286288405,
+     "vol": 0.15529721196707574,
+     "sharpe": 1.0921001292612675,
+     "var_95": -0.060439049999999994,
+     "expected_shortfall_95": -0.0830974,
+     "worst_period": -0.1477,
+     "best_period": 0.188266,
+     "hit_rate": 0.6894736842105263,
+     "max_drawdown": -0.26949643634420206,
+     "longest_underwater_periods": 15,
+     "max_drawdown_episode": {
+      "peak": "2019-12-31",
+      "trough": "2020-03-31",
+      "recovered": "2020-12-31",
+      "periods_to_recover": 9
+     },
+     "cost_drag_total": 0.0
+    },
+    "10bp": {
+     "periods": 190,
+     "total_return": 9.687648323795168,
+     "cagr": 0.1614005592899863,
+     "vol": 0.15523819983619022,
+     "sharpe": 1.0466501385604356,
+     "var_95": -0.061056476449999994,
+     "expected_shortfall_95": -0.08371044899999999,
+     "worst_period": -0.148912103,
+     "best_period": 0.187414952,
+     "hit_rate": 0.6789473684210526,
+     "max_drawdown": -0.2715421746558332,
+     "longest_underwater_periods": 15,
+     "max_drawdown_episode": {
+      "peak": "2019-12-31",
+      "trough": "2020-03-31",
+      "recovered": "2020-12-31",
+      "periods_to_recover": 9
+     },
+     "cost_drag_total": 0.11273368000000002
+    },
+    "25bp": {
+     "periods": 190,
+     "total_return": 8.043204122385148,
+     "cagr": 0.1492097589008694,
+     "vol": 0.15515941237212152,
+     "sharpe": 0.9783489651420634,
+     "var_95": -0.061982616124999994,
+     "expected_shortfall_95": -0.0846300225,
+     "worst_period": -0.1507302575,
+     "best_period": 0.18613838,
+     "hit_rate": 0.6789473684210526,
+     "max_drawdown": -0.2746042527058815,
+     "longest_underwater_periods": 18,
+     "max_drawdown_episode": {
+      "peak": "2019-12-31",
+      "trough": "2020-03-31",
+      "recovered": "2021-02-28",
+      "periods_to_recover": 11
+     },
+     "cost_drag_total": 0.2818342
+    },
+    "50bp": {
+     "periods": 190,
+     "total_return": 5.842582904355505,
+     "cagr": 0.12914766594230165,
+     "vol": 0.15505409087372485,
+     "sharpe": 0.8642145140085501,
+     "var_95": -0.06352618225000001,
+     "expected_shortfall_95": -0.086162645,
+     "worst_period": -0.153760515,
+     "best_period": 0.18401076,
+     "hit_rate": 0.6578947368421053,
+     "max_drawdown": -0.27969032626824086,
+     "longest_underwater_periods": 20,
+     "max_drawdown_episode": {
+      "peak": "2019-12-31",
+      "trough": "2020-03-31",
+      "recovered": "2021-02-28",
+      "periods_to_recover": 11
+     },
+     "cost_drag_total": 0.5636684
+    },
+    "break_even_bps": 221.2
+   },
+   "holdout": {
+    "0bp": {
+     "periods": 47,
+     "total_return": 1.2389459527042535,
+     "cagr": 0.2284934254380686,
+     "vol": 0.13662998965702927,
+     "sharpe": 1.5856211714510169,
+     "var_95": -0.051482599999999996,
+     "expected_shortfall_95": -0.06250833333333333,
+     "worst_period": -0.07223,
+     "best_period": 0.100957,
+     "hit_rate": 0.7446808510638298,
+     "max_drawdown": -0.10197466941662714,
+     "longest_underwater_periods": 3,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.0
+    },
+    "10bp": {
+     "periods": 47,
+     "total_return": 1.1800761584891202,
+     "cagr": 0.2201642535380952,
+     "vol": 0.13672136076675206,
+     "sharpe": 1.534087694345039,
+     "var_95": -0.0521437855,
+     "expected_shortfall_95": -0.06327465633333333,
+     "worst_period": -0.073241704,
+     "best_period": 0.10071648500000001,
+     "hit_rate": 0.7446808510638298,
+     "max_drawdown": -0.1039454075072187,
+     "longest_underwater_periods": 3,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.027028318
+    },
+    "25bp": {
+     "periods": 47,
+     "total_return": 1.0945906035792503,
+     "cagr": 0.20776589539592938,
+     "vol": 0.13686834255020955,
+     "sharpe": 1.456810849520099,
+     "var_95": -0.053135563749999996,
+     "expected_shortfall_95": -0.06442414083333332,
+     "worst_period": -0.07475926000000001,
+     "best_period": 0.1003557125,
+     "hit_rate": 0.7446808510638298,
+     "max_drawdown": -0.10689613201580728,
+     "longest_underwater_periods": 3,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.067570795
+    },
+    "50bp": {
+     "periods": 47,
+     "total_return": 0.9593225417279845,
+     "cagr": 0.1873540521487569,
+     "vol": 0.137139682702727,
+     "sharpe": 1.3281288458677205,
+     "var_95": -0.054788527499999996,
+     "expected_shortfall_95": -0.06633994833333333,
+     "worst_period": -0.07728852,
+     "best_period": 0.09975442500000001,
+     "hit_rate": 0.723404255319149,
+     "max_drawdown": -0.1117996698882936,
+     "longest_underwater_periods": 3,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.13514159
+    },
+    "break_even_bps": 299.5
+   },
+   "avg_monthly_turnover": 0.5933351578947369,
+   "episodes": [
+    {
+     "episode": "2011 euro-area crisis",
+     "from": "2011-05",
+     "to": "2011-09",
+     "months": 5,
+     "return": -0.11477135114744896,
+     "benchmark": -0.16221379854829499
+    },
+    {
+     "episode": "2015-16 growth scare",
+     "from": "2015-06",
+     "to": "2016-02",
+     "months": 9,
+     "return": -0.08108012085379146,
+     "benchmark": -0.06850369798840983
+    },
+    {
+     "episode": "2018 Q4 tightening sell-off",
+     "from": "2018-10",
+     "to": "2018-12",
+     "months": 3,
+     "return": -0.13865624198779802,
+     "benchmark": -0.13532068264066754
+    },
+    {
+     "episode": "2020 COVID crash",
+     "from": "2020-02",
+     "to": "2020-03",
+     "months": 2,
+     "return": -0.22630081059999996,
+     "benchmark": -0.194152383248
+    },
+    {
+     "episode": "2020-21 recovery",
+     "from": "2020-04",
+     "to": "2021-12",
+     "months": 21,
+     "return": 0.8139006037411964,
+     "benchmark": 0.8910283940083579
+    },
+    {
+     "episode": "2022 inflation bear market",
+     "from": "2022-01",
+     "to": "2022-09",
+     "months": 9,
+     "return": -0.13232140841627438,
+     "benchmark": -0.23927134270110106
+    },
+    {
+     "episode": "2023-26 holdout",
+     "from": "2023-01",
+     "to": "2026-11",
+     "months": 47,
+     "return": 1.2389459527042535,
+     "benchmark": 1.009271944861176
+    }
+   ]
+  },
+  "v2+gross_profitability_conviction": {
+   "label": "stock-v2 + gross profitability (10% fixed, industry-neutral), conviction-weighted",
+   "full": {
+    "0bp": {
+     "periods": 190,
+     "total_return": 10.351838527999835,
+     "cagr": 0.16583143240606257,
+     "vol": 0.15479147866564472,
+     "sharpe": 1.0742100912429449,
+     "var_95": -0.0639655,
+     "expected_shortfall_95": -0.08380610000000001,
+     "worst_period": -0.145584,
+     "best_period": 0.178169,
+     "hit_rate": 0.6736842105263158,
+     "max_drawdown": -0.27285871880826806,
+     "longest_underwater_periods": 12,
+     "max_drawdown_episode": {
+      "peak": "2019-12-31",
+      "trough": "2020-03-31",
+      "recovered": "2020-12-31",
+      "periods_to_recover": 9
+     },
+     "cost_drag_total": 0.0
+    },
+    "10bp": {
+     "periods": 190,
+     "total_return": 9.152490430467358,
+     "cagr": 0.15763861667102064,
+     "vol": 0.1547323547380823,
+     "sharpe": 1.0284645340346725,
+     "var_95": -0.064482331,
+     "expected_shortfall_95": -0.08442771689999999,
+     "worst_period": -0.146809833,
+     "best_period": 0.177232072,
+     "hit_rate": 0.6631578947368421,
+     "max_drawdown": -0.27485414612711434,
+     "longest_underwater_periods": 13,
+     "max_drawdown_episode": {
+      "peak": "2019-12-31",
+      "trough": "2020-03-31",
+      "recovered": "2021-02-28",
+      "periods_to_recover": 11
+     },
+     "cost_drag_total": 0.113078964
+    },
+    "25bp": {
+     "periods": 190,
+     "total_return": 7.5855608555887475,
+     "cagr": 0.14544664210422686,
+     "vol": 0.15465329924128932,
+     "sharpe": 0.9597208458277009,
+     "var_95": -0.06525757750000001,
+     "expected_shortfall_95": -0.08536014224999999,
+     "worst_period": -0.1486485825,
+     "best_period": 0.17582667999999999,
+     "hit_rate": 0.6631578947368421,
+     "max_drawdown": -0.27784113757628814,
+     "longest_underwater_periods": 15,
+     "max_drawdown_episode": {
+      "peak": "2019-12-31",
+      "trough": "2020-03-31",
+      "recovered": "2021-02-28",
+      "periods_to_recover": 11
+     },
+     "cost_drag_total": 0.28269741000000004
+    },
+    "50bp": {
+     "periods": 190,
+     "total_return": 5.4902142494708945,
+     "cagr": 0.1253835703801962,
+     "vol": 0.15454726332055577,
+     "sharpe": 0.8448510772003445,
+     "var_95": -0.066549655,
+     "expected_shortfall_95": -0.08691418449999999,
+     "worst_period": -0.15171316499999998,
+     "best_period": 0.17348436,
+     "hit_rate": 0.6473684210526316,
+     "max_drawdown": -0.28280307748134104,
+     "longest_underwater_periods": 18,
+     "max_drawdown_episode": {
+      "peak": "2019-12-31",
+      "trough": "2020-03-31",
+      "recovered": "2021-03-31",
+      "periods_to_recover": 12
+     },
+     "cost_drag_total": 0.5653948200000001
+    },
+    "break_even_bps": 216.0
+   },
+   "holdout": {
+    "0bp": {
+     "periods": 47,
+     "total_return": 1.2376664300038343,
+     "cagr": 0.22831413668657463,
+     "vol": 0.13794454463994688,
+     "sharpe": 1.5707644223574189,
+     "var_95": -0.0548189,
+     "expected_shortfall_95": -0.06533533333333334,
+     "worst_period": -0.07273,
+     "best_period": 0.102272,
+     "hit_rate": 0.7446808510638298,
+     "max_drawdown": -0.10452854125481348,
+     "longest_underwater_periods": 3,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.0
+    },
+    "10bp": {
+     "periods": 47,
+     "total_return": 1.178405403055987,
+     "cagr": 0.21992543564267542,
+     "vol": 0.13804466386095943,
+     "sharpe": 1.5192783670407064,
+     "var_95": -0.055448645,
+     "expected_shortfall_95": -0.06607072966666667,
+     "worst_period": -0.073729418,
+     "best_period": 0.102078951,
+     "hit_rate": 0.7446808510638298,
+     "max_drawdown": -0.10649992684780152,
+     "longest_underwater_periods": 3,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.027221270000000002
+    },
+    "25bp": {
+     "periods": 47,
+     "total_return": 1.0923722448623034,
+     "cagr": 0.20743917961971037,
+     "vol": 0.13820476693190642,
+     "sharpe": 1.4420856000829259,
+     "var_95": -0.0563932625,
+     "expected_shortfall_95": -0.06717382416666667,
+     "worst_period": -0.07522854500000001,
+     "best_period": 0.1017893775,
+     "hit_rate": 0.7446808510638298,
+     "max_drawdown": -0.10945159167850915,
+     "longest_underwater_periods": 3,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.06805317500000001
+    },
+    "50bp": {
+     "periods": 47,
+     "total_return": 0.9562895872137209,
+     "cagr": 0.18688451056990663,
+     "vol": 0.13849796614893767,
+     "sharpe": 1.3135775967733252,
+     "var_95": -0.057967624999999995,
+     "expected_shortfall_95": -0.069012315,
+     "worst_period": -0.07772709,
+     "best_period": 0.101306755,
+     "hit_rate": 0.7446808510638298,
+     "max_drawdown": -0.11435661448993462,
+     "longest_underwater_periods": 3,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.13610635000000001
+    },
+    "break_even_bps": 297.2
+   },
+   "avg_monthly_turnover": 0.5951524421052631,
+   "episodes": [
+    {
+     "episode": "2011 euro-area crisis",
+     "from": "2011-05",
+     "to": "2011-09",
+     "months": 5,
+     "return": -0.11477135114744896,
+     "benchmark": -0.16221379854829499
+    },
+    {
+     "episode": "2015-16 growth scare",
+     "from": "2015-06",
+     "to": "2016-02",
+     "months": 9,
+     "return": -0.08153028823098563,
+     "benchmark": -0.06850369798840983
+    },
+    {
+     "episode": "2018 Q4 tightening sell-off",
+     "from": "2018-10",
+     "to": "2018-12",
+     "months": 3,
+     "return": -0.13909442782856973,
+     "benchmark": -0.13532068264066754
+    },
+    {
+     "episode": "2020 COVID crash",
+     "from": "2020-02",
+     "to": "2020-03",
+     "months": 2,
+     "return": -0.22417574692800002,
+     "benchmark": -0.194152383248
+    },
+    {
+     "episode": "2020-21 recovery",
+     "from": "2020-04",
+     "to": "2021-12",
+     "months": 21,
+     "return": 0.8102273836289189,
+     "benchmark": 0.8910283940083579
+    },
+    {
+     "episode": "2022 inflation bear market",
+     "from": "2022-01",
+     "to": "2022-09",
+     "months": 9,
+     "return": -0.16546643785728765,
+     "benchmark": -0.23927134270110106
+    },
+    {
+     "episode": "2023-26 holdout",
+     "from": "2023-01",
+     "to": "2026-11",
+     "months": 47,
+     "return": 1.2376664300038343,
+     "benchmark": 1.009271944861176
+    }
+   ]
+  },
+  "v2+accruals_equal": {
+   "label": "stock-v2 + accruals (10% fixed, industry-neutral), equal-weighted",
+   "full": {
+    "0bp": {
+     "periods": 190,
+     "total_return": 14.26805127548041,
+     "cagr": 0.18786006146861478,
+     "vol": 0.15833433876024683,
+     "sharpe": 1.1727804087241844,
+     "var_95": -0.0556665,
+     "expected_shortfall_95": -0.07809350000000001,
+     "worst_period": -0.141736,
+     "best_period": 0.188266,
+     "hit_rate": 0.6578947368421053,
+     "max_drawdown": -0.25559723377315635,
+     "longest_underwater_periods": 18,
+     "max_drawdown_episode": {
+      "peak": "2019-12-31",
+      "trough": "2020-03-31",
+      "recovered": "2020-08-31",
+      "periods_to_recover": 5
+     },
+     "cost_drag_total": 0.0
+    },
+    "10bp": {
+     "periods": 190,
+     "total_return": 12.687774467673256,
+     "cagr": 0.1796913362729522,
+     "vol": 0.1583161334471734,
+     "sharpe": 1.1287454371969339,
+     "var_95": -0.0561758558,
+     "expected_shortfall_95": -0.078744332,
+     "worst_period": -0.142750461,
+     "best_period": 0.187212731,
+     "hit_rate": 0.6526315789473685,
+     "max_drawdown": -0.2574879014610546,
+     "longest_underwater_periods": 19,
+     "max_drawdown_episode": {
+      "peak": "2019-12-31",
+      "trough": "2020-03-31",
+      "recovered": "2020-08-31",
+      "periods_to_recover": 5
+     },
+     "cost_drag_total": 0.11071929
+    },
+    "25bp": {
+     "periods": 190,
+     "total_return": 10.617080156383645,
+     "cagr": 0.16753331909780567,
+     "vol": 0.15829680038292038,
+     "sharpe": 1.0626204507072914,
+     "var_95": -0.056944935499999995,
+     "expected_shortfall_95": -0.07972562600000001,
+     "worst_period": -0.1442721525,
+     "best_period": 0.18563282749999999,
+     "hit_rate": 0.6526315789473685,
+     "max_drawdown": -0.26031813117815117,
+     "longest_underwater_periods": 20,
+     "max_drawdown_episode": {
+      "peak": "2019-12-31",
+      "trough": "2020-03-31",
+      "recovered": "2020-08-31",
+      "periods_to_recover": 5
+     },
+     "cost_drag_total": 0.276798225
+    },
+    "50bp": {
+     "periods": 190,
+     "total_return": 7.835089330170074,
+     "cagr": 0.1475211301324737,
+     "vol": 0.15828585261026656,
+     "sharpe": 0.9522482377603845,
+     "var_95": -0.05843236175,
+     "expected_shortfall_95": -0.08140675199999999,
+     "worst_period": -0.146808305,
+     "best_period": 0.18299965499999998,
+     "hit_rate": 0.6421052631578947,
+     "max_drawdown": -0.2650198095313828,
+     "longest_underwater_periods": 21,
+     "max_drawdown_episode": {
+      "peak": "2019-12-31",
+      "trough": "2020-03-31",
+      "recovered": "2020-08-31",
+      "periods_to_recover": 5
+     },
+     "cost_drag_total": 0.55359645
+    },
+    "break_even_bps": 247.5
+   },
+   "holdout": {
+    "0bp": {
+     "periods": 47,
+     "total_return": 1.5147618206114384,
+     "cagr": 0.2654777596858995,
+     "vol": 0.1466079632023144,
+     "sharpe": 1.6919617353081906,
+     "var_95": -0.0453543,
+     "expected_shortfall_95": -0.05438733333333332,
+     "worst_period": -0.061756,
+     "best_period": 0.139061,
+     "hit_rate": 0.723404255319149,
+     "max_drawdown": -0.08423991440794631,
+     "longest_underwater_periods": 3,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.0
+    },
+    "10bp": {
+     "periods": 47,
+     "total_return": 1.44616704126841,
+     "cagr": 0.2565736344583809,
+     "vol": 0.14664039446271224,
+     "sharpe": 1.6425728144645464,
+     "var_95": -0.0460610258,
+     "expected_shortfall_95": -0.05509750633333333,
+     "worst_period": -0.062578304,
+     "best_period": 0.138414802,
+     "hit_rate": 0.723404255319149,
+     "max_drawdown": -0.08660359545745244,
+     "longest_underwater_periods": 4,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.028151192
+    },
+    "25bp": {
+     "periods": 47,
+     "total_return": 1.3466871519090562,
+     "cagr": 0.24332396649810728,
+     "vol": 0.14669532984165226,
+     "sharpe": 1.5684631414013177,
+     "var_95": -0.0471211145,
+     "expected_shortfall_95": -0.05616276583333333,
+     "worst_period": -0.06381176,
+     "best_period": 0.137445505,
+     "hit_rate": 0.723404255319149,
+     "max_drawdown": -0.09024156539067774,
+     "longest_underwater_periods": 5,
+     "max_drawdown_episode": {
+      "peak": "2026-06-30",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.07037798
+    },
+    "50bp": {
+     "periods": 47,
+     "total_return": 1.1895966974232448,
+     "cagr": 0.2215225250488322,
+     "vol": 0.14680363647300698,
+     "sharpe": 1.4449054329379367,
+     "var_95": -0.048887929,
+     "expected_shortfall_95": -0.057938198333333336,
+     "worst_period": -0.06586752,
+     "best_period": 0.13583001,
+     "hit_rate": 0.7021276595744681,
+     "max_drawdown": -0.09906600486022632,
+     "longest_underwater_periods": 5,
+     "max_drawdown_episode": {
+      "peak": "2026-06-30",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.14075596
+    },
+    "break_even_bps": 329.9
+   },
+   "avg_monthly_turnover": 0.5827331052631579,
+   "episodes": [
+    {
+     "episode": "2011 euro-area crisis",
+     "from": "2011-05",
+     "to": "2011-09",
+     "months": 5,
+     "return": -0.10767541368733469,
+     "benchmark": -0.16221379854829499
+    },
+    {
+     "episode": "2015-16 growth scare",
+     "from": "2015-06",
+     "to": "2016-02",
+     "months": 9,
+     "return": -0.08721262949665054,
+     "benchmark": -0.06850369798840983
+    },
+    {
+     "episode": "2018 Q4 tightening sell-off",
+     "from": "2018-10",
+     "to": "2018-12",
+     "months": 3,
+     "return": -0.14250125146580173,
+     "benchmark": -0.13532068264066754
+    },
+    {
+     "episode": "2020 COVID crash",
+     "from": "2020-02",
+     "to": "2020-03",
+     "months": 2,
+     "return": -0.21194113693599992,
+     "benchmark": -0.194152383248
+    },
+    {
+     "episode": "2020-21 recovery",
+     "from": "2020-04",
+     "to": "2021-12",
+     "months": 21,
+     "return": 0.9831096169806379,
+     "benchmark": 0.8910283940083579
+    },
+    {
+     "episode": "2022 inflation bear market",
+     "from": "2022-01",
+     "to": "2022-09",
+     "months": 9,
+     "return": -0.08653509297473805,
+     "benchmark": -0.23927134270110106
+    },
+    {
+     "episode": "2023-26 holdout",
+     "from": "2023-01",
+     "to": "2026-11",
+     "months": 47,
+     "return": 1.5147618206114384,
+     "benchmark": 1.009271944861176
+    }
+   ]
+  },
+  "v2+accruals_conviction": {
+   "label": "stock-v2 + accruals (10% fixed, industry-neutral), conviction-weighted",
+   "full": {
+    "0bp": {
+     "periods": 190,
+     "total_return": 12.734983760575853,
+     "cagr": 0.17994789691975877,
+     "vol": 0.1562661427720909,
+     "sharpe": 1.1431541827801903,
+     "var_95": -0.058110949999999995,
+     "expected_shortfall_95": -0.07894389999999998,
+     "worst_period": -0.141396,
+     "best_period": 0.179199,
+     "hit_rate": 0.6526315789473685,
+     "max_drawdown": -0.2594227000634668,
+     "longest_underwater_periods": 18,
+     "max_drawdown_episode": {
+      "peak": "2019-12-31",
+      "trough": "2020-03-31",
+      "recovered": "2020-08-31",
+      "periods_to_recover": 5
+     },
+     "cost_drag_total": 0.0
+    },
+    "10bp": {
+     "periods": 190,
+     "total_return": 11.31318988121378,
+     "cagr": 0.17183242283631128,
+     "vol": 0.15625075482252224,
+     "sharpe": 1.098533977476862,
+     "var_95": -0.058567573299999995,
+     "expected_shortfall_95": -0.0796156257,
+     "worst_period": -0.142442029,
+     "best_period": 0.17809376799999999,
+     "hit_rate": 0.6526315789473685,
+     "max_drawdown": -0.2613115156119572,
+     "longest_underwater_periods": 20,
+     "max_drawdown_episode": {
+      "peak": "2019-12-31",
+      "trough": "2020-03-31",
+      "recovered": "2020-08-31",
+      "periods_to_recover": 5
+     },
+     "cost_drag_total": 0.11066758299999999
+    },
+    "25bp": {
+     "periods": 190,
+     "total_return": 9.450205379726455,
+     "cagr": 0.159753731336298,
+     "vol": 0.15623543354361635,
+     "sharpe": 1.0315359466590748,
+     "var_95": -0.05932675825,
+     "expected_shortfall_95": -0.08062321424999999,
+     "worst_period": -0.1440110725,
+     "best_period": 0.17643592,
+     "hit_rate": 0.6421052631578947,
+     "max_drawdown": -0.26413899574449395,
+     "longest_underwater_periods": 20,
+     "max_drawdown_episode": {
+      "peak": "2019-12-31",
+      "trough": "2020-03-31",
+      "recovered": "2020-08-31",
+      "periods_to_recover": 5
+     },
+     "cost_drag_total": 0.2766689575
+    },
+    "50bp": {
+     "periods": 190,
+     "total_return": 6.94736435024662,
+     "cagr": 0.13987229288114778,
+     "vol": 0.156230598870387,
+     "sharpe": 0.9197214757307322,
+     "var_95": -0.060635955,
+     "expected_shortfall_95": -0.0823025285,
+     "worst_period": -0.14662614499999999,
+     "best_period": 0.17367284,
+     "hit_rate": 0.631578947368421,
+     "max_drawdown": -0.2688361675061347,
+     "longest_underwater_periods": 22,
+     "max_drawdown_episode": {
+      "peak": "2019-12-31",
+      "trough": "2020-03-31",
+      "recovered": "2020-11-30",
+      "periods_to_recover": 8
+     },
+     "cost_drag_total": 0.553337915
+    },
+    "break_even_bps": 237.9
+   },
+   "holdout": {
+    "0bp": {
+     "periods": 47,
+     "total_return": 1.4245874862196848,
+     "cagr": 0.2537340209222634,
+     "vol": 0.14180982829339842,
+     "sharpe": 1.677935496745313,
+     "var_95": -0.049537199999999997,
+     "expected_shortfall_95": -0.057089999999999995,
+     "worst_period": -0.061396,
+     "best_period": 0.124191,
+     "hit_rate": 0.723404255319149,
+     "max_drawdown": -0.09070445040342545,
+     "longest_underwater_periods": 4,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.0
+    },
+    "10bp": {
+     "periods": 47,
+     "total_return": 1.3586692434211844,
+     "cagr": 0.2449417527134039,
+     "vol": 0.14189334866044734,
+     "sharpe": 1.6265448180451432,
+     "var_95": -0.050299125099999994,
+     "expected_shortfall_95": -0.057831097666666664,
+     "worst_period": -0.062292444,
+     "best_period": 0.123653155,
+     "hit_rate": 0.723404255319149,
+     "max_drawdown": -0.09295862749659645,
+     "longest_underwater_periods": 4,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.028011427
+    },
+    "25bp": {
+     "periods": 47,
+     "total_return": 1.2630604962532468,
+     "cagr": 0.231858210949617,
+     "vol": 0.14202472645170883,
+     "sharpe": 1.5495056102104823,
+     "var_95": -0.05144201275,
+     "expected_shortfall_95": -0.058942744166666665,
+     "worst_period": -0.06363711,
+     "best_period": 0.1228463875,
+     "hit_rate": 0.723404255319149,
+     "max_drawdown": -0.09633293063179005,
+     "longest_underwater_periods": 4,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.0700285675
+    },
+    "50bp": {
+     "periods": 47,
+     "total_return": 1.1120564362436456,
+     "cagr": 0.21032927149771585,
+     "vol": 0.1422598979969167,
+     "sharpe": 1.421261219901865,
+     "var_95": -0.05334682549999999,
+     "expected_shortfall_95": -0.060795488333333335,
+     "worst_period": -0.06587822,
+     "best_period": 0.12150177499999999,
+     "hit_rate": 0.723404255319149,
+     "max_drawdown": -0.10193822792419505,
+     "longest_underwater_periods": 5,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.140057135
+    },
+    "break_even_bps": 318.1
+   },
+   "avg_monthly_turnover": 0.5824609631578946,
+   "episodes": [
+    {
+     "episode": "2011 euro-area crisis",
+     "from": "2011-05",
+     "to": "2011-09",
+     "months": 5,
+     "return": -0.10782006907182351,
+     "benchmark": -0.16221379854829499
+    },
+    {
+     "episode": "2015-16 growth scare",
+     "from": "2015-06",
+     "to": "2016-02",
+     "months": 9,
+     "return": -0.0865955838301864,
+     "benchmark": -0.06850369798840983
+    },
+    {
+     "episode": "2018 Q4 tightening sell-off",
+     "from": "2018-10",
+     "to": "2018-12",
+     "months": 3,
+     "return": -0.14161591718286415,
+     "benchmark": -0.13532068264066754
+    },
+    {
+     "episode": "2020 COVID crash",
+     "from": "2020-02",
+     "to": "2020-03",
+     "months": 2,
+     "return": -0.2119011260639999,
+     "benchmark": -0.194152383248
+    },
+    {
+     "episode": "2020-21 recovery",
+     "from": "2020-04",
+     "to": "2021-12",
+     "months": 21,
+     "return": 0.980851285005387,
+     "benchmark": 0.8910283940083579
+    },
+    {
+     "episode": "2022 inflation bear market",
+     "from": "2022-01",
+     "to": "2022-09",
+     "months": 9,
+     "return": -0.12985972482267083,
+     "benchmark": -0.23927134270110106
+    },
+    {
+     "episode": "2023-26 holdout",
+     "from": "2023-01",
+     "to": "2026-11",
+     "months": 47,
+     "return": 1.4245874862196848,
+     "benchmark": 1.009271944861176
+    }
+   ]
+  },
+  "v2+asset_growth_equal": {
+   "label": "stock-v2 + asset growth (10% fixed, industry-neutral), equal-weighted",
+   "full": {
+    "0bp": {
+     "periods": 190,
+     "total_return": 12.237142780407266,
+     "cagr": 0.17719975588573456,
+     "vol": 0.14359600721343926,
+     "sharpe": 1.2146625670279634,
+     "var_95": -0.05860845,
+     "expected_shortfall_95": -0.0775489,
+     "worst_period": -0.123205,
+     "best_period": 0.188266,
+     "hit_rate": 0.6894736842105263,
+     "max_drawdown": -0.2407632427279487,
+     "longest_underwater_periods": 14,
+     "max_drawdown_episode": {
+      "peak": "2019-12-31",
+      "trough": "2020-03-31",
+      "recovered": "2020-11-30",
+      "periods_to_recover": 8
+     },
+     "cost_drag_total": 0.0
+    },
+    "10bp": {
+     "periods": 190,
+     "total_return": 10.807936474296714,
+     "cagr": 0.1687355466350795,
+     "vol": 0.14351812673296938,
+     "sharpe": 1.1643421424306195,
+     "var_95": -0.05895402375,
+     "expected_shortfall_95": -0.0782225987,
+     "worst_period": -0.124417632,
+     "best_period": 0.187409621,
+     "hit_rate": 0.6894736842105263,
+     "max_drawdown": -0.24269051259368868,
+     "longest_underwater_periods": 15,
+     "max_drawdown_episode": {
+      "peak": "2019-12-31",
+      "trough": "2020-03-31",
+      "recovered": "2020-11-30",
+      "periods_to_recover": 8
+     },
+     "cost_drag_total": 0.11584445000000002
+    },
+    "25bp": {
+     "periods": 190,
+     "total_return": 8.946679697009703,
+     "cagr": 0.15614219195433465,
+     "vol": 0.14341113296584626,
+     "sharpe": 1.0886844177338473,
+     "var_95": -0.059472384375,
+     "expected_shortfall_95": -0.07923314675000001,
+     "worst_period": -0.12623658,
+     "best_period": 0.1861250525,
+     "hit_rate": 0.6842105263157895,
+     "max_drawdown": -0.24557592811068452,
+     "longest_underwater_periods": 16,
+     "max_drawdown_episode": {
+      "peak": "2019-12-31",
+      "trough": "2020-03-31",
+      "recovered": "2020-12-31",
+      "periods_to_recover": 9
+     },
+     "cost_drag_total": 0.2896111250000001
+    },
+    "50bp": {
+     "periods": 190,
+     "total_return": 6.4703884392089135,
+     "cagr": 0.1354251687438799,
+     "vol": 0.14325907867095297,
+     "sharpe": 0.9621605703517143,
+     "var_95": -0.06033631875,
+     "expected_shortfall_95": -0.0809173935,
+     "worst_period": -0.12926816,
+     "best_period": 0.18398410499999998,
+     "hit_rate": 0.6684210526315789,
+     "max_drawdown": -0.25037033315971924,
+     "longest_underwater_periods": 17,
+     "max_drawdown_episode": {
+      "peak": "2019-12-31",
+      "trough": "2020-03-31",
+      "recovered": "2020-12-31",
+      "periods_to_recover": 9
+     },
+     "cost_drag_total": 0.5792222500000002
+    },
+    "break_even_bps": 224.4
+   },
+   "holdout": {
+    "0bp": {
+     "periods": 47,
+     "total_return": 1.1984146516101783,
+     "cagr": 0.22277664301811684,
+     "vol": 0.11736406989324136,
+     "sharpe": 1.7854360601485804,
+     "var_95": -0.0390396,
+     "expected_shortfall_95": -0.05323066666666667,
+     "worst_period": -0.070966,
+     "best_period": 0.066891,
+     "hit_rate": 0.7446808510638298,
+     "max_drawdown": -0.10449756555574807,
+     "longest_underwater_periods": 3,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.0
+    },
+    "10bp": {
+     "periods": 47,
+     "total_return": 1.1307128830238398,
+     "cagr": 0.2130500106695541,
+     "vol": 0.1174751985015173,
+     "sharpe": 1.714792611143167,
+     "var_95": -0.039739524799999995,
+     "expected_shortfall_95": -0.054124497,
+     "worst_period": -0.071991553,
+     "best_period": 0.065831994,
+     "hit_rate": 0.7446808510638298,
+     "max_drawdown": -0.10682122561769414,
+     "longest_underwater_periods": 3,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.031726724
+    },
+    "25bp": {
+     "periods": 47,
+     "total_return": 1.032962211785983,
+     "cagr": 0.19859182760924732,
+     "vol": 0.1176498232873236,
+     "sharpe": 1.6089692006197471,
+     "var_95": -0.040789412,
+     "expected_shortfall_95": -0.055465242500000005,
+     "worst_period": -0.0735298825,
+     "best_period": 0.06515481749999999,
+     "hit_rate": 0.7446808510638298,
+     "max_drawdown": -0.11029933865221342,
+     "longest_underwater_periods": 4,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.07931681
+    },
+    "50bp": {
+     "periods": 47,
+     "total_return": 0.8796926498862045,
+     "cagr": 0.1748424209540882,
+     "vol": 0.11796191046436821,
+     "sharpe": 1.4330375036880174,
+     "var_95": -0.042539224,
+     "expected_shortfall_95": -0.05769981833333334,
+     "worst_period": -0.07609376500000001,
+     "best_period": 0.064052635,
+     "hit_rate": 0.7021276595744681,
+     "max_drawdown": -0.11607654877141393,
+     "longest_underwater_periods": 4,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.15863362
+    },
+    "break_even_bps": 249.6
+   },
+   "avg_monthly_turnover": 0.6097076315789474,
+   "episodes": [
+    {
+     "episode": "2011 euro-area crisis",
+     "from": "2011-05",
+     "to": "2011-09",
+     "months": 5,
+     "return": -0.0747799441289213,
+     "benchmark": -0.16221379854829499
+    },
+    {
+     "episode": "2015-16 growth scare",
+     "from": "2015-06",
+     "to": "2016-02",
+     "months": 9,
+     "return": -0.08512833590570046,
+     "benchmark": -0.06850369798840983
+    },
+    {
+     "episode": "2018 Q4 tightening sell-off",
+     "from": "2018-10",
+     "to": "2018-12",
+     "months": 3,
+     "return": -0.12542695838713713,
+     "benchmark": -0.13532068264066754
+    },
+    {
+     "episode": "2020 COVID crash",
+     "from": "2020-02",
+     "to": "2020-03",
+     "months": 2,
+     "return": -0.20181668611000003,
+     "benchmark": -0.194152383248
+    },
+    {
+     "episode": "2020-21 recovery",
+     "from": "2020-04",
+     "to": "2021-12",
+     "months": 21,
+     "return": 0.8085465188413712,
+     "benchmark": 0.8910283940083579
+    },
+    {
+     "episode": "2022 inflation bear market",
+     "from": "2022-01",
+     "to": "2022-09",
+     "months": 9,
+     "return": -0.1016648449616554,
+     "benchmark": -0.23927134270110106
+    },
+    {
+     "episode": "2023-26 holdout",
+     "from": "2023-01",
+     "to": "2026-11",
+     "months": 47,
+     "return": 1.1984146516101783,
+     "benchmark": 1.009271944861176
+    }
+   ]
+  },
+  "v2+asset_growth_conviction": {
+   "label": "stock-v2 + asset growth (10% fixed, industry-neutral), conviction-weighted",
+   "full": {
+    "0bp": {
+     "periods": 190,
+     "total_return": 11.443948950287094,
+     "cagr": 0.1726144888952097,
+     "vol": 0.14450008356058325,
+     "sharpe": 1.1806502733707216,
+     "var_95": -0.059092799999999994,
+     "expected_shortfall_95": -0.07832979999999999,
+     "worst_period": -0.122229,
+     "best_period": 0.178671,
+     "hit_rate": 0.6842105263157895,
+     "max_drawdown": -0.24453055324672035,
+     "longest_underwater_periods": 16,
+     "max_drawdown_episode": {
+      "peak": "2019-12-31",
+      "trough": "2020-03-31",
+      "recovered": "2020-12-31",
+      "periods_to_recover": 9
+     },
+     "cost_drag_total": 0.0
+    },
+    "10bp": {
+     "periods": 190,
+     "total_return": 10.11853951495587,
+     "cagr": 0.1643034203985827,
+     "vol": 0.1444509184649249,
+     "sharpe": 1.1311691901968335,
+     "var_95": -0.059319285199999995,
+     "expected_shortfall_95": -0.0789822314,
+     "worst_period": -0.123470721,
+     "best_period": 0.177746384,
+     "hit_rate": 0.6842105263157895,
+     "max_drawdown": -0.2464774557477024,
+     "longest_underwater_periods": 17,
+     "max_drawdown_episode": {
+      "peak": "2019-12-31",
+      "trough": "2020-03-31",
+      "recovered": "2020-12-31",
+      "periods_to_recover": 9
+     },
+     "cost_drag_total": 0.114089216
+    },
+    "25bp": {
+     "periods": 190,
+     "total_return": 8.388968936909032,
+     "cagr": 0.1519363929348687,
+     "vol": 0.14438716964145745,
+     "sharpe": 1.0568111889717375,
+     "var_95": -0.059659013,
+     "expected_shortfall_95": -0.0799608785,
+     "worst_period": -0.1253333025,
+     "best_period": 0.17635946,
+     "hit_rate": 0.6789473684210526,
+     "max_drawdown": -0.24939219124742362,
+     "longest_underwater_periods": 17,
+     "max_drawdown_episode": {
+      "peak": "2019-12-31",
+      "trough": "2020-03-31",
+      "recovered": "2020-12-31",
+      "periods_to_recover": 9
+     },
+     "cost_drag_total": 0.28522304
+    },
+    "50bp": {
+     "periods": 190,
+     "total_return": 6.080490885300741,
+     "cagr": 0.13158768580526292,
+     "vol": 0.14430762253754212,
+     "sharpe": 0.9325625862154309,
+     "var_95": -0.06022522599999999,
+     "expected_shortfall_95": -0.081591957,
+     "worst_period": -0.128437605,
+     "best_period": 0.17404792,
+     "hit_rate": 0.6631578947368421,
+     "max_drawdown": -0.25423511978055835,
+     "longest_underwater_periods": 18,
+     "max_drawdown_episode": {
+      "peak": "2019-12-31",
+      "trough": "2020-03-31",
+      "recovered": "2021-03-31",
+      "periods_to_recover": 12
+     },
+     "cost_drag_total": 0.57044608
+    },
+    "break_even_bps": 222.2
+   },
+   "holdout": {
+    "0bp": {
+     "periods": 47,
+     "total_return": 1.2073423273313653,
+     "cagr": 0.22404255553042907,
+     "vol": 0.1187863070488723,
+     "sharpe": 1.7743824659757605,
+     "var_95": -0.043399999999999994,
+     "expected_shortfall_95": -0.05518633333333333,
+     "worst_period": -0.072569,
+     "best_period": 0.066361,
+     "hit_rate": 0.7659574468085106,
+     "max_drawdown": -0.10456851004104684,
+     "longest_underwater_periods": 3,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.0
+    },
+    "10bp": {
+     "periods": 47,
+     "total_return": 1.1392057384120817,
+     "cagr": 0.21428268218354574,
+     "vol": 0.11888971695366875,
+     "sharpe": 1.7045317240660864,
+     "var_95": -0.044108570699999995,
+     "expected_shortfall_95": -0.056121432666666665,
+     "worst_period": -0.073536335,
+     "best_period": 0.065302253,
+     "hit_rate": 0.7659574468085106,
+     "max_drawdown": -0.10681115480097958,
+     "longest_underwater_periods": 4,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.031807431
+    },
+    "25bp": {
+     "periods": 47,
+     "total_return": 1.0408362907371318,
+     "cagr": 0.1997754135510017,
+     "vol": 0.11905269732728595,
+     "sharpe": 1.599877442255673,
+     "var_95": -0.04517142675,
+     "expected_shortfall_95": -0.05752408166666667,
+     "worst_period": -0.0749873375,
+     "best_period": 0.06430168750000001,
+     "hit_rate": 0.7659574468085106,
+     "max_drawdown": -0.11016820525347715,
+     "longest_underwater_periods": 4,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.07951857749999999
+    },
+    "50bp": {
+     "periods": 47,
+     "total_return": 0.8866191602361437,
+     "cagr": 0.17594623431705525,
+     "vol": 0.11934520913308404,
+     "sharpe": 1.4258394668523782,
+     "var_95": -0.04694285349999999,
+     "expected_shortfall_95": -0.05986183,
+     "worst_period": -0.077405675,
+     "best_period": 0.063323375,
+     "hit_rate": 0.723404255319149,
+     "max_drawdown": -0.11574486983633836,
+     "longest_underwater_periods": 4,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.15903715499999999
+    },
+    "break_even_bps": 250.3
+   },
+   "avg_monthly_turnover": 0.6004695578947368,
+   "episodes": [
+    {
+     "episode": "2011 euro-area crisis",
+     "from": "2011-05",
+     "to": "2011-09",
+     "months": 5,
+     "return": -0.07442261774955017,
+     "benchmark": -0.16221379854829499
+    },
+    {
+     "episode": "2015-16 growth scare",
+     "from": "2015-06",
+     "to": "2016-02",
+     "months": 9,
+     "return": -0.0885746523451233,
+     "benchmark": -0.06850369798840983
+    },
+    {
+     "episode": "2018 Q4 tightening sell-off",
+     "from": "2018-10",
+     "to": "2018-12",
+     "months": 3,
+     "return": -0.12735834011247504,
+     "benchmark": -0.13532068264066754
+    },
+    {
+     "episode": "2020 COVID crash",
+     "from": "2020-02",
+     "to": "2020-03",
+     "months": 2,
+     "return": -0.2013161671,
+     "benchmark": -0.194152383248
+    },
+    {
+     "episode": "2020-21 recovery",
+     "from": "2020-04",
+     "to": "2021-12",
+     "months": 21,
+     "return": 0.7671071479258147,
+     "benchmark": 0.8910283940083579
+    },
+    {
+     "episode": "2022 inflation bear market",
+     "from": "2022-01",
+     "to": "2022-09",
+     "months": 9,
+     "return": -0.14562335369374868,
+     "benchmark": -0.23927134270110106
+    },
+    {
+     "episode": "2023-26 holdout",
+     "from": "2023-01",
+     "to": "2026-11",
+     "months": 47,
+     "return": 1.2073423273313653,
+     "benchmark": 1.009271944861176
+    }
+   ]
+  },
+  "v2+net_issuance_12m_equal": {
+   "label": "stock-v2 + net share issuance (12m) (10% fixed, industry-neutral), equal-weighted",
+   "full": {
+    "0bp": {
+     "periods": 190,
+     "total_return": 15.975793787358953,
+     "cagr": 0.19584111039506436,
+     "vol": 0.15967824727342203,
+     "sharpe": 1.2070006444797734,
+     "var_95": -0.06270215,
+     "expected_shortfall_95": -0.0823188,
+     "worst_period": -0.138302,
+     "best_period": 0.183936,
+     "hit_rate": 0.6842105263157895,
+     "max_drawdown": -0.2742913384010536,
+     "longest_underwater_periods": 10,
+     "max_drawdown_episode": {
+      "peak": "2019-12-31",
+      "trough": "2020-03-31",
+      "recovered": "2020-11-30",
+      "periods_to_recover": 8
+     },
+     "cost_drag_total": 0.0
+    },
+    "10bp": {
+     "periods": 190,
+     "total_return": 14.171091401217932,
+     "cagr": 0.1873822059033019,
+     "vol": 0.15966612408884942,
+     "sharpe": 1.1620214125658028,
+     "var_95": -0.06334265839999999,
+     "expected_shortfall_95": -0.08291204729999999,
+     "worst_period": -0.139513465,
+     "best_period": 0.18291929299999998,
+     "hit_rate": 0.6842105263157895,
+     "max_drawdown": -0.2764595647305409,
+     "longest_underwater_periods": 12,
+     "max_drawdown_episode": {
+      "peak": "2019-12-31",
+      "trough": "2020-03-31",
+      "recovered": "2020-12-31",
+      "periods_to_recover": 9
+     },
+     "cost_drag_total": 0.113941295
+    },
+    "25bp": {
+     "periods": 190,
+     "total_return": 11.815356301206005,
+     "cagr": 0.17479459030273103,
+     "vol": 0.15965917998008528,
+     "sharpe": 1.0944626961051864,
+     "var_95": -0.064303421,
+     "expected_shortfall_95": -0.08380191825000001,
+     "worst_period": -0.1413306625,
+     "best_period": 0.18139423249999997,
+     "hit_rate": 0.6578947368421053,
+     "max_drawdown": -0.27970418285343246,
+     "longest_underwater_periods": 13,
+     "max_drawdown_episode": {
+      "peak": "2019-12-31",
+      "trough": "2020-03-31",
+      "recovered": "2020-12-31",
+      "periods_to_recover": 9
+     },
+     "cost_drag_total": 0.2848532375
+    },
+    "50bp": {
+     "periods": 190,
+     "total_return": 8.669632707244602,
+     "cagr": 0.15408134150067299,
+     "vol": 0.1596775838154926,
+     "sharpe": 0.9816674453854373,
+     "var_95": -0.065904692,
+     "expected_shortfall_95": -0.08528503650000001,
+     "worst_period": -0.144359325,
+     "best_period": 0.178852465,
+     "hit_rate": 0.6473684210526316,
+     "max_drawdown": -0.2850913206416087,
+     "longest_underwater_periods": 15,
+     "max_drawdown_episode": {
+      "peak": "2019-12-31",
+      "trough": "2020-03-31",
+      "recovered": "2021-02-28",
+      "periods_to_recover": 11
+     },
+     "cost_drag_total": 0.569706475
+    },
+    "break_even_bps": 249.8
+   },
+   "holdout": {
+    "0bp": {
+     "periods": 47,
+     "total_return": 1.3106749565161349,
+     "cagr": 0.23842438693854096,
+     "vol": 0.13474417876233047,
+     "sharpe": 1.6664960249893068,
+     "var_95": -0.043616699999999994,
+     "expected_shortfall_95": -0.05481,
+     "worst_period": -0.063329,
+     "best_period": 0.098406,
+     "hit_rate": 0.7021276595744681,
+     "max_drawdown": -0.12364364786145976,
+     "longest_underwater_periods": 3,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.0
+    },
+    "10bp": {
+     "periods": 47,
+     "total_return": 1.2421020154077058,
+     "cagr": 0.22893533197051563,
+     "vol": 0.13477745639393335,
+     "sharpe": 1.6080877145826806,
+     "var_95": -0.0444564024,
+     "expected_shortfall_95": -0.055641551000000004,
+     "worst_period": -0.063964814,
+     "best_period": 0.097945443,
+     "hit_rate": 0.7021276595744681,
+     "max_drawdown": -0.12576448290821873,
+     "longest_underwater_periods": 3,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.030615276999999996
+    },
+    "25bp": {
+     "periods": 47,
+     "total_return": 1.142946667577061,
+     "cagr": 0.21482449282785154,
+     "vol": 0.134841147668445,
+     "sharpe": 1.5203739783626522,
+     "var_95": -0.045715955999999995,
+     "expected_shortfall_95": -0.0568888775,
+     "worst_period": -0.064918535,
+     "best_period": 0.09725460749999999,
+     "hit_rate": 0.7021276595744681,
+     "max_drawdown": -0.1289393574351262,
+     "longest_underwater_periods": 3,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.07653819250000003
+    },
+    "50bp": {
+     "periods": 47,
+     "total_return": 0.9871065134423378,
+     "cagr": 0.19163038720596837,
+     "vol": 0.13498397114256136,
+     "sharpe": 1.3739950335404505,
+     "var_95": -0.047815211999999996,
+     "expected_shortfall_95": -0.058967755000000004,
+     "worst_period": -0.06650807,
+     "best_period": 0.09610321499999999,
+     "hit_rate": 0.7021276595744681,
+     "max_drawdown": -0.13421382944879412,
+     "longest_underwater_periods": 3,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.15307638500000006
+    },
+    "break_even_bps": 275.2
+   },
+   "avg_monthly_turnover": 0.5996910263157894,
+   "episodes": [
+    {
+     "episode": "2011 euro-area crisis",
+     "from": "2011-05",
+     "to": "2011-09",
+     "months": 5,
+     "return": -0.10742552635713842,
+     "benchmark": -0.16221379854829499
+    },
+    {
+     "episode": "2015-16 growth scare",
+     "from": "2015-06",
+     "to": "2016-02",
+     "months": 9,
+     "return": -0.07926181918574104,
+     "benchmark": -0.06850369798840983
+    },
+    {
+     "episode": "2018 Q4 tightening sell-off",
+     "from": "2018-10",
+     "to": "2018-12",
+     "months": 3,
+     "return": -0.12311929730817894,
+     "benchmark": -0.13532068264066754
+    },
+    {
+     "episode": "2020 COVID crash",
+     "from": "2020-02",
+     "to": "2020-03",
+     "months": 2,
+     "return": -0.22041751091000006,
+     "benchmark": -0.194152383248
+    },
+    {
+     "episode": "2020-21 recovery",
+     "from": "2020-04",
+     "to": "2021-12",
+     "months": 21,
+     "return": 1.0759933470509306,
+     "benchmark": 0.8910283940083579
+    },
+    {
+     "episode": "2022 inflation bear market",
+     "from": "2022-01",
+     "to": "2022-09",
+     "months": 9,
+     "return": -0.11355347857663722,
+     "benchmark": -0.23927134270110106
+    },
+    {
+     "episode": "2023-26 holdout",
+     "from": "2023-01",
+     "to": "2026-11",
+     "months": 47,
+     "return": 1.3106749565161349,
+     "benchmark": 1.009271944861176
+    }
+   ]
+  },
+  "v2+net_issuance_12m_conviction": {
+   "label": "stock-v2 + net share issuance (12m) (10% fixed, industry-neutral), conviction-weighted",
+   "full": {
+    "0bp": {
+     "periods": 190,
+     "total_return": 13.593148646225997,
+     "cagr": 0.1844730952983591,
+     "vol": 0.1589954176643959,
+     "sharpe": 1.1508057577576123,
+     "var_95": -0.06732424999999999,
+     "expected_shortfall_95": -0.08352060000000001,
+     "worst_period": -0.139217,
+     "best_period": 0.172424,
+     "hit_rate": 0.6789473684210526,
+     "max_drawdown": -0.2797816731788759,
+     "longest_underwater_periods": 13,
+     "max_drawdown_episode": {
+      "peak": "2019-12-31",
+      "trough": "2020-03-31",
+      "recovered": "2020-12-31",
+      "periods_to_recover": 9
+     },
+     "cost_drag_total": 0.0
+    },
+    "10bp": {
+     "periods": 190,
+     "total_return": 12.05448018102474,
+     "cagr": 0.1761670979775145,
+     "vol": 0.15899523023505016,
+     "sharpe": 1.1059874183053398,
+     "var_95": -0.06766174385,
+     "expected_shortfall_95": -0.08406896400000001,
+     "worst_period": -0.14045538300000002,
+     "best_period": 0.171351175,
+     "hit_rate": 0.6736842105263158,
+     "max_drawdown": -0.2819433600779314,
+     "longest_underwater_periods": 14,
+     "max_drawdown_episode": {
+      "peak": "2019-12-31",
+      "trough": "2020-03-31",
+      "recovered": "2020-12-31",
+      "periods_to_recover": 9
+     },
+     "cost_drag_total": 0.11283019999999999
+    },
+    "25bp": {
+     "periods": 190,
+     "total_return": 10.04358941059101,
+     "cagr": 0.16380614900649926,
+     "vol": 0.15900612907050604,
+     "sharpe": 1.0386866741167402,
+     "var_95": -0.068167984625,
+     "expected_shortfall_95": -0.08489150999999999,
+     "worst_period": -0.1423129575,
+     "best_period": 0.1697419375,
+     "hit_rate": 0.6526315789473685,
+     "max_drawdown": -0.28517820590480325,
+     "longest_underwater_periods": 17,
+     "max_drawdown_episode": {
+      "peak": "2019-12-31",
+      "trough": "2020-03-31",
+      "recovered": "2020-12-31",
+      "periods_to_recover": 9
+     },
+     "cost_drag_total": 0.28207550000000003
+    },
+    "50bp": {
+     "periods": 190,
+     "total_return": 7.353215462341838,
+     "cagr": 0.14346358341037835,
+     "vol": 0.15905409816964342,
+     "sharpe": 0.9263656474567984,
+     "var_95": -0.06901171924999999,
+     "expected_shortfall_95": -0.08626241999999999,
+     "worst_period": -0.145408915,
+     "best_period": 0.167059875,
+     "hit_rate": 0.6421052631578947,
+     "max_drawdown": -0.2905491544285945,
+     "longest_underwater_periods": 18,
+     "max_drawdown_episode": {
+      "peak": "2019-12-31",
+      "trough": "2020-03-31",
+      "recovered": "2021-02-28",
+      "periods_to_recover": 11
+     },
+     "cost_drag_total": 0.5641510000000001
+    },
+    "break_even_bps": 238.6
+   },
+   "holdout": {
+    "0bp": {
+     "periods": 47,
+     "total_return": 1.284026434878737,
+     "cagr": 0.23476203039563037,
+     "vol": 0.1353930363294401,
+     "sharpe": 1.6369891848124511,
+     "var_95": -0.046084499999999994,
+     "expected_shortfall_95": -0.05624966666666666,
+     "worst_period": -0.065589,
+     "best_period": 0.09537,
+     "hit_rate": 0.7021276595744681,
+     "max_drawdown": -0.12773194343966843,
+     "longest_underwater_periods": 3,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.0
+    },
+    "10bp": {
+     "periods": 47,
+     "total_return": 1.2170789517143925,
+     "cagr": 0.22541883485492176,
+     "vol": 0.13545996886666226,
+     "sharpe": 1.579243798884673,
+     "var_95": -0.04695928359999999,
+     "expected_shortfall_95": -0.057108835999999996,
+     "worst_period": -0.066230838,
+     "best_period": 0.094885558,
+     "hit_rate": 0.7021276595744681,
+     "max_drawdown": -0.12989585040489116,
+     "longest_underwater_periods": 3,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.030207763000000006
+    },
+    "25bp": {
+     "periods": 47,
+     "total_return": 1.1202292950704154,
+     "cagr": 0.21152334378708315,
+     "vol": 0.13557393614586652,
+     "sharpe": 1.4925832432970814,
+     "var_95": -0.048271458999999996,
+     "expected_shortfall_95": -0.05839759,
+     "worst_period": -0.067193595,
+     "best_period": 0.09415889499999999,
+     "hit_rate": 0.7021276595744681,
+     "max_drawdown": -0.13313506991594537,
+     "longest_underwater_periods": 3,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.07551940750000001
+    },
+    "50bp": {
+     "periods": 47,
+     "total_return": 0.9679005186205174,
+     "cagr": 0.18867911303611407,
+     "vol": 0.13579995937342218,
+     "sharpe": 1.3481140591851684,
+     "var_95": -0.05045841799999999,
+     "expected_shortfall_95": -0.06054551333333333,
+     "worst_period": -0.06879819,
+     "best_period": 0.09294779,
+     "hit_rate": 0.7021276595744681,
+     "max_drawdown": -0.13851608385927594,
+     "longest_underwater_periods": 3,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.15103881500000002
+    },
+    "break_even_bps": 274.8
+   },
+   "avg_monthly_turnover": 0.5938431578947369,
+   "episodes": [
+    {
+     "episode": "2011 euro-area crisis",
+     "from": "2011-05",
+     "to": "2011-09",
+     "months": 5,
+     "return": -0.1075991114356375,
+     "benchmark": -0.16221379854829499
+    },
+    {
+     "episode": "2015-16 growth scare",
+     "from": "2015-06",
+     "to": "2016-02",
+     "months": 9,
+     "return": -0.08125867516470953,
+     "benchmark": -0.06850369798840983
+    },
+    {
+     "episode": "2018 Q4 tightening sell-off",
+     "from": "2018-10",
+     "to": "2018-12",
+     "months": 3,
+     "return": -0.12025640270346327,
+     "benchmark": -0.13532068264066754
+    },
+    {
+     "episode": "2020 COVID crash",
+     "from": "2020-02",
+     "to": "2020-03",
+     "months": 2,
+     "return": -0.22218443023800005,
+     "benchmark": -0.194152383248
+    },
+    {
+     "episode": "2020-21 recovery",
+     "from": "2020-04",
+     "to": "2021-12",
+     "months": 21,
+     "return": 1.0620559051938234,
+     "benchmark": 0.8910283940083579
+    },
+    {
+     "episode": "2022 inflation bear market",
+     "from": "2022-01",
+     "to": "2022-09",
+     "months": 9,
+     "return": -0.1578756308015049,
+     "benchmark": -0.23927134270110106
+    },
+    {
+     "episode": "2023-26 holdout",
+     "from": "2023-01",
+     "to": "2026-11",
+     "months": 47,
+     "return": 1.284026434878737,
+     "benchmark": 1.009271944861176
+    }
+   ]
+  },
+  "v2+net_issuance_36m_equal": {
+   "label": "stock-v2 + net share issuance (36m) (10% fixed, industry-neutral), equal-weighted",
+   "full": {
+    "0bp": {
+     "periods": 190,
+     "total_return": 13.668518513928728,
+     "cagr": 0.18485853206572922,
+     "vol": 0.1554948781213235,
+     "sharpe": 1.175373830536819,
+     "var_95": -0.0624706,
+     "expected_shortfall_95": -0.08244409999999999,
+     "worst_period": -0.129359,
+     "best_period": 0.173748,
+     "hit_rate": 0.6894736842105263,
+     "max_drawdown": -0.24442415404805973,
+     "longest_underwater_periods": 10,
+     "max_drawdown_episode": {
+      "peak": "2019-12-31",
+      "trough": "2020-03-31",
+      "recovered": "2020-11-30",
+      "periods_to_recover": 8
+     },
+     "cost_drag_total": 0.0
+    },
+    "10bp": {
+     "periods": 190,
+     "total_return": 12.076819211709088,
+     "cagr": 0.17629411254698546,
+     "vol": 0.15537900318612502,
+     "sharpe": 1.1288520460711817,
+     "var_95": -0.06300446595,
+     "expected_shortfall_95": -0.0830161008,
+     "worst_period": -0.130573861,
+     "best_period": 0.17253652800000002,
+     "hit_rate": 0.6894736842105263,
+     "max_drawdown": -0.246511267880956,
+     "longest_underwater_periods": 10,
+     "max_drawdown_episode": {
+      "peak": "2019-12-31",
+      "trough": "2020-03-31",
+      "recovered": "2020-11-30",
+      "periods_to_recover": 8
+     },
+     "cost_drag_total": 0.11660782699999998
+    },
+    "25bp": {
+     "periods": 190,
+     "total_return": 10.005427938310778,
+     "cagr": 0.16355174313402898,
+     "vol": 0.15521714935189052,
+     "sharpe": 1.0588575363912858,
+     "var_95": -0.063805264875,
+     "expected_shortfall_95": -0.083874102,
+     "worst_period": -0.1323961525,
+     "best_period": 0.17071932,
+     "hit_rate": 0.6789473684210526,
+     "max_drawdown": -0.24963534974356527,
+     "longest_underwater_periods": 11,
+     "max_drawdown_episode": {
+      "peak": "2019-12-31",
+      "trough": "2020-03-31",
+      "recovered": "2020-12-31",
+      "periods_to_recover": 9
+     },
+     "cost_drag_total": 0.29151956749999997
+    },
+    "50bp": {
+     "periods": 190,
+     "total_return": 7.252720493818021,
+     "cagr": 0.142589807122663,
+     "vol": 0.15497939103051747,
+     "sharpe": 0.9416806017891022,
+     "var_95": -0.06552624975,
+     "expected_shortfall_95": -0.085374344,
+     "worst_period": -0.135433305,
+     "best_period": 0.16769064,
+     "hit_rate": 0.6578947368421053,
+     "max_drawdown": -0.2548246044585166,
+     "longest_underwater_periods": 11,
+     "max_drawdown_episode": {
+      "peak": "2019-12-31",
+      "trough": "2020-03-31",
+      "recovered": "2020-12-31",
+      "periods_to_recover": 9
+     },
+     "cost_drag_total": 0.5830391349999999
+    },
+    "break_even_bps": 231.9
+   },
+   "holdout": {
+    "0bp": {
+     "periods": 47,
+     "total_return": 1.3366224864150373,
+     "cagr": 0.2419603050662471,
+     "vol": 0.1258408659464105,
+     "sharpe": 1.798526802168924,
+     "var_95": -0.039018699999999996,
+     "expected_shortfall_95": -0.051379666666666664,
+     "worst_period": -0.057525,
+     "best_period": 0.092531,
+     "hit_rate": 0.723404255319149,
+     "max_drawdown": -0.11150021093764428,
+     "longest_underwater_periods": 3,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.0
+    },
+    "10bp": {
+     "periods": 47,
+     "total_return": 1.2693708625577238,
+     "cagr": 0.23273430778288495,
+     "vol": 0.1258565913017971,
+     "sharpe": 1.7380536475036774,
+     "var_95": -0.039547471699999996,
+     "expected_shortfall_95": -0.05207611733333333,
+     "worst_period": -0.058333684,
+     "best_period": 0.092064029,
+     "hit_rate": 0.723404255319149,
+     "max_drawdown": -0.11362590123501282,
+     "longest_underwater_periods": 3,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.029698762
+    },
+    "25bp": {
+     "periods": 47,
+     "total_return": 1.172015575938988,
+     "cagr": 0.21901081299303793,
+     "vol": 0.12589567409794403,
+     "sharpe": 1.6471694925410292,
+     "var_95": -0.040340629249999996,
+     "expected_shortfall_95": -0.05312079333333334,
+     "worst_period": -0.05954671,
+     "best_period": 0.0913635725,
+     "hit_rate": 0.723404255319149,
+     "max_drawdown": -0.11680823249014172,
+     "longest_underwater_periods": 3,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.07424690499999999
+    },
+    "50bp": {
+     "periods": 47,
+     "total_return": 1.0187262932186534,
+     "cagr": 0.19644327304603038,
+     "vol": 0.12600208365768084,
+     "sharpe": 1.4953312798632532,
+     "var_95": -0.0416625585,
+     "expected_shortfall_95": -0.05486192,
+     "worst_period": -0.06156842,
+     "best_period": 0.090196145,
+     "hit_rate": 0.723404255319149,
+     "max_drawdown": -0.12209559449213014,
+     "longest_underwater_periods": 3,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.14849380999999998
+    },
+    "break_even_bps": 287.6
+   },
+   "avg_monthly_turnover": 0.6137254052631579,
+   "episodes": [
+    {
+     "episode": "2011 euro-area crisis",
+     "from": "2011-05",
+     "to": "2011-09",
+     "months": 5,
+     "return": -0.12592895939594528,
+     "benchmark": -0.16221379854829499
+    },
+    {
+     "episode": "2015-16 growth scare",
+     "from": "2015-06",
+     "to": "2016-02",
+     "months": 9,
+     "return": -0.055475614265238615,
+     "benchmark": -0.06850369798840983
+    },
+    {
+     "episode": "2018 Q4 tightening sell-off",
+     "from": "2018-10",
+     "to": "2018-12",
+     "months": 3,
+     "return": -0.15009341784320152,
+     "benchmark": -0.13532068264066754
+    },
+    {
+     "episode": "2020 COVID crash",
+     "from": "2020-02",
+     "to": "2020-03",
+     "months": 2,
+     "return": -0.19974597164500008,
+     "benchmark": -0.194152383248
+    },
+    {
+     "episode": "2020-21 recovery",
+     "from": "2020-04",
+     "to": "2021-12",
+     "months": 21,
+     "return": 1.086418065165117,
+     "benchmark": 0.8910283940083579
+    },
+    {
+     "episode": "2022 inflation bear market",
+     "from": "2022-01",
+     "to": "2022-09",
+     "months": 9,
+     "return": -0.1648841667603198,
+     "benchmark": -0.23927134270110106
+    },
+    {
+     "episode": "2023-26 holdout",
+     "from": "2023-01",
+     "to": "2026-11",
+     "months": 47,
+     "return": 1.3366224864150373,
+     "benchmark": 1.009271944861176
+    }
+   ]
+  },
+  "v2+net_issuance_36m_conviction": {
+   "label": "stock-v2 + net share issuance (36m) (10% fixed, industry-neutral), conviction-weighted",
+   "full": {
+    "0bp": {
+     "periods": 190,
+     "total_return": 11.95679850415154,
+     "cagr": 0.17560929977516038,
+     "vol": 0.15438782866818504,
+     "sharpe": 1.131557976133185,
+     "var_95": -0.06599895,
+     "expected_shortfall_95": -0.08354110000000001,
+     "worst_period": -0.134503,
+     "best_period": 0.152034,
+     "hit_rate": 0.6789473684210526,
+     "max_drawdown": -0.2571493429977698,
+     "longest_underwater_periods": 14,
+     "max_drawdown_episode": {
+      "peak": "2019-12-31",
+      "trough": "2020-03-31",
+      "recovered": "2020-12-31",
+      "periods_to_recover": 9
+     },
+     "cost_drag_total": 0.0
+    },
+    "10bp": {
+     "periods": 190,
+     "total_return": 10.554907479475247,
+     "cagr": 0.16713768778983806,
+     "vol": 0.15429960367631798,
+     "sharpe": 1.0846805540154956,
+     "var_95": -0.06655742904999999,
+     "expected_shortfall_95": -0.08414676750000001,
+     "worst_period": -0.13574645600000002,
+     "best_period": 0.150785528,
+     "hit_rate": 0.6789473684210526,
+     "max_drawdown": -0.2592018243652876,
+     "longest_underwater_periods": 15,
+     "max_drawdown_episode": {
+      "peak": "2019-12-31",
+      "trough": "2020-03-31",
+      "recovered": "2020-12-31",
+      "periods_to_recover": 9
+     },
+     "cost_drag_total": 0.116105823
+    },
+    "25bp": {
+     "periods": 190,
+     "total_return": 8.729736578267625,
+     "cagr": 0.1545330884917937,
+     "vol": 0.15417926548488223,
+     "sharpe": 1.014184884635344,
+     "var_95": -0.067395147625,
+     "expected_shortfall_95": -0.08505526875,
+     "worst_period": -0.13761164,
+     "best_period": 0.14891282,
+     "hit_rate": 0.6736842105263158,
+     "max_drawdown": -0.26227416442586016,
+     "longest_underwater_periods": 15,
+     "max_drawdown_episode": {
+      "peak": "2019-12-31",
+      "trough": "2020-03-31",
+      "recovered": "2020-12-31",
+      "periods_to_recover": 9
+     },
+     "cost_drag_total": 0.2902645575
+    },
+    "50bp": {
+     "periods": 190,
+     "total_return": 6.302565523508523,
+     "cagr": 0.13379697086844433,
+     "vol": 0.15401078080351724,
+     "sharpe": 0.8962605181946715,
+     "var_95": -0.06879134525,
+     "expected_shortfall_95": -0.0865694375,
+     "worst_period": -0.14072028,
+     "best_period": 0.14579164,
+     "hit_rate": 0.6578947368421053,
+     "max_drawdown": -0.2673777330514927,
+     "longest_underwater_periods": 17,
+     "max_drawdown_episode": {
+      "peak": "2019-12-31",
+      "trough": "2020-03-31",
+      "recovered": "2021-02-28",
+      "periods_to_recover": 11
+     },
+     "cost_drag_total": 0.580529115
+    },
+    "break_even_bps": 222.0
+   },
+   "holdout": {
+    "0bp": {
+     "periods": 47,
+     "total_return": 1.339032375678448,
+     "cagr": 0.2422872186229741,
+     "vol": 0.1284067673271754,
+     "sharpe": 1.7671747074761692,
+     "var_95": -0.040894,
+     "expected_shortfall_95": -0.05380666666666667,
+     "worst_period": -0.059365,
+     "best_period": 0.089689,
+     "hit_rate": 0.723404255319149,
+     "max_drawdown": -0.11633419592033267,
+     "longest_underwater_periods": 3,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.0
+    },
+    "10bp": {
+     "periods": 47,
+     "total_return": 1.2711135959029258,
+     "cagr": 0.23297593964216157,
+     "vol": 0.12844630671459425,
+     "sharpe": 1.7070879497546894,
+     "var_95": -0.0414928297,
+     "expected_shortfall_95": -0.05454373133333334,
+     "worst_period": -0.060199801000000004,
+     "best_period": 0.08922806200000001,
+     "hit_rate": 0.723404255319149,
+     "max_drawdown": -0.11851369731968231,
+     "longest_underwater_periods": 3,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.029954858999999997
+    },
+    "25bp": {
+     "periods": 47,
+     "total_return": 1.172824941801915,
+     "cagr": 0.21912677417830095,
+     "vol": 0.12852007116568487,
+     "sharpe": 1.6168452665694326,
+     "var_95": -0.04239107425,
+     "expected_shortfall_95": -0.05564932833333334,
+     "worst_period": -0.0614520025,
+     "best_period": 0.088536655,
+     "hit_rate": 0.723404255319149,
+     "max_drawdown": -0.12177633481925687,
+     "longest_underwater_periods": 3,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.07488714749999999
+    },
+    "50bp": {
+     "periods": 47,
+     "total_return": 1.018147584452533,
+     "cagr": 0.19635569313833767,
+     "vol": 0.12868148158459192,
+     "sharpe": 1.4662323096848662,
+     "var_95": -0.043888148499999995,
+     "expected_shortfall_95": -0.05749198999999999,
+     "worst_period": -0.063539005,
+     "best_period": 0.08738431,
+     "hit_rate": 0.723404255319149,
+     "max_drawdown": -0.12719644851073053,
+     "longest_underwater_periods": 3,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.14977429499999997
+    },
+    "break_even_bps": 285.4
+   },
+   "avg_monthly_turnover": 0.6110832789473685,
+   "episodes": [
+    {
+     "episode": "2011 euro-area crisis",
+     "from": "2011-05",
+     "to": "2011-09",
+     "months": 5,
+     "return": -0.12592895939594528,
+     "benchmark": -0.16221379854829499
+    },
+    {
+     "episode": "2015-16 growth scare",
+     "from": "2015-06",
+     "to": "2016-02",
+     "months": 9,
+     "return": -0.05735762932161148,
+     "benchmark": -0.06850369798840983
+    },
+    {
+     "episode": "2018 Q4 tightening sell-off",
+     "from": "2018-10",
+     "to": "2018-12",
+     "months": 3,
+     "return": -0.1480429849732764,
+     "benchmark": -0.13532068264066754
+    },
+    {
+     "episode": "2020 COVID crash",
+     "from": "2020-02",
+     "to": "2020-03",
+     "months": 2,
+     "return": -0.20637733286800009,
+     "benchmark": -0.194152383248
+    },
+    {
+     "episode": "2020-21 recovery",
+     "from": "2020-04",
+     "to": "2021-12",
+     "months": 21,
+     "return": 1.038169369598564,
+     "benchmark": 0.8910283940083579
+    },
+    {
+     "episode": "2022 inflation bear market",
+     "from": "2022-01",
+     "to": "2022-09",
+     "months": 9,
+     "return": -0.19692105238221813,
+     "benchmark": -0.23927134270110106
+    },
+    {
+     "episode": "2023-26 holdout",
+     "from": "2023-01",
+     "to": "2026-11",
+     "months": 47,
+     "return": 1.339032375678448,
+     "benchmark": 1.009271944861176
+    }
+   ]
+  },
+  "v2+promising_equal": {
+   "label": "stock-v2 + frozen validation-selected factors (accruals; 10% each), equal-weighted",
+   "full": {
+    "0bp": {
+     "periods": 48,
+     "total_return": 1.3863605968128372,
+     "cagr": 0.24289378782875137,
+     "vol": 0.1494084513812687,
+     "sharpe": 1.5402241163236523,
+     "var_95": -0.04940455,
+     "expected_shortfall_95": -0.055963000000000006,
+     "worst_period": -0.061756,
+     "best_period": 0.139061,
+     "hit_rate": 0.7083333333333334,
+     "max_drawdown": -0.08423991440794643,
+     "longest_underwater_periods": 3,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.0
+    },
+    "10bp": {
+     "periods": 48,
+     "total_return": 1.3188220312670191,
+     "cagr": 0.23400481558817754,
+     "vol": 0.14948784871214207,
+     "sharpe": 1.4906542834066507,
+     "var_95": -0.05028640225,
+     "expected_shortfall_95": -0.056785694666666664,
+     "worst_period": -0.062578304,
+     "best_period": 0.138414802,
+     "hit_rate": 0.7083333333333334,
+     "max_drawdown": -0.08660359545745255,
+     "longest_underwater_periods": 4,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.029151192
+    },
+    "25bp": {
+     "periods": 48,
+     "total_return": 1.2210009347399593,
+     "cagr": 0.22077938073530134,
+     "vol": 0.14961341716385812,
+     "sharpe": 1.4163369102646832,
+     "var_95": -0.051609180625,
+     "expected_shortfall_95": -0.05801973666666666,
+     "worst_period": -0.06381176,
+     "best_period": 0.137445505,
+     "hit_rate": 0.7083333333333334,
+     "max_drawdown": -0.09024156539067774,
+     "longest_underwater_periods": 5,
+     "max_drawdown_episode": {
+      "peak": "2026-06-30",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.07287798000000001
+    },
+    "50bp": {
+     "periods": 48,
+     "total_return": 1.0668500961623968,
+     "cagr": 0.19902225708484123,
+     "vol": 0.1498399088386519,
+     "sharpe": 1.2926029620623904,
+     "var_95": -0.053813811249999996,
+     "expected_shortfall_95": -0.06007647333333333,
+     "worst_period": -0.06586752,
+     "best_period": 0.13583001,
+     "hit_rate": 0.6875,
+     "max_drawdown": -0.09906600486022632,
+     "longest_underwater_periods": 5,
+     "max_drawdown_episode": {
+      "peak": "2026-06-30",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.14575596000000002
+    },
+    "break_even_bps": 300.0
+   },
+   "holdout": {
+    "0bp": {
+     "periods": 47,
+     "total_return": 1.5147618206114384,
+     "cagr": 0.2654777596858995,
+     "vol": 0.1466079632023144,
+     "sharpe": 1.6919617353081906,
+     "var_95": -0.0453543,
+     "expected_shortfall_95": -0.05438733333333332,
+     "worst_period": -0.061756,
+     "best_period": 0.139061,
+     "hit_rate": 0.723404255319149,
+     "max_drawdown": -0.08423991440794631,
+     "longest_underwater_periods": 3,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.0
+    },
+    "10bp": {
+     "periods": 47,
+     "total_return": 1.44616704126841,
+     "cagr": 0.2565736344583809,
+     "vol": 0.14664039446271224,
+     "sharpe": 1.6425728144645464,
+     "var_95": -0.0460610258,
+     "expected_shortfall_95": -0.05509750633333333,
+     "worst_period": -0.062578304,
+     "best_period": 0.138414802,
+     "hit_rate": 0.723404255319149,
+     "max_drawdown": -0.08660359545745244,
+     "longest_underwater_periods": 4,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.028151192
+    },
+    "25bp": {
+     "periods": 47,
+     "total_return": 1.3466871519090562,
+     "cagr": 0.24332396649810728,
+     "vol": 0.14669532984165226,
+     "sharpe": 1.5684631414013177,
+     "var_95": -0.0471211145,
+     "expected_shortfall_95": -0.05616276583333333,
+     "worst_period": -0.06381176,
+     "best_period": 0.137445505,
+     "hit_rate": 0.723404255319149,
+     "max_drawdown": -0.09024156539067774,
+     "longest_underwater_periods": 5,
+     "max_drawdown_episode": {
+      "peak": "2026-06-30",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.07037798
+    },
+    "50bp": {
+     "periods": 47,
+     "total_return": 1.1895966974232448,
+     "cagr": 0.2215225250488322,
+     "vol": 0.14680363647300698,
+     "sharpe": 1.4449054329379367,
+     "var_95": -0.048887929,
+     "expected_shortfall_95": -0.057938198333333336,
+     "worst_period": -0.06586752,
+     "best_period": 0.13583001,
+     "hit_rate": 0.7021276595744681,
+     "max_drawdown": -0.09906600486022632,
+     "longest_underwater_periods": 5,
+     "max_drawdown_episode": {
+      "peak": "2026-06-30",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.14075596
+    },
+    "break_even_bps": 329.9
+   },
+   "avg_monthly_turnover": 0.6073165,
+   "episodes": [
+    {
+     "episode": "2023-26 holdout",
+     "from": "2023-01",
+     "to": "2026-11",
+     "months": 47,
+     "return": 1.5147618206114384,
+     "benchmark": 1.009271944861176
+    }
+   ]
+  },
+  "v2+promising_conviction": {
+   "label": "stock-v2 + frozen validation-selected factors (accruals; 10% each), conviction-weighted",
+   "full": {
+    "0bp": {
+     "periods": 48,
+     "total_return": 1.3127364163053992,
+     "cagr": 0.23319437388851694,
+     "vol": 0.14411754631453938,
+     "sharpe": 1.5366449517303367,
+     "var_95": -0.049405399999999995,
+     "expected_shortfall_95": -0.057089999999999995,
+     "worst_period": -0.061396,
+     "best_period": 0.124191,
+     "hit_rate": 0.7083333333333334,
+     "max_drawdown": -0.09070445040342534,
+     "longest_underwater_periods": 4,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.0
+    },
+    "10bp": {
+     "periods": 48,
+     "total_return": 1.2475004422815874,
+     "cagr": 0.2244045828751442,
+     "vol": 0.14424431829305057,
+     "sharpe": 1.4850126891293993,
+     "var_95": -0.05016294195,
+     "expected_shortfall_95": -0.057831097666666664,
+     "worst_period": -0.062292444,
+     "best_period": 0.123653155,
+     "hit_rate": 0.7083333333333334,
+     "max_drawdown": -0.09295862749659645,
+     "longest_underwater_periods": 4,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.029011428
+    },
+    "25bp": {
+     "periods": 48,
+     "total_return": 1.1530033325418083,
+     "cagr": 0.21132638060799258,
+     "vol": 0.14444075368565643,
+     "sharpe": 1.4076730584118453,
+     "var_95": -0.051299254875,
+     "expected_shortfall_95": -0.058942744166666665,
+     "worst_period": -0.06363711,
+     "best_period": 0.1228463875,
+     "hit_rate": 0.7083333333333334,
+     "max_drawdown": -0.09633293063179016,
+     "longest_underwater_periods": 4,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.07252857
+    },
+    "50bp": {
+     "periods": 48,
+     "total_return": 1.0040627559853537,
+     "cagr": 0.18981058778211435,
+     "vol": 0.14478480937526592,
+     "sharpe": 1.2790928537261117,
+     "var_95": -0.053193109749999995,
+     "expected_shortfall_95": -0.060795488333333335,
+     "worst_period": -0.06587822,
+     "best_period": 0.12150177499999999,
+     "hit_rate": 0.7083333333333334,
+     "max_drawdown": -0.10193822792419505,
+     "longest_underwater_periods": 5,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.14505714
+    },
+    "break_even_bps": 290.3
+   },
+   "holdout": {
+    "0bp": {
+     "periods": 47,
+     "total_return": 1.4245874862196848,
+     "cagr": 0.2537340209222634,
+     "vol": 0.14180982829339842,
+     "sharpe": 1.677935496745313,
+     "var_95": -0.049537199999999997,
+     "expected_shortfall_95": -0.057089999999999995,
+     "worst_period": -0.061396,
+     "best_period": 0.124191,
+     "hit_rate": 0.723404255319149,
+     "max_drawdown": -0.09070445040342545,
+     "longest_underwater_periods": 4,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.0
+    },
+    "10bp": {
+     "periods": 47,
+     "total_return": 1.3586692434211844,
+     "cagr": 0.2449417527134039,
+     "vol": 0.14189334866044734,
+     "sharpe": 1.6265448180451432,
+     "var_95": -0.050299125099999994,
+     "expected_shortfall_95": -0.057831097666666664,
+     "worst_period": -0.062292444,
+     "best_period": 0.123653155,
+     "hit_rate": 0.723404255319149,
+     "max_drawdown": -0.09295862749659645,
+     "longest_underwater_periods": 4,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.028011427
+    },
+    "25bp": {
+     "periods": 47,
+     "total_return": 1.2630604962532468,
+     "cagr": 0.231858210949617,
+     "vol": 0.14202472645170883,
+     "sharpe": 1.5495056102104823,
+     "var_95": -0.05144201275,
+     "expected_shortfall_95": -0.058942744166666665,
+     "worst_period": -0.06363711,
+     "best_period": 0.1228463875,
+     "hit_rate": 0.723404255319149,
+     "max_drawdown": -0.09633293063179005,
+     "longest_underwater_periods": 4,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.0700285675
+    },
+    "50bp": {
+     "periods": 47,
+     "total_return": 1.1120564362436456,
+     "cagr": 0.21032927149771585,
+     "vol": 0.1422598979969167,
+     "sharpe": 1.421261219901865,
+     "var_95": -0.05334682549999999,
+     "expected_shortfall_95": -0.060795488333333335,
+     "worst_period": -0.06587822,
+     "best_period": 0.12150177499999999,
+     "hit_rate": 0.723404255319149,
+     "max_drawdown": -0.10193822792419505,
+     "longest_underwater_periods": 5,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.140057135
+    },
+    "break_even_bps": 318.1
+   },
+   "avg_monthly_turnover": 0.60440475,
+   "episodes": [
+    {
+     "episode": "2023-26 holdout",
+     "from": "2023-01",
+     "to": "2026-11",
+     "months": 47,
+     "return": 1.4245874862196848,
+     "benchmark": 1.009271944861176
+    }
+   ]
+  },
+  "v2_macro_equal": {
+   "label": "stock-v2 top 10 + macro exposure (50% equity in Contraction), equal-weighted",
+   "full": {
+    "0bp": {
+     "periods": 190,
+     "total_return": 7.769526828351246,
+     "cagr": 0.14698143667913022,
+     "vol": 0.14356348507897138,
+     "sharpe": 1.031411661190357,
+     "var_95": -0.05737419999999999,
+     "expected_shortfall_95": -0.0784024,
+     "worst_period": -0.136759,
+     "best_period": 0.188266,
+     "hit_rate": 0.6842105263157895,
+     "max_drawdown": -0.19750155815438786,
+     "longest_underwater_periods": 13,
+     "max_drawdown_episode": {
+      "peak": "2019-12-31",
+      "trough": "2020-10-31",
+      "recovered": "2021-02-28",
+      "periods_to_recover": 4
+     },
+     "cost_drag_total": 0.0
+    },
+    "10bp": {
+     "periods": 190,
+     "total_return": 6.879114384961808,
+     "cagr": 0.13925154337030832,
+     "vol": 0.14351180502491515,
+     "sharpe": 0.9841349895384721,
+     "var_95": -0.05799124,
+     "expected_shortfall_95": -0.07901953469999999,
+     "worst_period": -0.137948566,
+     "best_period": 0.187414952,
+     "hit_rate": 0.6736842105263158,
+     "max_drawdown": -0.20199000093191077,
+     "longest_underwater_periods": 15,
+     "max_drawdown_episode": {
+      "peak": "2019-12-31",
+      "trough": "2020-10-31",
+      "recovered": "2021-02-28",
+      "periods_to_recover": 4
+     },
+     "cost_drag_total": 0.10826934500000002
+    },
+    "25bp": {
+     "periods": 190,
+     "total_return": 5.70917198296996,
+     "cagr": 0.12774437329416588,
+     "vol": 0.1434457880129175,
+     "sharpe": 0.9130828775742241,
+     "var_95": -0.05896607499999999,
+     "expected_shortfall_95": -0.07994523675,
+     "worst_period": -0.13973291499999999,
+     "best_period": 0.18613838,
+     "hit_rate": 0.6631578947368421,
+     "max_drawdown": -0.20868215518721012,
+     "longest_underwater_periods": 17,
+     "max_drawdown_episode": {
+      "peak": "2019-12-31",
+      "trough": "2020-10-31",
+      "recovered": "2021-02-28",
+      "periods_to_recover": 4
+     },
+     "cost_drag_total": 0.2706733625
+    },
+    "50bp": {
+     "periods": 190,
+     "total_return": 4.130504687675105,
+     "cagr": 0.10879744399674496,
+     "vol": 0.1433664791328605,
+     "sharpe": 0.7943470038931305,
+     "var_95": -0.0605908,
+     "expected_shortfall_95": -0.08148807350000001,
+     "worst_period": -0.14270682999999998,
+     "best_period": 0.18401076,
+     "hit_rate": 0.6421052631578947,
+     "max_drawdown": -0.21972845775703453,
+     "longest_underwater_periods": 22,
+     "max_drawdown_episode": {
+      "peak": "2019-12-31",
+      "trough": "2020-10-31",
+      "recovered": "2021-02-28",
+      "periods_to_recover": 4
+     },
+     "cost_drag_total": 0.541346725
+    },
+    "break_even_bps": 201.4
+   },
+   "holdout": {
+    "0bp": {
+     "periods": 47,
+     "total_return": 0.9029836788724215,
+     "cagr": 0.17854215849493715,
+     "vol": 0.11727724557204512,
+     "sharpe": 1.4677494869670382,
+     "var_95": -0.051482599999999996,
+     "expected_shortfall_95": -0.06150366666666667,
+     "worst_period": -0.07223,
+     "best_period": 0.080979,
+     "hit_rate": 0.723404255319149,
+     "max_drawdown": -0.09909033142848978,
+     "longest_underwater_periods": 3,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.0
+    },
+    "10bp": {
+     "periods": 47,
+     "total_return": 0.8533041619746047,
+     "cagr": 0.17060917490537642,
+     "vol": 0.1171893166059148,
+     "sharpe": 1.4104005347546194,
+     "var_95": -0.0521288118,
+     "expected_shortfall_95": -0.06220038166666667,
+     "worst_period": -0.073241704,
+     "best_period": 0.08027899999999999,
+     "hit_rate": 0.723404255319149,
+     "max_drawdown": -0.10088799741823506,
+     "longest_underwater_periods": 3,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.026828157
+    },
+    "25bp": {
+     "periods": 47,
+     "total_return": 0.7811461591230482,
+     "cagr": 0.1587997636916174,
+     "vol": 0.11707051033124895,
+     "sharpe": 1.3240675303350582,
+     "var_95": -0.0530981295,
+     "expected_shortfall_95": -0.06324545416666667,
+     "worst_period": -0.07475926000000001,
+     "best_period": 0.079229,
+     "hit_rate": 0.723404255319149,
+     "max_drawdown": -0.10358012714448894,
+     "longest_underwater_periods": 3,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.0670703925
+    },
+    "50bp": {
+     "periods": 47,
+     "total_return": 0.6669220475208668,
+     "cagr": 0.13935542142204316,
+     "vol": 0.11690751331866392,
+     "sharpe": 1.1794357953847086,
+     "var_95": -0.054713659,
+     "expected_shortfall_95": -0.06498724166666667,
+     "worst_period": -0.07728852,
+     "best_period": 0.07747899999999999,
+     "hit_rate": 0.7021276595744681,
+     "max_drawdown": -0.1080553708624622,
+     "longest_underwater_periods": 3,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.134140785
+    },
+    "break_even_bps": 241.3
+   },
+   "avg_monthly_turnover": 0.5698386578947368,
+   "episodes": [
+    {
+     "episode": "2011 euro-area crisis",
+     "from": "2011-05",
+     "to": "2011-09",
+     "months": 5,
+     "return": -0.12592895939594528,
+     "benchmark": -0.16221379854829499
+    },
+    {
+     "episode": "2015-16 growth scare",
+     "from": "2015-06",
+     "to": "2016-02",
+     "months": 9,
+     "return": -0.04322213883918424,
+     "benchmark": -0.06850369798840983
+    },
+    {
+     "episode": "2018 Q4 tightening sell-off",
+     "from": "2018-10",
+     "to": "2018-12",
+     "months": 3,
+     "return": -0.14266624390927318,
+     "benchmark": -0.13532068264066754
+    },
+    {
+     "episode": "2020 COVID crash",
+     "from": "2020-02",
+     "to": "2020-03",
+     "months": 2,
+     "return": -0.17311266823299998,
+     "benchmark": -0.194152383248
+    },
+    {
+     "episode": "2020-21 recovery",
+     "from": "2020-04",
+     "to": "2021-12",
+     "months": 21,
+     "return": 0.6125551565646408,
+     "benchmark": 0.8910283940083579
+    },
+    {
+     "episode": "2022 inflation bear market",
+     "from": "2022-01",
+     "to": "2022-09",
+     "months": 9,
+     "return": -0.09155989808124687,
+     "benchmark": -0.23927134270110106
+    },
+    {
+     "episode": "2023-26 holdout",
+     "from": "2023-01",
+     "to": "2026-11",
+     "months": 47,
+     "return": 0.9029836788724215,
+     "benchmark": 1.009271944861176
+    }
+   ]
+  },
+  "v2_macro_conviction": {
+   "label": "stock-v2 top 10 + macro exposure (50% equity in Contraction), conviction-weighted",
+   "full": {
+    "0bp": {
+     "periods": 190,
+     "total_return": 7.409120571741337,
+     "cagr": 0.14394540918918697,
+     "vol": 0.14361149856410022,
+     "sharpe": 1.0125796726897862,
+     "var_95": -0.06129754999999999,
+     "expected_shortfall_95": -0.08018050000000002,
+     "worst_period": -0.135678,
+     "best_period": 0.178169,
+     "hit_rate": 0.6684210526315789,
+     "max_drawdown": -0.19727637756227612,
+     "longest_underwater_periods": 17,
+     "max_drawdown_episode": {
+      "peak": "2019-12-31",
+      "trough": "2020-03-31",
+      "recovered": "2021-02-28",
+      "periods_to_recover": 11
+     },
+     "cost_drag_total": 0.0
+    },
+    "10bp": {
+     "periods": 190,
+     "total_return": 6.556323701463849,
+     "cagr": 0.13624568125169545,
+     "vol": 0.14356007409972057,
+     "sharpe": 0.9653819586323216,
+     "var_95": -0.061816112349999994,
+     "expected_shortfall_95": -0.08079102140000001,
+     "worst_period": -0.136870894,
+     "best_period": 0.177232072,
+     "hit_rate": 0.6684210526315789,
+     "max_drawdown": -0.20111029517521195,
+     "longest_underwater_periods": 18,
+     "max_drawdown_episode": {
+      "peak": "2019-12-31",
+      "trough": "2020-10-31",
+      "recovered": "2021-02-28",
+      "periods_to_recover": 4
+     },
+     "cost_drag_total": 0.108106496
+    },
+    "25bp": {
+     "periods": 190,
+     "total_return": 5.435623904083721,
+     "cagr": 0.12478336196049922,
+     "vol": 0.14349410061138526,
+     "sharpe": 0.8944523637336254,
+     "var_95": -0.062593955875,
+     "expected_shortfall_95": -0.08170680350000001,
+     "worst_period": -0.138660235,
+     "best_period": 0.17582667999999999,
+     "hit_rate": 0.6631578947368421,
+     "max_drawdown": -0.20759307727322618,
+     "longest_underwater_periods": 19,
+     "max_drawdown_episode": {
+      "peak": "2019-12-31",
+      "trough": "2020-10-31",
+      "recovered": "2021-02-28",
+      "periods_to_recover": 4
+     },
+     "cost_drag_total": 0.27026624000000005
+    },
+    "50bp": {
+     "periods": 190,
+     "total_return": 3.923010508630016,
+     "cagr": 0.10591013379011716,
+     "vol": 0.14341395668287543,
+     "sharpe": 0.7759299953135562,
+     "var_95": -0.06389036175,
+     "expected_shortfall_95": -0.083233107,
+     "worst_period": -0.14164247,
+     "best_period": 0.17348436,
+     "hit_rate": 0.6421052631578947,
+     "max_drawdown": -0.21829746604044187,
+     "longest_underwater_periods": 20,
+     "max_drawdown_episode": {
+      "peak": "2019-12-31",
+      "trough": "2020-10-31",
+      "recovered": "2021-02-28",
+      "periods_to_recover": 4
+     },
+     "cost_drag_total": 0.5405324800000001
+    },
+    "break_even_bps": 197.8
+   },
+   "holdout": {
+    "0bp": {
+     "periods": 47,
+     "total_return": 0.8889823226225151,
+     "cagr": 0.17632213899307092,
+     "vol": 0.11759629766671087,
+     "sharpe": 1.4479678608340203,
+     "var_95": -0.0550646,
+     "expected_shortfall_95": -0.06463266666666667,
+     "worst_period": -0.071845,
+     "best_period": 0.075454,
+     "hit_rate": 0.7446808510638298,
+     "max_drawdown": -0.10368792406562155,
+     "longest_underwater_periods": 3,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.0
+    },
+    "10bp": {
+     "periods": 47,
+     "total_return": 0.8399748829841103,
+     "cagr": 0.16845380605214344,
+     "vol": 0.11752500603699408,
+     "sharpe": 1.3909547309232138,
+     "var_95": -0.055696805099999996,
+     "expected_shortfall_95": -0.06532489200000001,
+     "worst_period": -0.072870947,
+     "best_period": 0.07463202299999999,
+     "hit_rate": 0.7446808510638298,
+     "max_drawdown": -0.10548910196390182,
+     "longest_underwater_periods": 3,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.026647811000000004
+    },
+    "25bp": {
+     "periods": 47,
+     "total_return": 0.7687785512282987,
+     "cagr": 0.1567400642483705,
+     "vol": 0.11743104629758844,
+     "sharpe": 1.3051609718458737,
+     "var_95": -0.05664511275,
+     "expected_shortfall_95": -0.06636323,
+     "worst_period": -0.0744098675,
+     "best_period": 0.07339905749999999,
+     "hit_rate": 0.7446808510638298,
+     "max_drawdown": -0.10818642509928744,
+     "longest_underwater_periods": 3,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.0666195275
+    },
+    "50bp": {
+     "periods": 47,
+     "total_return": 0.6560400058720306,
+     "cagr": 0.1374517320359172,
+     "vol": 0.11730914251365407,
+     "sharpe": 1.1615222354127177,
+     "var_95": -0.058225625499999996,
+     "expected_shortfall_95": -0.06809379333333333,
+     "worst_period": -0.076974735,
+     "best_period": 0.071344115,
+     "hit_rate": 0.7446808510638298,
+     "max_drawdown": -0.11267012644362562,
+     "longest_underwater_periods": 3,
+     "max_drawdown_episode": {
+      "peak": "2026-08-31",
+      "trough": "2026-11-30",
+      "recovered": null,
+      "periods_to_recover": null
+     },
+     "cost_drag_total": 0.133239055
+    },
+    "break_even_bps": 240.1
+   },
+   "avg_monthly_turnover": 0.5689815578947368,
+   "episodes": [
+    {
+     "episode": "2011 euro-area crisis",
+     "from": "2011-05",
+     "to": "2011-09",
+     "months": 5,
+     "return": -0.12592895939594528,
+     "benchmark": -0.16221379854829499
+    },
+    {
+     "episode": "2015-16 growth scare",
+     "from": "2015-06",
+     "to": "2016-02",
+     "months": 9,
+     "return": -0.046800803979559547,
+     "benchmark": -0.06850369798840983
+    },
+    {
+     "episode": "2018 Q4 tightening sell-off",
+     "from": "2018-10",
+     "to": "2018-12",
+     "months": 3,
+     "return": -0.14313876337237397,
+     "benchmark": -0.13532068264066754
+    },
+    {
+     "episode": "2020 COVID crash",
+     "from": "2020-02",
+     "to": "2020-03",
+     "months": 2,
+     "return": -0.17197952400000005,
+     "benchmark": -0.194152383248
+    },
+    {
+     "episode": "2020-21 recovery",
+     "from": "2020-04",
+     "to": "2021-12",
+     "months": 21,
+     "return": 0.6003668767235799,
+     "benchmark": 0.8910283940083579
+    },
+    {
+     "episode": "2022 inflation bear market",
+     "from": "2022-01",
+     "to": "2022-09",
+     "months": 9,
+     "return": -0.131626390319882,
+     "benchmark": -0.23927134270110106
+    },
+    {
+     "episode": "2023-26 holdout",
+     "from": "2023-01",
+     "to": "2026-11",
+     "months": 47,
+     "return": 0.8889823226225151,
+     "benchmark": 1.009271944861176
+    }
+   ]
+  }
+ },
+ "generated": "2026-12-10T18:14Z"
+}
