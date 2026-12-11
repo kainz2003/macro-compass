@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       stage:
-        description: "factors (Phase 5 weights), separation (macro vs relative selection), stocks (Phase 6A stock research and top-10 backtests), audit (Phase 6B backtest audit, cost and drawdown report) or global (Phase 6B free global macro + company-universe collection)"
+        description: "factors (Phase 5 weights), separation (macro vs relative selection), stocks (Phase 6A stock research and top-10 backtests), audit (Phase 6B backtest audit, cost and drawdown report) global (Phase 6B free global macro + company-universe collection) or equity (market and sector expected returns, walk-forward validated)"
         default: separation
         required: true
       source:
@@ -60,7 +60,15 @@ jobs:
             # Yahoo prices (split-adjusted + total return + splits), SEC Company Facts merged with docs/history/fundamentals.json,
             # FRED CAD/USD and T-bill, ALFRED first-release macro. Raw downloads stay in the Actions cache (not committed).
             python -m compass.stockresearch --out docs/research --cache research/cache --history-dir docs/history
-          elif [ "${{ inputs.stage }}" = "separation" ]; then
+          elif [ "${{ inputs.stage }}" = "equity" ]; then
+            # equity-market and sector expected returns with walk-forward validation; sectors use the Kenneth French 49 industries
+            # (downloaded into the Actions cache, never committed); the daily market-data run then keeps this sector model
+            python -m compass.pit || true
+            python -m compass.equity_forecast --french-cache research/cache
+            python -m compass.trading.research     # walk-forward strategy research (country ETFs; parameters chosen on training windows only)
+            python -m compass.signal_research      # pre-registered signal tests with Benjamini-Hochberg FDR control
+            python -m compass.model_governance     # model governance: baselines, deterioration, calibration, stability, locked rejections
+                    elif [ "${{ inputs.stage }}" = "separation" ]; then
             # keep source downloads in the GitHub Actions cache; do not commit the raw French panel to the public repository
             python -m compass.separation --source french --out docs/research --cache research/cache
           else
@@ -70,7 +78,7 @@ jobs:
         run: |
           git config user.name  "macro-compass-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add docs/research
+          git add docs/research docs/equity_forecasts.json 2>/dev/null || git add docs/research
           git diff --cached --quiet || git commit -m "research: ${{ inputs.stage }} ${{ inputs.source }} $(date -u +%F)"
           git pull --rebase
           git push

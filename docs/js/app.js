@@ -510,7 +510,7 @@ async function stockV2Section(s) {
   const c = await companyFile(s.ticker);
   if (COIDX === undefined) COIDX = await getJSON('companies/index.json', true).catch(() => null);
   const SV2 = { stocks: Object.fromEntries(Object.entries(COIDX?.companies || {}).map(([k, v]) => [k, { score: v.score_v2 }])), model: { id: 'stock-v2', version: (S.d.meta.stock_model?.research?.version) || '' } };
-  overviewSection(c); fundamentalsSection(s, c); earningsQualitySection(c); valuationSection(s, c); thesisSection(s, c);
+  overviewSection(c); fundamentalsSection(s, c); earningsQualitySection(c); valuationSection(s, c); thesisSection(s, c).then(() => portfolioFit(s)).catch(() => {});
   const el = $('#v2sec'); if (!el) return;
   const r = c?.stock_v2;
   if (!r) { el.innerHTML = `<h2>Industry-aware score (stock-v2, research)</h2><p class="small">Not available for ${esc(s.ticker)} in this build (docs/companies/${esc(s.ticker)}.json appears after the next pipeline run).</p>`; return; }
@@ -1173,6 +1173,23 @@ function valuationSection(s, c) {
   const out = $('#val-out');
   if (out) { const go = () => { $$('#val-ed input').forEach(i => { if (i.value !== i.defaultValue) q[i.dataset.k] = Number(i.value) / 100; else q[i.dataset.k] = V.inputs_js[i.dataset.k]; }); const v = MCA.valuePerShare(q); out.innerHTML = isNum(v) ? `Edited value: <b>$${v.toFixed(2)}</b> (${pct(v / V.price - 1, 0)} vs price; base $${V.value_per_share.toFixed(2)})` : '<span class="warnbox" style="display:inline-block">Invalid: the discount rate must exceed growth.</span>'; }; $$('#val-ed input').forEach(i => i.oninput = go); go(); }
 }
+async function portfolioFit(s) {
+  /* private: reads your portfolios through the access-controlled API; nothing leaves the browser */
+  const el = $('#pfit'); if (!el) return;
+  try {
+    const r = await fetch('/api/portfolios', { credentials: 'same-origin' }); if (!r.ok) { el.textContent = 'Portfolio fit: sign-in required.'; return; }
+    const P = await import('./pf-core.mjs');
+    const out = [];
+    for (const p of (await r.json()).portfolios || []) {
+      const t = await (await fetch(`/api/portfolios/${p.id}/transactions`, { credentials: 'same-origin' })).json();
+      const L = P.ledger(t.transactions || [], { base: p.base_currency });
+      const q = L.positions[s.ticker]?.qty || 0;
+      const sameSector = Object.keys(L.positions).filter(x => L.positions[x].qty > 0 && (S.d.stocks.find(y => y.ticker === x) || {}).sector === s.sector);
+      out.push(`${esc(p.name)}: ${q > 0 ? `holds ${+q.toFixed(4)} shares` : 'not held'}; ${sameSector.length} holding(s) in ${esc(s.sector)}`);
+    }
+    el.innerHTML = `<b>Portfolio fit:</b> ${out.join(' · ') || 'no portfolios'}. Use Portfolio → Optimise & what-if to see the effect of adding it.`;
+  } catch { el.textContent = ''; }
+}
 let VH;
 async function thesisSection(s, c) {
   /* market-implied expectations, scenario expected returns, measured quality, valuation history and the model thesis */
@@ -1191,6 +1208,14 @@ async function thesisSection(s, c) {
       <div><h3>Valuation history</h3>${hist.length >= 2 ? `${sparkSvg(hist.map(r => [r[0], r[1]]), 220, 40)}<p class="small">${hist.length} estimates from ${esc(hist[0][0])} to ${esc(hist.at(-1)[0])}: $${hist[0][1].toFixed(2)} → $${hist.at(-1)[1].toFixed(2)} (price $${(hist.at(-1)[2] ?? 0).toFixed(2)}).</p>` : `<p class="small">${hist.length ? 'One estimate so far' : 'No history yet'}; the history grows with each pipeline run.</p>`}
         ${RV?.changes?.length ? `<h3>Since the last thesis</h3><ul class="list small">${RV.changes.map(x => `<li>${esc(x)}</li>`).join('')}${(RV.invalidated_by || []).map(x => `<li><b>Invalidation met:</b> ${esc(x)}</li>`).join('')}</ul>` : ''}</div></div>
     ${T ? `<div class="sect"><h3>Investment thesis: ${badge(T.stance, T.stance === 'attractive' ? 'b-ok' : T.stance === 'unattractive' ? 'b-bad' : 'b-mute')}</h3><ul class="list">${T.points.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      ${T.supporting_evidence ? `<div class="grid g2"><div><h3>Supporting evidence</h3><ul class="list small">${T.supporting_evidence.map(x => `<li>${esc(x)}</li>`).join('') || '<li>none measured</li>'}</ul>
+        <h3>Catalysts</h3><ul class="list small">${(T.catalysts || []).map(x => `<li>${esc(x)}</li>`).join('') || '<li>none identified</li>'}</ul></div>
+        <div><h3>Counterarguments</h3><ul class="list small">${(T.counterarguments || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+        <h3>Main risks</h3><ul class="list small">${(T.risks || []).map(x => `<li>${esc(x)}</li>`).join('') || '<li>none measured (qualitative risks not assessed)</li>'}</ul></div></div>
+        <p class="small">Overall confidence: ${badge(T.confidence_assessment?.label || '–', T.confidence_assessment?.label === 'high' ? 'b-ok' : T.confidence_assessment?.label === 'low' ? 'b-bad' : 'b-slate')} (${esc(T.confidence_assessment?.basis || '')}).</p>` : ''}
+      ${T.evidence_that_would_change ? `<div class="grid g2"><div><h3>Evidence that would change the assessment</h3><ul class="list small">${T.evidence_that_would_change.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+        <div><h3>Macro sensitivity (scenario sector directions)</h3><ul class="list small">${(T.macro_sensitivity || []).map(x => `<li>${esc(x)}</li>`).join('') || '<li>no strong scenario exposure</li>'}</ul><div id="pfit" class="small"></div></div></div>
+        <p class="small">Observed: ${esc(T.labels?.observed || '')} · Estimates: ${esc(T.labels?.estimates || '')} · Model: ${esc(T.labels?.model || '')} · Interpretation: ${esc(T.labels?.interpretation || '')}. ${esc(T.basis_note || '')}.</p>` : ''}
       <h3>Thesis invalidation conditions</h3><ul class="list small">${T.invalidation.map(x => `<li>${esc(x.text)}</li>`).join('') || '<li>none</li>'}</ul><p class="small">${esc(T.kind)}. Conditions are re-checked on every run (research memory).</p></div>` : ''}`;
 }
 const sc2 = f => f ? `${sc(f.score)} <span class="small">(${esc(f.basis || '')})</span>` : '–';
@@ -1275,15 +1300,18 @@ function notFound(what) { $('#view').innerHTML = `<h1>Not found</h1><p class="su
 
 /* ---------------- navigation: eight sections, each with sub-views ---------------- */
 const TABS = [
-  { key: 'overview', label: 'Overview', subs: [['overview', 'Global overview']] },
-  { key: 'economies', label: 'Economies', subs: [['economies', '30-economy dashboard'], ['forecasts', 'Forecasts & regimes'], ['accuracy', 'Forecast accuracy'], ['allocation', 'Macro allocation'], ['history', 'Regime history']], also: ['country'] },
-  { key: 'markets', label: 'Markets', subs: [['markets', 'Market dashboard']] },
-  { key: 'calendar', label: 'Calendar', subs: [['calendar', 'Economic calendar'], ['earnings', 'Earnings']] },
-  { key: 'news', label: 'News', subs: [['news', 'News intelligence']] },
+  { key: 'overview', label: 'Global Macro', subs: [['overview', 'Global overview'], ['macro', 'Macro dashboard']] },
+  { key: 'economies', label: 'Countries', subs: [['economies', '30-economy dashboard'], ['forecasts', 'Forecasts & regimes'], ['allocation', 'Macro allocation'], ['history', 'Regime history']], also: ['country'] },
+  { key: 'calendar', label: 'Calendar & Surprises', subs: [['calendar', 'Economic calendar'], ['earnings', 'Earnings']] },
+  { key: 'markets', label: 'Cross-Asset', subs: [['crossasset', 'Cross-asset intelligence'], ['markets', 'Market dashboard'], ['equity', 'Expected returns']] },
   { key: 'sectors', label: 'Sectors', subs: [['sectors', 'Sector rankings'], ['industry', 'Industry fundamentals']], also: ['sector'] },
-  { key: 'stocks', label: 'Stocks', subs: [['screener', 'Screener'], ['scanner', 'Opportunity scanner'], ['stock', 'Company profiles'], ['recs', 'Recommendations']] },
+  { key: 'stocks', label: 'Equities', subs: [['screener', 'Screener'], ['stock', 'Company profiles'], ['recs', 'Recommendations']] },
   { key: 'portfolio', label: 'Portfolio', subs: [['portfolio', 'My portfolios']] },
-  { key: 'research', label: 'Research', subs: [['stockresearch', 'Stock research'], ['scenarios', 'Scenarios'], ['paper', 'Paper trading'], ['model', 'Model portfolio'], ['backtest', 'Backtest'], ['coverage', 'Coverage'], ['quality', 'Data quality']] },
+  { key: 'lab', label: 'Scenario Lab', subs: [['lab', 'Macro transmission'], ['scenarios', 'Named scenarios']] },
+  { key: 'opportunities', label: 'Opportunities', subs: [['scanner', 'Investment opportunities']] },
+  { key: 'news', label: 'News', subs: [['news', 'News intelligence']] },
+  { key: 'validation', label: 'Validation', subs: [['validation', 'Model performance'], ['accuracy', 'Forecast accuracy'], ['paper', 'Paper trading'], ['backtest', 'Backtest'], ['coverage', 'Coverage'], ['quality', 'Data quality']] },
+  { key: 'research', label: 'Research Memory', subs: [['memory', 'Research memory'], ['stockresearch', 'Stock research'], ['model', 'Model portfolio']] },
 ];
 const tabOf = sec => TABS.find(t => t.subs.some(([k]) => k === sec) || (t.also || []).includes(sec)) || TABS[0];
 function renderNav(sec) {
@@ -1323,8 +1351,9 @@ async function doRoute() {
     else if (sec === 'stockresearch') await viewStockResearch(params);
     else if (sec === 'industry') await viewIndustry(arg);
     else if (sec === 'coverage') await viewCoverage();
-    else if (['economies', 'markets', 'calendar', 'earnings', 'portfolio', 'forecasts', 'accuracy', 'news', 'scenarios', 'scanner', 'paper'].includes(sec)) $('#view').innerHTML = '<p id="loading">Loading…</p>';
+    else if (['economies', 'markets', 'calendar', 'earnings', 'portfolio', 'forecasts', 'accuracy', 'news', 'scenarios', 'scanner', 'paper', 'equity', 'macro', 'crossasset', 'lab', 'validation', 'memory'].includes(sec)) $('#view').innerHTML = '<p id="loading">Loading…</p>';
     else notFound('section ' + sec);
+    if (sec === 'country') await window.MCViews._countryIntel?.(arg);
     await window.MCViews._newsSidebar?.(sec, arg);
   } catch (e) { console.error(e); $('#view').innerHTML = `<div class="warnbox">Could not render this view: ${esc(e.message)}</div>`; }
   if (!params.has('keep')) scrollTo(0, 0);

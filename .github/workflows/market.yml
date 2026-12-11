@@ -63,11 +63,18 @@ jobs:
           CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
           CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
           EXTRA: ${{ inputs.symbols }}
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}   # point-in-time store (ALFRED vintages); keyless CSV fallback without vintages
         run: |
           set -euo pipefail
           python -m compass.market --scope "$SCOPE" --symbols "${EXTRA:-}"
           if [ "$SCOPE" = "daily" ]; then
+            python -m compass.pit || echo "point-in-time store refresh failed; previous copy kept"   # FRED/ALFRED + ECB vintages
             python -m compass.forecast            # forecasts, regimes, vintages (reads the macro panel; no network)
+            python -m compass.equity_forecast     # market expected returns (walk-forward validated); sectors from the research run
+            python -m compass.macro_intel || echo "::warning::compass.macro_intel failed; previous output kept"   # country momentum, surprises, recession risk, turning points, vulnerability, reaction functions
+            python -m compass.cross_asset || echo "::warning::compass.cross_asset failed; previous output kept"   # rates, credit, FX, commodities, gold, correlations, regime performance
+            python -m compass.transmission || echo "::warning::compass.transmission failed; previous output kept"   # macro -> factor -> asset / sector / company transmission maps
+            python -m compass.growth_risk || echo "::warning::compass.growth_risk failed; previous output kept"     # US growth-at-risk (quantile regression, walk-forward)
             python -m compass.news                # news intelligence: Yahoo news + free central-bank / media RSS feeds
           fi
       - name: Validate generated files
@@ -90,7 +97,7 @@ jobs:
           set -euo pipefail
           git config user.name "macro-compass-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add docs/market docs/calendar.json docs/economies.json docs/history/econ_events.json docs/forecasts.json docs/news.json docs/history/forecast_vintages.json 2>/dev/null || true
+          git add docs/market docs/calendar.json docs/economies.json docs/history/econ_events.json docs/forecasts.json docs/news.json docs/history/forecast_vintages.json docs/research/pit docs/equity_forecasts.json docs/macro_intel.json docs/cross_asset.json docs/transmission.json docs/growth_risk.json 2>/dev/null || true
           if git diff --cached --name-only | grep -q '^research/cache/'; then echo "cache staged; aborting"; exit 1; fi
           git diff --cached --quiet || git commit -m "market: ${SCOPE} $(date -u +%FT%H:%MZ)"
           git pull --rebase

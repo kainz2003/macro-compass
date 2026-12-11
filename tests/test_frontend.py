@@ -46,6 +46,15 @@ def site(tmp_path_factory):
     from compass import forecast, news
     from tests.test_intelligence import RSS
     forecast.build(docs)
+    from compass import equity_forecast
+    equity_forecast.build(docs)
+    from compass import cross_asset, macro_intel, transmission
+    macro_intel.build(docs)
+    cross_asset.build(docs)
+    transmission.build(docs)
+    from compass import growth_risk, model_governance as governance
+    growth_risk.build(docs)
+    governance.build(docs)
     news.build(docs, lambda url: RSS, {"companies": [{"name": "NVIDIA CORP", "yahoo": "NVDA", "sector_gics": "Information Technology"}]}, [])
     return docs
 
@@ -81,7 +90,7 @@ def test_navigation_and_every_section_renders(server, browser):
     page, errs = _page(browser)
     page.goto(server + "/#/overview")
     page.wait_for_selector("nav.sec a[aria-current=page]")
-    assert page.locator("nav.sec a").all_inner_texts() == ["Overview", "Economies", "Markets", "Calendar", "News", "Sectors", "Stocks", "Portfolio", "Research"]
+    assert page.locator("nav.sec a").all_inner_texts() == ["Global Macro", "Countries", "Calendar & Surprises", "Cross-Asset", "Sectors", "Equities", "Portfolio", "Scenario Lab", "Opportunities", "News", "Validation", "Research Memory"]
     page.wait_for_selector(".strip .ticker a")                                      # market strip on the overview
     page.wait_for_selector("#intelov")
     assert "Early warning" in page.inner_text("#intelov") and "Global regime" in page.inner_text("#intelov")
@@ -89,20 +98,22 @@ def test_navigation_and_every_section_renders(server, browser):
                           ("stock/AAPL", "Market data"), ("stockresearch", None), ("model", "Model portfolio"), ("backtest", None), ("coverage", None),
                           ("quality", None), ("allocation", None), ("history", None), ("industry", None), ("recs", None), ("earnings", "Earnings"),
                           ("forecasts", "Forecasts and regimes"), ("forecasts/DEU", "Growth cycle"), ("accuracy", "Backtest summary"), ("news", "News intelligence"),
-                          ("scenarios", "Oil-price shock"), ("scanner", "Opportunity scanner"), ("paper", "Paper trading"), ("country/USA", None)]:
+                          ("scenarios", "Oil-price shock"), ("equity", "Equity markets"), ("macro", "Global macro dashboard"), ("crossasset", "Cross-asset intelligence"), ("lab", "Macro transmission"),
+                          ("validation", "Model performance"), ("memory", "Research memory"), ("scanner", "Investment opportunities"), ("paper", "Strategy research"), ("country/USA", None)]:
         page.goto(f"{server}/#/{route}")
         page.wait_for_function("r => document.body.dataset.route === r", arg=route, timeout=20000)
         if route.startswith("stock/"):
             page.wait_for_selector("#yahoo-panel")
             page.wait_for_selector("#thsec h2")
             assert "Investment thesis" in page.inner_text("#thsec") and "Market-implied" in page.inner_text("#thsec")
+            assert "Counterarguments" in page.inner_text("#thsec") and "2027-01-29" in page.inner_text("#thsec")
             assert "dividend discount" in page.inner_text("#valsec")
         txt = page.inner_text("#view")
         assert "Could not render" not in txt, (route, txt[:300])
         if expect:
             assert expect in txt, (route, txt[:300])
     page.goto(server + "/#/allocation")
-    assert page.locator("#subnav a").all_inner_texts() == ["30-economy dashboard", "Forecasts & regimes", "Forecast accuracy", "Macro allocation", "Regime history"]
+    assert page.locator("#subnav a").all_inner_texts() == ["30-economy dashboard", "Forecasts & regimes", "Macro allocation", "Regime history"]
     assert page.get_attribute("#subnav a[aria-current=page]", "href") == "#/allocation"
     page.goto(server + "/#/economies")
     page.wait_for_selector("#etab tbody tr")
@@ -129,6 +140,17 @@ def test_navigation_and_every_section_renders(server, browser):
     assert 0 < page.locator("#nl .newsitem").count() <= n0 and "export controls" in page.inner_text("#nl")
     page.goto(server + "/#/stock/AAPL")
     page.wait_for_selector("#newsside")                                               # news sidebar on company pages
+    page.goto(server + "/#/lab")
+    page.click("[data-pre=recession]")
+    page.wait_for_selector("#lr h2")
+    assert "Factor shocks" in page.inner_text("#lr") and "Asset classes" in page.inner_text("#lr")
+    assert "scn=" in page.get_attribute("#lr a.btn", "href")                       # hands the factor shocks to the portfolio
+    page.goto(server + "/#/validation")
+    page.wait_for_selector("#gov")
+    assert "Registry chain" in page.inner_text("#gov")
+    page.goto(server + "/#/country/USA")
+    page.wait_for_selector("#cintel")
+    assert "Central bank" in page.inner_text("#cintel")
     assert not errs, errs
 
 
@@ -170,7 +192,7 @@ def test_portfolio_workflow(server, browser):
     add(type="fx", date="2025-01-08", currency="USD", amount=1000, to_currency="CAD", to_amount=1370)   # currency conversion
     assert "1,370.00 CAD" in page.inner_text("#txt")
     for sub, expect in [("Holdings", "Market value"), ("Overview", "Total value"), ("Performance", "Calendar returns"), ("Risk", "Observation period"),
-                        ("Risk monitor", "Limits (portfolio settings override"), ("Exposures & attribution", "Contribution to return"),
+                        ("Risk monitor", "Limits (portfolio settings override"), ("Exposures & attribution", "Build your own scenario"), ("Optimise & what-if", "Proposed transaction impact"),
                         ("Correlation", "Pearson"), ("Concentration", "Effective holdings"), ("Earnings", "Portfolio earnings calendar"),
                         ("Economic events", "relevant to this portfolio"), ("News", "Portfolio news")]:
         page.click(f"nav.subnav.inner a:has-text('{sub}')")

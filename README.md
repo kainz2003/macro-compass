@@ -80,6 +80,8 @@ Local preview: `python build_data.py --demo --write-history --out /tmp/site/data
 | News | Yahoo news plus free central-bank, SEC and media RSS feeds. Syndicated copies are deduplicated, then each story is linked to companies, sectors and economies, sorted into 15 categories and 8 transmission themes, and given importance and impact labels (never price forecasts) | `#/news` and the news sidebars · `compass/news.py` |
 | Scenarios | Nine hypothetical macro scenarios, shared by the portfolio stress test, the scenario page and the paper-trading engine | `#/scenarios` · `docs/scenarios.json` |
 | Scanner | A screen combining valuation, quality, thesis and stock-v2 | `#/scanner` |
+| Expected returns | Market and sector 12-month expected returns, validated walk-forward (the baseline is published unless the model beats it out of sample), with risk and macro sensitivity | `#/equity` · `compass/equity_forecast.py` |
+| Point-in-time data | FRED/ALFRED first releases and ECB series with publication lags, plus yield-curve, credit and liquidity monitors | `compass/pit.py` · **DATA_SOURCES_PLATFORM.md** |
 | Paper trading | Interactive Brokers paper trading only (the live trading path is refused), plus a simulator, risk limits, a kill switch, an auditable journal and a local runner | `#/paper` · `compass/trading/` · **TRADING.md** |
 
 ## Recommendations, portfolio and backtesting (Phase 4)

@@ -160,7 +160,7 @@ def backtest(y: np.ndarray, models: dict, horizons: list[int], origins: range, e
         for m in rec:
             r = rec[m][h]
             dirs = [np.sign(f - l) == np.sign(a - l) for _, f, a, l in r if a != l]
-            out[h][m] = stats([f - a for _, f, a, _ in r], dirs, nr) | {"errors": [round(f - a, 4) for _, f, a, _ in r]}
+            out[h][m] = stats([f - a for _, f, a, _ in r], dirs, nr) | {"errors": [round(f - a, 4) for _, f, a, _ in r], "origins": [o for o, *_ in r]}
     return out
 
 
@@ -233,6 +233,16 @@ def cli_bridge(gdp: list[tuple[int, float]], cli: list[tuple[str, float]]):
     return predict, {"months_in_latest_year": len(by.get(max(by), [])) if by else 0, "latest_cli": cli[-1] if cli else None}
 
 
+def _paired(bth: dict, years: list[int], h: int) -> dict | None:
+    """ensemble and naive errors on the same origins, keyed by target year: the input for model governance (DM tests)"""
+    if "ensemble" not in bth or "naive" not in bth:
+        return None
+    e = dict(zip(bth["ensemble"]["origins"], bth["ensemble"]["errors"]))
+    nv = dict(zip(bth["naive"]["origins"], bth["naive"]["errors"]))
+    common = sorted(set(e) & set(nv))
+    return {"target_years": [years[o + h - 1] for o in common], "ensemble": [e[o] for o in common], "naive": [nv[o] for o in common]}
+
+
 def forecast_annual(panel: dict, iso: str, code: str) -> dict | None:
     act, cons = annual(panel, f"IMF:{code}:{iso}")
     if len(act) < MIN_ANNUAL:
@@ -261,7 +271,8 @@ def forecast_annual(panel: dict, iso: str, code: str) -> dict | None:
                     "interval80": [round(val - iv[1], 3), round(val - iv[0], 3)] if iv else None,
                     "models": {m: (round(p[h - 1], 3) if p[h - 1] is not None else None) for m, p in paths.items()},
                     "consensus_imf": cons.get(last + h),
-                    "backtest": {m: {k: (round(v, 4) if isinstance(v, float) else v) for k, v in s.items() if k != "errors"} for m, s in bt[h].items()},
+                    "backtest": {m: {k: (round(v, 4) if isinstance(v, float) else v) for k, v in s.items() if k not in ("errors", "origins")} for m, s in bt[h].items()},
+                    "paired_errors": _paired(bt[h], years, h),
                     "coverage80": coverage(bt[h][prim]["errors"]) if prim in bt[h] else None,
                     "beats_naive": bool(bt[h].get(prim, {}).get("theil_u") is not None and bt[h][prim]["theil_u"] < 1) if prim != "naive" else False})
     return {"indicator": VARS[code][0], "unit": VARS[code][1], "last_actual": [last, float(y[-1])], "history": act[-15:], "forecasts": out,
@@ -285,7 +296,7 @@ def forecast_monthly(panel: dict, key: str, kind: str) -> dict | None:
         v = paths[prim][h - 1]
         out.append({"target": add_months(s[-1][0], h), "horizon_months": h, "primary_model": prim, "value": round(v, 3),
                     "interval80": [round(v - iv[1], 3), round(v - iv[0], 3)] if iv else None, "models": {m: round(p[h - 1], 3) for m, p in paths.items()},
-                    "backtest": {m: {k: (round(x, 4) if isinstance(x, float) else x) for k, x in st.items() if k != "errors"} for m, st in bt[h].items()},
+                    "backtest": {m: {k: (round(x, 4) if isinstance(x, float) else x) for k, x in st.items() if k not in ("errors", "origins")} for m, st in bt[h].items()},
                     "coverage80": coverage(bt[h][prim]["errors"]), "beats_naive": prim != "naive"})
     return {"last": list(s[-1]), "history": s[-36:], "forecasts": out}
 
@@ -448,6 +459,9 @@ def build(docs: Path, today: str | None = None) -> dict:
     today = today or date.today().isoformat()
     panel = read_json(docs / "research/global/macro_panel.json", None) or {}
     from .globaldata import ECONOMIES
+    from . import pit as pitmod
+    pit_store = read_json(docs / "research/pit/macro.json", None)
+    pit_mon = pitmod.monitor(pit_store, today) if pit_store else None
     econ, rows = {}, []
     for iso, meta in ECONOMIES.items():
         e = {"name": meta[0], "region": meta[1], "annual": {}, "monthly": {}}
@@ -468,6 +482,15 @@ def build(docs: Path, today: str | None = None) -> dict:
                     rows.append([iso, key.split(":")[1], x["target"], x["horizon_months"], "primary:" + x["primary_model"], x["value"]])
                     rows.append([iso, key.split(":")[1], x["target"], x["horizon_months"], "naive", x["models"]["naive"]])
         e["regime"] = regimes(panel, docs, iso)
+        if iso == "USA" and pit_store:
+            e["regime"]["pit_monitor"] = pit_mon
+            hy = pit_mon.get("hy_oas_change_3m")
+            if hy is not None:                         # point-in-time HY OAS beats the ETF proxy when available
+                e["regime"]["credit"] = {"status": "stress" if hy > 1.0 else "watch" if hy > 0.4 else "calm", "hy_oas": pit_mon.get("hy_oas"),
+                                         "hy_oas_change_3m": hy, "method": "ICE BofA US high-yield OAS (FRED), 3-month change in pp", "as_of": pit_mon["asof"]}
+            if pit_mon.get("curve_10y_3m") is not None:
+                (e["regime"]["contradicting"] if pit_mon["curve_10y_3m"] < 0 and (e["regime"].get("growth") or {}).get("phase") in ("expansion", "recovery")
+                 else e["regime"]["supporting"]).append(f"10y-3m Treasury curve {pit_mon['curve_10y_3m']:+.2f}pp")
         e["analogues"] = analogues(panel, iso)
         if e["annual"] or e["monthly"] or e["regime"].get("growth"):
             econ[iso] = e

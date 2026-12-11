@@ -29,7 +29,84 @@ def _sector_macro(sector: str | None, scenarios: list[dict]) -> list[str]:
     return out
 
 
-def build(t: str, valuation: dict | None, quality: dict | None, sector: str | None, scenarios: list[dict]) -> dict:
+def context(docs: Path) -> dict:
+    """shared intelligence the theses draw on: sector expected returns and fundamentals, company news, earnings dates"""
+    eq = read_json(Path(docs) / "equity_forecasts.json", None) or {}
+    news = read_json(Path(docs) / "news.json", None) or {}
+    cal = read_json(Path(docs) / "market/earnings_calendar.json", None) or {}
+    by_co = {}
+    for n in news.get("items", []):
+        for c in n.get("companies", []):
+            by_co.setdefault(c, []).append(n)
+    return {"sectors": (eq.get("sectors") or {}).get("assets", {}), "sector_model_used": ((eq.get("sectors") or {}).get("backtest") or {}).get("model_used"),
+            "news": by_co, "earnings": {r["symbol"]: r["date"] for r in cal.get("items", []) if r.get("symbol") and r.get("date")}}
+
+
+def enrich(th: dict, t: str, V: dict, Q: dict, sector: str | None, scenarios: list[dict], ctx: dict | None) -> dict:
+    """evidence, counterarguments, catalysts, risks, scenario analysis and a confidence assessment (all rule-based)"""
+    ctx = ctx or {}
+    sup, con, cat, risk = [], [], [], []
+    er, mi, sc = V.get("expected_returns") or {}, V.get("market_implied") or {}, V.get("scenarios") or {}
+    dims = {k: v for k, v in (Q.get("dimensions") or {}).items() if v is not None}
+    if er.get("base") is not None:
+        (sup if er["base"] > 0.08 else con).append(f"base-case expected return {er['base']:.1%} a year (valuation model)")
+    if er.get("bear") is not None and er["bear"] < -0.05:
+        con.append(f"bear case implies {er['bear']:.1%} a year: meaningful downside if the pessimistic assumptions hold")
+    if mi.get("implied") is not None and mi.get("model") is not None:
+        gap = mi["implied"] - mi["model"]
+        (con if gap > 0.03 else sup if gap < -0.03 else sup).append(f"the price implies {mi['driver']} of {mi['implied']:.1%} vs {mi['model']:.1%} modelled"
+                                                                   + (" (market already expects more)" if gap > 0.03 else " (low expectations embedded)" if gap < -0.03 else ""))
+    for k, v in dims.items():
+        if v >= 0.75:
+            sup.append(f"strong {k} ({v:.2f}, SEC data)")
+        elif v <= 0.35:
+            con.append(f"weak {k} ({v:.2f}, SEC data)")
+            risk.append(f"{k} is a measured weakness")
+    sv = (ctx.get("sectors") or {}).get(sector) or {}
+    if sv.get("expected_12m") is not None:
+        txt = f"sector {sector} expected 12-month return {sv['expected_12m']:.1%} ({'validated model' if ctx.get('sector_model_used') else 'historical baseline'})"
+        (sup if sv["expected_12m"] > 0.07 else con).append(txt)
+    fu = sv.get("fundamentals") or {}
+    if fu.get("eps_revision_30d") is not None:
+        (sup if fu["eps_revision_30d"] > 0 else con).append(f"sector EPS revisions {fu['eps_revision_30d']:+.1%} in 30 days (consensus, Yahoo)")
+    for s_ in scenarios:
+        d = (s_.get("sectors") or {}).get(sector)
+        if d is not None and d <= -2:
+            risk.append(f"{s_['label']}: sector hit hard ({s_.get('mechanism', '')})")
+    nx = (ctx.get("earnings") or {}).get(t)
+    if nx:
+        cat.append(f"next earnings report {nx[:10]} (Yahoo calendar)")
+    for n in (ctx.get("news") or {}).get(t, [])[:5]:
+        if n.get("importance", 1) >= 2:
+            (cat if (n.get("impact") or {}).get("direction") != "negative" else risk).append(f"news {(n.get('published') or '')[:10]}: {n['title'][:120]}")
+    if V.get("price") and sc.get("bull") and V["price"] > sc.get("base", 0):
+        con.append("price already above the base-case value")
+    scen = [{"case": k, "value": sc.get(k), "annual_return": er.get(k)} for k in ("bear", "base", "bull") if sc.get(k) is not None]
+    conf_pts = {"high": 2, "medium": 1, "low": 0}.get((V.get("confidence") or {}).get("label"), 0) + {"high": 2, "moderate": 1, "low": 0}.get(Q.get("label"), 0) \
+        + (1 if len(sup) > len(con) else 0) - (1 if len(con) >= len(sup) + 2 else 0)
+    conf = "high" if conf_pts >= 4 else "medium" if conf_pts >= 2 else "low"
+    change = []
+    if V.get("price") and sc.get("base") and er.get("horizon_years"):
+        hz = er["horizon_years"]
+        p_hurdle = sc["base"] / (1.04 ** hz)                                  # price at which the base return falls to 4% a year
+        p_attr = sc["base"] / (1.12 ** hz)
+        change.append(f"a price above ${p_hurdle:,.2f} would cut the base-case return below 4% a year (model)")
+        if V["price"] > p_attr:
+            change.append(f"a price below ${p_attr:,.2f} would lift the base-case return above 12% a year (model)")
+    change += [f"evidence that {x}" for x in [c.get("text") for c in th.get("invalidation", [])] if x][:4]
+    sens = [f"{s_['label']}: sector direction {'+' if s_['sectors'].get(sector, 0) > 0 else '−'}{abs(s_['sectors'].get(sector, 0))}" for s_ in scenarios if (s_.get("sectors") or {}).get(sector)]
+    sup, con, cat, risk = sup[:8], con[:8], cat[:5], risk[:6]                    # bounded: memory stores every material change
+    th.update(supporting_evidence=sup, counterarguments=con or ["no measured counterargument; qualitative risks are not assessed"], catalysts=cat, risks=risk,
+              scenario_analysis=scen, confidence_assessment={"label": conf, "basis": "valuation confidence + measured quality + balance of evidence vs counterarguments"},
+              evidence_that_would_change=change, macro_sensitivity=sens[:9],
+              labels={"observed": "price, reported (SEC) financials, news headlines, earnings dates", "estimates": "consensus (Yahoo) revisions and growth",
+                      "model": "valuation scenarios, expected returns, market-implied growth, quality scores, sector expected returns",
+                      "interpretation": "stance, supporting evidence, counterarguments, risks (rule-based)"},
+              basis_note="never generated from news sentiment alone: news only adds catalysts and risks")
+    return th
+
+
+def build(t: str, valuation: dict | None, quality: dict | None, sector: str | None, scenarios: list[dict], ctx: dict | None = None) -> dict:
     V, Q = valuation or {}, quality or {}
     pts, inval = [], []
     if V.get("status") != "valued":
@@ -44,8 +121,8 @@ def build(t: str, valuation: dict | None, quality: dict | None, sector: str | No
         pts.append(f"Market-implied {mi['driver']}: {mi['implied']:.1%} vs {mi['model']:.1%} assumed by the model.")
         inval.append({"metric": "market_implied_gap", "op": ">", "threshold": 0.05, "current": mi["implied"] - mi["model"],
                       "text": f"the price comes to imply {mi['driver']} more than 5pp above the model's assumption"})
-    if Q.get("label"):
-        dims = {k: v for k, v in (Q.get("dimensions") or {}).items() if v is not None}
+    dims = {k: v for k, v in (Q.get("dimensions") or {}).items() if v is not None}
+    if Q.get("label") and dims:
         best, worst = max(dims, key=dims.get), min(dims, key=dims.get)
         pts.append(f"Quality {Q['label']} ({Q['overall']:.2f}): strongest {best} ({dims[best]:.2f}), weakest {worst} ({dims[worst]:.2f}); qualitative moat factors not assessed.")
         inval.append({"metric": "quality_overall", "op": "<", "threshold": round(max(0.0, Q["overall"] - 0.15), 3), "current": Q["overall"],
@@ -65,8 +142,9 @@ def build(t: str, valuation: dict | None, quality: dict | None, sector: str | No
         stance = "unattractive"
     else:
         stance = "neutral"
-    return {"ticker": t, "stance": stance, "points": pts, "invalidation": inval, "base_value": sc.get("base"), "price": V.get("price"),
-            "quality": Q.get("overall"), "implied": mi.get("implied"), "confidence": conf, "kind": KIND}
+    th = {"ticker": t, "stance": stance, "points": pts, "invalidation": inval, "base_value": sc.get("base"), "price": V.get("price"),
+          "quality": Q.get("overall"), "implied": mi.get("implied"), "confidence": conf, "kind": KIND}
+    return enrich(th, t, V, Q, sector, scenarios, ctx)
 
 
 def _met(cond: dict, cur) -> bool:
@@ -89,6 +167,10 @@ def evaluate(prior: dict, new: dict) -> dict:
         changes.append(f"quality {prior['quality']:.2f} -> {new['quality']:.2f}")
     if prior.get("confidence") != new.get("confidence"):
         changes.append(f"confidence {prior.get('confidence')} -> {new.get('confidence')}")
+    for k, label in (("counterarguments", "new counterargument"), ("risks", "new risk"), ("catalysts", "new catalyst")):
+        for x in sorted(set(new.get(k) or []) - set(prior.get(k) or [])):
+            if not x.startswith("no measured"):
+                changes.append(f"{label}: {x}")
     cur = {"market_implied_gap": next((c["current"] for c in new.get("invalidation", []) if c["metric"] == "market_implied_gap"), None),
            "quality_overall": new.get("quality"), "confidence": new.get("confidence"),
            "price_vs_bull": next((c["current"] for c in new.get("invalidation", []) if c["metric"] == "price_vs_bull"), None), "value_change": dv}
@@ -98,7 +180,7 @@ def evaluate(prior: dict, new: dict) -> dict:
     return {"changes": changes, "invalidated_by": met, "needs_review": bool(met) or any(x.startswith("stance") for x in changes)}
 
 
-def remember(path: Path, theses: dict, date: str, keep: int = 60, write: bool = True) -> dict:
+def remember(path: Path, theses: dict, date: str, keep: int = 24, write: bool = True) -> dict:
     """Append a snapshot when a company's thesis changed; return per-company change reports for this run.
     write=False computes the reports without touching the file (used before the build is validated)."""
     store = read_json(path, None) or {"meta": {}, "companies": {}}
@@ -108,7 +190,8 @@ def remember(path: Path, theses: dict, date: str, keep: int = 60, write: bool = 
         last = hist[-1]["thesis"] if hist else None
         rep = evaluate(last, th) if last else {"changes": ["first thesis"], "invalidated_by": [], "needs_review": False}
         reports[t] = rep
-        if not last or rep["changes"] or rep["invalidated_by"]:
+        material = rep["invalidated_by"] or any(not c.startswith("new catalyst") for c in rep["changes"])   # catalysts alone do not snapshot
+        if not last or material:
             if hist and hist[-1]["date"] == date:
                 hist[-1] = {"date": date, "thesis": th, "review": rep}
             else:

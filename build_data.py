@@ -14,7 +14,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from compass import allocation, backtest, config, explain, financials, geo, globaldata, governance, history, kpis, narrative, providers, quality, securities, thesis, stockscore, valuation, portfolio, recommend, scoring, sources, verify
+from compass import allocation, backtest, config, explain, financials, geo, globaldata, governance, history, kpis, narrative, providers, quality, securities, segments, specialist, thesis, stockscore, valuation, portfolio, recommend, scoring, sources, verify
 from compass.scoring import num
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
@@ -268,10 +268,29 @@ def _phase6b(data, res, Is, rows, merged, fund, ctx, history_dir):
                 log.exception("quality assessment failed for %s", t)
     ctx["companies"] = {t: {"ticker": t, "generated": data["meta"]["generated"], "stock_v2": res[t], "fundamentals": kp.get(t), "valuation": vals.get(t),
                             "quality": qual.get(t)} for t in res}
+    try:                                                     # specialist frameworks and sum-of-the-parts (cross-checks)
+        peers = valuation.peer_multiples(res)
+        gcache = ctx.get("geo_cache") or {}
+        for t, co in ctx["companies"].items():
+            arch, I, v = res[t].get("archetype"), Is.get(t) or {}, vals.get(t) or {}
+            coe = next((x["value"] for x in v.get("assumptions", []) if x.get("name") in ("cost of equity", "Cost of equity")), None)
+            sp = specialist.analyse(arch, I, prices.get(t), coe)
+            if sp:
+                co["specialist"] = sp
+            fil = geo.filing_as_of((gcache.get(t) or {}).get("filings", []), data["meta"]["generated"][:10])
+            bus = (fil or {}).get("business")
+            if bus:
+                ins = I.get("inst") or {}
+                d = (ins.get("debt_combined") or ins.get("debt_long_term") or 0) - (ins.get("cash") or 0)
+                co["segments"] = bus
+                co["sotp"] = segments.sotp(bus, arch, peers, d, ins.get("minority_interest"), ins.get("shares_outstanding"))
+    except Exception:  # noqa: BLE001
+        log.exception("specialist / SOTP analysis failed")
     try:
         scen = thesis.load_scenarios(Path(history_dir).parent)
         sect = {r["ticker"]: r.get("sector") for r in data["stocks"]}
-        th = {t: thesis.build(t, vals.get(t), qual.get(t), sect.get(t), scen) for t in ctx["companies"]}
+        tctx = thesis.context(Path(history_dir).parent)
+        th = {t: thesis.build(t, vals.get(t), qual.get(t), sect.get(t), scen, tctx) for t in ctx["companies"]}
         memo = thesis.remember(Path(history_dir) / "research_memory.json", th, data["meta"]["generated"][:10], write=False)   # read-only until validated
         ctx["research_history"] = {"valuations": vals, "theses": th}
         for t, co in ctx["companies"].items():
