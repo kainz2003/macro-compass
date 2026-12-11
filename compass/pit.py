@@ -328,19 +328,39 @@ def monitor(store: dict, asof: str | None = None) -> dict:
             out[k] = g(s)
     if P.has("BAMLH0A0HYM2"):
         out["hy_oas_change_3m"] = P.change("BAMLH0A0HYM2", asof, 91)
-    if all(P.has(s) for s in ("WALCL", "RRPONTSYD", "WTREGEN")):
-        # Fed net liquidity (a common market heuristic): assets - reverse repo - TGA, in USD bn
-        w, r, t = g("WALCL"), g("RRPONTSYD"), g("WTREGEN")
-        out["net_liquidity_bn"] = w / 1000 - r - t / 1000
-        w0, r0, t0 = (P.change(s, asof, 91) for s in ("WALCL", "RRPONTSYD", "WTREGEN"))
-        if None not in (w0, r0, t0):
-            out["net_liquidity_change_3m_bn"] = w0 / 1000 - r0 - t0 / 1000
-    for s, k in (("ECB:ICP.M.U2.N.XEF000.4.ANR", "ea_core_hicp_yoy"), ("ECB:BSI.M.U2.Y.V.M30.X.I.U2.2300.Z01.A", "ea_m3_yoy")):
+        # Fed net liquidity (USD bn): assets - reverse repo - TGA.
+    # Only calculate when all three observations are known as of this date.
+    liquidity_series = ("WALCL", "RRPONTSYD", "WTREGEN")
+
+    if all(P.has(s) for s in liquidity_series):
+        w, r, t = (g(s) for s in liquidity_series)
+
+        if all(v is not None for v in (w, r, t)):
+            out["net_liquidity_bn"] = w / 1000 - r - t / 1000
+
+        w0, r0, t0 = (
+            P.change(s, asof, 91)
+            for s in liquidity_series
+        )
+
+        if all(v is not None for v in (w0, r0, t0)):
+            out["net_liquidity_change_3m_bn"] = (
+                w0 / 1000 - r0 - t0 / 1000
+            )
+
+    for s, k in (
+        ("ECB:ICP.M.U2.N.XEF000.4.ANR", "ea_core_hicp_yoy"),
+        ("ECB:BSI.M.U2.Y.V.M30.X.I.U2.2300.Z01.A", "ea_m3_yoy"),
+    ):
         if g(s) is not None:
             out[k] = g(s)
-    a, b = g("ECB:YC.B.U2.EUR.4F.G_N_A.SV_C_YM.SR_10Y"), g("ECB:YC.B.U2.EUR.4F.G_N_A.SV_C_YM.SR_2Y")
+
+    a = g("ECB:YC.B.U2.EUR.4F.G_N_A.SV_C_YM.SR_10Y")
+    b = g("ECB:YC.B.U2.EUR.4F.G_N_A.SV_C_YM.SR_2Y")
+
     if a is not None and b is not None:
         out["ea_curve_10y_2y"] = a - b
+
     return out
 
 
