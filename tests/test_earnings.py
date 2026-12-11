@@ -230,6 +230,7 @@ def test_valuation_snapshots_need_verified_statements_and_never_overwrite(env):
 def test_events_file_withholds_yahoo_and_contains_no_secrets(env, monkeypatch):
     docs, priv = env
     monkeypatch.setenv("SEC_USER_AGENT", "Secret Person secret@example.com")
+    monkeypatch.setitem(config.EARNINGS, "publish_yahoo_fields", False)     # the withholding mechanism for a public deployment
     run_collect(env, sec=sec_fetch_factory({"AAPL": companyfacts(last_q_filed="2026-12-05"), "ZZZ": companyfacts(last_q_filed="2026-12-04")}))
     _prod_files(docs)
     er.finalize(UNIVERSE, DATA, docs, priv, TODAY)
@@ -269,7 +270,7 @@ def test_workflow_configuration():
     assert wf["concurrency"] == {"group": "update-data", "cancel-in-progress": False}
     upd = yaml.safe_load((ROOT / ".github/workflows/update.yml").read_text())
     assert upd["concurrency"]["group"] == "update-data"                           # same group as the other writer
-    assert wf["permissions"] == {"contents": "write"}
+    assert wf["permissions"] == {"contents": "write", "pages": "read"}            # pages: read only for the privacy guard
     job = wf["jobs"]["earnings"]
     assert job["timeout-minutes"] == 60
     steps = {s.get("name", ""): s for s in job["steps"]}
@@ -277,4 +278,19 @@ def test_workflow_configuration():
     assert "${{ inputs.tickers }}" not in run_text and "secrets." not in run_text  # no input interpolation, no secret echo
     assert "research/cache/" in steps["Commit public outputs"]["run"] and steps["Commit public outputs"]["if"] == "env.DO_COMMIT == 'true'"
     assert steps["Rebuild production data (valuations) only if official new filings touch production companies"]["if"] == "steps.collect.outputs.rebuild == 'true'"
-    assert config.EARNINGS["publish_yahoo_fields"] is False
+    # Phase 7: the site is private (Cloudflare Access), so Yahoo fields are published to it - but only behind the privacy
+    # guard, which refuses to run while GitHub Pages could expose docs/ publicly
+    assert config.EARNINGS["publish_yahoo_fields"] is True
+    assert any("compass.privacy" in s.get("run", "") for s in job["steps"])
+
+
+def test_events_file_includes_yahoo_on_private_site(env, monkeypatch):
+    docs, priv = env
+    monkeypatch.setitem(config.EARNINGS, "publish_yahoo_fields", True)
+    run_collect(env)
+    _prod_files(docs)
+    er.finalize(UNIVERSE, DATA, docs, priv, TODAY)
+    pub = json.loads((docs / "events.json").read_text())
+    assert pub["meta"]["yahoo_fields_published"] is True
+    s = next(x for x in pub["surprises"] if x["ticker"] == "AAPL")
+    assert s["source"] == "Yahoo (unverified)" and s["eps_actual"] == 1.2           # labelled, never "SEC-verified"

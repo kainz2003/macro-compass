@@ -1,0 +1,92 @@
+name: market-data
+
+# Yahoo Finance market data for the private site (compass.market): prices, quotes, dashboard; once a day also profiles
+# (analysts, earnings, holders, options, fund data, statements), news, the economic calendar and the 30-economy dataset.
+# Commits only after the privacy guard confirms GitHub Pages is disabled (the site is served via Cloudflare Access).
+# Shares the update-data lock with every other writer. Minutes budget: ~4 quote runs + 1 daily run per weekday.
+on:
+  schedule:
+    - cron: "37 14,16,18 * * 1-5"   # quotes: 09:37, 11:37, 13:37 New York (EST); delayed data, never labelled real-time
+    - cron: "23 21 * * 1-5"         # daily: 16:23 New York, after the US close
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: "quotes (prices/quotes/dashboard) or daily (+ profiles, news, calendar, economies)"
+        default: quotes
+        required: true
+      symbols:
+        description: "Extra comma-separated Yahoo symbols"
+        default: ""
+        required: false
+      commit:
+        description: "Commit the outputs (false = dry run)"
+        default: "true"
+        required: true
+
+permissions:
+  contents: write            # commit step only
+  pages: read                # privacy guard reads the GitHub Pages status
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  market:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      SCOPE: ${{ github.event_name == 'schedule' && (github.event.schedule == '23 21 * * 1-5' && 'daily' || 'quotes') || inputs.scope }}
+      DO_COMMIT: ${{ github.event_name == 'schedule' && 'true' || inputs.commit }}
+      YAHOO_CACHE_DIR: research/cache/yahoo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Privacy guard (GitHub Pages must be disabled)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python -m compass.privacy
+      - name: Restore Yahoo request cache
+        uses: actions/cache@v4
+        with:
+          path: research/cache/yahoo
+          key: yahoo-cache-${{ github.run_id }}
+          restore-keys: yahoo-cache-
+      - name: Fetch market data
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
+          CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
+          EXTRA: ${{ inputs.symbols }}
+        run: |
+          set -euo pipefail
+          python -m compass.market --scope "$SCOPE" --symbols "${EXTRA:-}"
+      - name: Validate generated files
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, pathlib
+          bad = []
+          for p in [pathlib.Path("docs/market/quotes.json"), pathlib.Path("docs/market/dashboard.json"), *pathlib.Path("docs/market").rglob("*.json")]:
+              try: json.loads(p.read_text())
+              except Exception as e: bad.append(f"{p}: {e}")
+          assert not bad, bad
+          q = json.loads(pathlib.Path("docs/market/quotes.json").read_text())["quotes"]
+          assert len(q) > 20, f"only {len(q)} quotes: refusing to commit a degraded run"
+          print("validated", len(q), "quotes")
+          PY
+      - name: Commit
+        if: env.DO_COMMIT == 'true'
+        run: |
+          set -euo pipefail
+          git config user.name "macro-compass-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add docs/market docs/calendar.json docs/economies.json docs/history/econ_events.json 2>/dev/null || true
+          if git diff --cached --name-only | grep -q '^research/cache/'; then echo "cache staged; aborting"; exit 1; fi
+          git diff --cached --quiet || git commit -m "market: ${SCOPE} $(date -u +%FT%H:%MZ)"
+          git pull --rebase
+          git push

@@ -250,9 +250,10 @@ EARNINGS = {
     "rotation_days": 5,                # scheduled runs re-check every company at least this often (991 / 5 ~ 200 a day)
     "max_per_run": 250,                # hard cap on symbols per run unless scope=full is requested explicitly
     "reconcile_tolerance": 0.02,       # Yahoo vs SEC, same period: within 2% = reconciled
-    # Yahoo has no redistribution licence (PROVIDERS.md). Raw Yahoo statements, estimates, surprises and calendar dates are
-    # kept in the private store (Actions cache, never committed or published) unless this is switched on deliberately.
-    "publish_yahoo_fields": False,
+    # The site is private (Cloudflare Access; workflows refuse to commit/deploy while GitHub Pages is enabled - see
+    # compass/privacy.py), so Yahoo estimates, surprises and calendar dates are part of the site's events data. Yahoo
+    # data stay labelled "unverified" and never replace SEC-verified values. Set False if the site is ever made public.
+    "publish_yahoo_fields": True,
     "private_dir": "research/cache/earnings",   # override with EARNINGS_PRIVATE_DIR
 }
 

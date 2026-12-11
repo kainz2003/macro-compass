@@ -12,17 +12,16 @@ Yahoo Finance (yfinance) ─┘        ▲
 
 The `docs/data.json` in this zip is **synthetic** (`python build_data.py --demo`). The first Action run replaces it with live data.
 
-## Deploy (about 10 minutes)
+## Deploy (private)
 
-1. Create an empty GitHub repo, e.g. `macro-compass`, then push this folder:
-   ```bash
-   git init && git add . && git commit -m "Macro Compass v1"
-   git branch -M main && git remote add origin git@github.com:<you>/macro-compass.git && git push -u origin main
-   ```
-2. **Settings → Pages**: source "Deploy from a branch", branch `main`, folder `/docs`.
-3. **Settings → Actions → General → Workflow permissions**: "Read and write permissions" (the job commits `data.json`).
-4. Optional: **Settings → Secrets → Actions** → `FRED_API_KEY` (free at fred.stlouisfed.org). Without it the keyless CSV endpoint is used.
-5. **Actions → update-data → Run workflow** for the first live build (about 5-8 min, mostly yfinance fundamentals). The page is then at `https://<you>.github.io/macro-compass/`.
+Macro Compass is deployed privately: Cloudflare Pages behind Cloudflare Access, with the personal portfolio store in Cloudflare D1. **GitHub Pages must stay disabled**: a private repository does not make a Pages site private, and every workflow that commits or deploys private data refuses to run while Pages is enabled (`compass/privacy.py`). One-time setup, secrets and the privacy model: `ARCHITECTURE.md`.
+
+Workflows:
+- `update` (daily model build);
+- `events-earnings`;
+- `market-data` (Yahoo prices 3× intraday, delayed; profiles, news, economic calendar and the 30-economy dataset after the close);
+- `research` (manual stages);
+- `deploy` (Cloudflare Pages + D1 migrations, after any data workflow or code change on `main`).
 
 Run locally: `pip install -r requirements.txt && python build_data.py && python -m http.server -d docs`.
 Faster run: `--skip-fundamentals` (stocks scored on regime + momentum only).
@@ -57,6 +56,7 @@ Set the `SEC_USER_AGENT` secret (for example "Your Name you@example.com"): SEC a
 
 | Section | Route | Shows |
 |---|---|---|
+| **Phase 7 navigation** | Overview · Economies (`#/economies`, all 30) · Markets (`#/markets`) · Calendar (`#/calendar`, `#/earnings`) · Sectors · Stocks · Portfolio (`#/portfolio`, private) · Research (`#/model` is the former model-portfolio page) | horizontal tabs with sub-views; see ARCHITECTURE.md |
 | Global overview | `#/overview`, `#/country/USA` | world map, regimes, country rankings, US indicators, country profiles |
 | Sector rankings | `#/sectors`, `#/sector/TECH` | sector and industry heatmaps, score history, drilldowns |
 | Stock screener | `#/screener?sector=ENRG` | filterable and sortable 166-stock table, CSV export |

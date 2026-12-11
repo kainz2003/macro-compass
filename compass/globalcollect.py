@@ -86,14 +86,17 @@ def _status_annual(year: int, today: date) -> str:
 def imf_series(get=fetchers._get, today: date | None = None) -> dict:
     today = today or date.today()
     out, vintage = {}, None
-    for ind, label, unit in (("NGDP_RPCH", "real GDP growth", "% y/y"), ("PCPIPCH", "CPI inflation", "% y/y"), ("LUR", "unemployment rate", "%")):
+    for ind, label, unit in (("NGDP_RPCH", "real GDP growth", "% y/y"), ("PCPIPCH", "CPI inflation", "% y/y"), ("LUR", "unemployment rate", "%"),
+                             ("GGXCNL_NGDP", "general government net lending/borrowing", "% of GDP"),
+                             ("GGXWDG_NGDP", "general government gross debt", "% of GDP"), ("BCA_NGDPD", "current account balance", "% of GDP")):
         r = get(f"https://www.imf.org/external/datamapper/api/v1/{ind}")
         vals = (r.json().get("values", {}).get(ind, {}) if r else {})
         for iso in gd.ECONOMIES:
             s = vals.get(iso) or {}
             obs = [[str(y), float(v), _status_annual(int(y), today)] for y, v in sorted(s.items()) if v is not None]
             if obs:
-                out[f"IMF:{ind}:{iso}"] = {"iso3": iso, "dimension": {"NGDP_RPCH": "growth", "PCPIPCH": "inflation", "LUR": "labour"}[ind],
+                out[f"IMF:{ind}:{iso}"] = {"iso3": iso, "dimension": {"NGDP_RPCH": "growth", "PCPIPCH": "inflation", "LUR": "labour", "GGXCNL_NGDP": "fiscal",
+                                                                         "GGXWDG_NGDP": "debt", "BCA_NGDPD": "external"}[ind],
                                            "indicator": label, "unit": unit, "frequency": "A", "source": "IMF WEO DataMapper", "obs": obs}
     r = get("https://www.imf.org/external/datamapper/api/v1/indicators")
     if r:

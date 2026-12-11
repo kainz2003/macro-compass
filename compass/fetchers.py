@@ -399,8 +399,8 @@ def fetch_earnings_yf(symbols: list[str], ticker=None, tries: int = 3, pause: fl
     nothing else, so a failed request can never overwrite stored data."""
     from .sources import utcnow
     if ticker is None:
-        import yfinance as yf
-        ticker = yf.Ticker
+        from .yahoo import CLIENT
+        ticker = CLIENT.ticker                       # central client: shared pacing/cache conventions
     out = {}
     for s in symbols:
         last = None

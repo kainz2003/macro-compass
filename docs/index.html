@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Macro Compass</title>
-<meta name="claude:search" content="An interactive macro and equity research platform: a world map of 20 economies with cycle regimes, sector and industry heatmaps, a sortable 166-stock screener, stock profiles that explain every score, a data-quality console and a time-travel view that shows what the model said about a stock on a past date, ranked industry and country-industry recommendations, a conviction-weighted model portfolio and an interactive strategy backtester with equity and drawdown charts. Styled like a financial newspaper's markets pages: red tab, serif headlines, ruled panels.">
+<meta name="claude:search" content="A private macro and investment research terminal: a global overview, all 30 economies in one sortable dashboard with heatmaps and a growth-inflation quadrant, a market dashboard (indices, benchmarks, FX, commodities, rates), an economic calendar with post-release analysis and an earnings calendar, sector and industry rankings, a stock screener with company profiles (SEC-verified statements plus Yahoo Finance analysts, earnings, ownership, options and news), a personal portfolio manager with transaction accounting, performance, risk, correlation, concentration, portfolio earnings and macro events, and research tools (stock research, model portfolio, backtests, coverage, data quality).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/app.css">
@@ -14,27 +15,25 @@
   <div class="topin">
     <a class="tab" href="#/overview">Macro Compass</a>
     <nav class="sec" aria-label="Sections">
-      <a href="#/overview" data-s="overview">Global overview</a>
-      <a href="#/sectors" data-s="sectors">Sector rankings</a>
-      <a href="#/screener" data-s="screener">Stock screener</a>
-      <a href="#/stock" data-s="stock">Stock profiles</a>
-      <a href="#/allocation" data-s="allocation">Macro allocation</a>
-      <a href="#/recs" data-s="recs">Recommendations</a>
-      <a href="#/portfolio" data-s="portfolio">Model portfolio</a>
-      <a href="#/backtest" data-s="backtest">Backtest</a>
-      <a href="#/stockresearch" data-s="stockresearch">Stock research</a>
-      <a href="#/industry" data-s="industry">Industry fundamentals</a>
-      <a href="#/coverage" data-s="coverage">Coverage</a>
-      <a href="#/quality" data-s="quality">Data quality</a>
-      <a href="#/history" data-s="history">Regime history</a>
+      <a href="#/overview" data-s="overview">Overview</a>
+      <a href="#/economies" data-s="economies">Economies</a>
+      <a href="#/markets" data-s="markets">Markets</a>
+      <a href="#/calendar" data-s="calendar">Calendar</a>
+      <a href="#/sectors" data-s="sectors">Sectors</a>
+      <a href="#/screener" data-s="stocks">Stocks</a>
+      <a href="#/portfolio" data-s="portfolio">Portfolio</a>
+      <a href="#/stockresearch" data-s="research">Research</a>
     </nav>
     <span class="asof" id="asof"></span>
   </div>
+  <nav class="subnav" id="subnav" aria-label="Sub-sections" hidden></nav>
 </header>
 <main id="view"><p id="loading">Loading Macro Compass…</p></main>
-<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script src="js/vendor/d3.min.js"></script>
+<script src="js/vendor/topojson-client.min.js"></script>
 <script src="js/analysis.js"></script>
 <script src="js/app.js"></script>
+<script src="js/views.js"></script>
+<script type="module" src="js/portfolio-ui.mjs"></script>
 </body>
 </html>
