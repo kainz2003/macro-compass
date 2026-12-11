@@ -1,4 +1,4 @@
-/* Macro Compass front end: six hash-routed sections reading docs/data.json and docs/history/*.
+/* Macro Compass front end: eight hash-routed sections (horizontal tabs + sub-views) reading docs/data.json and docs/history/*.
    No scores are hard-coded; every number comes from the generated datasets. */
 {
 const $ = (s, r = document) => r.querySelector(s);
@@ -1252,33 +1252,70 @@ async function viewCoverage() {
 
 function notFound(what) { $('#view').innerHTML = `<h1>Not found</h1><p class="sub">No ${esc(what)} in the current dataset. <a href="#/overview">Back to the overview</a>.</p>`; }
 
+/* ---------------- navigation: eight sections, each with sub-views ---------------- */
+const TABS = [
+  { key: 'overview', label: 'Overview', subs: [['overview', 'Global overview']] },
+  { key: 'economies', label: 'Economies', subs: [['economies', '30-economy dashboard'], ['allocation', 'Macro allocation'], ['history', 'Regime history']], also: ['country'] },
+  { key: 'markets', label: 'Markets', subs: [['markets', 'Market dashboard']] },
+  { key: 'calendar', label: 'Calendar', subs: [['calendar', 'Economic calendar'], ['earnings', 'Earnings']] },
+  { key: 'sectors', label: 'Sectors', subs: [['sectors', 'Sector rankings'], ['industry', 'Industry fundamentals']], also: ['sector'] },
+  { key: 'stocks', label: 'Stocks', subs: [['screener', 'Screener'], ['stock', 'Company profiles'], ['recs', 'Recommendations']] },
+  { key: 'portfolio', label: 'Portfolio', subs: [['portfolio', 'My portfolios']] },
+  { key: 'research', label: 'Research', subs: [['stockresearch', 'Stock research'], ['model', 'Model portfolio'], ['backtest', 'Backtest'], ['coverage', 'Coverage'], ['quality', 'Data quality']] },
+];
+const tabOf = sec => TABS.find(t => t.subs.some(([k]) => k === sec) || (t.also || []).includes(sec)) || TABS[0];
+function renderNav(sec) {
+  const tab = tabOf(sec);
+  $$('nav.sec a').forEach(a => { const on = a.dataset.s === tab.key; a.toggleAttribute('aria-current', false); if (on) { a.setAttribute('aria-current', 'page'); a.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } });
+  const sub = $('#subnav');
+  sub.innerHTML = tab.subs.length > 1 ? tab.subs.map(([k, l]) => `<a href="#/${k}" ${k === sec || (k === 'economies' && sec === 'country') || (k === 'sectors' && sec === 'sector') ? 'aria-current="page"' : ''}>${esc(l)}</a>`).join('') : '';
+  sub.hidden = tab.subs.length <= 1;
+}
+window.MCViews = window.MCViews || {};
+addEventListener('mc:view-registered', e => { if ((location.hash.replace(/^#\/?/, '').split(/[/?]/)[0]) === e.detail) route(); });
+
 /* ---------------- router ---------------- */
-async function route() {
+/* Renders are serialised: a slow asynchronous view finishes before the next one starts, so it can never overwrite the
+   page the user navigated to afterwards. */
+let routing = Promise.resolve();
+function route() { routing = routing.then(doRoute, doRoute); return routing; }
+async function doRoute() {
   S.obs.forEach(o => o.disconnect()); S.obs = [];
   const h = location.hash.replace(/^#\/?/, '') || 'overview';
   const [path, qs] = h.split('?'); const [sec, arg] = path.split('/'); const params = new URLSearchParams(qs || '');
-  const navKey = { country: 'overview', sector: 'sectors' }[sec] || sec;
-  $$('nav.sec a').forEach(a => { if (a.dataset.s === navKey) { a.setAttribute('aria-current', 'page'); a.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } else a.removeAttribute('aria-current'); });
+  renderNav(sec);
   try {
-    if (sec === 'overview') viewOverview(arg);
+    if (window.MCViews[sec]) await window.MCViews[sec](arg, params);
+    else if (sec === 'overview') { viewOverview(arg); await window.MCViews._overviewExtras?.(); }
     else if (sec === 'country') viewCountry(arg);
     else if (sec === 'sectors') await viewSectors();
     else if (sec === 'sector') viewSector(arg);
     else if (sec === 'screener') viewScreener(params);
-    else if (sec === 'stock') arg ? viewStock(decodeURIComponent(arg).toUpperCase()) : viewStockIndex();
+    else if (sec === 'stock') { if (arg) { viewStock(decodeURIComponent(arg).toUpperCase()); await window.MCViews._stockExtras?.(decodeURIComponent(arg).toUpperCase()); } else viewStockIndex(); }
     else if (sec === 'quality') await viewQuality();
     else if (sec === 'history') await viewHistory(params);
     else if (sec === 'allocation') await viewAllocation();
     else if (sec === 'recs') viewRecs();
-    else if (sec === 'portfolio') viewPortfolio(params);
+    else if (sec === 'model') viewPortfolio(params);
     else if (sec === 'backtest') await viewBacktest(params);
     else if (sec === 'stockresearch') await viewStockResearch(params);
     else if (sec === 'industry') await viewIndustry(arg);
     else if (sec === 'coverage') await viewCoverage();
+    else if (['economies', 'markets', 'calendar', 'earnings', 'portfolio'].includes(sec)) $('#view').innerHTML = '<p id="loading">Loading…</p>';
     else notFound('section ' + sec);
   } catch (e) { console.error(e); $('#view').innerHTML = `<div class="warnbox">Could not render this view: ${esc(e.message)}</div>`; }
   if (!params.has('keep')) scrollTo(0, 0);
+  document.body.dataset.route = h;            // rendered (used by tests and for styling hooks)
 }
+/* keyboard: arrow keys move between section tabs */
+document.addEventListener('keydown', e => {
+  const a = document.activeElement; if (!a || !a.closest || !a.closest('nav.sec')) return;
+  const links = $$('nav.sec a'), i = links.indexOf(a);
+  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); links[(i + (e.key === 'ArrowRight' ? 1 : links.length - 1)) % links.length].focus(); }
+});
+/* shared helpers for views.js and portfolio-ui.mjs (one component set across the site) */
+window.MC = { $, $$, esc, isNum, f1, f2, sc, pct, pctu, mult, money, badge, stBadge, heat, table, lineChart, rebase, watch, getJSON, hist,
+              colours: () => C, data: () => S.d, names: () => S.names };
 
 (async () => {
   try {

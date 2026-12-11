@@ -1,0 +1,65 @@
+name: deploy
+
+# Deploys docs/ (static site) and functions/ (private API) to Cloudflare Pages, where Cloudflare Access protects the
+# whole site. Runs after any data workflow finishes on main, on code pushes to main, and on demand. Never deploys if the
+# privacy guard fails, the tests fail, or Cloudflare credentials are missing.
+on:
+  workflow_run:
+    workflows: ["update-data", "events-earnings", "market-data", "research"]
+    types: [completed]
+    branches: [main]
+  push:
+    branches: [main]
+    paths: ["docs/js/**", "docs/css/**", "docs/index.html", "docs/data.json", "functions/**", "migrations/**", "wrangler.toml"]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  pages: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: true          # only the newest deployment matters
+
+jobs:
+  deploy:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Privacy guard (GitHub Pages must be disabled)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 -m pip install --quiet requests
+          python3 -m compass.privacy
+      - name: Check Cloudflare configuration
+        id: cf
+        env:
+          T: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          A: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          D: ${{ secrets.CF_D1_DATABASE_ID }}
+        run: |
+          if [ -n "$T" ] && [ -n "$A" ] && [ -n "$D" ]; then echo "ok=true" >> "$GITHUB_OUTPUT"
+          else echo "ok=false" >> "$GITHUB_OUTPUT"; echo "Cloudflare secrets not configured: deployment skipped (see ARCHITECTURE.md, Setup)" >> "$GITHUB_STEP_SUMMARY"; fi
+      - uses: actions/setup-node@v4
+        if: steps.cf.outputs.ok == 'true'
+        with:
+          node-version: "22"
+      - name: JavaScript tests (portfolio core, API, Access verification)
+        if: steps.cf.outputs.ok == 'true'
+        run: node --test --no-warnings tests/js/*.test.mjs
+      - name: Deploy to Cloudflare Pages (migrations, then site + functions)
+        if: steps.cf.outputs.ok == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          D1_ID: ${{ secrets.CF_D1_DATABASE_ID }}
+        run: |
+          set -euo pipefail
+          sed -i "s/__D1_DATABASE_ID__/${D1_ID}/" wrangler.toml
+          npx --yes wrangler@4 d1 migrations apply macro-compass-db --remote
+          npx --yes wrangler@4 pages deploy docs --project-name macro-compass --branch main --commit-dirty=true
