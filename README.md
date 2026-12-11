@@ -70,6 +70,18 @@ Set the `SEC_USER_AGENT` secret (for example "Your Name you@example.com"): SEC a
 
 Local preview: `python build_data.py --demo --write-history --out /tmp/site/data.json --history-dir /tmp/site/history`, copy `docs/index.html docs/css docs/js docs/world.json` into `/tmp/site`, then run `python -m http.server -d /tmp/site`. Tests: `python -m pytest -q` (the Node parity tests are skipped if `node` is missing). Tests never write to `docs/`.
 
+## Platform upgrade: intelligence layer, portfolio analytics, forecasting, news, paper trading
+
+| Area | What | Where |
+|---|---|---|
+| Portfolio | **Transactions:** split and reverse split, transfer out, currency conversion; objective and limits; instrument details and manual prices. **Prices:** delayed quotes, refreshed every 5 minutes while open. **Analytics:** currency P&L, calendar returns, capture ratios, risk contribution, contribution to return, factor exposures, characteristics, scenario stress, risk monitor | `#/portfolio` (Risk monitor, Exposures & attribution) · `docs/js/pf-core.mjs` · `migrations/0002_portfolio_upgrade.sql` |
+| Research | **Valuation:** market-implied expectations (reverse valuation), expected return by scenario, dividend-discount cross-check, valuation history. **Quality:** measured scores with evidence. **Thesis:** stance, measurable invalidation conditions and a research memory of what changed | company pages · `compass/valuation.py`, `quality.py`, `thesis.py` |
+| Forecasting | **Models:** forecasts for GDP, CPI and unemployment (annual), and policy rates and the leading indicator (monthly, 1–24 months). **Validation:** backtests against a naive baseline, calibrated 80% intervals, stored vintages and live accuracy. **Regimes and analogues:** growth, inflation, policy and credit regimes, plus historical analogues | `#/forecasts`, `#/accuracy` · `compass/forecast.py` |
+| News | Yahoo news plus free central-bank, SEC and media RSS feeds. Syndicated copies are deduplicated, then each story is linked to companies, sectors and economies, sorted into 15 categories and 8 transmission themes, and given importance and impact labels (never price forecasts) | `#/news` and the news sidebars · `compass/news.py` |
+| Scenarios | Nine hypothetical macro scenarios, shared by the portfolio stress test, the scenario page and the paper-trading engine | `#/scenarios` · `docs/scenarios.json` |
+| Scanner | A screen combining valuation, quality, thesis and stock-v2 | `#/scanner` |
+| Paper trading | Interactive Brokers paper trading only (the live trading path is refused), plus a simulator, risk limits, a kill switch, an auditable journal and a local runner | `#/paper` · `compass/trading/` · **TRADING.md** |
+
 ## Recommendations, portfolio and backtesting (Phase 4)
 
 Three new sections: **Recommendations** (`#/recs`), **Model portfolio** (`#/portfolio`) and **Backtest** (`#/backtest`). Country profiles also gain a "Why it scores" breakdown: factor contributions, indicators improving or deteriorating, change since the previous snapshot, and industry and asset-class implications.

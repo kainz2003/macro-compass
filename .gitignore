@@ -4,3 +4,4 @@ __pycache__/
 research/cache/
 node_modules/
 .wrangler/
+paper/

@@ -11,7 +11,15 @@ const [, , root, port, bypass] = process.argv;
 const DB = makeDB();
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json' };
 const env = { DB, DEV_BYPASS: bypass || '1', DEV_EMAIL: 'eric@example.com', ACCESS_TEAM_DOMAIN: 'https://team.cloudflareaccess.com', ACCESS_AUD: 'aud',
-  ASSETS: { fetch: async req => staticFile(new URL(req.url).pathname) } };
+  ASSETS: { fetch: async req => staticFile(new URL(req.url).pathname) },
+  // delayed quotes: deterministic stub (tests never call Yahoo); the last daily close + 1% at a fixed time
+  fetchImpl: async url => { const sym = decodeURIComponent(url.split('/chart/')[1].split('?')[0]);
+    if (/=X$/.test(sym)) return new Response('unavailable', { status: 503 });
+    try { const f = JSON.parse(await readFile(join(root, 'market/prices', sym.replace(/[^A-Za-z0-9._-]/g, '_') + '.json'), 'utf8')); const last = f.bars.at(-1);
+      const t = Date.parse(last[0] + 'T20:00:00Z') / 1000;
+      return new Response(JSON.stringify({ chart: { result: [{ meta: { regularMarketPrice: last[4] * 1.01, chartPreviousClose: last[4], currency: 'USD', exchangeName: 'TEST', regularMarketTime: t,
+        currentTradingPeriod: { regular: { start: t - 23400, end: t } } } }] } }));
+    } catch { return new Response('none', { status: 404 }); } } };
 async function staticFile(path) {
   const p = normalize(join(root, decodeURIComponent(path === '/' ? '/index.html' : path)));
   if (!p.startsWith(normalize(root))) return new Response('no', { status: 403 });

@@ -40,6 +40,12 @@ BENCHMARKS = {"SPY": ("S&P 500", "proxy: SPDR S&P 500 ETF (total return incl. di
               "XIC.TO": ("S&P/TSX Capped Composite", "proxy: iShares Core S&P/TSX Capped Composite ETF (CAD)"),
               "ACWI": ("MSCI ACWI", "proxy: iShares MSCI ACWI ETF"), "EFA": ("MSCI EAFE", "proxy: iShares MSCI EAFE ETF"),
               "EEM": ("MSCI Emerging Markets", "proxy: iShares MSCI Emerging Markets ETF"), "VGK": ("FTSE Developed Europe", "proxy: Vanguard FTSE Europe ETF")}
+# style/macro factor proxies for portfolio factor exposures and scenario stress tests (docs/js/pf-core.mjs FACTORS)
+FACTOR_PROXIES = {"IEF": "iShares 7-10 Year Treasury Bond ETF (rates)", "DBC": "Invesco DB Commodity Index (commodities)",
+                  "UUP": "Invesco DB US Dollar Index Bullish (USD)", "IWM": "iShares Russell 2000 (small caps)",
+                  "IWD": "iShares Russell 1000 Value", "IWF": "iShares Russell 1000 Growth", "MTUM": "iShares MSCI USA Momentum Factor",
+                  "QUAL": "iShares MSCI USA Quality Factor", "TLT": "iShares 20+ Year Treasury Bond ETF", "HYG": "iShares iBoxx High Yield Corporate Bond",
+                  "LQD": "iShares iBoxx Investment Grade Corporate Bond", "TIP": "iShares TIPS Bond ETF"}
 COMMODITIES = {"CL=F": "WTI crude oil", "BZ=F": "Brent crude", "NG=F": "Natural gas", "GC=F": "Gold", "SI=F": "Silver", "HG=F": "Copper"}
 RATES = {"^IRX": "US 13-week T-bill", "^FVX": "US 5-year Treasury", "^TNX": "US 10-year Treasury", "^TYX": "US 30-year Treasury", "^VIX": "CBOE VIX"}
 CCY = ["EUR", "GBP", "JPY", "CAD", "CHF", "AUD", "CNY", "INR", "KRW", "BRL", "MXN", "SEK", "DKK", "NOK", "PLN", "TRY", "ILS", "SAR",
@@ -160,7 +166,7 @@ def build(docs: Path, universe: dict | None, extra: list[str], scope: str, clien
     sector_etfs = {c: e for c, _, e in config.SECTORS}
     fx = [f"{c}USD=X" for c in CCY]
     uni_syms = [c["yahoo"] for c in (universe or {}).get("companies", []) if c.get("yahoo")] if scope == "daily" else []
-    syms = list(dict.fromkeys(list(INDICES) + list(BENCHMARKS) + list(COMMODITIES) + list(RATES) + list(country_etfs.values()) +
+    syms = list(dict.fromkeys(list(INDICES) + list(BENCHMARKS) + list(FACTOR_PROXIES) + list(COMMODITIES) + list(RATES) + list(country_etfs.values()) +
                               list(sector_etfs.values()) + fx + [s.upper() for s in extra] + uni_syms))
     hist = client.history(syms)
     st = {"written": 0, "kept": 0, "unchanged": 0}
