@@ -4,7 +4,7 @@ pages_build_output_dir = "docs"
 compatibility_date = "2026-11-01"
 
 [vars]
-ACCESS_TEAM_DOMAIN = "twilight-waterfall-ca90.cloudflareaccess.com"
+ACCESS_TEAM_DOMAIN = "https://twilight-waterfall-ca90.cloudflareaccess.com"
 ACCESS_AUD = "3e4c2d5eedb16b958852f957a82f7e6d743d5f86a2e8aa2ef29db37822ed7501"
 
 [[d1_databases]]
