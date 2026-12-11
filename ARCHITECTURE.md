@@ -1,4 +1,4 @@
-# Macro Compass architecture (Phase 7)
+# Macro Compass architecture (Phase 7 + platform upgrade)
 
 ## Hosting and privacy
 
@@ -75,14 +75,33 @@ Yahoo values are labelled "Yahoo (unverified)". Prices are labelled end-of-day/d
 | Dividend growth | complete calendar-year dividend totals: 1-year growth and 5-year CAGR |
 | Portfolio return | time-weighted: daily returns chained, external flows (deposit, withdrawal, transfer in) at end of day. Money-weighted: annualised IRR of actual flows, shown only for spans of at least one year |
 | Risk | daily returns, √252 annualisation, configurable risk-free rate per portfolio. Ratios hidden below 63 daily returns. Formulas listed on the Risk page |
-| Accounting | average cost (adjusted cost base); fees in cost; splits from price data; FX via XXXUSD daily rates; minor units (GBp, ZAc, ILA) handled |
+| Accounting | average cost (adjusted cost base); fees in cost; splits from price data plus manual split / reverse-split transactions (deduplicated within 5 days); FX via XXXUSD daily rates; minor units (GBp, ZAc, ILA) handled; transfer out at average cost (no realised gain); currency conversion (fx) moves cash between currencies |
+| Capture ratios | monthly returns; annualised geometric mean of the portfolio in benchmark up (down) months ÷ the benchmark's; ≥ 12 months |
+| Risk contribution | Euler decomposition w_i (Σw)_i / σ_p on the common-date covariance of daily base-currency returns; shares sum to 100%; parametric 95% VaR = 1.645σ |
+| Contribution to return | Σ start-of-day weight × daily base-currency price return per holding, split into local price and currency ((1+r_b) = (1+r_l)(1+r_fx); the cross term goes to currency) |
+| Currency P&L | unrealised P&L = (qty × price − cost) × today's rate [local] + (cost × today's rate − cost at historical rates) [currency]; exact |
+| Factor exposures | OLS of daily portfolio returns on ETF factor proxies (SPY, IEF, DBC, UUP, IWM−SPY, IWD−IWF, MTUM−SPY, QUAL−SPY), ≥ 126 days, t-stats shown |
+| Characteristics | value-weighted Yahoo fields; P/E and P/B averaged as yields and inverted; 12-1 momentum; Morningstar super-sectors; market-cap buckets in USD |
+| Stress tests | Σ factor beta × scenario shock (docs/scenarios.json); linear, hypothetical |
+| Valuation additions | reverse valuation (driver at which model value = price), expected return per scenario over 3 years + dividend yield, Gordon dividend-discount cross-check |
+| Quality | 0–1 scores from SEC history on seven measurable dimensions (compass/quality.py); qualitative moat factors reported as not assessed |
+| Forecast skill | Theil's U = RMSE / naive RMSE in rolling-origin backtests; directional accuracy; 80% interval coverage from past errors only |
 
 ## Data contracts (new)
 
 - `docs/economies.json`: 30 economies.
 - `docs/market/{quotes,dashboard,news,meta}.json`, `docs/market/prices/*.json`, `docs/market/profiles/*.json`.
 - `docs/calendar.json`.
-- `/api/*` (see the header of `functions/api/[[route]].js`).
+- `/api/*` (see the header of `functions/api/[[route]].js`). Added in the upgrade: `/api/quotes` (delayed quotes, 5-minute D1 cache with labelled stale fallback) and `/api/instruments` (per-owner metadata, manual prices); portfolio `objective` and `constraints`.
+- Upgrade:
+  - `docs/forecasts.json`: forecasts, backtests, regimes, analogues.
+  - `docs/history/forecast_vintages.json`: append-only, written only when forecasts change.
+  - `docs/news.json`: news intelligence.
+  - `docs/scenarios.json`: hand-authored scenario definitions.
+  - `docs/history/valuation_history.json`: valuation vintages.
+  - `docs/history/research_memory.json`: thesis snapshots and reviews.
+  - `docs/companies/<T>.json`: now also `quality`, `thesis`, `thesis_review`, `valuation.market_implied`, `valuation.expected_returns`.
+  - `docs/paper/summary.json`: optional; published locally by the paper runner.
 
 Existing contracts (`data.json`, `events.json`, `history/*`) are unchanged.
 
@@ -92,3 +111,80 @@ Existing contracts (`data.json`, `events.json`, `history/*`) are unchanged.
 - **Shared components:** `app.js` exposes `window.MC` (table, charts, formatting) to `views.js` (Economies, Markets, Calendar, Earnings, Yahoo company panel, overview strip) and `portfolio-ui.mjs` (portfolio manager). `pf-core.mjs` is the single accounting/analytics implementation, shared by browser, API and tests.
 - **Routing:** renders are serialised so a slow view can never overwrite the next page.
 - **Vendored libraries:** d3 and topojson-client are served locally (`docs/js/vendor`), so there is no third-party CDN.
+
+## Platform upgrade: one connected intelligence layer
+
+```
+            SEC filings ─┐            IMF/WB/OECD/BIS panel ─┐          Yahoo (prices, profiles, news) ─┐   RSS (central banks, SEC, BBC, CNBC)
+                         ▼                                  ▼                                          ▼                │
+ build_data.py: valuation.py ─► quality.py ─► thesis.py     forecast.py (models, backtests,       market.py (prices, quotes)  │
+   (methods, scenarios,         (measured      (stance,      vintages, regimes, analogues)        news.py ◄──────────────────┘
+    reverse DCF, DDM,            evidence)      invalidation,         │                           (dedupe, entities, themes, impact)
+    expected returns)                           research memory)     │                                    │
+          │                            │                │            │                                    │
+          └────────► docs/companies/*.json, history/{valuation_history,research_memory}.json   docs/forecasts.json   docs/news.json
+                                   │                                    │                                    │
+          ┌────────────────────────┼────────────────────────────────────┼────────────────────────────────────┤
+          ▼                        ▼                                    ▼                                    ▼
+   company pages (thesis,   opportunity scanner,               Economies → Forecasts,             News page + sidebars (company,
+   quality, expectations)   overview opportunities             Forecast accuracy, overview regime  sector, country, markets), portfolio news
+          │                                                             │
+          └──────────────► compass/trading (decision engine reads the same theses, valuations, regimes, scenarios, news) ◄── docs/scenarios.json ──► portfolio stress tests
+```
+
+Shared identifiers are Yahoo symbols for securities, ISO-3 codes for economies (EUR for the euro area) and sector codes (TECH…REIT). Every output labels its kind: observed data, consensus (IMF), model estimate, assumption or scenario.
+
+### Portfolio (P1)
+
+- **Shared core:** `pf-core.mjs` remains the only accounting and analytics engine. The browser, the API validation and the tests all use it.
+- **New transaction types:** `split` (ratio; below 1 is a reverse split), `transfer_out` and `fx` (currency conversion). Migration `0002` is additive: new columns and tables only.
+- **Prices:**
+  - Delayed quotes come through `/api/quotes`: Yahoo's chart endpoint, at most one request per symbol every 5 minutes (D1 cache).
+  - The page refreshes every 5 minutes while it is open.
+  - A quote replaces the daily close only when it is newer. A stale quote is labelled. Manual prices (unlisted or delisted securities) are labelled.
+  - The 3×/day `market-data` cron is unchanged, so no extra Actions minutes are used.
+- **New views:**
+  - Risk monitor: limit breaches, correlation clusters, volatility spikes, drawdown and fundamental deterioration.
+  - Exposures & attribution: characteristics, market-cap and cyclical/defensive splits, factor betas, risk contribution, contribution to return, scenario stress.
+  - Calendar returns: monthly, quarterly and annual returns against the benchmark.
+  - Position history charts.
+
+### Research and valuation (P2)
+
+- **Valuation:** `valuation.py` keeps its industry-aware method selection: DCF, normalised DCF, residual income for banks and insurers, FFO for REITs, normalised FCF for commodity producers, revenue multiple. It now adds:
+  - market-implied expectations (reverse valuation);
+  - an expected return for each scenario;
+  - a dividend-discount cross-check;
+  - a history of past estimates.
+- **Quality:** `quality.py` scores measurable quality from SEC filings.
+- **Theses:** `thesis.py` writes a rule-based thesis with measurable invalidation conditions. It also keeps a research memory that records what changed and which prior conditions are now met.
+
+### Forecasting and news (P3)
+
+- `forecast.py` is described in its module docstring. In short:
+  - models: naive, mean10, AR(1), SES, ensemble and a CLI bridge; the CLI bridge is reported but never selected;
+  - rolling-origin backtests against the naive baseline;
+  - empirical 80% intervals with honest coverage;
+  - append-only vintages and live accuracy;
+  - OECD-CLI growth phases, inflation, policy and credit regimes, and historical analogues.
+- `news.py`: Yahoo news plus free RSS feeds (Fed, ECB, BoE, BoC, SEC, BBC, CNBC). It deduplicates syndicated stories, links entities, applies 15 categories and 8 transmission themes, and labels importance and impact. Impact is never a price forecast.
+- Both run in the daily `market-data` job, which already holds the shared `update-data` lock. Neither adds a schedule.
+
+### Paper trading (P4)
+
+See `TRADING.md`. In brief:
+- the package is `compass/trading/`;
+- the broker-adapter interface is implemented by `SimBroker` and `IBKRBroker`; the IBKR adapter is paper-only and refuses live ports and live accounts;
+- the risk manager provides limits, a kill switch, a pause, stale-data protection and duplicate-order protection;
+- the decision engine reads the shared intelligence files; a hash-chained journal records every cycle;
+- separate modules provide evaluation, a point-in-time backtest and a local runner.
+
+### Navigation
+
+- **News** is a new top-level tab.
+- **Economies:** adds Forecasts & regimes and Forecast accuracy.
+- **Stocks:** adds the Opportunity scanner.
+- **Research:** adds Scenarios and Paper trading.
+- **Overview:** adds the global regime, early warning, model opportunities and major news.
+
+No navigation item was added without a working view behind it.

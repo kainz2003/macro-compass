@@ -14,7 +14,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from compass import allocation, backtest, config, explain, financials, geo, globaldata, governance, history, kpis, narrative, providers, securities, stockscore, valuation, portfolio, recommend, scoring, sources, verify
+from compass import allocation, backtest, config, explain, financials, geo, globaldata, governance, history, kpis, narrative, providers, quality, securities, thesis, stockscore, valuation, portfolio, recommend, scoring, sources, verify
 from compass.scoring import num
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
@@ -132,7 +132,9 @@ def main(argv=None):
                 history.write_json_atomic(cdir / f"{t}.json", history.clean(_compact(c)))
                 v, f2 = c.get("valuation") or {}, c["stock_v2"]
                 idx[t] = {"score_v2": f2.get("score"), "val_status": v.get("status"), "value_per_share": v.get("value_per_share"),
-                          "upside": v.get("upside"), "method": v.get("method")}
+                          "upside": v.get("upside"), "method": v.get("method"), "confidence": (v.get("confidence") or {}).get("label"),
+                          "expected_base": (v.get("expected_returns") or {}).get("base"), "quality": (c.get("quality") or {}).get("label"),
+                          "quality_score": (c.get("quality") or {}).get("overall"), "stance": (c.get("thesis") or {}).get("stance")}
             history.write_json_atomic(cdir / "index.json", history.clean({"generated": data["meta"]["generated"], "companies": idx}))
             for k in ("industries", "coverage"):
                 if ctx.get(k):
@@ -154,6 +156,11 @@ def main(argv=None):
             log.info("history: %s (%d snapshots since %s)", st["snapshot"], st["count"], st["first"])
             if ctx.get("fundamentals"):
                 history.archive_fundamentals(a.history_dir, ctx["fundamentals"], data["meta"]["generated"])
+            rh = ctx.get("research_history")
+            if rh:                                      # valuation vintages and research memory: only for validated, published builds
+                d0 = data["meta"]["generated"][:10]
+                valuation.record_history(a.history_dir / "valuation_history.json", rh["valuations"], d0)
+                thesis.remember(a.history_dir / "research_memory.json", rh["theses"], d0)
             pst = governance.append_paper(data, a.history_dir / config.MODEL["paper"]["ledger"])
             log.info("paper ledger: %s", pst)
             if data.get("allocation"):
@@ -252,8 +259,25 @@ def _phase6b(data, res, Is, rows, merged, fund, ctx, history_dir):
             s["val_upside"], s["val_method"], s["val_conf"] = round(v["upside"], 4), v["method"], v["confidence"]["label"]
         eq = (kp.get(s["ticker"]) or {}).get("earnings_quality") or {}
         s["accruals"] = eq.get("accruals")
-    ctx["companies"] = {t: {"ticker": t, "generated": data["meta"]["generated"], "stock_v2": res[t], "fundamentals": kp.get(t), "valuation": vals.get(t)}
-                        for t in res}
+    qual = {}
+    for t in res:
+        if t in Is:
+            try:
+                qual[t] = quality.assess(t, Is[t], vals.get(t))
+            except Exception:  # noqa: BLE001 - one company's failure must not stop the others
+                log.exception("quality assessment failed for %s", t)
+    ctx["companies"] = {t: {"ticker": t, "generated": data["meta"]["generated"], "stock_v2": res[t], "fundamentals": kp.get(t), "valuation": vals.get(t),
+                            "quality": qual.get(t)} for t in res}
+    try:
+        scen = thesis.load_scenarios(Path(history_dir).parent)
+        sect = {r["ticker"]: r.get("sector") for r in data["stocks"]}
+        th = {t: thesis.build(t, vals.get(t), qual.get(t), sect.get(t), scen) for t in ctx["companies"]}
+        memo = thesis.remember(Path(history_dir) / "research_memory.json", th, data["meta"]["generated"][:10], write=False)   # read-only until validated
+        ctx["research_history"] = {"valuations": vals, "theses": th}
+        for t, co in ctx["companies"].items():
+            co["thesis"], co["thesis_review"] = th.get(t), memo.get(t)
+    except Exception:  # noqa: BLE001
+        log.exception("theses / research memory not built")
     inds_by_etf = {r["etf"]: r for r in data.get("industries") or []}
     for s in data["stocks"]:
         co = ctx["companies"].get(s["ticker"])

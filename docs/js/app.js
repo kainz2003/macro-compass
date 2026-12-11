@@ -488,6 +488,7 @@ function viewStock(t) {
   <section class="sect" id="fhsec"><h2>Industry Fundamentals &amp; Financial Health</h2><p class="small">Loading…</p></section>
   <section class="sect" id="eqsec"></section>
   <section class="sect" id="valsec"></section>
+  <section class="sect" id="thsec"></section>
   <section class="sect" id="v2sec"><h2>Industry-aware score (stock-v2, research)</h2><p class="small">Loading…</p></section>
   <section class="sect grid g2">
     <div><h2>Geographic revenue exposure</h2><p class="sub">From the latest annual report's geographic segments, mapped to the 20 economies' current macro scores</p>${exposureTable(s.geo)}
@@ -509,7 +510,7 @@ async function stockV2Section(s) {
   const c = await companyFile(s.ticker);
   if (COIDX === undefined) COIDX = await getJSON('companies/index.json', true).catch(() => null);
   const SV2 = { stocks: Object.fromEntries(Object.entries(COIDX?.companies || {}).map(([k, v]) => [k, { score: v.score_v2 }])), model: { id: 'stock-v2', version: (S.d.meta.stock_model?.research?.version) || '' } };
-  overviewSection(c); fundamentalsSection(s, c); earningsQualitySection(c); valuationSection(s, c);
+  overviewSection(c); fundamentalsSection(s, c); earningsQualitySection(c); valuationSection(s, c); thesisSection(s, c);
   const el = $('#v2sec'); if (!el) return;
   const r = c?.stock_v2;
   if (!r) { el.innerHTML = `<h2>Industry-aware score (stock-v2, research)</h2><p class="small">Not available for ${esc(s.ticker)} in this build (docs/companies/${esc(s.ticker)}.json appears after the next pipeline run).</p>`; return; }
@@ -1163,7 +1164,7 @@ function valuationSection(s, c) {
     <div class="kpis"><div class="kpi"><b>${'$' + (scn.bear ?? 0).toFixed(0)} / ${'$' + scn.base.toFixed(0)} / ${'$' + (scn.bull ?? 0).toFixed(0)}</b><span>Bear / base / bull</span></div><div class="kpi"><b>${pct(V.margin_of_safety, 0)}</b><span>Margin of safety</span></div><div class="kpi"><b>${badge(cf.label, cf.label === 'high' ? 'b-ok' : cf.label === 'medium' ? 'b-slate' : 'b-warn')}</b><span>Confidence ${f2(cf.score)}</span></div><div class="kpi"><b>${esc(attract)}</b><span>Investment attractiveness (separate from quality)</span></div></div>
     <div class="grid g2"><div><h3>Quality is not valuation</h3><dl class="kv"><dt>Business quality</dt><dd>${sc2(F.quality)}</dd><dt>Financial health</dt><dd>${sc2(F.balance)}</dd><dt>Growth</dt><dd>${sc2(F.growth)}</dd><dt>Momentum</dt><dd>${sc2(F.momentum)}</dd><dt>Industry-relative (stock-v2)</dt><dd>${R ? sc(R.score) : '–'}</dd><dt>Intrinsic valuation</dt><dd>${pct(V.upside, 0)} vs price</dd></dl>
       <h3>Enterprise-to-equity bridge</h3><dl class="kv">${Object.entries(V.bridge || {}).map(([k2, v]) => `<dt>${esc(k2.replace(/_/g, ' '))}</dt><dd>${!isNum(v) ? esc(String(v ?? '–')) : k2 === 'diluted_shares' ? (v / 1e9).toFixed(3) + 'bn shares' : k2 === 'value_per_share' ? '$' + v.toFixed(2) : '$' + (v / 1e9).toFixed(2) + 'bn'}</dd>`).join('')}</dl>
-      <h3>Cross-checks</h3>${(V.cross_checks || []).length ? `<ul class="list small">${V.cross_checks.map(x => `<li>${esc(x.method)} ${x.multiple.toFixed(1)}x → $${x.value_per_share.toFixed(0)}</li>`).join('')}</ul>` : '<p class="small">No peer multiples with enough comparable companies.</p>'}</div>
+      <h3>Cross-checks</h3>${(V.cross_checks || []).length ? `<ul class="list small">${V.cross_checks.map(x => `<li>${esc(x.method)} ${isNum(x.multiple) ? x.multiple.toFixed(1) + 'x' : isNum(x.growth) ? `(DPS $${x.dps.toFixed(2)}, g ${pct(x.growth, 1)})` : ''} → $${x.value_per_share.toFixed(0)}</li>`).join('')}</ul>` : '<p class="small">No peer multiples with enough comparable companies.</p>'}</div>
     <div><h3>Assumptions</h3><div class="scroll"><table class="small"><thead><tr><th>Assumption</th><th class="r">Value</th><th>Kind</th><th>Source</th></tr></thead><tbody>${(V.assumptions || []).map(a => `<tr><td>${esc(a.name)}</td><td class="r">${a.unit === 'money' ? '$' + (a.value / 1e9).toFixed(2) + 'bn' : a.unit === 'x' ? a.value.toFixed(2) : (a.value * 100).toFixed(2) + '%'}</td><td>${badge(a.kind.startsWith('sourced') ? 'sourced' : 'modelled', a.kind.startsWith('sourced') ? 'b-ok' : 'b-slate')}</td><td>${esc(a.source)}</td></tr>`).join('')}</tbody></table></div>
       ${ed.length ? `<h3>Edit assumptions</h3><div id="val-ed" style="display:grid;grid-template-columns:1fr 6em;gap:4px 8px">${ed.map(([key, l]) => `<label class="small" for="ve-${key}">${l} (%)</label><input id="ve-${key}" data-k="${key}" type="number" step="0.1" value="${(q[key] * 100).toFixed(2)}" style="border:1px solid var(--rule);padding:2px">`).join('')}</div><p id="val-out"></p>` : ''}
       <p class="small"><b>Main drivers:</b> ${(V.drivers || []).map(esc).join(', ')}. ${(V.limitations || []).map(esc).join(' ')}</p></div></div>
@@ -1171,6 +1172,26 @@ function valuationSection(s, c) {
     <p class="small">Confidence components: ${Object.entries(cf.components || {}).map(([k2, v]) => `${esc(k2)} ${f2(v)}`).join(' · ')}. Scenario values only; no probabilities are assigned.</p>`;
   const out = $('#val-out');
   if (out) { const go = () => { $$('#val-ed input').forEach(i => { if (i.value !== i.defaultValue) q[i.dataset.k] = Number(i.value) / 100; else q[i.dataset.k] = V.inputs_js[i.dataset.k]; }); const v = MCA.valuePerShare(q); out.innerHTML = isNum(v) ? `Edited value: <b>$${v.toFixed(2)}</b> (${pct(v / V.price - 1, 0)} vs price; base $${V.value_per_share.toFixed(2)})` : '<span class="warnbox" style="display:inline-block">Invalid: the discount rate must exceed growth.</span>'; }; $$('#val-ed input').forEach(i => i.oninput = go); go(); }
+}
+let VH;
+async function thesisSection(s, c) {
+  /* market-implied expectations, scenario expected returns, measured quality, valuation history and the model thesis */
+  const el = $('#thsec'); if (!el) return; const V = c?.valuation, Q = c?.quality, T = c?.thesis, RV = c?.thesis_review;
+  if (!V && !Q && !T) { el.innerHTML = ''; return; }
+  const mi = V?.market_implied, er = V?.expected_returns;
+  if (VH === undefined) VH = await getJSON('history/valuation_history.json', true).catch(() => null);
+  const hist = VH?.series?.[s.ticker] || [];
+  const dims = Object.entries(Q?.dimensions || {});
+  el.innerHTML = `<h2>Expectations, quality and thesis ${badge('model output', 'b-warn')}</h2>
+    <div class="grid g3">
+      <div><h3>Market-implied expectations</h3>${mi?.implied != null ? `<p>The price implies <b>${esc(mi.driver)}</b> of <b>${mi.unit === 'x' ? mi.implied.toFixed(2) + 'x' : pct(mi.implied, 1)}</b>${mi.model != null ? ` vs ${pct(mi.model, 1)} in the model` : ''}.</p><p class="small">${esc(mi.reading || '')} Reverse valuation: every other assumption held fixed.</p>` : `<p class="small">${esc(mi?.note || 'Not available for this method or company.')}</p>`}
+        <h3>Expected return by scenario</h3>${er ? `<dl class="kv"><dt>Bear</dt><dd>${pct(er.bear, 1)}</dd><dt>Base</dt><dd>${pct(er.base, 1)}</dd><dt>Bull</dt><dd>${pct(er.bull, 1)}</dd></dl><p class="small">Annualised; ${esc(er.assumption)}.</p>` : '<p class="small">–</p>'}</div>
+      <div><h3>Measured quality ${Q?.label ? badge(Q.label, Q.label === 'high' ? 'b-ok' : Q.label === 'low' ? 'b-bad' : 'b-slate') : ''}</h3>${dims.length ? `<dl class="kv">${dims.map(([k, v]) => `<dt title="${esc((Q.evidence[k] || []).map(e => e.metric + ': ' + (isNum(e.value) ? (Math.abs(e.value) < 5 ? e.value.toFixed(3) : e.value.toFixed(1)) : 'n/a') + (e.detail ? ' (' + e.detail + ')' : '')).join('; '))}">${esc(k)}</dt><dd>${isNum(v) ? v.toFixed(2) : '<span class="small">insufficient data</span>'}</dd>`).join('')}</dl>
+        <p class="small">Scores 0–1 from SEC-reported financials (hover for the evidence). Not assessed (needs qualitative research): ${Object.keys(Q.not_assessed || {}).map(esc).join(', ')}.</p>` : '<p class="small">No quality assessment in this build.</p>'}</div>
+      <div><h3>Valuation history</h3>${hist.length >= 2 ? `${sparkSvg(hist.map(r => [r[0], r[1]]), 220, 40)}<p class="small">${hist.length} estimates from ${esc(hist[0][0])} to ${esc(hist.at(-1)[0])}: $${hist[0][1].toFixed(2)} → $${hist.at(-1)[1].toFixed(2)} (price $${(hist.at(-1)[2] ?? 0).toFixed(2)}).</p>` : `<p class="small">${hist.length ? 'One estimate so far' : 'No history yet'}; the history grows with each pipeline run.</p>`}
+        ${RV?.changes?.length ? `<h3>Since the last thesis</h3><ul class="list small">${RV.changes.map(x => `<li>${esc(x)}</li>`).join('')}${(RV.invalidated_by || []).map(x => `<li><b>Invalidation met:</b> ${esc(x)}</li>`).join('')}</ul>` : ''}</div></div>
+    ${T ? `<div class="sect"><h3>Investment thesis: ${badge(T.stance, T.stance === 'attractive' ? 'b-ok' : T.stance === 'unattractive' ? 'b-bad' : 'b-mute')}</h3><ul class="list">${T.points.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      <h3>Thesis invalidation conditions</h3><ul class="list small">${T.invalidation.map(x => `<li>${esc(x.text)}</li>`).join('') || '<li>none</li>'}</ul><p class="small">${esc(T.kind)}. Conditions are re-checked on every run (research memory).</p></div>` : ''}`;
 }
 const sc2 = f => f ? `${sc(f.score)} <span class="small">(${esc(f.basis || '')})</span>` : '–';
 
@@ -1255,13 +1276,14 @@ function notFound(what) { $('#view').innerHTML = `<h1>Not found</h1><p class="su
 /* ---------------- navigation: eight sections, each with sub-views ---------------- */
 const TABS = [
   { key: 'overview', label: 'Overview', subs: [['overview', 'Global overview']] },
-  { key: 'economies', label: 'Economies', subs: [['economies', '30-economy dashboard'], ['allocation', 'Macro allocation'], ['history', 'Regime history']], also: ['country'] },
+  { key: 'economies', label: 'Economies', subs: [['economies', '30-economy dashboard'], ['forecasts', 'Forecasts & regimes'], ['accuracy', 'Forecast accuracy'], ['allocation', 'Macro allocation'], ['history', 'Regime history']], also: ['country'] },
   { key: 'markets', label: 'Markets', subs: [['markets', 'Market dashboard']] },
   { key: 'calendar', label: 'Calendar', subs: [['calendar', 'Economic calendar'], ['earnings', 'Earnings']] },
+  { key: 'news', label: 'News', subs: [['news', 'News intelligence']] },
   { key: 'sectors', label: 'Sectors', subs: [['sectors', 'Sector rankings'], ['industry', 'Industry fundamentals']], also: ['sector'] },
-  { key: 'stocks', label: 'Stocks', subs: [['screener', 'Screener'], ['stock', 'Company profiles'], ['recs', 'Recommendations']] },
+  { key: 'stocks', label: 'Stocks', subs: [['screener', 'Screener'], ['scanner', 'Opportunity scanner'], ['stock', 'Company profiles'], ['recs', 'Recommendations']] },
   { key: 'portfolio', label: 'Portfolio', subs: [['portfolio', 'My portfolios']] },
-  { key: 'research', label: 'Research', subs: [['stockresearch', 'Stock research'], ['model', 'Model portfolio'], ['backtest', 'Backtest'], ['coverage', 'Coverage'], ['quality', 'Data quality']] },
+  { key: 'research', label: 'Research', subs: [['stockresearch', 'Stock research'], ['scenarios', 'Scenarios'], ['paper', 'Paper trading'], ['model', 'Model portfolio'], ['backtest', 'Backtest'], ['coverage', 'Coverage'], ['quality', 'Data quality']] },
 ];
 const tabOf = sec => TABS.find(t => t.subs.some(([k]) => k === sec) || (t.also || []).includes(sec)) || TABS[0];
 function renderNav(sec) {
@@ -1286,7 +1308,7 @@ async function doRoute() {
   renderNav(sec);
   try {
     if (window.MCViews[sec]) await window.MCViews[sec](arg, params);
-    else if (sec === 'overview') { viewOverview(arg); await window.MCViews._overviewExtras?.(); }
+    else if (sec === 'overview') { viewOverview(arg); await window.MCViews._overviewExtras?.(); await window.MCViews._intelOverview?.(); }
     else if (sec === 'country') viewCountry(arg);
     else if (sec === 'sectors') await viewSectors();
     else if (sec === 'sector') viewSector(arg);
@@ -1301,8 +1323,9 @@ async function doRoute() {
     else if (sec === 'stockresearch') await viewStockResearch(params);
     else if (sec === 'industry') await viewIndustry(arg);
     else if (sec === 'coverage') await viewCoverage();
-    else if (['economies', 'markets', 'calendar', 'earnings', 'portfolio'].includes(sec)) $('#view').innerHTML = '<p id="loading">Loading…</p>';
+    else if (['economies', 'markets', 'calendar', 'earnings', 'portfolio', 'forecasts', 'accuracy', 'news', 'scenarios', 'scanner', 'paper'].includes(sec)) $('#view').innerHTML = '<p id="loading">Loading…</p>';
     else notFound('section ' + sec);
+    await window.MCViews._newsSidebar?.(sec, arg);
   } catch (e) { console.error(e); $('#view').innerHTML = `<div class="warnbox">Could not render this view: ${esc(e.message)}</div>`; }
   if (!params.has('keep')) scrollTo(0, 0);
   document.body.dataset.route = h;            // rendered (used by tests and for styling hooks)

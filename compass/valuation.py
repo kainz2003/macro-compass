@@ -24,6 +24,13 @@ EQUITY BRIDGE  EV - debt (no double counting, metrics.total_debt) + cash - minor
   diluted weighted-average shares).
 Every assumption is labelled 'sourced' (filings, market data) or 'modelled'. Where inputs are inadequate the report
 says a reliable valuation cannot be produced. No probabilities are attached to scenarios (Phase 6C is not built).
+
+MARKET-IMPLIED EXPECTATIONS (reverse valuation): the value of the method's key driver at which the model value equals the
+  current price, holding every other assumption fixed: initial revenue growth (DCF), sustainable ROE (residual income),
+  perpetual growth (capitalisation), EV/revenue (revenue multiple). Compared with the model's own assumption.
+EXPECTED RETURN per scenario: annualised return if the price converged to the scenario value over HORIZON_YEARS, plus
+  the trailing dividend yield (a model assumption about convergence, not a forecast; no probabilities).
+DIVIDEND DISCOUNT (Gordon) cross-check for dividend payers: D1 / (CoE - g), g = min(ROE x retention, terminal growth).
 """
 from __future__ import annotations
 
@@ -39,6 +46,7 @@ ERP = 0.05                 # equity risk premium (modelled)
 DEFAULT_RF = 0.0425        # used only when no 10y Treasury yield is available (modelled, flagged)
 TERMINAL_G = 0.025
 YEARS = 10
+HORIZON_YEARS = 3
 MAX_G0, MIN_G0 = 0.30, -0.10
 DEFAULT_BETA = {"bank": 1.1, "insurer": 0.9, "utility": 0.7, "staples": 0.8, "reit": 0.9, "semiconductors": 1.3, "mining": 1.2,
                 "energy_upstream": 1.2, "biotech": 1.3, "software": 1.15}
@@ -317,7 +325,13 @@ def value_company(t: str, I: dict, rec: dict, price: float | None, market: dict,
         return out | {"status": "not_valued", "reason": "reliable valuation cannot be produced: modelled equity value is not positive",
                       "assumptions": A}
     base = report["scenarios"]["base"]
-    report["cross_checks"] = cross_checks(rec, I, peers.get(arch) or {}, debt, cash, minority, shares)
+    report["cross_checks"] = cross_checks(rec, I, peers.get(arch) or {}, debt, cash, minority, shares, coe, g)
+    try:
+        report["market_implied"] = market_implied(report.get("inputs_js"), method, price, fl.get("revenue"), (debt, cash, minority, shares))
+    except Exception:  # noqa: BLE001 - reverse valuation is a diagnostic, never blocks the valuation
+        report["market_implied"] = None
+    dy = fl["dividends"] / (price * shares) if fl.get("dividends") and fl["dividends"] > 0 else None
+    report["expected_returns"] = expected_returns(report["scenarios"], price, dy)
     out.update(report)
     out.update(assumptions=A, value_per_share=base, upside=base / price - 1, margin_of_safety=1 - price / base,
                drivers=drivers, confidence=confidence(rec, report, method, base))
@@ -325,7 +339,64 @@ def value_company(t: str, I: dict, rec: dict, price: float | None, market: dict,
     return out
 
 
-def cross_checks(rec, I, pm, debt, cash, minority, shares) -> list:
+def dividend_discount(fl: dict, ins: dict, shares: float, coe: float, g_cap: float) -> dict | None:
+    """Gordon growth on the trailing dividend: g = min(ROE x retention, terminal growth); None if no dividend or CoE <= g."""
+    div, ni, eq = fl.get("dividends"), fl.get("net_income"), ins.get("equity")
+    if not div or div <= 0 or not shares:
+        return None
+    payout = div / ni if ni and ni > 0 else None
+    g = g_cap if payout is None or not eq or eq <= 0 else float(np.clip(ni / eq * max(0.0, 1 - payout), 0.0, g_cap))
+    if coe <= g + 0.005:
+        return None
+    dps = div / shares
+    return {"method": "dividend discount (Gordon)", "value_per_share": dps * (1 + g) / (coe - g), "dps": dps, "growth": g, "payout": payout,
+            "note": "dividend-paying cross-check; sensitive to payout policy and buybacks (excluded)"}
+
+
+def _bisect(f, lo: float, hi: float, target: float, it: int = 80) -> float | None:
+    """x in [lo, hi] with f(x) = target for increasing f; None if the target is outside the bracket."""
+    a, b = f(lo), f(hi)
+    if a is None or b is None or not (a <= target <= b):
+        return None
+    for _ in range(it):
+        m = (lo + hi) / 2
+        v = f(m)
+        if v is None:
+            return None
+        lo, hi = (m, hi) if v < target else (lo, m)
+    return (lo + hi) / 2
+
+
+def market_implied(q: dict | None, method: str, price: float, rev: float | None = None, bridge_items: tuple | None = None) -> dict | None:
+    """Reverse valuation: the key driver at which model value = price, all else equal."""
+    if method == "revenue_multiple" and rev and bridge_items:
+        debt, cash, minority, shares = bridge_items
+        ev = price * shares + (debt or 0) - (cash or 0) + (minority or 0)
+        return {"driver": "EV/revenue", "implied": ev / rev, "unit": "x"}
+    if not q:
+        return None
+    if q["kind"] == "dcf":
+        x = _bisect(lambda g0: value_per_share(dict(q, g0=g0)), -0.25, 0.60, price)
+        return {"driver": "initial revenue growth (fading to terminal over 10 years)", "implied": x, "model": q["g0"], "unit": "ratio",
+                "reading": None if x is None else ("price implies more growth than the model assumes" if x > q["g0"] else "price implies less growth than the model assumes"),
+                "note": None if x is not None else "outside -25%..60%: the price cannot be explained by growth alone at these margins and discount rates"}
+    if q["kind"] == "ri":
+        x = _bisect(lambda r: value_per_share(dict(q, roe=r)), q["g"] + 1e-4, 0.60, price)
+        return {"driver": "sustainable ROE", "implied": x, "model": q["roe"], "unit": "ratio",
+                "reading": None if x is None else ("price implies a higher ROE than the model assumes" if x > q["roe"] else "price implies a lower ROE than the model assumes")}
+    if q["kind"] == "cap":
+        x = _bisect(lambda g: value_per_share(dict(q, g=g)), -0.10, q["coe"] - 0.002, price)
+        return {"driver": "perpetual cash-flow growth", "implied": x, "model": q["g"], "unit": "ratio"}
+    return None
+
+
+def expected_returns(scenarios: dict, price: float, dividend_yield: float | None, years: int = HORIZON_YEARS) -> dict:
+    out = {k: ((v / price) ** (1 / years) - 1 + (dividend_yield or 0.0)) if v and v > 0 else None for k, v in scenarios.items()}
+    return out | {"horizon_years": years, "dividend_yield": dividend_yield,
+                  "assumption": f"price converges to each scenario value over {years} years, plus the trailing dividend yield; a model assumption, not a forecast"}
+
+
+def cross_checks(rec, I, pm, debt, cash, minority, shares, coe=None, g=None) -> list:
     fl, ins = I["flow"], I["inst"]
     out = []
     if pm.get("pe") and (fl.get("net_income") or 0) > 0:
@@ -341,6 +412,9 @@ def cross_checks(rec, I, pm, debt, cash, minority, shares) -> list:
             out.append({"method": "peer P/TBV", "multiple": pm["ptb"], "value_per_share": tb * pm["ptb"] / shares})
     elif rec["archetype"] == "insurer" and pm.get("pb") and ins.get("equity"):
         out.append({"method": "peer P/B", "multiple": pm["pb"], "value_per_share": ins["equity"] * pm["pb"] / shares})
+    ddm = dividend_discount(fl, ins, shares, coe, g) if coe is not None else None
+    if ddm:
+        out.append(ddm)
     if rec["archetype"] == "reit" and pm.get("p_ffo") and fl.get("net_income") is not None and fl.get("da") is not None:
         out.append({"method": "peer P/FFO", "multiple": pm["p_ffo"], "value_per_share": (fl["net_income"] + fl["da"] - (fl.get("gain_on_property_sales") or 0)) * pm["p_ffo"] / shares})
     return out
@@ -378,3 +452,31 @@ def value_all(v2: dict, inputs: dict, prices: dict, market: dict, industries: di
         except Exception as e:  # noqa: BLE001 - one company's failure must not stop the others
             out[t] = {"ticker": t, "status": "error", "reason": f"valuation failed: {str(e)[:120]}"}
     return out
+
+
+def record_history(path, vals: dict, date: str, keep: int = 400) -> dict:
+    """Append-only valuation vintages: docs/history/valuation_history.json {ticker: [[date, value, price, bear, bull, method, confidence]]}.
+    One row per ticker per date; a later run on the same date replaces that date's row (same-day re-runs), older rows are never edited."""
+    from .history import read_json, write_json_atomic
+    store = read_json(path, None) or {"meta": {}, "series": {}}
+    ser = store.setdefault("series", {})
+    n = 0
+    for t, v in vals.items():
+        if v.get("status") != "valued":
+            continue
+        sc = v.get("scenarios") or {}
+        row = [date, round(v["value_per_share"], 4), v.get("price"), sc.get("bear") and round(sc["bear"], 4), sc.get("bull") and round(sc["bull"], 4),
+               v.get("method"), (v.get("confidence") or {}).get("label")]
+        rows = ser.setdefault(t, [])
+        if rows and rows[-1][0] == date:
+            rows[-1] = row
+        elif not rows or rows[-1][0] < date:
+            rows.append(row)
+        else:
+            continue                      # never insert into the past
+        del rows[:-keep]
+        n += 1
+    store["meta"] = {"updated": date, "columns": ["date", "value_per_share", "price", "bear", "bull", "method", "confidence"],
+                     "note": "model estimates (valuation-6b), one row per run date; shows how the estimate changed over time"}
+    write_json_atomic(path, store)
+    return {"recorded": n}

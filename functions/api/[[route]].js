@@ -4,7 +4,7 @@
 
    GET    /api/me                               identity
    GET    /api/portfolios                       list
-   POST   /api/portfolios                       {name, base_currency, benchmark, risk_free}
+   POST   /api/portfolios                       {name, base_currency, benchmark, risk_free, objective, constraints}
    PATCH  /api/portfolios/:id                   rename / settings
    DELETE /api/portfolios/:id
    GET    /api/portfolios/:id/transactions
@@ -13,19 +13,37 @@
    GET    /api/portfolios/:id/export            CSV
    PATCH  /api/transactions/:id
    DELETE /api/transactions/:id
+   GET    /api/instruments                      instrument metadata (name, exchange, type, notes, manual price)
+   PUT    /api/instruments/:symbol              upsert;  DELETE /api/instruments/:symbol
+   GET    /api/quotes?symbols=A,B               delayed quotes (Yahoo chart endpoint), cached 5 minutes per symbol in D1
    GET    /api/symbols                          held symbols only (Access service token used by the market-data workflow)
    POST   /api/refresh                          dispatches the market-data workflow (at most every 10 minutes)        */
 import { validateTxn, ledger, parseCSV, toCSV } from '../../docs/js/pf-core.mjs';
 
 const J = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'content-type': 'application/json' } });
 const bad = (msg, status = 400) => J({ error: msg }, status);
-const FIELDS = ['date', 'type', 'symbol', 'quantity', 'price', 'amount', 'fee', 'currency', 'fx_rate', 'note'];
+const FIELDS = ['date', 'type', 'symbol', 'quantity', 'price', 'amount', 'fee', 'currency', 'fx_rate', 'ratio', 'to_currency', 'to_amount', 'note'];
+const LIMIT_KEYS = { max_position: [0.01, 1], max_sector: [0.05, 1], max_country: [0.05, 1], max_foreign_currency: [0, 1], max_corr_cluster: [0.05, 1], drawdown_alert: [-0.9, -0.01], vol_spike: [1.1, 5] };
+const SYM = /^[A-Za-z0-9.^=_-]{1,20}$/;
+function cleanConstraints(c) {        // only known numeric limits within sane bounds; returns [json|null, error|null]
+  if (c == null || c === '') return [null, null];
+  if (typeof c !== 'object' || Array.isArray(c)) return [null, 'constraints must be an object'];
+  const o = {};
+  for (const [k, v] of Object.entries(c)) {
+    if (v === null || v === '') continue;
+    const b = LIMIT_KEYS[k]; if (!b) return [null, `unknown constraint ${k}`];
+    const n = Number(v); if (!(n >= b[0] && n <= b[1])) return [null, `${k} must be between ${b[0]} and ${b[1]}`];
+    o[k] = n;
+  }
+  return [Object.keys(o).length ? JSON.stringify(o) : null, null];
+}
 const CCY = /^[A-Z]{3}$/;
 
 function clean(t) {
   const o = {};
   for (const k of FIELDS) if (t[k] !== undefined && t[k] !== null && t[k] !== '') o[k] = t[k];
-  for (const k of ['quantity', 'price', 'amount', 'fee', 'fx_rate']) if (o[k] !== undefined) o[k] = Number(o[k]);
+  for (const k of ['quantity', 'price', 'amount', 'fee', 'fx_rate', 'ratio', 'to_amount']) if (o[k] !== undefined) o[k] = Number(o[k]);
+  if (o.to_currency) o.to_currency = String(o.to_currency).trim().toUpperCase();
   if (o.symbol) o.symbol = String(o.symbol).trim().toUpperCase();
   if (o.currency) o.currency = String(o.currency).trim().toUpperCase();
   if (o.type) o.type = String(o.type).trim().toLowerCase() === 'opening' ? 'transfer_in' : String(o.type).trim().toLowerCase();
@@ -66,6 +84,43 @@ async function insertTxn(DB, pid, t) {
   return r;
 }
 
+/* Delayed quotes: Yahoo's chart endpoint, at most one request per symbol per 5 minutes (D1 cache). A failed fetch serves
+   the last good quote labelled 'stale'; nothing is ever labelled real-time. */
+export const QUOTE_TTL_MS = 300e3;
+export function parseChart(sym, j, nowMs = Date.now()) {
+  const m = j?.chart?.result?.[0]?.meta;
+  if (!m || !Number.isFinite(m.regularMarketPrice)) return null;
+  const reg = m.currentTradingPeriod?.regular, now = nowMs / 1000;
+  const session = reg ? (now >= reg.start && now < reg.end ? 'open' : now < reg.start ? 'pre-market' : 'closed') : 'unknown';
+  return { symbol: sym, price: m.regularMarketPrice, previous_close: m.chartPreviousClose ?? m.previousClose ?? null, currency: m.currency || null,
+           exchange: m.fullExchangeName || m.exchangeName || null, timezone: m.exchangeTimezoneName || null,
+           market_time: Number.isFinite(m.regularMarketTime) ? new Date(m.regularMarketTime * 1000).toISOString() : null, session,
+           delay: 'delayed (exchange-dependent, typically 15-20 minutes); not real-time', source: 'Yahoo Finance chart endpoint (unofficial)' };
+}
+async function quotes(DB, list, fetcher) {
+  const out = {}, now = Date.now();
+  const cached = Object.fromEntries(((await DB.prepare(`SELECT * FROM quote_cache WHERE symbol IN (${list.map(() => '?').join(',')})`).bind(...list).all()).results || []).map(r => [r.symbol, r]));
+  const todo = list.filter(s => !(cached[s] && now - Date.parse(cached[s].fetched_at) < QUOTE_TTL_MS));
+  list.filter(s => !todo.includes(s)).forEach(s => { out[s] = { ...JSON.parse(cached[s].json), fetched_at: cached[s].fetched_at, status: 'cached' }; });
+  for (let i = 0; i < todo.length; i += 6) {
+    await Promise.all(todo.slice(i, i + 6).map(async s => {
+      try {
+        const r = await fetcher(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(s)}?range=1d&interval=5m`, { headers: { 'user-agent': 'Mozilla/5.0 (macro-compass private research)' } });
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        const q = parseChart(s, await r.json(), now);
+        if (!q) throw new Error('no quote in response');
+        const at = new Date(now).toISOString();
+        await DB.prepare('INSERT INTO quote_cache (symbol, json, fetched_at) VALUES (?, ?, ?) ON CONFLICT(symbol) DO UPDATE SET json = excluded.json, fetched_at = excluded.fetched_at').bind(s, JSON.stringify(q), at).run();
+        out[s] = { ...q, fetched_at: at, status: 'fresh' };
+      } catch (e) {
+        out[s] = cached[s] ? { ...JSON.parse(cached[s].json), fetched_at: cached[s].fetched_at, status: 'stale', error: String(e.message || e).slice(0, 120) }
+                           : { symbol: s, status: 'unavailable', error: String(e.message || e).slice(0, 120) };
+      }
+    }));
+  }
+  return { quotes: out, ttl_seconds: QUOTE_TTL_MS / 1000, note: 'Delayed quotes; a stale quote is the last successful fetch and is labelled as such.' };
+}
+
 export async function handle(request, env, user) {
   const DB = env.DB;
   const url = new URL(request.url);
@@ -96,6 +151,41 @@ export async function handle(request, env, user) {
     return J({ ok: true, note: 'market data refresh started; new prices appear after the workflow and deployment finish (a few minutes)' });
   }
 
+  if (seg[0] === 'quotes' && m === 'GET') {
+    const list = [...new Set((url.searchParams.get('symbols') || '').split(',').map(x => x.trim().toUpperCase()).filter(Boolean))];
+    if (!list.length || list.length > 60 || !list.every(x => SYM.test(x))) return bad('symbols: 1-60 Yahoo symbols, comma-separated');
+    return J(await quotes(DB, list, env.fetchImpl || fetch));
+  }
+
+  if (seg[0] === 'instruments') {
+    if (seg.length === 1 && m === 'GET') return J({ instruments: (await DB.prepare('SELECT * FROM instruments WHERE owner = ? ORDER BY symbol').bind(owner).all()).results || [] });
+    const sym = String(seg[1] || '').toUpperCase();
+    if (!SYM.test(sym)) return bad('invalid symbol');
+    const before = await DB.prepare('SELECT * FROM instruments WHERE owner = ? AND symbol = ?').bind(owner, sym).first();
+    if (m === 'DELETE') {
+      await DB.prepare('DELETE FROM instruments WHERE owner = ? AND symbol = ?').bind(owner, sym).run();
+      await audit(DB, owner, 'delete', 'instrument', null, before, null);
+      return J({ ok: true });
+    }
+    if (m === 'PUT') {
+      const b = await body() || {};
+      const str = (v, n) => v == null || v === '' ? null : String(v).slice(0, n);
+      const mp = b.manual_price == null || b.manual_price === '' ? null : Number(b.manual_price);
+      if (mp != null && !(mp > 0)) return bad('manual_price must be > 0');
+      const mpd = str(b.manual_price_date, 10);
+      if (mp != null && !/^\d{4}-\d{2}-\d{2}$/.test(mpd || '')) return bad('manual_price_date (YYYY-MM-DD) required with a manual price');
+      const cur = str(b.currency, 3);
+      if (cur && !CCY.test(cur.toUpperCase())) return bad('currency must be a 3-letter code');
+      const row = await DB.prepare(`INSERT INTO instruments (owner, symbol, name, exchange, security_type, currency, notes, manual_price, manual_price_date) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ON CONFLICT(owner, symbol) DO UPDATE SET name = excluded.name, exchange = excluded.exchange, security_type = excluded.security_type, currency = excluded.currency,
+        notes = excluded.notes, manual_price = excluded.manual_price, manual_price_date = excluded.manual_price_date, updated_at = strftime('%Y-%m-%dT%H:%M:%SZ','now') RETURNING *`)
+        .bind(owner, sym, str(b.name, 120), str(b.exchange, 40), str(b.security_type, 30), cur ? cur.toUpperCase() : null, str(b.notes, 1000), mp, mp != null ? mpd : null).first();
+      await audit(DB, owner, before ? 'update' : 'create', 'instrument', null, before, row);
+      return J({ instrument: row });
+    }
+    return bad('not found', 404);
+  }
+
   if (seg[0] === 'portfolios') {
     if (seg.length === 1 && m === 'GET')
       return J({ portfolios: (await DB.prepare('SELECT * FROM portfolios WHERE owner = ? ORDER BY id').bind(owner).all()).results || [] });
@@ -106,8 +196,10 @@ export async function handle(request, env, user) {
       if (!CCY.test(base)) return bad('base_currency must be a 3-letter code');
       const rf = b.risk_free == null ? 0.03 : Number(b.risk_free);
       if (!(rf >= -0.05 && rf <= 0.25)) return bad('risk_free must be an annual rate between -5% and 25%');
-      const p = await DB.prepare('INSERT INTO portfolios (owner, name, base_currency, benchmark, risk_free) VALUES (?, ?, ?, ?, ?) RETURNING *')
-        .bind(owner, name, base, String(b.benchmark || 'SPY').toUpperCase().slice(0, 20), rf).first();
+      const [cons, ce] = cleanConstraints(b.constraints);
+      if (ce) return bad(ce);
+      const p = await DB.prepare('INSERT INTO portfolios (owner, name, base_currency, benchmark, risk_free, objective, constraints_json) VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING *')
+        .bind(owner, name, base, String(b.benchmark || 'SPY').toUpperCase().slice(0, 20), rf, b.objective ? String(b.objective).slice(0, 500) : null, cons).first();
       await audit(DB, owner, 'create', 'portfolio', p.id, null, p);
       return J({ portfolio: p }, 201);
     }
@@ -119,8 +211,11 @@ export async function handle(request, env, user) {
       const upd = { name: b.name != null ? String(b.name).trim().slice(0, 80) : p.name, base_currency: b.base_currency ? String(b.base_currency).toUpperCase() : p.base_currency,
                     benchmark: b.benchmark ? String(b.benchmark).toUpperCase().slice(0, 20) : p.benchmark, risk_free: b.risk_free != null ? Number(b.risk_free) : p.risk_free };
       if (!upd.name || !CCY.test(upd.base_currency) || !(upd.risk_free >= -0.05 && upd.risk_free <= 0.25)) return bad('invalid portfolio settings');
-      const n = await DB.prepare("UPDATE portfolios SET name = ?, base_currency = ?, benchmark = ?, risk_free = ?, updated_at = strftime('%Y-%m-%dT%H:%M:%SZ','now') WHERE id = ? AND owner = ? RETURNING *")
-        .bind(upd.name, upd.base_currency, upd.benchmark, upd.risk_free, pid, owner).first();
+      const [cons, ce] = b.constraints !== undefined ? cleanConstraints(b.constraints) : [p.constraints_json, null];
+      if (ce) return bad(ce);
+      const obj = b.objective !== undefined ? (b.objective ? String(b.objective).slice(0, 500) : null) : p.objective;
+      const n = await DB.prepare("UPDATE portfolios SET name = ?, base_currency = ?, benchmark = ?, risk_free = ?, objective = ?, constraints_json = ?, updated_at = strftime('%Y-%m-%dT%H:%M:%SZ','now') WHERE id = ? AND owner = ? RETURNING *")
+        .bind(upd.name, upd.base_currency, upd.benchmark, upd.risk_free, obj, cons, pid, owner).first();
       await audit(DB, owner, 'update', 'portfolio', pid, p, n);
       return J({ portfolio: n });
     }
