@@ -35,7 +35,7 @@ TZ = {"USA": "America/New_York", "CAN": "America/Toronto", "MEX": "America/Mexic
       "BEL": "Europe/Brussels", "CHE": "Europe/Zurich", "SWE": "Europe/Stockholm", "DNK": "Europe/Copenhagen", "NOR": "Europe/Oslo",
       "POL": "Europe/Warsaw", "TUR": "Europe/Istanbul", "ISR": "Asia/Jerusalem", "SAU": "Asia/Riyadh", "ZAF": "Africa/Johannesburg",
       "JPN": "Asia/Tokyo", "CHN": "Asia/Shanghai", "IND": "Asia/Kolkata", "KOR": "Asia/Seoul", "TWN": "Asia/Taipei", "AUS": "Australia/Sydney",
-      "IDN": "Asia/Jakarta", "SGP": "Asia/Singapore", "THA": "Asia/Bangkok", "EUR": "Europe/Frankfurt"}
+      "IDN": "Asia/Jakarta", "SGP": "Asia/Singapore", "THA": "Asia/Bangkok", "EUR": "Europe/Berlin"}
 # (pattern, category, polarity, importance). polarity +1: higher is stronger economy; -1: higher is weaker; 0: neither
 # (inflation and rates are reported as above/below, not good/bad). Importance is a model assignment, labelled as such.
 RULES = [
