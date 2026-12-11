@@ -5,12 +5,12 @@ name: deploy
 # privacy guard fails, the tests fail, or Cloudflare credentials are missing.
 on:
   workflow_run:
-    workflows: ["update", "events-earnings", "market-data", "research"]
+    workflows: ["update-data", "events-earnings", "market-data", "research"]
     types: [completed]
     branches: [main]
   push:
     branches: [main]
-    paths: ["docs/js/**", "docs/css/**", "docs/index.html", "functions/**", "migrations/**", "wrangler.toml"]
+    paths: ["docs/js/**", "docs/css/**", "docs/index.html", "docs/data.json", "functions/**", "migrations/**", "wrangler.toml"]
   workflow_dispatch: {}
 
 permissions:
