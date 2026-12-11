@@ -43,6 +43,9 @@ ITEMS = {
     # insurers
     "premiums": ("flow", MONEY, ["PremiumsEarnedNet", "PremiumsEarnedNetPropertyAndCasualty"]),
     "claims": ("flow", MONEY, ["PolicyholderBenefitsAndClaimsIncurredNet", "IncurredClaimsPropertyCasualtyAndLiability"]),
+    "acquisition_costs": ("flow", MONEY, ["AmortizationOfDeferredPolicyAcquisitionCosts", "DeferredPolicyAcquisitionCostAmortizationExpense"]),
+    "other_underwriting_expense": ("flow", MONEY, ["OtherUnderwritingExpense"]),
+    "investment_income": ("flow", MONEY, ["NetInvestmentIncome"]),
     # REITs (approximate FFO inputs)
     "gain_on_property_sales": ("flow", MONEY, ["GainsLossesOnSalesOfInvestmentRealEstate", "GainLossOnSaleOfRealEstateInvestmentProperty",
                                                "GainLossOnDispositionOfAssets1", "GainLossOnSaleOfPropertyPlantEquipment"]),
@@ -75,6 +78,13 @@ ITEMS = {
     "rpo": ("instant", MONEY, ["RevenueRemainingPerformanceObligation"]),
     # point-in-time shares outstanding: cover-page count (as of a date shortly before filing), then balance-sheet count
     "shares_outstanding": ("instant", SHARES, ["dei:EntityCommonStockSharesOutstanding", "CommonStockSharesOutstanding"]),
+    "investments": ("instant", MONEY, ["Investments", "MarketableSecurities"]),
+    "debt_due_1y": ("instant", MONEY, ["LongTermDebtMaturitiesRepaymentsOfPrincipalInNextTwelveMonths"]),
+    "debt_due_2y": ("instant", MONEY, ["LongTermDebtMaturitiesRepaymentsOfPrincipalInYearTwo"]),
+    "debt_due_3y": ("instant", MONEY, ["LongTermDebtMaturitiesRepaymentsOfPrincipalInYearThree"]),
+    "debt_due_4y": ("instant", MONEY, ["LongTermDebtMaturitiesRepaymentsOfPrincipalInYearFour"]),
+    "debt_due_5y": ("instant", MONEY, ["LongTermDebtMaturitiesRepaymentsOfPrincipalInYearFive"]),
+    "debt_due_after_5y": ("instant", MONEY, ["LongTermDebtMaturitiesRepaymentsOfPrincipalAfterYearFive"]),
     "cet1_ratio": ("instant", PURE, ["CommonEquityTierOneCapitalRatio", "CommonEquityTierOneCapitalToRiskWeightedAssets"]),
     "tier1_ratio": ("instant", PURE, ["TierOneRiskBasedCapitalToRiskWeightedAssets"]),
 }

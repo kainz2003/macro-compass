@@ -45,7 +45,7 @@ FACTOR_PROXIES = {"IEF": "iShares 7-10 Year Treasury Bond ETF (rates)", "DBC": "
                   "UUP": "Invesco DB US Dollar Index Bullish (USD)", "IWM": "iShares Russell 2000 (small caps)",
                   "IWD": "iShares Russell 1000 Value", "IWF": "iShares Russell 1000 Growth", "MTUM": "iShares MSCI USA Momentum Factor",
                   "QUAL": "iShares MSCI USA Quality Factor", "TLT": "iShares 20+ Year Treasury Bond ETF", "HYG": "iShares iBoxx High Yield Corporate Bond",
-                  "LQD": "iShares iBoxx Investment Grade Corporate Bond", "TIP": "iShares TIPS Bond ETF"}
+                  "LQD": "iShares iBoxx Investment Grade Corporate Bond", "TIP": "iShares TIPS Bond ETF", "GLD": "SPDR Gold Shares"}
 COMMODITIES = {"CL=F": "WTI crude oil", "BZ=F": "Brent crude", "NG=F": "Natural gas", "GC=F": "Gold", "SI=F": "Silver", "HG=F": "Copper"}
 RATES = {"^IRX": "US 13-week T-bill", "^FVX": "US 5-year Treasury", "^TNX": "US 10-year Treasury", "^TYX": "US 30-year Treasury", "^VIX": "CBOE VIX"}
 CCY = ["EUR", "GBP", "JPY", "CAD", "CHF", "AUD", "CNY", "INR", "KRW", "BRL", "MXN", "SEK", "DKK", "NOK", "PLN", "TRY", "ILS", "SAR",

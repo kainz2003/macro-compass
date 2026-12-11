@@ -188,3 +188,44 @@ See `TRADING.md`. In brief:
 - **Overview:** adds the global regime, early warning, model opportunities and major news.
 
 No navigation item was added without a working view behind it.
+
+## Intelligence research phase (branch `intelligence-research`, built on `platform-upgrade-intelligence`)
+
+| Module | Role | Feeds |
+|---|---|---|
+| `compass/pit.py` → `docs/research/pit/macro.json` | Point-in-time macro store: ALFRED first releases, FRED market series, ECB. Records publication lags and vintage methods; `PIT.known/last/yoy/change` queries never see unpublished or revised data; `monitor()` reports the yield curve, credit, liquidity and core inflation | `forecast.py` (US regime: HY OAS credit status, curve evidence), `equity_forecast.py` (sector macro sensitivity, US ERP) |
+| `compass/equity_forecast.py` → `docs/equity_forecasts.json` | Expected returns for 30 country ETFs, the index ETFs and 11 sectors (French 49 industries). Baseline plus a pre-specified ridge model, walk-forward evaluation (OOS R², rank IC, tercile spread), risk measures (EWMA volatility, CVaR, drawdown), macro sensitivities and sector consensus fundamentals. The model is published only when it passes the out-of-sample test | Markets → Expected returns; theses (sector view); sector fundamentals |
+| `pf-core.mjs` FACTORS + `stressTest(…, cov)` + `macroSensitivity` | Inflation (TIP−IEF), credit (HYG−IEF), growth (XLY−XLP) and oil (WTI) factors; 90% scenario bands from the beta covariance; a custom-scenario builder | Portfolio → Exposures & attribution |
+| `compass/thesis.py` `context()/enrich()` | Supporting evidence, counterarguments, catalysts (earnings dates, news), risks (scenarios, negative news, weak quality dimensions), a scenario table and a confidence assessment; the research memory flags new risks and counterarguments | company pages, paper-trading decisions |
+| `compass/trading/research.py` → `docs/research/strategy_research.json` | Walk-forward strategy selection (choices made on training windows only), passive benchmarks, a square-root impact cost model, the ten-order ceiling in backtests, leave-one-out signal attribution, rejection analysis | Research → Paper trading |
+
+**Schedules:**
+- The daily `market-data` job now runs `compass.pit` and `compass.equity_forecast` in its existing slot (no new schedule). It needs `FRED_API_KEY`, which is already a secret.
+- The research workflow's new stage `equity` runs the sector model on the Kenneth French history and the strategy walk-forward.
+
+## Complete intelligence platform (branch `complete-intelligence-platform`)
+
+```
+ point-in-time store (pit.py: FRED/ALFRED, ECB, StatCan, ONS, BIS) ─┐     macro panel (IMF, OECD, BIS, ETFs) ─┐     SEC XBRL (Company Facts + filing instances)
+                                                                     ▼                                         ▼                         │
+  macro_intel.py (momentum, surprises, recession, turning points,   forecast.py (forecasts, regimes,        equity_forecast.py         segments.py (business segments, SOTP)
+  vulnerability, reaction functions) ──► docs/macro_intel.json      analogues) ──► forecasts.json           (expected returns)          specialist.py (banks, insurers, REITs)
+  cross_asset.py (rates, credit, FX, commodities, gold, correlation, regime performance) ──► docs/cross_asset.json                     └─► company files (specialist, segments, sotp)
+  transmission.py (macro → factor links: historical where significant, assumptions otherwise; → assets, sectors, companies) ──► docs/transmission.json
+  signal_research.py (pre-registered candidates, expanding/rolling walk-forward, BH-FDR, costs, regimes) ──► docs/research/signal_research.json
+  thesis.py (+ evidence that would change it, macro sensitivity, fact/estimate/model/interpretation labels) ──► company pages, research memory, paper trading
+  pf-core.mjs (+ capSimplex, optimise: min variance / risk parity / max Sharpe, whatIf, regimeResilience, hedgeAnalysis) ──► Portfolio → Optimise & what-if
+  Scenario Lab (intel.js) applies transmission links in the browser and hands factor shocks to the portfolio (Exposures, prefilled custom scenario)
+```
+
+**Navigation:** Global Macro · Countries · Calendar & Surprises · Cross-Asset · Sectors · Equities · Portfolio · Scenario Lab · Opportunities · News · Validation · Research Memory.
+- Drill-down path: a macro observation leads to its country (country intelligence), then to its assets (Cross-Asset, Expected returns), then to sectors (the lab's sector impacts and sector pages), then to companies (thesis, segments, specialist ratios), then to the portfolio (Exposures, prefilled scenario, Optimise & what-if).
+
+**Schedules:**
+- The daily `market-data` job adds `macro_intel`, `cross_asset` and `transmission`. Each is non-fatal: a failure is a visible warning and the previous file is kept.
+- The research stage `equity` adds `signal_research`.
+- `connectivity` is manual.
+
+**Backend:**
+- No new D1 migration and no API change.
+- Business segments are parsed from the same XBRL instances the geography pipeline already downloads, so no extra SEC requests.

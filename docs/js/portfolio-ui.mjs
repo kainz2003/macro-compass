@@ -5,7 +5,7 @@ import * as P from './pf-core.mjs';
 
 const M = window.MC;
 const { $, $$, esc, isNum, pct, pctu, badge, heat, table, lineChart } = M;
-const SUBS = [['overview', 'Overview'], ['holdings', 'Holdings'], ['performance', 'Performance'], ['risk', 'Risk'], ['monitor', 'Risk monitor'], ['exposures', 'Exposures & attribution'], ['correlation', 'Correlation'],
+const SUBS = [['overview', 'Overview'], ['holdings', 'Holdings'], ['performance', 'Performance'], ['risk', 'Risk'], ['monitor', 'Risk monitor'], ['exposures', 'Exposures & attribution'], ['optimise', 'Optimise & what-if'], ['correlation', 'Correlation'],
   ['concentration', 'Concentration'], ['earnings', 'Earnings'], ['events', 'Economic events'], ['news', 'News'], ['transactions', 'Transactions']];
 const SECTOR = { Technology: 'TECH', 'Communication Services': 'COMM', 'Consumer Cyclical': 'DISC', 'Consumer Defensive': 'STAP', Healthcare: 'HLTH',
   'Financial Services': 'FINL', Industrials: 'INDU', 'Basic Materials': 'MATL', Energy: 'ENRG', Utilities: 'UTIL', 'Real Estate': 'REIT' };
@@ -106,6 +106,7 @@ async function render(arg, params) {
   }
   if (params?.get('p')) ST.pid = +params.get('p');
   if (params?.get('s') && SUBS.some(([k]) => k === params.get('s'))) ST.sub = params.get('s');
+  ST.scn = params?.get('scn') || null;                                   // factor shocks from the scenario lab
   if (!list.find(p => p.id === ST.pid)) ST.pid = list[0]?.id ?? null;
   const p = list.find(x => x.id === ST.pid);
   view.innerHTML = `<div class="pfbar"><h1>Portfolio</h1>
@@ -126,7 +127,7 @@ async function render(arg, params) {
   if (A.missingPrices.length) body.insertAdjacentHTML('beforeend', `<div class="warnbox">No price history yet for ${A.missingPrices.map(esc).join(', ')}: these holdings are excluded from values and performance until the next market-data run (or use Refresh prices).</div>`);
   if (A.L.errors.length) body.insertAdjacentHTML('beforeend', `<div class="warnbox">${A.L.errors.map(e => esc(e.error)).join('<br>')}</div>`);
   body.insertAdjacentHTML('beforeend', '<p id="loading" class="small">Calculating…</p>');
-  await ({ overview, holdings, performance, risk: riskView, monitor, exposures, correlation, concentration: concView, earnings, events, news, transactions }[ST.sub])(body, A);
+  await ({ overview, holdings, performance, risk: riskView, monitor, exposures, optimise, correlation, concentration: concView, earnings, events, news, transactions }[ST.sub])(body, A);
   $('#loading')?.remove();
   clearInterval(ST.timer);
   ST.timer = setInterval(() => {      // refresh delayed quotes while this portfolio is on screen and no form is being edited
@@ -376,7 +377,9 @@ async function exposures(el, A) {
     <div class="sect"><h3>Factor exposures (last year, daily)</h3><div id="xfe"></div></div>
     <div class="sect"><h3>Contribution to risk (last year)</h3><div id="xrc"></div></div>
     <div class="sect"><h3>Contribution to return</h3>${periodSeg('xp')}<div id="xat"></div></div>
-    <div class="sect"><h3>Scenario stress test (hypothetical)</h3><div id="xsc"></div></div>`);
+    <div class="sect"><h3>Macro sensitivity</h3><div id="xms"></div></div>
+    <div class="sect"><h3>Scenario stress test (hypothetical)</h3><div id="xsc"></div></div>
+    <div class="sect"><h3>Build your own scenario</h3><form class="panel form" id="xcf"></form><div id="xcr"></div></div>`);
   $('#xfe').innerHTML = FE.insufficient ? `<p class="small">${esc(FE.insufficient)}</p>`
     : `<div class="scroll"><table><thead><tr><th>Factor</th><th class="r">Beta</th><th class="r">t-stat</th><th>Reading</th></tr></thead><tbody>${FE.exposures.map(e => `<tr><td>${esc(e.label)}</td><td class="r">${fmt(e.beta)}</td><td class="r">${fmt(e.t, 1)}</td><td class="small">${Math.abs(e.t) < 2 ? 'not significant' : e.beta > 0 ? 'positive exposure' : 'negative exposure'}</td></tr>`).join('')}</tbody></table></div>
        <p class="small">${FE.observations} days ${esc(FE.period.join(' to '))} · R² ${fmt(FE.r_squared)} · ${esc(FE.method)}. Returns are in ${esc(A.base)}, so currency moves are part of the exposures. Interest-rate sensitivity: a +1 rates beta gains about the 7-10y Treasury ETF's return (≈ +7–8% per 1pp fall in yields).</p>`;
@@ -390,11 +393,83 @@ async function exposures(el, A) {
   $$('#xp [data-p]').forEach(b => b.onclick = () => { ST.period = b.dataset.p; window.MCViews.portfolio(); });
   if (FE.insufficient) $('#xsc').innerHTML = '<p class="small">Stress tests use the factor exposures above and appear once they can be estimated.</p>';
   else {
-    const rows = sc.map(x => P.stressTest(FE.exposures, x)).map((r, i) => ({ ...r, mech: sc[i].mechanism, money: isNum(r.impact) ? r.impact * total : null }));
-    table($('#xsc'), [{ key: 'label', label: 'Scenario' }, { key: 'impact', label: 'Portfolio impact', num: true, fmt: r => sp(r.impact, 1) }, { key: 'money', label: A.base, num: true, fmt: r => signed(r.money, 0) },
+    const rows = sc.map(x => P.stressTest(FE.exposures, x, FE.cov)).map((r, i) => ({ ...r, mech: sc[i].mechanism, money: isNum(r.impact) ? r.impact * total : null }));
+    table($('#xsc'), [{ key: 'label', label: 'Scenario' }, { key: 'impact', label: 'Portfolio impact', num: true, fmt: r => sp(r.impact, 1) },
+      { key: 'band90', label: '± (90%, estimation)', num: true, fmt: r => isNum(r.band90) ? pctu(r.band90, 1) : '–' }, { key: 'money', label: A.base, num: true, fmt: r => signed(r.money, 0) },
       { key: 'mech', label: 'Transmission (model assumption)', fmt: r => `<span class="small">${esc(r.mech)}</span>` }], rows, { sort: 'impact' });
-    $('#xsc').insertAdjacentHTML('beforeend', '<p class="small">Impact = Σ factor beta × scenario factor shock (docs/scenarios.json). Hypothetical and linear: ignores non-linear moves, correlation breakdowns and company-specific news. Not a forecast; no probabilities.</p>');
+    $('#xsc').insertAdjacentHTML('beforeend', '<p class="small">Impact = Σ factor beta × scenario factor shock (docs/scenarios.json). The ± band covers only the statistical uncertainty of the betas (90%), not model error: real outcomes can fall far outside it. Hypothetical and linear: ignores non-linear moves, correlation breakdowns and company-specific news. Not a forecast; no probabilities.</p>');
+    const MS = P.macroSensitivity(FE);
+    table($('#xms'), [{ key: 'move', label: 'If…' }, { key: 'impact', label: 'Portfolio return', num: true, fmt: r => `${sp(r.impact, 2)}${isNum(r.band90) ? ` ± ${pctu(r.band90, 2)}` : ''}` },
+      { key: 'significant', label: 'Evidence', fmt: r => r.significant ? 'statistically significant' : '<span class="small">not significant (|t| < 2)</span>' }], MS, {});
+    $('#xms').insertAdjacentHTML('beforeend', '<p class="small">Each line holds the other factors constant (multiple regression on daily returns over the last year). Recession sensitivity: see the US recession scenario below; sector-rotation exposure: the growth factor and the cyclical/defensive split above.</p>');
+    const fl = FE.exposures.map(e => e.factor), f = $('#xcf');
+    f.innerHTML = fl.map(k => `<label>${esc(P.FACTORS[k]?.label || k)} (%) <input name="${k}" type="number" step="1" value="0"></label>`).join('') + '<div class="row"><button class="btn">Estimate impact</button><span class="small">Shocks are total returns of each factor proxy over your horizon.</span></div>';
+    f.onsubmit = ev => { ev.preventDefault(); const d = Object.fromEntries(new FormData(f)); const shocks = Object.fromEntries(Object.entries(d).map(([k, v]) => [k, Number(v) / 100]).filter(([, v]) => v));
+      const r = P.stressTest(FE.exposures, { id: 'custom', label: 'custom', shocks }, FE.cov);
+      $('#xcr').innerHTML = r.impact == null ? '<p class="small">Enter at least one non-zero shock.</p>' : `<p><b>${sp(r.impact, 1)}</b> (${signed(r.impact * total, 0)} ${esc(A.base)}) ± ${pctu(r.band90, 1)} from beta uncertainty. ${r.parts.map(x => `${esc(x.factor)} ${sp(x.impact, 1)}`).join(' · ')}</p>`; };
+    if (ST.scn) { try { const sc = JSON.parse(ST.scn); for (const [k, v] of Object.entries(sc)) if (f[k]) f[k].value = (v * 100).toFixed(2); f.requestSubmit(); $('#xcf').scrollIntoView(); } catch { /* ignore malformed */ } ST.scn = null; }
   }
+}
+
+
+async function optimise(el, A) {
+  const from = fromOf(A, '1y'), R = holdingReturns(A, from);
+  const syms = A.open.map(h => h.symbol).filter(s => R[s]?.returns?.length > 60);
+  const total = A.open.reduce((s, h) => s + Math.max(0, h.value || 0), 0) + (isNum(A.cashBase) ? A.cashBase : 0);
+  const idx = (await getJ('companies/index.json'))?.companies || {};
+  const eqf = await getJ('equity_forecasts.json');
+  const mu = syms.map(s => idx[s]?.expected_base ?? null);
+  el.insertAdjacentHTML('beforeend', `<h2>Optimise and what-if</h2>
+    <p class="small">Constructions on the last year of daily returns, long-only, capped at your position limit (${pctu(A.limits.max_position, 0)}). Estimates are in-sample and noisy: optimised weights are <b>not</b> automatically better than simple allocations, and they ignore taxes. Expected returns come from the valuation model (company theses), labelled as model estimates; when any holding lacks one, max-Sharpe is not computed.</p>
+    <div id="opt"></div><div class="sect"><h3>Proposed transaction impact</h3><form class="panel form" id="wif"><label>Symbol <input name="symbol" required list="wisyms"></label><datalist id="wisyms">${A.open.map(h => `<option>${esc(h.symbol)}</option>`).join('')}</datalist>
+      <label>Amount (${esc(A.base)}, negative = sell) <input name="value" type="number" step="any" required></label><label>Cost (bp) <input name="cost" type="number" value="10"></label><div class="row"><button class="btn">Show impact</button></div></form><div id="wir"></div></div>
+    <div class="sect grid g2"><div><h3>Currency risk and hedging</h3><div id="hed"></div></div><div><h3>Resilience by US growth phase</h3><div id="res"></div></div></div>`);
+  if (syms.length < 2) $('#opt').innerHTML = '<p class="small">Needs at least two holdings with 60 days of common price history.</p>';
+  else {
+    const cv = P.covariance(R, syms, { from });
+    if (cv.n < 60) $('#opt').innerHTML = `<p class="small">Only ${cv.n} common days of returns; at least 60 are needed.</p>`;
+    else {
+      const cap = Math.max(A.limits.max_position, 1 / syms.length + 1e-6);
+      const cur = (() => { const v = syms.map(s => Math.max(0, A.open.find(h => h.symbol === s).value || 0)), t = v.reduce((a, b) => a + b, 0); return v.map(x => x / t); })();
+      const muOk = mu.every(isNum);
+      const full = P.alignedMatrix(R, syms), bt = P.estimatorBacktest(full.X, { cap });
+      const lw = P.ledoitWolf(P.alignedMatrix(R, syms, from).X);
+      const C = bt.estimator === 'ledoit_wolf' ? lw.cov : cv.cov;
+      const sets = [['Current (holdings only)', cur], ['Equal weight', P.optimise(C, { method: 'equal_weight', cap })], ['Minimum variance', P.optimise(C, { method: 'min_variance', cap })],
+        ['Risk parity', P.optimise(C, { method: 'risk_parity', cap })], ['Hierarchical risk parity', P.capSimplex(P.hrp(C), cap)],
+        ...(muOk ? [['Max Sharpe (model returns)', P.optimise(C, { method: 'max_sharpe', cap, mu, rf: A.portfolio.risk_free })]] : [])];
+      const st = sets.map(([n, w]) => ({ n, w, ...P.portfolioStats(w, muOk ? mu : null, C), tail: P.tailRisk(w, full.X.slice(-756)) }));
+      $('#opt').innerHTML = `<div class="scroll"><table><thead><tr><th>Allocation</th>${syms.map(s => `<th class="r">${esc(s)}</th>`).join('')}<th class="r">Vol</th><th class="r">Exp. return</th><th class="r">Max weight</th><th class="r">HHI</th><th class="r">1-day ES 97.5%</th></tr></thead><tbody>
+        ${st.map(r => `<tr><td>${esc(r.n)}</td>${r.w.map(x => `<td class="r">${pctu(x, 0)}</td>`).join('')}<td class="r">${pctu(r.vol, 1)}</td><td class="r">${r.expected == null ? '–' : pct(r.expected, 1)}</td><td class="r">${pctu(r.max_weight, 0)}</td><td class="r">${fmt(r.hhi, 2)}</td><td class="r">${pctu(r.tail.es, 2)}</td></tr>`).join('')}</tbody></table></div>
+        <h3>Tail risk of the current allocation</h3><p class="small">Historical expected shortfall over the last ${st[0].tail.observations} common days: the average loss on the worst ${st[0].tail.tail_days} days. Contributions sum to the total and show which holdings drive losses in the tail, which can differ from volatility contributions.</p>
+        <table><thead><tr><th>Holding</th><th class="r">Weight</th><th class="r">Contribution to ES</th><th class="r">Share of ES</th></tr></thead><tbody>${syms.map((s2, i) => `<tr><td>${esc(s2)}</td><td class="r">${pctu(cur[i], 0)}</td><td class="r">${pctu(st[0].tail.contributions[i], 2)}</td><td class="r">${pctu(st[0].tail.contributions[i] / st[0].tail.es, 0)}</td></tr>`).join('')}</tbody></table>
+        <h3>Which covariance estimate? (walk-forward test)</h3>${bt.insufficient ? `<p class="small">${esc(bt.insufficient)}; the sample covariance is used.</p>` : `<table><thead><tr><th>Construction</th><th class="r">Realised vol</th><th class="r">Turnover / yr</th></tr></thead><tbody>${Object.entries(bt.results).map(([k, v]) => `<tr><td>${esc(k.replace(/_/g, ' '))}</td><td class="r">${pctu(v.realised_vol, 1)}</td><td class="r">${pctu(v.annual_turnover, 0)}</td></tr>`).join('')}</tbody></table>
+        <p class="small">${bt.rebalances} monthly rebalances, ${bt.window}-day estimation window. In use: <b>${bt.estimator === 'ledoit_wolf' ? `Ledoit-Wolf shrinkage (intensity ${fmt(lw.shrinkage, 2)})` : 'sample covariance'}</b>. ${esc(bt.note)}</p>`}
+        <p class="small">${cv.n} common days (${esc(cv.from)} to ${esc(cv.to)}). Risk-budget view: each row's risk contributions are on the Exposures tab for the current portfolio; risk parity equalises them. Simple benchmark: 60/40 SPY/IEF and your benchmark appear on the Performance tab.</p>`;
+    }
+  }
+  const f = $('#wif');
+  f.onsubmit = ev => { ev.preventDefault(); const d = Object.fromEntries(new FormData(f));
+    const wNow = Object.fromEntries(A.open.map(h => [h.symbol, Math.max(0, h.value || 0) / total]));
+    const Rw = { ...R }; const sym = d.symbol.toUpperCase();
+    const res = P.whatIf(wNow, [{ symbol: sym, value: Number(d.value) }], Rw, { total, costBps: Number(d.cost), expected: Object.fromEntries(Object.keys({ ...wNow, [sym]: 1 }).map(s => [s, idx[s]?.expected_base ?? null]).filter(([, v]) => isNum(v))) });
+    if (res.error) { $('#wir').innerHTML = `<div class="warnbox">${esc(res.error)}</div>`; return; }
+    const row = (k, l, f2) => `<tr><td>${l}</td><td class="r">${f2(res.before[k])}</td><td class="r">${f2(res.after[k])}</td></tr>`;
+    $('#wir').innerHTML = `<div class="scroll"><table><thead><tr><th></th><th class="r">Before</th><th class="r">After</th></tr></thead><tbody>${row('vol', 'Volatility (annual)', x => pctu(x, 1))}${row('max_drawdown', 'Max drawdown (1y history)', x => pct(x, 1))}
+      ${row('max_weight', 'Largest weight', x => pctu(x, 1))}${row('hhi', 'Concentration (HHI of invested)', x => fmt(x, 3))}${row('expected', 'Expected return contribution (model)', x => x == null ? '–' : pct(x, 2))}${row('cash', 'Cash weight', x => pctu(x, 1))}</tbody></table></div>
+      <p class="small">Transaction cost ≈ ${signed(-res.transaction_cost, 0)} ${esc(A.base)} (${pctu(res.cost_pct, 2)}). ${res.after.missing?.length ? `No price history for ${res.after.missing.map(esc).join(', ')} (excluded from risk). ` : ''}Factor and macro exposure changes: apply the trade and see Exposures. ${esc(res.note)}.</p>`; };
+  const foreign = A.open.filter(h => P.unitOf(h.currency)[0] !== P.unitOf(A.base)[0]).reduce((s, h) => s + Math.max(0, h.value || 0), 0) / (total || 1);
+  const ca = await getJ('cross_asset.json');
+  const carry = (ca?.fx || []).find(x => x.currency === A.base)?.carry_vs_usd;
+  const H = P.hedgeAnalysis(A.vs, { foreignWeight: foreign, carryCost: isNum(carry) ? Math.abs(carry) / 100 : null });
+  $('#hed').innerHTML = H.insufficient ? `<p class="small">${esc(H.insufficient)}</p>` : `<dl class="kv"><dt>Foreign-currency weight</dt><dd>${pctu(foreign, 0)}</dd><dt>Volatility unhedged</dt><dd>${pctu(H.vol_unhedged, 1)}</dd><dt>Volatility fully hedged</dt><dd>${pctu(H.vol_hedged, 1)}</dd>
+    <dt>Hedge cost (approx.)</dt><dd>${H.hedge_cost_annual == null ? 'n/a (rate differential unavailable)' : pctu(H.hedge_cost_annual, 2) + ' a year'}</dd></dl><p class="small">${esc(H.note)}.</p>`;
+  const cli = eqf ? null : null, fcj = await getJ('forecasts.json');
+  const hist = fcj?.economies?.USA?.monthly?.CLI?.history || [];
+  const ph = {}; for (let i = 3; i < hist.length; i++) { const lv = hist[i][1], d3 = lv - hist[i - 3][1]; const [y, m] = hist[i][0].split('-').map(Number); const k = new Date(Date.UTC(y, m - 1 + 2, 1)).toISOString().slice(0, 7);
+    ph[k] = lv >= 100 ? (d3 >= 0 ? 'expansion' : 'slowdown') : (d3 >= 0 ? 'recovery' : 'contraction'); }
+  const RR = P.regimeResilience(A.dr, d => ph[d.slice(0, 7)]);
+  $('#res').innerHTML = Object.keys(RR).length ? `<dl class="kv">${Object.entries(RR).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${pct(v.annual_return, 1)} (vol ${pctu(v.annual_vol, 0)}, ${v.days} days)</dd>`).join('')}</dl><p class="small">Phase known on each day (OECD CLI, 2-month lag; last 3 years). Short histories make this descriptive only.</p>` : '<p class="small">Not enough overlap between your history and the recorded phases.</p>';
 }
 
 function corrData(A, from) {

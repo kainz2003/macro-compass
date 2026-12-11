@@ -96,3 +96,22 @@ def test_thesis_is_measurable_and_memory_detects_changes(tmp_path):
     assert len(r2["invalidated_by"]) >= 3                    # implied gap, quality drop, value cut, low confidence
     assert len(json.loads(p.read_text())["companies"]["AAA"]) == 2
     assert thesis.build("ZZZ", {"status": "not_valued", "reason": "x"}, None, None, [])["stance"] == "no view"
+
+
+def test_thesis_enrichment_connects_sector_news_and_catalysts():
+    from compass import thesis
+    ctx = {"sectors": {"TECH": {"expected_12m": 0.03, "fundamentals": {"eps_revision_30d": -0.02}}}, "sector_model_used": False,
+           "news": {"AAA": [{"title": "AAA wins large contract", "importance": 2, "impact": {"direction": "positive"}, "published": "2026-12-09T10:00:00Z"},
+                            {"title": "AAA faces probe", "importance": 3, "impact": {"direction": "negative"}, "published": "2026-12-10T10:00:00Z"}]},
+           "earnings": {"AAA": "2027-01-28T21:00:00"}}
+    q = {"label": "high", "overall": 0.8, "dimensions": {"returns on capital": 0.9, "balance-sheet strength": 0.3}}
+    scen = [{"label": "Trade-war escalation", "sectors": {"TECH": -2}, "mechanism": "tariffs"}]
+    th = thesis.build("AAA", _valued(), q, "TECH", scen, ctx)
+    assert any("strong returns on capital" in x for x in th["supporting_evidence"])
+    assert any("weak balance-sheet strength" in x for x in th["counterarguments"]) and any("sector TECH" in x and "baseline" in x for x in th["counterarguments"])
+    assert any("2027-01-28" in x for x in th["catalysts"]) and any("contract" in x for x in th["catalysts"])
+    assert any("probe" in x for x in th["risks"]) and any("Trade-war" in x for x in th["risks"])
+    assert [r["case"] for r in th["scenario_analysis"]] == ["bear", "base", "bull"] and th["confidence_assessment"]["label"] in ("high", "medium", "low")
+    prior = dict(th, risks=[], catalysts=[])
+    ev = thesis.evaluate(prior, th)
+    assert any(c.startswith("new risk") for c in ev["changes"])

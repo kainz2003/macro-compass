@@ -433,7 +433,7 @@ export function ols(y, X) {
   let sse = 0; const my = mean(y); let sst = 0;
   for (let i = 0; i < n; i++) { const r = row(i); const f = r.reduce((s, v, j) => s + v * beta[j], 0); sse += (y[i] - f) ** 2; sst += (y[i] - my) ** 2; }
   const s2 = sse / (n - k);
-  return { beta, se: inv.map((r, i) => Math.sqrt(Math.max(0, r[i] * s2))), r2: sst ? 1 - sse / sst : null, n };
+  return { beta, se: inv.map((r, i) => Math.sqrt(Math.max(0, r[i] * s2))), cov: inv.map(r => r.map(v => v * s2)), r2: sst ? 1 - sse / sst : null, n };
 }
 function invert(M) {
   const n = M.length, A = M.map((r, i) => [...r, ...Array.from({ length: n }, (_, j) => +(i === j))]);
@@ -450,7 +450,9 @@ export const FACTORS = {               // ETF proxies (daily, Yahoo). Long-short
   market: { label: 'Equity market', legs: ['SPY'] }, rates: { label: 'Rates (7-10y Treasuries; +β gains when yields fall)', legs: ['IEF'] },
   commodities: { label: 'Broad commodities', legs: ['DBC'] }, usd: { label: 'US dollar', legs: ['UUP'] },
   size: { label: 'Size (small minus large)', legs: ['IWM', 'SPY'] }, value: { label: 'Value minus growth', legs: ['IWD', 'IWF'] },
-  momentum: { label: 'Momentum minus market', legs: ['MTUM', 'SPY'] }, quality: { label: 'Quality minus market', legs: ['QUAL', 'SPY'] } };
+  momentum: { label: 'Momentum minus market', legs: ['MTUM', 'SPY'] }, quality: { label: 'Quality minus market', legs: ['QUAL', 'SPY'] },
+  inflation: { label: 'Inflation expectations (TIPS minus Treasuries)', legs: ['TIP', 'IEF'] }, credit: { label: 'Credit spreads (high yield minus Treasuries; +β gains when spreads tighten)', legs: ['HYG', 'IEF'] },
+  growth: { label: 'Growth / cyclicality (discretionary minus staples)', legs: ['XLY', 'XLP'] }, oil: { label: 'Crude oil (WTI front month)', legs: ['CL=F'] } };
 export function factorReturns(priceSeries) {      // {SYM: [[d, adjclose]]} -> {factor: {dates, returns}}
   const r = Object.fromEntries(Object.entries(priceSeries).map(([k, v]) => [k, returnsFromPrices(v)]));
   const out = {};
@@ -474,7 +476,8 @@ export function factorExposures(pr, factors, opts = {}) {
   const fit = ols(y, X);
   if (!fit) return { insufficient: 'factor regression is singular (collinear proxies)' };
   return { observations: fit.n, period: [pr.dates[idx[0]], pr.dates[idx[idx.length - 1]]], r_squared: fit.r2, alpha_annual: fit.beta[0] * 252,
-           exposures: names.map((f, k) => ({ factor: f, label: FACTORS[f]?.label || f, beta: fit.beta[k + 1], t: fit.se[k + 1] ? fit.beta[k + 1] / fit.se[k + 1] : null })),
+           exposures: names.map((f, k) => ({ factor: f, label: FACTORS[f]?.label || f, beta: fit.beta[k + 1], se: fit.se[k + 1], t: fit.se[k + 1] ? fit.beta[k + 1] / fit.se[k + 1] : null })),
+           cov: names.map((_, a) => names.map((_, b) => fit.cov[a + 1][b + 1])),
            method: 'OLS of daily returns on ETF factor proxies with intercept; |t| < 2 means the exposure is not statistically distinguishable from zero' };
 }
 
@@ -556,12 +559,216 @@ export function fundamentalSignals(profile) {
   if (e && e['Surprise(%)'] < -5) out.push(`latest EPS ${e['Surprise(%)'].toFixed(1)}% below consensus`);
   return out;
 }
-export function stressTest(exposures, scenario) {
+export function stressTest(exposures, scenario, cov) {
   /* linear factor approximation: impact = Σ β_f × shock_f (shocks are factor-proxy returns). Hypothetical; ignores
-     non-linearity, correlation breakdowns and idiosyncratic moves. exposures: [{factor, beta}] */
+     non-linearity, correlation breakdowns and idiosyncratic moves. exposures: [{factor, beta}]. With the beta
+     covariance matrix (factorExposures().cov, same factor order) the 90% band reflects estimation uncertainty only:
+     sqrt(sᵀ Σ_β s) × 1.645, where s is the shock vector. */
   let total = 0; const parts = [];
   for (const e of exposures || []) { const sh = scenario.shocks[e.factor]; if (!isNum(sh)) continue; parts.push({ factor: e.factor, beta: e.beta, shock: sh, impact: e.beta * sh }); total += e.beta * sh; }
-  return { scenario: scenario.id, label: scenario.label, impact: parts.length ? total : null, parts };
+  let band = null;
+  if (cov && parts.length) {
+    const sv = (exposures || []).map(e => isNum(scenario.shocks[e.factor]) ? scenario.shocks[e.factor] : 0);
+    const v = sv.reduce((q, a, i) => q + sv.reduce((r, b, j) => r + a * b * (cov[i]?.[j] ?? 0), 0), 0);
+    band = 1.645 * Math.sqrt(Math.max(0, v));
+  }
+  return { scenario: scenario.id, label: scenario.label, impact: parts.length ? total : null, band90: band, parts };
+}
+export function macroSensitivity(fe) {
+  /* plain-language sensitivities from factor betas: portfolio return per unit move of each macro proxy */
+  if (!fe || fe.insufficient) return [];
+  const say = { rates: 'a 10% gain in 7-10y Treasuries (≈ 1.3pp fall in yields)', inflation: 'a 5% outperformance of TIPS over Treasuries (rising inflation expectations)',
+    credit: 'a 5% gain of high yield over Treasuries (spreads tightening)', commodities: 'a 10% rise in broad commodities', oil: 'a 10% rise in crude oil',
+    usd: 'a 5% rise in the US dollar', growth: 'a 10% outperformance of discretionary over staples (growth optimism)', market: 'a 10% equity-market rise' };
+  const size = { rates: 0.10, inflation: 0.05, credit: 0.05, commodities: 0.10, oil: 0.10, usd: 0.05, growth: 0.10, market: 0.10 };
+  return fe.exposures.filter(e => say[e.factor]).map(e => ({ factor: e.factor, move: say[e.factor], impact: e.beta * size[e.factor], band90: isNum(e.se) ? 1.645 * e.se * size[e.factor] : null, significant: isNum(e.t) && Math.abs(e.t) >= 2 }));
+}
+
+
+/* ------------------------------------------------------------------ portfolio construction and decision support */
+export function capSimplex(v, cap = 1, total = 1) {
+  /* Euclidean projection onto {w : 0 <= w_i <= cap, Σw = total} (bisection on the shift) */
+  const n = v.length;
+  if (cap * n < total - 1e-12) throw new Error(`cap ${cap} too small for ${n} assets`);
+  let lo = Math.min(...v) - cap - 1, hi = Math.max(...v) + 1;
+  const f = t => v.reduce((s, x) => s + Math.min(cap, Math.max(0, x - t)), 0) - total;
+  for (let i = 0; i < 100; i++) { const m = (lo + hi) / 2; if (f(m) > 0) lo = m; else hi = m; }
+  return v.map(x => Math.min(cap, Math.max(0, x - (lo + hi) / 2)));
+}
+export function portfolioStats(w, mu, C, periods = 252) {
+  const Sw = C.map(r => r.reduce((s, c, j) => s + c * w[j], 0));
+  const v = w.reduce((s, x, i) => s + x * Sw[i], 0);
+  return { expected: mu ? w.reduce((s, x, i) => s + x * (mu[i] ?? 0), 0) : null, vol: Math.sqrt(Math.max(0, v) * periods),
+           hhi: w.reduce((s, x) => s + x * x, 0), max_weight: Math.max(...w), contributions: w.map((x, i) => v > 0 ? x * Sw[i] / v : null) };
+}
+export function optimise(C, opts = {}) {
+  /* C: daily covariance (from covariance()), mu: annual expected returns (optional), method: min_variance |
+     risk_parity | max_sharpe | equal_weight. Long-only, Σw = 1, w_i <= cap. Projected gradient (variance objectives) or
+     fixed-point iteration (risk parity). In-sample estimates: optimised weights are not automatically better. */
+  const n = C.length, cap = opts.cap ?? 1, method = opts.method || 'min_variance', mu = opts.mu, rf = opts.rf ?? 0;
+  let w = capSimplex(Array(n).fill(1 / n), cap);
+  if (method === 'equal_weight' || n === 1) return w;
+  const ann = C.map(r => r.map(c => c * 252));
+  if (method === 'risk_parity') {
+    for (let it = 0; it < 500; it++) {
+      const Sw = ann.map(r => r.reduce((s, c, j) => s + c * w[j], 0));
+      const nw = w.map((x, i) => Math.sqrt(x / Math.max(1e-12, Sw[i])));
+      const next = capSimplex(nw.map(x => x / nw.reduce((a, b) => a + b, 0)), cap);
+      if (next.every((x, i) => Math.abs(x - w[i]) < 1e-10)) { w = next; break; }
+      w = next;
+    }
+    return w;
+  }
+  if (method === 'max_sharpe' && !mu) throw new Error('max_sharpe needs expected returns');
+  const L = Math.max(...ann.map(r => r.reduce((s, c) => s + Math.abs(c), 0))) || 1;
+  const step = 0.5 / L;
+  for (let it = 0; it < 3000; it++) {
+    const Sw = ann.map(r => r.reduce((s, c, j) => s + c * w[j], 0));
+    let g;
+    if (method === 'min_variance') g = Sw.map(x => 2 * x);
+    else {                                  // maximise (w·mu - rf) / sqrt(wΣw): gradient of the negative Sharpe
+      const v = w.reduce((s, x, i) => s + x * Sw[i], 0), sd = Math.sqrt(v), ex = w.reduce((s, x, i) => s + x * mu[i], 0) - rf;
+      g = Sw.map((x, i) => -(mu[i] * sd - ex * x / sd) / v);
+    }
+    const next = capSimplex(w.map((x, i) => x - step * g[i] * (method === 'max_sharpe' ? 0.05 : 1)), cap);
+    if (next.every((x, i) => Math.abs(x - w[i]) < 1e-12)) break;
+    w = next;
+  }
+  return w;
+}
+export function alignedMatrix(rets, syms, from = '0000') {
+  /* rows = common dates (optionally from `from`), columns = syms */
+  const maps = syms.map(s => new Map(rets[s].dates.map((d, i) => [d, rets[s].returns[i]])));
+  const dates = rets[syms[0]].dates.filter(d => d >= from && maps.every(m => m.has(d)));
+  return { dates, X: dates.map(d => maps.map(m => m.get(d))) };
+}
+export function ledoitWolf(X) {
+  /* Ledoit-Wolf (2004) shrinkage of the sample covariance towards a scaled identity; X: T x N daily returns.
+     Returns {cov, shrinkage, sample}: shrinkage 0 = sample covariance, 1 = all target. */
+  const T = X.length, N = X[0].length, mu = Array.from({ length: N }, (_, j) => X.reduce((s, r) => s + r[j], 0) / T);
+  const Z = X.map(r => r.map((x, j) => x - mu[j]));
+  const S = Array.from({ length: N }, (_, a) => Array.from({ length: N }, (_, b) => Z.reduce((s, r) => s + r[a] * r[b], 0) / T));
+  const m = S.reduce((s, r, i) => s + r[i], 0) / N;
+  let d2 = 0; for (let a = 0; a < N; a++) for (let b = 0; b < N; b++) d2 += (S[a][b] - (a === b ? m : 0)) ** 2;
+  d2 /= N;
+  let b2 = 0;
+  for (const r of Z) { let t = 0; for (let a = 0; a < N; a++) for (let b = 0; b < N; b++) t += (r[a] * r[b] - S[a][b]) ** 2; b2 += t / N; }
+  b2 = Math.min(b2 / (T * T), d2);
+  const delta = d2 > 0 ? b2 / d2 : 1;
+  return { cov: S.map((r, a) => r.map((c, b) => delta * (a === b ? m : 0) + (1 - delta) * c)), shrinkage: delta, sample: S };
+}
+export function hrp(C) {
+  /* Hierarchical risk parity (Lopez de Prado, 2016): single-linkage clustering on sqrt((1 - rho) / 2), quasi-
+     diagonal ordering, recursive bisection with inverse-variance cluster weights. No matrix inversion. */
+  const n = C.length, sd = C.map((r, i) => Math.sqrt(r[i]));
+  if (n === 1) return [1];
+  const D = C.map((r, i) => r.map((c, j) => Math.sqrt(Math.max(0, (1 - c / (sd[i] * sd[j] || 1)) / 2))));
+  let clusters = C.map((_, i) => ({ items: [i] }));
+  while (clusters.length > 1) {
+    let best = [0, 1, Infinity];
+    for (let a = 0; a < clusters.length; a++) for (let b = a + 1; b < clusters.length; b++) {
+      const d = Math.min(...clusters[a].items.flatMap(i => clusters[b].items.map(j => D[i][j])));
+      if (d < best[2]) best = [a, b, d];
+    }
+    const [a, b] = best, merged = { items: [...clusters[a].items, ...clusters[b].items] };
+    clusters = clusters.filter((_, k) => k !== a && k !== b).concat([merged]);
+  }
+  const order = clusters[0].items, w = Array(n).fill(1);
+  const cvar = idx => { const iv = idx.map(i => 1 / C[i][i]), t = iv.reduce((x, y) => x + y, 0), u = iv.map(x => x / t);
+    return idx.reduce((s, i, a) => s + idx.reduce((s2, j, b) => s2 + u[a] * u[b] * C[i][j], 0), 0); };
+  const split = idx => { if (idx.length < 2) return; const h = Math.floor(idx.length / 2), L = idx.slice(0, h), R = idx.slice(h);
+    const vl = cvar(L), vr = cvar(R), al = 1 - vl / (vl + vr); L.forEach(i => { w[i] *= al; }); R.forEach(i => { w[i] *= 1 - al; }); split(L); split(R); };
+  split(order);
+  return w;
+}
+export function tailRisk(w, X, alpha = 0.975) {
+  /* historical VaR and expected shortfall (one day) and each holding's contribution to ES (they sum to ES) */
+  const p = X.map(r => r.reduce((s, x, i) => s + x * w[i], 0)), T = p.length;
+  const k = Math.max(1, Math.floor((1 - alpha) * T)), ord = p.map((x, i) => [x, i]).sort((a, b) => a[0] - b[0]).slice(0, k);
+  const es = -ord.reduce((s, [x]) => s + x, 0) / k;
+  return { observations: T, level: alpha, var: -ord[k - 1][0], es, tail_days: k,
+           contributions: w.map((wi, i) => -wi * ord.reduce((s, [, t]) => s + X[t][i], 0) / k) };
+}
+export function estimatorBacktest(X, opts = {}) {
+  /* walk-forward: estimate on `window` days, hold for `hold` days, re-estimate. Compares realised volatility of
+     minimum-variance (sample vs Ledoit-Wolf covariance), HRP and equal weight. Decides which estimator the
+     optimiser uses: shrinkage only if it delivered lower realised volatility out of sample. */
+  const window = opts.window || 252, hold = opts.hold || 21, cap = opts.cap ?? 1, N = X[0]?.length || 0;
+  if (X.length < window + 4 * hold || N < 2) return { insufficient: `needs ${window + 4 * hold} common days (has ${X.length})` };
+  const names = ['min_var_sample', 'min_var_shrunk', 'hrp', 'equal_weight'], R = Object.fromEntries(names.map(k => [k, []])), turn = Object.fromEntries(names.map(k => [k, 0]));
+  const prev = {};
+  for (let t = window; t + hold <= X.length; t += hold) {
+    const est = X.slice(t - window, t), lw = ledoitWolf(est);
+    const W = { min_var_sample: optimise(lw.sample, { method: 'min_variance', cap }), min_var_shrunk: optimise(lw.cov, { method: 'min_variance', cap }),
+                hrp: capSimplex(hrp(lw.sample), cap), equal_weight: capSimplex(Array(N).fill(1 / N), cap) };
+    for (const k of names) {
+      if (prev[k]) turn[k] += W[k].reduce((s, x, i) => s + Math.abs(x - prev[k][i]), 0) / 2;
+      prev[k] = W[k];
+      for (const r of X.slice(t, t + hold)) R[k].push(r.reduce((s, x, i) => s + x * W[k][i], 0));
+    }
+  }
+  const vol = a => { const m = mean(a); return Math.sqrt(a.reduce((s, x) => s + (x - m) ** 2, 0) / (a.length - 1) * 252); };
+  const rebal = Math.floor((X.length - window) / hold);
+  const res = Object.fromEntries(names.map(k => [k, { realised_vol: vol(R[k]), annual_turnover: turn[k] / Math.max(1, rebal - 1) * (252 / hold), days: R[k].length }]));
+  const useShrink = res.min_var_shrunk.realised_vol < res.min_var_sample.realised_vol;
+  return { results: res, rebalances: rebal, window, hold, estimator: useShrink ? 'ledoit_wolf' : 'sample',
+           note: 'Out-of-sample realised volatility; the estimator with the lower value is used for the optimiser. Past out-of-sample results are evidence, not a guarantee.' };
+}
+export function simulateWeights(w, syms, rets) {
+  /* historical daily returns of a constant-weight portfolio on the symbols' common dates */
+  const maps = syms.map(s => new Map(rets[s].dates.map((d, i) => [d, rets[s].returns[i]])));
+  const dates = rets[syms[0]].dates.filter(d => maps.every(m => m.has(d)));
+  return { dates, returns: dates.map(d => w.reduce((s, x, i) => s + x * maps[i].get(d), 0)) };
+}
+export function whatIf(weightsNow, trades, rets, opts = {}) {
+  /* weightsNow: {sym: weight of the total}; trades: [{symbol, value}] (value in base currency, + buy / - sell, funded
+     from or returned to cash); opts: total (portfolio value), expected {sym: annual}, costBps (default 10 + IBKR-style). */
+  const total = opts.total || 1, cost = opts.costBps ?? 10;
+  const after = { ...weightsNow };
+  let tc = 0;
+  for (const t of trades) { after[t.symbol] = (after[t.symbol] || 0) + t.value / total; tc += Math.abs(t.value) * cost / 1e4 + (t.value ? 1 : 0); }
+  const neg = Object.entries(after).filter(([, x]) => x < -1e-9);
+  if (neg.length) return { error: `sale exceeds the holding: ${neg.map(([s]) => s).join(', ')}` };
+  const side = w => {
+    const syms = Object.keys(w).filter(s => w[s] > 1e-9 && rets[s]?.returns?.length);
+    const missing = Object.keys(w).filter(s => w[s] > 1e-9 && !rets[s]?.returns?.length);
+    if (!syms.length) return { missing };
+    const sim = simulateWeights(syms.map(s => w[s]), syms, rets);
+    const R = risk(sim, null, { minObs: 20 });
+    const vals = Object.values(w).filter(x => x > 1e-9), inv = vals.reduce((a, b) => a + b, 0);
+    return { invested: inv, cash: 1 - inv, vol: R.volatility, max_drawdown: R.max_drawdown, hhi: vals.reduce((s, x) => s + (x / inv) ** 2, 0) || null,
+             max_weight: Math.max(...vals), expected: opts.expected ? syms.reduce((s, x) => s + w[x] * (opts.expected[x] ?? 0), 0) : null, observations: sim.dates.length, missing };
+  };
+  return { before: side(weightsNow), after: side(after), transaction_cost: tc, cost_pct: tc / total, weights_after: after,
+           note: 'risk from the constant-weight history of the holdings (no rebalancing, cash at 0%); expected returns are model/baseline estimates' };
+}
+export function regimeResilience(dr, phaseOf) {
+  /* annualised return and volatility of daily returns grouped by the growth phase known on each day (phaseOf(date)) */
+  const g = {};
+  dr.dates.forEach((d, i) => { const p = phaseOf(d); if (p) (g[p] ||= []).push(dr.returns[i]); });
+  return Object.fromEntries(Object.entries(g).filter(([, r]) => r.length >= 20).map(([p, r]) => {
+    const m = mean(r), sd = Math.sqrt(r.reduce((s, x) => s + (x - m) ** 2, 0) / (r.length - 1));
+    return [p, { annual_return: m * 252, annual_vol: sd * Math.sqrt(252), days: r.length }];
+  }));
+}
+export function hedgeAnalysis(vs, opts = {}) {
+  /* currency risk: volatility of base-currency returns vs the same holdings with currency moves removed (local returns,
+     i.e. a full hedge before costs); hedge cost ≈ the short-rate differential (opts.carry {CCY: annual}) on foreign weight */
+  const pos = vs.positions || {}, hed = [], unh = [];
+  for (let i = 1; i < vs.dates.length; i++) {
+    const d = vs.dates[i], dp = vs.dates[i - 1], V = vs.values[i - 1];
+    if (!(V > 0)) continue;
+    let rl = 0, rb = 0;
+    for (const ser of Object.values(pos)) { const a = ser[dp], b = ser[d]; if (!a || !b || !(a.price > 0) || !(a.fx > 0)) continue;
+      const w = a.value / V; rl += w * (b.price / a.price - 1); rb += w * ((b.price * b.fx) / (a.price * a.fx) - 1); }
+    hed.push(rl); unh.push(rb);
+  }
+  if (hed.length < 40) return { insufficient: `needs 40 days of priced holdings (has ${hed.length})` };
+  const sd = a => { const m = mean(a); return Math.sqrt(a.reduce((s, x) => s + (x - m) ** 2, 0) / (a.length - 1) * 252); };
+  const foreign = opts.foreignWeight ?? null, carry = opts.carryCost ?? null;
+  return { vol_unhedged: sd(unh), vol_hedged: sd(hed), fx_vol_effect: sd(unh) - sd(hed), days: hed.length,
+           hedge_cost_annual: foreign != null && carry != null ? foreign * carry : null,
+           note: 'hedged = local-currency returns of the same holdings (perfect hedge, before costs); currency can raise or lower total risk' };
 }
 
 /* ------------------------------------------------------------------ earnings, events, news relevance */

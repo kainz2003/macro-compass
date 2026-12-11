@@ -160,6 +160,184 @@
     v.append(host);
   };
 
+
+  /* ---------------- equity-market and sector expected returns ---------------- */
+  window.MCViews.equity = async () => {
+    const E = await load('equity_forecasts.json'), v = $('#view');
+    if (!E) { v.innerHTML = '<h1>Expected returns</h1>' + missing('docs/equity_forecasts.json', 'Produced by the daily market-data run (markets) and the research workflow, stage equity (sectors).'); return; }
+    const bt = b => !b || b.insufficient ? `<p class="small">${esc(b?.insufficient || 'No backtest.')}</p>` : `<dl class="kv">
+      <dt>Period</dt><dd>${esc(b.period.join(' to '))} (${b.annual_samples} non-overlapping years)</dd><dt>Out-of-sample R² vs baseline</dt><dd class="${b.oos_r2_vs_baseline > 0 ? 'up' : 'dn'}">${pct(b.oos_r2_vs_baseline, 1)}</dd>
+      <dt>Mean rank IC (t, annual)</dt><dd>${f2(b.mean_rank_ic)} (${f2(b.ic_t_annual, 1)})</dd><dt>Momentum-only IC (t)</dt><dd>${f2(b.momentum_only_ic)} (${f2(b.momentum_only_ic_t_annual, 1)})</dd>
+      <dt>Top − bottom tercile, 12m</dt><dd>${pct(b.tercile_spread_12m, 1)}</dd><dt>Hit rate vs baseline</dt><dd>${pctu(b.hit_rate_vs_baseline, 0)}</dd>
+      <dt>Model used for published numbers</dt><dd>${b.model_used ? badge('yes', 'b-ok') : badge('no: baseline shown', 'b-warn')}</dd></dl>`;
+    const cols = [{ key: 'name', label: 'Market' }, { key: 'expected_12m', label: 'Expected 12m', num: true, fmt: r => `<b>${pct(r.expected_12m, 1)}</b>` },
+      { key: 'model_12m', label: 'Model (shown)', num: true, fmt: r => pct(r.model_12m, 1) }, { key: 'vol_ewma', label: 'Volatility', num: true, fmt: r => pctu(r.vol_ewma, 1) },
+      { key: 'cvar5_12m', label: '12m CVaR 5%', num: true, fmt: r => pct(r.cvar5_12m, 0) }, { key: 'max_drawdown_10y', label: 'Max DD 10y', num: true, fmt: r => pct(r.max_drawdown_10y, 0) },
+      { key: 'momentum_12_1', label: 'Momentum 12-1', num: true, fmt: r => pct(r.momentum_12_1, 0) },
+      { key: 'ms', label: 'Macro sensitivity (t)', fmt: r => `<span class="small">${(r.macro_sensitivity || []).map(s => `${esc(s.driver)} ${f2(s.beta, 3)} (${f2(s.t, 1)})`).join(' · ') || '–'}</span>` }];
+    const M = Object.entries(E.markets?.assets || {}).map(([k, r]) => ({ k, ...r })), S = Object.entries(E.sectors?.assets || {}).map(([k, r]) => ({ k, ...r }));
+    const erp = E.us_equity_risk_premium;
+    v.innerHTML = `<h1>Expected returns ${badge('model estimates', 'b-warn')}</h1>
+      <p class="sub clamp">12-month expected returns for equity markets and sectors, with risk and macro sensitivity. A forecasting model is used only if it beat the historical-mean baseline out of sample; otherwise the baseline is published and the model is shown for reference. Generated ${esc(E.meta.generated)}.</p>
+      <div class="grid g2"><div><h2>Markets: walk-forward test</h2>${bt(E.markets?.backtest)}</div><div><h2>Sectors: walk-forward test</h2>${bt(E.sectors?.backtest)}${E.sectors?.carried_from ? `<p class="small">Sector model from the research run of ${esc(E.sectors.carried_from)}; fundamentals refreshed daily.</p>` : ''}</div></div>
+      <h2 class="sect">Equity markets (USD, country and index ETFs)</h2><div id="eqm"></div>
+      <h2 class="sect">US sectors</h2><div id="eqs"></div>
+      <p class="small sect">US equity risk premium: ${erp?.available ? `${pct(erp.erp, 1)} (forward earnings yield ${pct(erp.forward_earnings_yield, 1)} − 10y real yield ${pct(erp.real_10y, 1)}; ${esc(erp.method)})` : esc(erp?.reason || 'not available')}. Country P/E histories and consensus earnings are licensed data, so no country ERP or revision signal is used. Returns are in USD and include currency moves.</p>`;
+    table($('#eqm'), cols, M, { sort: 'expected_12m' });
+    if (S.length) table($('#eqs'), [cols[0], ...cols.slice(1, 5), { key: 'rev', label: 'EPS revisions 30d', num: true, val: r => r.fundamentals?.eps_revision_30d, fmt: r => pct(r.fundamentals?.eps_revision_30d, 1) },
+      { key: 'eg', label: 'Exp. EPS growth', num: true, val: r => r.fundamentals?.expected_eps_growth_next_year, fmt: r => pct(r.fundamentals?.expected_eps_growth_next_year, 1) },
+      { key: 'br', label: 'Breadth (6m > 0)', num: true, val: r => r.fundamentals?.breadth_positive_6m, fmt: r => pctu(r.fundamentals?.breadth_positive_6m, 0) }, cols[7]], S, { sort: 'expected_12m' });
+    else $('#eqs').innerHTML = '<p class="small">The sector model runs in the research workflow (stage equity), which downloads the Kenneth French industry history.</p>';
+  };
+
+
+  /* ---------------- macro transmission and scenario lab ---------------- */
+  const propagate = (L, shocks) => { const o = {}; for (const [v, size] of Object.entries(shocks)) for (const [f, l] of Object.entries(L[v] || {})) {
+    const p = l.beta * size, a = l.range[0] * size, b = l.range[1] * size, x = o[f] ||= [0, 0, 0]; x[0] += p; x[1] += Math.min(a, b); x[2] += Math.max(a, b); } return o; };
+  window.MCViews._propagate = propagate;
+  window.MCViews.lab = async (arg, params) => {
+    const [T, F] = await Promise.all([load('transmission.json'), load('forecasts.json')]), v = $('#view');
+    if (!T) { v.innerHTML = '<h1>Scenario lab</h1>' + missing('docs/transmission.json', 'Produced by the daily market-data run (python -m compass.transmission).'); return; }
+    const vars = Object.entries(T.macro);
+    v.innerHTML = `<h1>Macro transmission and scenario lab ${badge('scenario analysis', 'b-mute')}</h1>
+      <p class="sub clamp">Set macro shocks; the engine maps them to factor proxies (historical slopes where significant, documented assumptions otherwise), then to asset classes, sectors, companies and your portfolio. Conditional, associational estimates with ranges: not forecasts and not causal claims.</p>
+      <p>${Object.keys(T.presets).map(k => `<button class="chip" data-pre="${k}">${esc(k.replace(/_/g, ' '))}</button>`).join(' ')}</p>
+      <form class="panel form" id="lf">${vars.map(([k, m]) => `<label>${esc(m.label)} (${esc(m.unit)}) <input name="${k}" type="number" step="any" value="0"></label>`).join('')}<div class="row"><button class="btn">Run</button></div></form>
+      <div id="lr" class="sect"></div>`;
+    const f = $('#lf');
+    const run = () => {
+      const sh = Object.fromEntries(Object.entries(Object.fromEntries(new FormData(f))).map(([k, x]) => [k, Number(x)]).filter(([, x]) => x));
+      if (!Object.keys(sh).length) { $('#lr').innerHTML = '<p class="small">Choose a preset or enter a shock.</p>'; return; }
+      const fs = propagate(T.links, sh);
+      const src = Object.keys(sh).flatMap(k => Object.entries(T.links[k] || {}).map(([fct, l]) => `${k}→${fct}: ${l.source}${l.t ? ` (t ${f2(l.t, 1)}, ${l.months}m)` : ''}`));
+      const assets = Object.entries(T.asset_loadings).map(([a, L]) => { let p = 0, lo = 0, hi = 0; for (const [fct, w] of Object.entries(L)) { const x = fs[fct]; if (x) { p += w * x[0]; lo += Math.min(w * x[1], w * x[2]); hi += Math.max(w * x[1], w * x[2]); } } return { a, p, lo, hi }; });
+      const sb = T.sector_betas || {};
+      const sectors = Object.entries(sb).map(([sec, b]) => { let p = 0; for (const [fct, beta] of Object.entries(b.betas)) if (fs[fct]) p += beta * fs[fct][0]; return { sec, p }; }).sort((a, b) => a.p - b.p);
+      const an = F?.economies?.USA?.analogues, reg = F?.economies?.USA?.regime;
+      const enc = encodeURIComponent(JSON.stringify(Object.fromEntries(Object.entries(fs).map(([k, x]) => [k, +x[0].toFixed(4)]))));
+      $('#lr').innerHTML = `<div class="grid g2"><div><h2>Factor shocks</h2><div class="scroll"><table><thead><tr><th>Factor proxy</th><th class="r">Estimate</th><th class="r">Range</th></tr></thead><tbody>${Object.entries(fs).map(([k, x]) => `<tr><td>${esc(k)}</td><td class="r">${pct(x[0], 1)}</td><td class="r">${pct(x[1], 1)} to ${pct(x[2], 1)}</td></tr>`).join('')}</tbody></table></div>
+          <p><a class="btn" href="#/portfolio?s=exposures&scn=${enc}">Apply to my portfolio →</a></p></div>
+        <div><h2>Asset classes</h2><div class="scroll"><table><thead><tr><th>Asset</th><th class="r">Estimate</th><th class="r">Range</th></tr></thead><tbody>${assets.sort((a, b) => a.p - b.p).map(r => `<tr><td>${esc(r.a)}</td><td class="r ${r.p < 0 ? 'dn' : 'up'}">${pct(r.p, 1)}</td><td class="r">${pct(r.lo, 1)} to ${pct(r.hi, 1)}</td></tr>`).join('')}</tbody></table></div></div></div>
+        <h2 class="sect">Sectors</h2>${sectors.length ? `<p>${sectors.map(x => `<a class="chip" href="#/sector/${esc(x.sec)}">${esc(x.sec)} ${pct(x.p, 1)}</a>`).join(' ')}</p><p class="small">Historical sector-ETF betas on the factor proxies.</p>
+          <h3>Companies in the most affected sectors</h3><p class="small">${[sectors[0], sectors.at(-1)].filter(Boolean).map(x => `<b>${esc(x.sec)}</b>: ${(T.companies_by_sector[x.sec] || []).slice(0, 8).map(c => `<a href="#/stock/${esc(c.ticker)}">${esc(c.ticker)}</a>${c.stance ? ` (${esc(c.stance)})` : ''}`).join(', ') || '–'}`).join(' · ')} (company-level betas are not estimated)</p>`
+          : '<p class="small">Sector betas need sector-ETF and factor price history (next daily run); qualitative sector directions per named scenario are on the Scenarios page.</p>'}
+        <div class="grid g2 sect"><div><h3>Evidence and context (US)</h3><p class="small"><b>Supporting the current regime:</b> ${(reg?.supporting || []).map(esc).join('; ') || '–'}<br><b>Contradicting:</b> ${(reg?.contradicting || []).map(esc).join('; ') || '–'}</p>
+          ${an ? `<p class="small"><b>Historical analogues:</b> ${an.analogues.map(a => `${esc(a.month)} (CLI next 12m ${a.next_12m_cli_change >= 0 ? '+' : ''}${f2(a.next_12m_cli_change, 1)})`).join(', ')}</p>` : ''}</div>
+          <div><h3>Model basis and limitations</h3><p class="small">${src.slice(0, 12).map(esc).join(' · ')}</p><p class="small">Linear, one-period mapping; ignores feedback loops, policy responses and non-linear stress. Assumption links carry a ±50% range; historical links ±1.645 standard errors. Correlation is not causation.</p></div></div>`;
+    };
+    f.onsubmit = e => { e.preventDefault(); run(); };
+    $$('[data-pre]').forEach(b => b.onclick = () => { const p = T.presets[b.dataset.pre]; for (const [k] of vars) f[k].value = p[k] ?? 0; run(); });
+  };
+
+
+  /* ---------------- global macro dashboard and country intelligence ---------------- */
+  window.MCViews.macro = async () => {
+    const [X, F, GR] = await Promise.all([load('macro_intel.json'), load('forecasts.json'), load('growth_risk.json')]), v = $('#view');
+    if (!X) { v.innerHTML = '<h1>Macro dashboard</h1>' + missing('docs/macro_intel.json', 'Produced by the daily market-data run (python -m compass.macro_intel).'); return; }
+    const rows = Object.entries(X.countries).map(([iso, c]) => ({ iso, name: c.name, region: c.region, ...c.snapshot, mom: c.momentum?.score, sur: c.surprises?.index, rec: c.recession_risk?.probability,
+      vul: c.vulnerability?.score, phase: F?.economies?.[iso]?.regime?.growth?.phase, infl: F?.economies?.[iso]?.regime?.inflation?.regime, tp: c.turning_points?.signal, rf: c.reaction_function?.gap }));
+    const R = X.recession_model, U = X.us_recession, M = X.us_monitor || {};
+    v.innerHTML = `<h1>Global macro dashboard</h1>
+      <p class="sub clamp">Country comparison with momentum, surprises, recession risk, turning points, vulnerability and policy stance. Generated ${esc(X.meta.generated)}. Click a country for its intelligence page.</p>
+      <div class="grid g3"><div><h2>Recession model (all countries)</h2><p class="small">${esc(R.target)}. ${R.evaluation ? `Walk-forward Brier ${f2(R.evaluation.brier_model, 3)} vs base rate ${f2(R.evaluation.brier_base_rate, 3)} (skill ${pct(R.evaluation.brier_skill, 0)}, ${R.evaluation.forecasts} forecasts, ${R.evaluation.events} recession years).` : 'Not enough history.'} ${R.model_beats_base_rate ? badge('beats base rate', 'b-ok') : badge('does not beat base rate', 'b-warn')}</p></div>
+        <div><h2>US growth at risk</h2>${GR?.current ? `<p class="small">Next-four-quarter growth, ${esc(GR.current.basis)}: 5% ${f2(GR.current.published['0.05'], 1)}% · median ${f2(GR.current.published['0.5'], 1)}% · 95% ${f2(GR.current.published['0.95'], 1)}% (as of ${esc(GR.current.as_of_quarter)}).</p>` : `<p class="small">${esc(GR?.reason || 'Not yet built (daily market-data run).')}</p>`}</div>
+        <div><h2>US recession, 12 months</h2>${U?.current ? `<p><b>${pctu(U.current.probability_12m, 0)}</b> (10y−3m ${f2(U.current.curve_10y_3m)}pp)</p><p class="small">${U.evaluation ? `Brier skill ${pct(U.evaluation.brier_skill, 0)} on ${U.evaluation.forecasts} monthly forecasts. ` : ''}${esc(U.method || '')}</p>` : '<p class="small">Needs the point-in-time store (yields, NBER dates).</p>'}</div>
+        <div><h2>US monitor (point-in-time)</h2><dl class="kv">${[['Core CPI y/y', M.core_cpi_yoy, 1], ['Core PCE y/y', M.core_pce_yoy, 1], ['10y−3m', M.curve_10y_3m, 2], ['HY OAS', M.hy_oas, 2], ['HY OAS 3m Δ', M.hy_oas_change_3m, 2], ['Net liquidity 3m Δ ($bn)', M.net_liquidity_change_3m_bn, 0], ['Philly Fed (PMI proxy)', M.philly_fed, 1]].filter(x => isNum(x[1])).map(([k, x, d]) => `<dt>${k}</dt><dd>${f2(x, d)}</dd>`).join('') || '<dd class="small">not available yet</dd>'}</dl></div></div>
+      <div id="mct" class="sect"></div>
+      <p class="small">${esc(X.meta.method.split('METHODS')[1] || '')}</p>`;
+    table($('#mct'), [{ key: 'name', label: 'Country', fmt: r => `<a href="#/country/${r.iso}">${esc(r.name)}</a>` }, { key: 'phase', label: 'Growth phase', fmt: r => r.phase ? badge(r.phase, PH[r.phase]) : '–' },
+      { key: 'gdp_growth', label: 'GDP', num: true, fmt: r => f2(r.gdp_growth, 1) }, { key: 'inflation', label: 'CPI', num: true, fmt: r => f2(r.inflation, 1) }, { key: 'unemployment', label: 'Unemp.', num: true, fmt: r => f2(r.unemployment, 1) },
+      { key: 'policy_rate', label: 'Policy', num: true, fmt: r => f2(r.policy_rate, 2) }, { key: 'real_policy_rate', label: 'Real policy', num: true, fmt: r => f2(r.real_policy_rate, 1) },
+      { key: 'gross_debt', label: 'Debt % GDP', num: true, fmt: r => f2(r.gross_debt, 0) }, { key: 'current_account', label: 'CA % GDP', num: true, fmt: r => f2(r.current_account, 1) },
+      { key: 'mom', label: 'Momentum', num: true, fmt: r => f2(r.mom, 1) }, { key: 'sur', label: 'Surprises', num: true, fmt: r => f2(r.sur, 1) }, { key: 'rec', label: 'Recession risk', num: true, fmt: r => pctu(r.rec, 0) },
+      { key: 'vul', label: 'Vulnerability', num: true, fmt: r => f2(r.vul, 0) }, { key: 'rf', label: 'Policy vs pattern', num: true, fmt: r => isNum(r.rf) ? (r.rf > 0 ? '+' : '') + f2(r.rf, 1) : '–' },
+      { key: 'tp', label: 'Turning point', fmt: r => `<span class="small">${esc(r.tp || '')}</span>` }], rows, { sort: 'name', dir: 1 });
+  };
+  window.MCViews._countryIntel = async (iso) => {
+    const X = await load('macro_intel.json'), v = $('#view'), c = X?.countries?.[iso];
+    if (!c || !v || $('#cintel', v)) return;
+    const E = await load('equity_forecasts.json'), eq = E?.markets?.assets?.[iso], tp = c.turning_points, rf = c.reaction_function, su = c.surprises;
+    v.insertAdjacentHTML('beforeend', `<section class="sect" id="cintel"><h2>Country intelligence</h2><div class="grid g3">
+      <div><h3>Momentum ${isNum(c.momentum.score) ? `${f2(c.momentum.score, 2)} (${esc(c.momentum.reading)})` : ''}</h3><ul class="list small">${c.momentum.components.map(x => `<li>${esc(x.indicator)}: z ${f2(x.z, 1)} (${esc(x.as_of)}${x.vintage ? ', ' + esc(x.vintage) : ''})</li>`).join('') || '<li>no indicator</li>'}</ul>
+        <h3>Surprises</h3><p class="small">${isNum(su.index) ? `Index ${f2(su.index, 2)} from ${su.events} releases. ${su.recent.map(x => `${esc(x.event)} ${x.signed >= 0 ? '+' : ''}${f2(x.signed, 1)}`).join(' · ')}` : 'No released events with consensus in 120 days.'}</p></div>
+      <div><h3>Cycle</h3><p class="small">${tp?.last ? `Last ${esc(tp.last.type)} ${esc(tp.last.month)} (${tp.last.months_ago} months ago). ${esc(tp.signal || 'No turning point forming.')} ${esc(tp.caveat)}.` : 'No CLI.'}</p>
+        <h3>Recession risk</h3><p class="small">${c.recession_risk ? `${pctu(c.recession_risk.probability, 0)} that next year's GDP growth is negative (base rate ${pctu(c.recession_risk.base_rate, 0)}; model output).` : 'n/a'}</p>
+        <h3>Vulnerability</h3><p class="small">${isNum(c.vulnerability.score) ? `${f2(c.vulnerability.score, 0)}/100 (${c.vulnerability.components.map(esc).join(', ')})` : 'Too few indicators.'}</p></div>
+      <div><h3>Central bank</h3><p class="small">${rf ? `Policy ${f2(rf.policy_rate, 2)}% vs fitted ${f2(rf.implied_rate, 2)}%: ${esc(rf.reading)}. Fit: rate = ${f2(rf.intercept, 2)} + ${f2(rf.inflation_coef, 2)}×CPI + ${f2(rf.cli_gap_coef, 2)}×CLI gap (R² ${f2(rf.r2, 2)}, ${esc(rf.period.join('–'))}). ${esc(rf.caveat)}.` : 'Not enough data.'}</p>
+        <h3>Markets</h3><p class="small">${eq ? `Country ETF expected 12m ${pct(eq.expected_12m, 1)} (${esc(eq.basis)}), vol ${pctu(eq.vol_ewma, 0)}. ` : ''}<a href="#/forecasts/${esc(iso)}">Forecasts</a> · <a href="#/lab">Scenario lab</a> · <a href="#/news?eco=${esc(iso)}">News</a></p></div></div></section>`);
+  };
+
+  /* ---------------- cross-asset ---------------- */
+  window.MCViews.crossasset = async () => {
+    const X = await load('cross_asset.json'), v = $('#view');
+    if (!X) { v.innerHTML = '<h1>Cross-asset intelligence</h1>' + missing('docs/cross_asset.json', 'Produced by the daily market-data run (python -m compass.cross_asset).'); return; }
+    const r = X.rates || {}, c = X.credit || {};
+    const pc = x => isNum(x) ? `${Math.round(x * 100)}th pct` : '–';
+    v.innerHTML = `<h1>Cross-asset intelligence</h1><p class="sub clamp">${badge('observed', 'b-ok')} prices and yields · ${badge('percentile', 'b-slate')} vs the last 10 years · ${badge('model', 'b-warn')} estimates. Generated ${esc(X.meta.generated)}.</p>
+      <div class="grid g3"><div><h2>US rates</h2>${r.available === false ? `<p class="small">${esc(r.reason)}</p>` : `<dl class="kv"><dt>10y / 2y / 3m</dt><dd>${f2(r.y10)} / ${f2(r.y2)} / ${f2(r.y3m)}</dd><dt>Level</dt><dd>${f2(r.level)} (${pc(r.level_pct_10y)})</dd><dt>Slope 10y−3m</dt><dd>${f2(r.slope_10y_3m)} (${pc(r.slope_pct_10y)})</dd><dt>Curvature</dt><dd>${f2(r.curvature)} (${pc(r.curvature_pct_10y)})</dd>${isNum(r.term_premium_10y) ? `<dt>Term premium ${badge('model', 'b-warn')}</dt><dd>${f2(r.term_premium_10y)} (${pc(r.term_premium_pct_10y)}); expected path ${f2(r.expected_path_10y)}</dd>` : ''}<dt>Real 10y</dt><dd>${f2(r.real_10y)} (${pc(r.real_10y_pct_10y)})</dd><dt>Breakeven 10y</dt><dd>${f2(r.breakeven_10y)} (${pc(r.breakeven_pct_10y)})</dd></dl><p class="small">${esc(r.method || '')}</p>`}</div>
+        <div><h2>Credit</h2>${c.available === false ? `<p class="small">${esc(c.reason)}</p>` : ['investment grade', 'high yield'].filter(k => c[k]).map(k => `<p><b>${k}</b> OAS ${f2(c[k].oas)}% · ${pc(c[k].pct_10y)} · 3m ${c[k].change_3m >= 0 ? '+' : ''}${f2(c[k].change_3m)} · ${esc(c[k].reading)}</p>`).join('')}</div>
+        <div><h2>Equities and gold</h2><p class="small">${X.equity_risk_premium?.available ? `US ERP ${pct(X.equity_risk_premium.erp, 1)} (model).` : `US ERP: ${esc(X.equity_risk_premium?.reason || 'n/a')}.`}</p><p class="small">${X.gold ? esc(X.gold.reading) : 'Gold vs real yields needs the point-in-time store.'}</p><p class="small"><a href="#/equity">Expected returns →</a></p></div></div>
+      <h2 class="sect">Assets</h2><div id="cat"></div><h2 class="sect">Currencies</h2><div id="cfx"></div><h2 class="sect">Correlation (5 years, monthly)</h2><div id="ccr"></div>
+      <p class="small">${esc(X.meta.method.split('REGIME PERFORMANCE')[1] || '')}</p>`;
+    const phases = ['expansion', 'slowdown', 'contraction', 'recovery'];
+    table($('#cat'), [{ key: 'name', label: 'Asset' }, { key: 'class', label: 'Class' }, { key: 'momentum_12_1', label: 'Momentum 12-1', num: true, fmt: x => pct(x.momentum_12_1, 0) }, { key: 'vol_12m', label: 'Vol', num: true, fmt: x => pctu(x.vol_12m, 0) },
+      { key: 'drawdown_from_peak', label: 'From peak', num: true, fmt: x => pct(x.drawdown_from_peak, 0) }, ...phases.map(p => ({ key: p, label: p, num: true, val: x => x.by_regime?.[p]?.annualised, fmt: x => pct(x.by_regime?.[p]?.annualised, 0) }))], X.assets || [], { sort: 'momentum_12_1', empty: 'Asset prices appear after the next daily market-data run.' });
+    table($('#cfx'), [{ key: 'currency', label: 'Currency' }, { key: 'policy_rate', label: 'Policy rate', num: true, fmt: x => f2(x.policy_rate) }, { key: 'carry_vs_usd', label: 'Carry vs USD (pp)', num: true, fmt: x => f2(x.carry_vs_usd) },
+      { key: 'reer_vs_10y_mean', label: 'REER vs 10y mean', num: true, fmt: x => pct(x.reer_vs_10y_mean, 1) }], X.fx || [], { sort: 'carry_vs_usd' });
+    const C = X.correlation;
+    $('#ccr').innerHTML = C ? `<div class="scroll"><table><thead><tr><th></th>${C.assets.map(a => `<th class="r">${esc(a)}</th>`).join('')}</tr></thead><tbody>${C.matrix.map((row, i) => `<tr><td>${esc(C.assets[i])}</td>${row.map(x => `<td class="r">${x == null ? '' : f2(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${X.diversification ? `<p class="small">Equal-weight diversification ratio ${f2(X.diversification.diversification_ratio)} (${X.diversification.months} months).</p>` : ''}` : '<p class="small">Needs monthly asset prices.</p>';
+  };
+
+  /* ---------------- model performance and validation; research memory ---------------- */
+  window.MCViews.validation = async () => {
+    const [F, E, SR, ST, X] = await Promise.all([load('forecasts.json'), load('equity_forecasts.json'), load('research/signal_research.json'), load('research/strategy_research.json'), load('macro_intel.json')]), v = $('#view');
+    const [G, GR] = await Promise.all([load('research/governance.json'), load('growth_risk.json')]);
+    const row = (name, verdict, ok, detail) => `<tr><td>${esc(name)}</td><td>${ok === null ? badge('not run', 'b-mute') : ok ? badge('beats baseline', 'b-ok') : badge('fails / baseline kept', 'b-bad')}</td><td class="small">${esc(verdict)}</td><td class="small">${detail}</td></tr>`;
+    const s = F?.backtest_summary || {};
+    const gdp = s['NGDP_RPCH|h1'], cpi = s['PCPIPCH|h1'], lur = s['LUR|h1'];
+    const mk = E?.markets?.backtest, sc = E?.sectors?.backtest, rec = X?.recession_model?.evaluation, usr = X?.us_recession?.evaluation;
+    v.innerHTML = `<h1>Model performance and validation</h1><p class="sub clamp">Every model against its simple baseline, out of sample. Failures are listed first-class: a model that does not beat its baseline is not used for published numbers.</p>
+      <div class="scroll"><table><thead><tr><th>Model</th><th>Result</th><th>Verdict</th><th>Evidence</th></tr></thead><tbody>
+      ${row('GDP forecasts (1 year)', 'primary model vs no-change forecast', gdp ? gdp.primary_beats_naive > gdp.economies / 2 : null, gdp ? `beats naive in ${gdp.primary_beats_naive}/${gdp.economies}; median U ${f2(gdp.median_theil_u_ensemble)}` : '')}
+      ${row('CPI forecasts (1 year)', '', cpi ? cpi.primary_beats_naive > cpi.economies / 2 : null, cpi ? `${cpi.primary_beats_naive}/${cpi.economies}; U ${f2(cpi.median_theil_u_ensemble)}` : '')}
+      ${row('Unemployment forecasts (1 year)', 'naive used where the model fails', lur ? lur.primary_beats_naive > lur.economies / 2 : null, lur ? `${lur.primary_beats_naive}/${lur.economies}; U ${f2(lur.median_theil_u_ensemble)}` : '')}
+      ${row('Equity markets 12m model', 'historical average published unless validated', mk && !mk.insufficient ? !!mk.model_used : null, mk && !mk.insufficient ? `OOS R² ${pct(mk.oos_r2_vs_baseline, 1)}, IC ${f2(mk.mean_rank_ic)} (t ${f2(mk.ic_t_annual, 1)})` : '')}
+      ${row('Sector 12m model', '', sc && !sc.insufficient ? !!sc.model_used : null, sc && !sc.insufficient ? `OOS R² ${pct(sc.oos_r2_vs_baseline, 1)}, IC ${f2(sc.mean_rank_ic)} (t ${f2(sc.ic_t_annual, 1)})` : esc(sc?.insufficient || ''))}
+      ${row('Recession (pooled, next-year GDP < 0)', 'vs base rate', rec ? rec.brier_skill > 0 : null, rec ? `Brier skill ${pct(rec.brier_skill, 0)} (${rec.forecasts} forecasts)` : '')}
+      ${row('US recession (12 months)', 'vs base rate', usr ? usr.brier_skill > 0 : null, usr ? `Brier skill ${pct(usr.brier_skill, 0)}` : '')}
+      ${row('Signal research', SR?.headline || '', SR ? SR.accepted.length > 0 : null, SR ? `${SR.candidates_tested} candidates, FDR q=${SR.fdr_q}` : '')}
+      ${row('Growth-at-risk (5% quantile, US)', 'vs unconditional distribution', GR?.evaluation ? !!GR.evaluation.beats_unconditional : null, GR?.evaluation ? `pinball skill ${pct(GR.evaluation.quantile_scores['0.05'].skill, 0)}, p ${f2(GR.evaluation.dm_q05?.p_value, 2)}, 5% exceedance ${pct(GR.evaluation.q05_exceedance_rate, 0)}` : esc(GR?.reason || ''))}
+      ${row('Strategy walk-forward vs SPY', '', ST ? (ST.walk_forward.oos.information_ratio || -1) > 0 : null, ST ? `OOS Sharpe ${f2(ST.walk_forward.oos.sharpe)} vs SPY ${f2(ST.walk_forward.benchmark?.sharpe)}` : '')}
+      </tbody></table></div><h2 class="sect">Model governance</h2><div id="gov"></div><h2 class="sect">Signal research detail</h2><div id="vsr"></div><p class="small"><a href="#/accuracy">Forecast accuracy detail</a> · <a href="#/equity">Expected returns</a> · <a href="#/paper">Paper trading and strategy research</a></p>`;
+    const gv = $('#gov');
+    if (!G) gv.innerHTML = missing('docs/research/governance.json', 'Written by the research workflow (equity stage).');
+    else {
+      const mf = G.macro_forecasts?.summary_h1 || {}, RG = G.registry || {}, rc = G.recession_model?.calibration, tc = G.thesis_calibration || {};
+      gv.innerHTML = `<p class="small">Each model is tested against its baseline (Diebold-Mariano, Benjamini-Hochberg across series), monitored for deterioration (recent window and CUSUM), checked for calibration and stability, and logged in a hash-chained registry. Rejected hypotheses are locked: they cannot return without passing on data after their rejection. Registry chain ${G.registry_chain_valid ? badge('verified', 'b-ok') : badge('BROKEN', 'b-bad')} · ${RG.entries ?? 0} entries.</p>
+        <div class="scroll"><table><thead><tr><th>Forecasts (1 year)</th><th class="r">Series</th><th class="r">Beat naive (sign test p)</th><th class="r">Significant vs naive (FDR)</th><th class="r">Median loss ratio</th><th>Deteriorating</th><th>CUSUM alarms</th></tr></thead><tbody>
+        ${Object.entries(mf).map(([k, r]) => `<tr><td>${esc(VAR[k] || k)}</td><td class="r">${r.series}</td><td class="r">${r.beats_naive_count} (${f2(r.sign_test_p, 3)})</td><td class="r">${r.significant_after_fdr}</td><td class="r">${f2(r.median_loss_ratio)}</td><td class="small">${esc(r.deteriorating.join(', ') || 'none')}</td><td class="small">${esc(r.cusum_alarms.join(', ') || 'none')}</td></tr>`).join('')}</tbody></table></div>
+        <div class="grid g2"><div><h3>Operational</h3><p class="small">${esc((RG.operational || []).join(', ') || 'none')}</p><h3>Rejected and locked</h3><p class="small">${esc((RG.rejected_or_locked || []).join(', ') || 'none')}</p>
+        <p class="small">Trials per family (raises the bar for each new variant): ${esc(Object.entries(RG.families || {}).map(([f, n]) => `${f} ${n}`).join(' · '))}${G.signals?.best_net_sharpe?.deflated_sharpe_probability != null ? `. Best signal's deflated Sharpe probability: ${pct(G.signals.best_net_sharpe.deflated_sharpe_probability, 0)}` : ''}.</p></div>
+        <div><h3>Recession model calibration</h3>${rc ? `<p class="small">Brier ${f2(rc.brier, 3)} = reliability ${f2(rc.reliability, 3)} − resolution ${f2(rc.resolution, 3)} + uncertainty ${f2(rc.uncertainty, 3)}; mean forecast minus observed rate ${pct(rc.calibration_in_the_large, 1)}. Decision: ${esc(G.recession_model.decision)}.</p>` : '<p class="small">Not yet evaluated.</p>'}
+        <h3>Thesis calibration</h3><p class="small">${tc.status ? esc(tc.status) : `${tc.scored} theses scored: rank IC ${f2(tc.rank_ic)}, average expected ${pct(tc.mean_expected, 1)} vs realised ${pct(tc.mean_realised, 1)}.`} ${esc(tc.note || '')}</p></div></div>
+        ${(G.unstable_links || []).length ? `<h3>Unstable macro relationships</h3><p class="small">${G.unstable_links.map(l => `${esc(l.macro)} → ${esc(l.target)}: ${esc(l.status)} (full ${f2(l.full_slope, 3)}, latest ${f2(l.recent_slope, 3)})`).join(' · ')}</p>` : ''}
+        <p class="small">Point-in-time series not yet tested as signals: ${esc((G.untested_variables || []).join(', ') || 'none')}.</p>`;
+    }
+    if (SR) table($('#vsr'), [{ key: 'k', label: 'Candidate' }, { key: 'type', label: 'Type' }, { key: 'stat', label: 'IC / OOS R²', num: true, val: r => r.mean_ic ?? r.oos_r2, fmt: r => f2(r.mean_ic ?? r.oos_r2, 3) },
+      { key: 't', label: 't (annual)', num: true, val: r => r.ic_t_annual ?? r.cw_t_annual, fmt: r => f2(r.ic_t_annual ?? r.cw_t_annual, 1) }, { key: 'net', label: 'Net L/S Sharpe', num: true, val: r => r.long_short_net_sharpe, fmt: r => f2(r.long_short_net_sharpe) },
+      { key: 'sign_consistent', label: 'Both halves', fmt: r => r.sign_consistent ? 'yes' : 'no' }, { key: 'survives_fdr', label: 'FDR', fmt: r => r.survives_fdr ? badge('pass', 'b-ok') : r.status ? badge(r.status, 'b-mute') : 'fail' },
+      { key: 'note', label: 'Note', fmt: r => `<span class="small">${esc(r.note || r.reason || r.insufficient || '')}</span>` }], Object.entries(SR.results).map(([k, r]) => ({ k, ...r })), { sort: 't' });
+  };
+  window.MCViews.memory = async () => {
+    const M = await load('history/research_memory.json'), v = $('#view');
+    if (!M) { v.innerHTML = '<h1>Research memory</h1>' + missing('docs/history/research_memory.json', 'Written by the daily update-data run once theses exist.'); return; }
+    const rows = Object.entries(M.companies).map(([t, h]) => { const l = h.at(-1); return { t, date: l.date, stance: l.thesis?.stance, review: l.review, n: h.length }; });
+    v.innerHTML = `<h1>Research memory</h1><p class="sub clamp">One snapshot per material change in each company's thesis. Theses needing review (an invalidation condition met or the stance changed) come first. ${esc(M.meta?.note || '')}</p><div id="rmt"></div>`;
+    table($('#rmt'), [{ key: 't', label: 'Company', fmt: r => `<a href="#/stock/${esc(r.t)}">${esc(r.t)}</a>` }, { key: 'date', label: 'Last change' }, { key: 'stance', label: 'Stance', fmt: r => esc(r.stance || '') },
+      { key: 'nr', label: 'Review', val: r => r.review?.needs_review ? 1 : 0, fmt: r => r.review?.needs_review ? badge('needs review', 'b-bad') : '' }, { key: 'n', label: 'Snapshots', num: true },
+      { key: 'ch', label: 'What changed', fmt: r => `<span class="small">${[...(r.review?.invalidated_by || []).map(x => 'invalidated: ' + x), ...(r.review?.changes || [])].slice(0, 4).map(esc).join(' · ')}</span>` }], rows, { sort: 'nr' });
+  };
+
   /* ---------------- scenarios ---------------- */
   window.MCViews.scenarios = async () => {
     const S = await load('scenarios.json'), v = $('#view');
@@ -179,7 +357,7 @@
     const st = Object.fromEntries((D?.stocks || []).map(s => [s.ticker, s]));
     const rows = Object.entries(I.companies).map(([t, c]) => ({ t, ...c, name: st[t]?.name || t, sector: st[t]?.sector, industry: st[t]?.industry, country: st[t]?.country || 'USA' }));
     const p = params || new URLSearchParams();
-    v.innerHTML = `<h1>Opportunity scanner ${badge('research', 'b-warn')}</h1>
+    v.innerHTML = `<h1>Investment opportunities ${badge('research', 'b-warn')}</h1>
       <p class="sub clamp">Companies combining an attractive model valuation, measured quality, a favourable thesis stance and supportive industry score. Model output from SEC-reported fundamentals and the valuation engine; a screen, not a recommendation, and not a prediction of returns.</p>
       <form class="row form" id="scf"><label>Min upside % <input name="up" type="number" value="${esc(p.get('up') || '15')}" size="4"></label><label>Min stock-v2 score <input name="sc" type="number" value="${esc(p.get('sc') || '50')}" size="4"></label>
         <label>Quality <select name="q"><option value="">any</option><option value="high">high</option><option value="moderate">moderate+</option></select></label>
@@ -198,16 +376,26 @@
   };
 
   /* ---------------- paper trading ---------------- */
+  const strategyResearch = SR => {
+    if (!SR) return '<h2 class="sect">Strategy research (walk-forward backtest)</h2><p class="small">Not run yet: research workflow, stage equity (python -m compass.trading.research).</p>';
+    const o = SR.walk_forward.oos, ew = SR.walk_forward.equal_weight || {}, b = SR.walk_forward.benchmark || {}, at = SR.attribution;
+    const row = (n, m) => `<tr><td>${n}</td><td class="r">${pct(m.total_return, 0)}</td><td class="r">${f2(m.sharpe)}</td><td class="r">${pct(m.max_drawdown, 0)}</td><td class="r">${pctu(m.volatility, 1)}</td></tr>`;
+    return `<h2 class="sect">Strategy research ${badge('backtest, walk-forward', 'b-mute')}</h2><p class="small">${esc(SR.universe)}. Each year's strategy and parameters were chosen on the previous five years only, then run unchanged on that year, with costs and the ten-order ceiling. Generated ${esc(SR.generated)}.</p>
+      <div class="scroll"><table><thead><tr><th>Out of sample</th><th class="r">Total return</th><th class="r">Sharpe</th><th class="r">Max DD</th><th class="r">Volatility</th></tr></thead><tbody>${row('Walk-forward strategy', o)}${row('Equal-weight countries (passive)', ew)}${row('SPY (benchmark)', b)}</tbody></table></div>
+      <p class="small">Information ratio vs SPY ${f2(o.information_ratio)} · average turnover per year ${f2(o.turnover, 1)}× · signal contribution to Sharpe: ${Object.entries(at.contribution_to_sharpe).map(([k, x]) => `${esc(k)} ${x >= 0 ? '+' : ''}${f2(x)}`).join(', ')} (leave-one-out, combo strategy).</p>
+      <details class="small"><summary>Chosen each year</summary>${SR.walk_forward.folds.map(f => `${esc(f.years[0])}: ${esc(f.chosen.strategy)} top ${f.chosen.top} ${esc(f.chosen.sizing)} → ${pct(f.test.total_return, 1)}`).join(' · ')}</details>`;
+  };
   window.MCViews.paper = async () => {
-    const P = await load('paper/summary.json'), v = $('#view');
+    const [P, SR] = await Promise.all([load('paper/summary.json'), load('research/strategy_research.json')]), v = $('#view');
     const intro = `<p class="sub clamp">Systematic paper trading on the shared intelligence layer (valuation, quality, theses, regimes, scenarios, news as context only). Paper accounts only: the engine refuses live accounts. It runs on your own computer (it needs a running broker gateway); GitHub Actions cannot hold a broker connection. Results here are <b>paper</b> results, kept separate from backtests and from any live performance.</p>`;
-    if (!P) { v.innerHTML = `<h1>Paper trading ${badge('paper only', 'b-warn')}</h1>${intro}${missing('No published paper-trading summary', 'Run the engine locally (python -m compass.trading.run --broker sim, or --broker ibkr with IB Gateway in paper mode) and publish a summary with --publish. See TRADING.md.')}`; return; }
+    if (!P) { v.innerHTML = `<h1>Paper trading ${badge('paper only', 'b-warn')}</h1>${intro}${missing('No published paper-trading summary', 'Run the engine locally (python -m compass.trading.run --broker sim, or --broker ibkr with IB Gateway in paper mode) and publish a summary with --publish. See TRADING.md.')}${strategyResearch(SR)}`; return; }
     v.innerHTML = `<h1>Paper trading ${badge('paper only', 'b-warn')}</h1>${intro}
       <div class="kpis"><div class="kpi"><b>${M.money ? M.money(P.equity) : f2(P.equity, 0)}</b><span>Equity (${esc(P.broker)}, ${esc(P.mode)})</span></div><div class="kpi"><b>${pct(P.metrics?.total_return, 1)}</b><span>Total return</span></div>
         <div class="kpi"><b>${f2(P.metrics?.sharpe)}</b><span>Sharpe</span></div><div class="kpi"><b>${pct(P.metrics?.max_drawdown, 1)}</b><span>Max drawdown</span></div><div class="kpi"><b>${P.metrics?.trades ?? 0}</b><span>Trades</span></div>
         <div class="kpi"><b>${pctu(P.metrics?.win_rate, 0)}</b><span>Win rate</span></div><div class="kpi"><b>${esc(P.state?.kill_switch ? 'ON' : 'off')}</b><span>Kill switch</span></div></div>
       ${P.equity_curve?.length > 1 ? '<div class="fig" id="pqc" style="height:220px"></div>' : ''}
-      <h2 class="sect">Latest decisions</h2><div id="pqd"></div><p class="small">Generated ${esc(P.generated)} · ${esc(P.note || '')}</p>`;
+      <h2 class="sect">Latest decisions</h2><div id="pqd"></div><p class="small">Generated ${esc(P.generated)} · ${esc(P.note || '')}</p>
+      ${P.rejections ? `<h2 class="sect">Why trades did not happen</h2><p class="small">${Object.entries(P.rejections.reasons).map(([k, n]) => `${esc(k)}: ${n}`).join(' · ') || 'no rejections'}</p>` : ''}${strategyResearch(SR)}`;
     if (P.equity_curve?.length > 1) lineChart($('#pqc'), [{ label: 'Paper equity', dates: P.equity_curve.map(x => x[0]), values: P.equity_curve.map(x => x[1]), width: 2 }], { endLabels: true, yfmt: x => x.toFixed(0) });
     table($('#pqd'), [{ key: 'ts', label: 'Time', fmt: r => esc((r.ts || '').slice(0, 16)) }, { key: 'symbol', label: 'Symbol' }, { key: 'action', label: 'Decision' }, { key: 'confidence', label: 'Conf.', num: true, fmt: r => f2(r.confidence) },
       { key: 'expected_return', label: 'Exp. return', num: true, fmt: r => pct(r.expected_return, 1) }, { key: 'reason', label: 'Explanation', fmt: r => `<span class="small">${esc(r.reason || '')}</span>` }], P.decisions || [], { sort: 'ts' });

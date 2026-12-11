@@ -52,6 +52,7 @@ def publish(state: Path, docs: Path, broker_name: str) -> Path:
            "metrics": metrics(curve, fills) if len(curve) >= 3 else {"trades": len(fills)},
            "decisions": [{k: d.get(k) for k in ("ts", "symbol", "action", "confidence", "expected_return", "reason")} for d in dec],
            "state": {"kill_switch": (state / "KILL").exists(), "paused": (state / "PAUSE").exists()}, "journal": j.verify(),
+           "rejections": __import__("compass.trading.research", fromlist=["rejection_analysis"]).rejection_analysis(j.records()),
            "note": "paper results only (no account identifiers); never comparable to backtests or live performance"}
     p = docs / "paper/summary.json"
     p.parent.mkdir(parents=True, exist_ok=True)

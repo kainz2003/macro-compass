@@ -1,5 +1,6 @@
 """Paper-trading foundation: paper-only enforcement, simulator, risk controls, decisions, engine, journal, evaluation."""
 import json
+import math
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -227,3 +228,72 @@ def test_backtest_is_point_in_time_and_lagged():
     assert all(seen)                                                   # the signal never saw a future price
     assert r["fills"][0]["time"] == days[6]                            # executed the next day, not at the signal close
     assert r["metrics"]["kind"] == "backtest" and "survivorship" in r["metrics"]["survivorship"]
+
+
+# ------------------------------------------------------------------ strategy research
+def _px(n_assets=8, months=150, seed=0, trend=None):
+    import random
+    rnd = random.Random(seed)
+    out = {}
+    for i in range(n_assets):
+        p, rows = 100.0, []
+        for m in range(months):
+            d = f"{2005 + m // 12}-{m % 12 + 1:02d}-28"
+            p *= 1 + (trend[i] if trend else 0.005) + rnd.gauss(0, 0.04)
+            rows.append((d, p))
+        out[f"S{i}"] = rows
+    return out
+
+
+def test_metrics_annualise_by_data_frequency():
+    monthly = [[f"2020-{m:02d}-28", 100 * 1.01 ** m] for m in range(1, 13)]
+    m = evaluate.metrics(monthly, [])
+    assert m["periods_per_year"] == 12
+    daily = [[(datetime(2020, 1, 1) + timedelta(days=i)).strftime("%Y-%m-%d"), 100 + i % 3] for i in range(30)]
+    assert evaluate.metrics(daily, [])["periods_per_year"] == 252
+
+
+def test_backtest_respects_the_ten_order_ceiling_and_cost_model():
+    from compass.trading import research
+    px = _px(n_assets=15, months=30)
+    r = backtest.run(px, lambda d, h: {s: 1 / 15 for s in h} if d == px["S0"][13][0] else None, px["S0"][0][0],
+                     cost_fn=research.sqrt_impact_cost({s: 1e6 for s in px}, {s: 0.02 for s in px}, spread_bps=10))
+    by_day = {}
+    for f in r["fills"]:
+        by_day[f["time"]] = by_day.get(f["time"], 0) + 1
+    assert max(by_day.values()) <= 10 and len(by_day) >= 2                  # the rest waits for the next period
+    assert r["metrics"]["slippage_costs"] > 0
+    c = research.sqrt_impact_cost({"X": 1e6}, {"X": 0.02}, spread_bps=10)("X", 100, 100.0, "d")
+    assert c == pytest.approx(0.0005 + 0.02 * math.sqrt(1e4 / 1e6))
+
+
+def test_walk_forward_never_selects_on_test_data(monkeypatch):
+    from compass.trading import research
+    px = _px(n_assets=6, months=170, seed=3, trend=[0.012, 0.0, 0.0, 0.0, 0.0, -0.005])
+    calls = []
+    orig = research._run
+
+    def spy(prices, sig, start, end, **kw):
+        calls.append((start, end, max(d for s in research._slice(prices, start, end).values() for d, _ in s)))
+        return orig(prices, sig, start, end, **kw)
+    monkeypatch.setattr(research, "_run", spy)
+    wf = research.walk_forward(px, "2012-01-01", "2016-12-31", train_years=5, cands=research.candidates(tops=(2,), sizings=("equal",)))
+    assert wf["folds"] and wf["oos"]["kind"] == "backtest"
+    for f in wf["folds"]:
+        y = int(f["years"][0])
+        train_calls = [c for c in calls if c[1] == f"{y - 1}-12-31"]
+        assert train_calls and all(c[2] <= f"{y - 1}-12-31" for c in train_calls)     # selection saw no test-year price
+    assert wf["equal_weight"] is not None
+
+
+def test_signal_attribution_and_rejection_analysis():
+    from compass.trading import research
+    px = _px(n_assets=8, months=60, seed=4)
+    a = research.signal_attribution(px, "2006-01-01", "2009-12-31", top=3)
+    assert set(a["contribution_to_sharpe"]) == {"momentum", "low_vol"}
+    recs = [{"kind": "risk_rejection", "data": {"symbol": "A", "reasons": ["stale or missing price (90 min old; limit 30 min)"]}},
+            {"kind": "decision", "data": {"action": "NO_TRADE", "reason": "valuation confidence low; event risk: high-importance negative news"}},
+            {"kind": "halt", "data": {"reasons": ["broker disconnected"]}}, {"kind": "order", "data": {}}]
+    r = research.rejection_analysis(recs)
+    assert r["orders"] == 1 and r["reasons"]["risk: stale or missing"] == 1 and r["reasons"]["blocked: valuation confidence low"] == 1
+    assert r["most_rejected"] == {"A": 1}

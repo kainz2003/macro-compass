@@ -158,8 +158,23 @@ def bis_policy_series(get=fetchers._get, start: str = "2000-01") -> dict:
 
 
 def equity_series(fetch=fetchers.fetch_prices) -> dict:
+    """Monthly closes: 30 country ETFs (YF:ETF:ISO), global index ETFs (YFI:ETF:GLOBAL) and US sector ETFs
+    (YFS:ETF:SECTOR) for the equity forecasting engine (compass/equity_forecast.py)."""
+    from .equity_forecast import INDEX_ETFS
     out = {}
-    px = fetch(sorted(set(ETF30.values())), period="max")
+    sect = {etf: code for code, _, etf in config.SECTORS}
+    px = fetch(sorted(set(ETF30.values()) | set(INDEX_ETFS) | set(sect)), period="max")
+    for etf in list(INDEX_ETFS) + list(sect):
+        if px is None or etf not in getattr(px, "columns", []):
+            continue
+        d = px[etf].dropna()
+        if d.empty:
+            continue
+        m = month_end(d.to_frame("x"), d.index.max())["x"]
+        key = f"YFI:{etf}:GLOBAL" if etf in INDEX_ETFS else f"YFS:{etf}:{sect[etf]}"
+        out[key] = {"iso3": None, "dimension": "equity_index" if etf in INDEX_ETFS else "equity_sector",
+                    "indicator": f"{etf} month-end adjusted close (USD)", "unit": "USD", "frequency": "M", "source": "Yahoo Finance (unofficial)",
+                    "obs": [[str(x.date()), round(float(v), 4), "market observation"] for x, v in m.items()]}
     for iso, etf in ETF30.items():
         if px is None or etf not in getattr(px, "columns", []):
             continue

@@ -323,6 +323,11 @@ def fetch_geo(ciks: dict[str, int], cache: dict, today: str, meta: dict | None =
                 continue                          # retried next run; nothing cached
             try:
                 rec_out.update(geo.parse_instance(doc.content))
+                try:
+                    from . import segments
+                    rec_out["business"] = segments.parse_business(doc.content, list(config.GEO["concepts"]))
+                except Exception as e:  # noqa: BLE001 - geography stays valid if segment parsing fails
+                    rec_out["business"] = {"status": "parse_failed", "reason": str(e)[:120]}
             except Exception as e:  # noqa: BLE001
                 rec_out.update(status="parse_failed", reason=str(e)[:200])
         ent.setdefault("filings", []).append(rec_out)
