@@ -158,12 +158,16 @@ def inputs_live(provider: dict, provider_raw: dict, fin: dict | None, vrep: dict
     roe_rep = ((vrep or {}).get("reported") or {}).get("roe") or {}
     raw = (vrep or {}).get("raw") or {}
     mcap = _f(provider.get("marketCap")) or _f(raw.get("market_cap"))
+    q_ccy = raw.get("currency") or provider_raw.get("currency")
+    f_ccy = raw.get("financial_currency") or provider_raw.get("financialCurrency")
+    from .fx import rate
+    fx = rate(f_ccy, q_ccy) if q_ccy and f_ccy and q_ccy != f_ccy else None
     return {"mode": "live", "flow": flow, "fmeta": fmeta, "inst": inst, "imeta": imeta, "hist": hist, "asof": None,
             "equity_begin": _f(roe_rep.get("equity_begin")) or _prior_instant(hist, "equity", imeta.get("equity"), None), "assets_begin": _prior_instant(hist, "assets", imeta.get("assets"), None),
             "mcap": mcap, "mcap_source": "provider (Phase 2 checked)" if provider.get("marketCap") else "verification raw",
             "price": _f(raw.get("price")) or _f(provider_raw.get("currentPrice")), "forward_eps": _f(raw.get("forward_eps")), "splits": [],
             "n_analysts": _f(provider_raw.get("numberOfAnalystOpinions")), "provider": provider, "provider_raw": provider_raw,
-            "vrep": vrep or {}, "mom": mom}
+            "vrep": vrep or {}, "mom": mom, "currencies": {"quote": q_ccy, "reporting": f_ccy, "fx": fx}}
 
 
 def inputs_pit(hist: dict, asof: str, price: float | None, mom: dict, splits: list | None = None) -> dict:
@@ -385,7 +389,16 @@ def compute(I: dict) -> dict:
         if fcf is not None:
             put("fcf_yield", fcf / mcap, rep, "sec", "ocf")
         elif not pit and P.get("freeCashflow") is not None:
-            put("fcf_yield", P["freeCashflow"] / mcap, "unverified", "provider", meta={"basis": "provider (latest)"})
+            cc = I.get("currencies") or {}
+            if cc.get("quote") and cc.get("reporting") and cc["quote"] != cc["reporting"]:
+                if cc.get("fx"):
+                    put("fcf_yield", P["freeCashflow"] * cc["fx"]["rate"] / mcap, "unverified", "provider",
+                        meta={"basis": f"provider (latest); free cash flow converted {cc['reporting']}->{cc['quote']} at {cc['fx']['rate']:.6g} ({cc['fx']['date']})"})
+                else:
+                    out["fcf_yield"] = {"value": None, "status": "missing", "source": "provider",
+                                        "note": f"free cash flow in {cc['reporting']}, market value in {cc['quote']}: no stored FX rate, so not computed in mixed units"}
+            else:
+                put("fcf_yield", P["freeCashflow"] / mcap, "unverified", "provider", meta={"basis": "provider (latest)"})
         if len(nis) >= 3:
             put("normalized_earnings_yield", float(np.mean([x[1] for x in nis[-5:]])) / mcap, rep, "sec",
                 meta={"basis": f"average of {min(5, len(nis))} fiscal years", "end": nis[-1][0]})

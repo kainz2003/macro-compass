@@ -143,3 +143,28 @@ table.corr td{min-width:3.4em}
 .newsitem{border-bottom:1px solid var(--rule);padding:6px 0}.newsitem a{text-decoration:none}.newsitem a:hover{text-decoration:underline}
 @media (max-width:720px){.topin{gap:6px}.asof{display:none}.kpi b{font-size:20px}.g21,.g12,.g2,.g3,.g4{grid-template-columns:minmax(0,1fr)}}
 .nw{white-space:nowrap}
+/* ---- wide tables: each table scrolls inside its own frame (never the page); sticky header and first column ---- */
+main,#view,section,.tabp,.grid>*,.kpis>*{min-width:0}
+.tfr{position:relative;max-width:100%;min-width:0}
+.scroll{overflow-x:auto;max-width:100%;min-width:0;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:thin}
+.scroll:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.scroll>table{width:max-content;min-width:100%}
+.scroll th,.scroll td.r{white-space:nowrap}
+.scroll td{min-width:4.5em}
+.scroll.tall{max-height:min(75vh,900px);overflow:auto}
+.scroll thead th{position:sticky;top:0;background:var(--bg);z-index:2}
+.scroll.sticky1 tbody td:first-child,.scroll.sticky1 thead th:first-child{position:sticky;left:0;background:var(--bg);z-index:1;box-shadow:1px 0 0 var(--rule)}
+.scroll.sticky1 thead th:first-child{z-index:3}
+.tfr.more-r::after,.tfr.more-l::before{content:"";position:absolute;top:0;bottom:0;width:28px;pointer-events:none;z-index:4}
+.tfr.more-r::after{right:0;background:linear-gradient(to left,var(--bg),transparent)}
+.tfr.more-l::before{left:0;background:linear-gradient(to right,var(--bg),transparent)}
+.tfr .thint{display:none;font-size:12px;color:var(--mute);margin:2px 0 0}
+.tfr.more-r .thint,.tfr.more-l .thint{display:block}
+/* ---- company research tabs ---- */
+.cotabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--ink);margin:18px 0 4px;background:var(--bg)}
+.cotabs button{font:600 13.5px Inter,system-ui,sans-serif;background:none;border:0;border-bottom:3px solid transparent;padding:8px 12px;color:var(--mute);cursor:pointer;white-space:nowrap}
+.cotabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.cohead .kpi span{font-size:12px}
+/* ---- regime timeline ---- */
+.rgtl{display:flex;height:22px;gap:0;overflow:hidden;border:1px solid var(--rule)}
+.rgtl span{flex:1 1 0;min-width:1px;cursor:pointer}.rgtl span.on{outline:2px solid var(--ink);outline-offset:-2px;flex-basis:6px}

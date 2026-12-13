@@ -318,6 +318,27 @@ def data_state(fin: dict | None, provider: dict | None, today: str) -> dict:
     return {"state": "missing", "latest_period": None, "reason": "no SEC or provider fundamentals"}
 
 
+def apply_caps(v: dict, verification_status: str | None) -> bool:
+    """never high confidence on anomalous or materially incomplete financial data (audit, Dec 2026: 41 anomalous
+    companies were labelled high): anomalous verification caps at low; factor coverage below 60% caps at medium"""
+    comps = v["confidence"]["components"]
+    caps = []
+    if verification_status == "anomalous":
+        comps["verification"] = 0.3
+        caps.append(("low", "financial data failed verification (anomalous): confidence capped at low"))
+    if comps.get("factor_coverage", 1) < 0.6:
+        caps.append(("medium", "fewer than 60% of factor weights have usable inputs: confidence capped at medium"))
+    if not caps:
+        return False
+    order = {"low": 0, "medium": 1, "high": 2}
+    c = float(np.mean(list(comps.values())))
+    lab = "high" if c >= 0.75 else "medium" if c >= 0.5 else "low"
+    for cap, _ in caps:
+        lab = min(lab, cap, key=order.get)
+    v["confidence"].update(score=round(c, 3), label=lab, caps=[w for _, w in caps])
+    return True
+
+
 def build_live(rows: list[dict], fund_raw: dict, fund_scored: dict, sec_results: dict | None, vreports: dict,
                mom: dict[str, dict], histories: dict | None = None, today: str | None = None, inputs_out: dict | None = None) -> dict:
     """Live scores. fund_scored = Phase 2 screened provider values (anomalous already removed); histories = archived
@@ -348,6 +369,11 @@ def build_live(rows: list[dict], fund_raw: dict, fund_scored: dict, sec_results:
             v["confidence"]["components"]["data_state"] = {"provider_fallback": 0.4, "archived_annual": 0.7, "stale": 0.7}[states[t]["state"]]
             c = float(np.mean(list(v["confidence"]["components"].values())))
             v["confidence"].update(score=round(c, 3), label="high" if c >= 0.75 else "medium" if c >= 0.5 else "low")
+            v["why"] = explain(v)                       # keep the explanation consistent with the adjusted confidence
+        # never high confidence on anomalous or materially incomplete financial data (audit, Dec 2026: 41 anomalous
+        # companies were labelled high): anomalous verification caps at low, factor coverage below 60% caps at medium
+        if apply_caps(v, ((vreports or {}).get(t) or {}).get("status")):
+            v["why"] = explain(v)
         v["experimental"] = mt.experimental(Is[t], v["archetype"], today)
     return res
 

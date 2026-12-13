@@ -143,9 +143,21 @@ def valuation_metrics(info: dict, price: float | None, dividends: list) -> dict:
     dividend yield from the trailing 12 months of paid dividends in the price history. Missing input -> None."""
     mcap = num(info.get("marketCap"))
     debt, cash = num(info.get("totalDebt")), num(info.get("totalCash"))
-    ev = mcap + debt - cash if None not in (mcap, debt, cash) else num(info.get("enterpriseValue"))
-    eps_t, eps_f = num(info.get("trailingEps")), num(info.get("forwardEps"))
     rev, ebitda, fcf, ni = (num(info.get(k)) for k in ("totalRevenue", "ebitda", "freeCashflow", "netIncomeToCommon"))
+    q_ccy, f_ccy = info.get("currency"), info.get("financialCurrency")
+    ccy_note = None
+    if q_ccy and f_ccy and q_ccy != f_ccy:          # statements in the reporting currency, market value in the quote currency
+        from .fx import rate
+        fx = rate(f_ccy, q_ccy)
+        if fx:
+            debt, cash, rev, ebitda, fcf, ni = (x * fx["rate"] if x is not None else None for x in (debt, cash, rev, ebitda, fcf, ni))
+            ccy_note = f"statement items converted {f_ccy}->{q_ccy} at {fx['rate']:.6g} ({fx['date']}, {fx['source']})"
+        else:
+            debt = cash = rev = ebitda = fcf = ni = None
+            ccy_note = f"statements in {f_ccy}, quote in {q_ccy}, no stored FX rate: statement-based ratios unavailable"
+    # provider enterpriseValue is not used: for cross-currency listings it mixes units (e.g. a negative EV for TSMC)
+    ev = mcap + debt - cash if None not in (mcap, debt, cash) else None
+    eps_t, eps_f = num(info.get("trailingEps")), num(info.get("forwardEps"))
     pe = price / eps_t if price and eps_t and eps_t > 0 else None
     fpe = price / eps_f if price and eps_f and eps_f > 0 else None
     g = num(info.get("earningsGrowth"))
@@ -156,7 +168,17 @@ def valuation_metrics(info: dict, price: float | None, dividends: list) -> dict:
             "peg": div(pe, g * 100) if pe and g and g > 0 else None, "price_to_book": num(info.get("priceToBook")),
             "price_to_sales": div(mcap, rev), "ev_to_ebitda": div(ev, ebitda) if ebitda and ebitda > 0 else None, "ev_to_revenue": div(ev, rev),
             "earnings_yield": div(eps_t, price), "fcf_yield": div(fcf, mcap), "dividend_yield": div(ttm_div, price) if ttm_div else (0.0 if dividends == [] else None),
-            "net_margin": div(ni, rev), "basis": "Yahoo components; definitions in ARCHITECTURE.md"}
+            "net_margin": div(ni, rev), "basis": "Yahoo components; definitions in ARCHITECTURE.md", "currency_note": ccy_note,
+            "quote_currency": q_ccy, "reporting_currency": f_ccy}
+
+
+def _autopilot_symbols() -> list[str]:
+    """instruments of the autonomous paper portfolio (fetched in every scope: it values positions intraday)"""
+    try:
+        from .autopilot import config as ap
+        return ap.symbols(ap.load())
+    except Exception:  # noqa: BLE001 - market data must not fail because of the paper portfolio
+        return []
 
 
 def build(docs: Path, universe: dict | None, extra: list[str], scope: str, client=CLIENT, profile_cap: int = 60,
@@ -167,7 +189,7 @@ def build(docs: Path, universe: dict | None, extra: list[str], scope: str, clien
     fx = [f"{c}USD=X" for c in CCY]
     uni_syms = [c["yahoo"] for c in (universe or {}).get("companies", []) if c.get("yahoo")] if scope == "daily" else []
     syms = list(dict.fromkeys(list(INDICES) + list(BENCHMARKS) + list(FACTOR_PROXIES) + list(COMMODITIES) + list(RATES) + list(country_etfs.values()) +
-                              list(sector_etfs.values()) + fx + [s.upper() for s in extra] + uni_syms))
+                              list(sector_etfs.values()) + fx + [s.upper() for s in extra] + uni_syms + _autopilot_symbols()))
     hist = client.history(syms)
     st = {"written": 0, "kept": 0, "unchanged": 0}
     info_ccy = {}

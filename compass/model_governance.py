@@ -409,6 +409,14 @@ def build(docs: Path, today: str | None = None) -> dict:
                          bool(e.get("beats_unconditional")), {"skill_q05": e["quantile_scores"].get("0.05", {}).get("skill")}, e.get("data_end", today), today)
         out["growth_at_risk"] = {"decision": d["decision"], "reason": d["reason"]}
 
+    ap = read_json(docs / "autopilot/latest.json", None) or {}
+    if ap and not str(ap.get("mode", "")).startswith("historical"):
+        for k, e in ((ap.get("plan") or {}).get("evidence") or {}).items():
+            if (e.get("samples") or 0) >= 36:            # no decision is recorded before there is enough evidence to judge
+                d = reg.evaluate(f"autopilot:{k}", "autopilot_signals", {"signal": k, "universe": "autopilot ETFs", "horizon_days": 21},
+                                 bool((e.get("t") or 0) >= 2 and (e.get("posterior_ic") or 0) > 0), {kk: e.get(kk) for kk in ("samples", "mean_ic", "t", "posterior_ic")},
+                                 (e.get("last") or today)[:7] + "-01", today)
+                out.setdefault("autopilot_signals", {})[k] = {"decision": d["decision"], "reason": d["reason"]}
     tr = read_json(docs / "transmission.json", None) or {}
     st = lambda l: l.get("stability") or (l.get("historical_rejected") or {}).get("stability") or {}
     out["unstable_links"] = [{"macro": m, "target": t, **st(l)} for m, row in (tr.get("links") or {}).items() for t, l in row.items()

@@ -44,17 +44,7 @@ def _norm_p(t: float | None) -> float | None:
     return None if t is None else math.erfc(abs(t) / math.sqrt(2))
 
 
-def bh(pvals: dict[str, float | None], q: float = 0.10) -> set[str]:
-    items = sorted([(p, k) for k, p in pvals.items() if p is not None])
-    m, passed = len(items), set()
-    kmax = 0
-    for i, (p, _) in enumerate(items, 1):
-        if p <= q * i / m:
-            kmax = i
-    for i, (p, k) in enumerate(items, 1):
-        if i <= kmax:
-            passed.add(k)
-    return passed
+from .model_governance import bh  # noqa: E402,F401  (single Benjamini-Hochberg implementation)
 
 
 def cross_features(panel: dict) -> tuple[pd.DataFrame, dict, dict]:

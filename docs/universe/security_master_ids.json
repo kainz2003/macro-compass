@@ -1,0 +1,6902 @@
+{
+"ids": {
+"MC0000ACD18B": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S7G478",
+"LST:XMAD:NTGY"
+]
+},
+"MC0014A508B7": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG01DD71PN8",
+"LST:XAMS:DSFIR"
+]
+},
+"MC001F94797D": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:WDC"
+]
+},
+"MC004A0BCC76": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SJ6N80",
+"LST:XTAI:2454"
+]
+},
+"MC007AD496BC": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S695Y5",
+"LST:XPAR:RI"
+]
+},
+"MC00B219FF4C": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S8F8P8",
+"LST:XNYS:MCK"
+]
+},
+"MC00B235DB82": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SGT6M2",
+"LST:XNSE:TECHM"
+]
+},
+"MC00C45119AB": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XIST:AKBNK.E"
+]
+},
+"MC00D3390842": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S7KCQ4",
+"LST:XTAI:2327"
+]
+},
+"MC010E6A032F": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S7DJZ7",
+"LST:BVMF:ITUB4"
+]
+},
+"MC0111A4AE86": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:NVDA"
+]
+},
+"MC011F82930E": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6K028",
+"LST:XKRX:006400"
+]
+},
+"MC01D4521401": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S73659",
+"LST:XETR:SRT3"
+]
+},
+"MC01E22A6C6F": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S698L3",
+"LST:XPAR:PUB"
+]
+},
+"MC02039D8C0F": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SF9MK3",
+"LST:XBRU:SOF"
+]
+},
+"MC0278AE7D57": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SFDHB9",
+"LST:XSWX:GIVN"
+]
+},
+"MC0288FD5F94": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG00M8832C4",
+"LST:XHKG:1801"
+]
+},
+"MC02C3CB962C": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S9DL33",
+"LST:XNYS:RSG"
+]
+},
+"MC02D9FF894B": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5R3F3",
+"LST:XNYS:FCX"
+]
+},
+"MC02E623BB5B": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SK8B45",
+"LST:XTAI:2885"
+]
+},
+"MC038A09FD26": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5XDC7",
+"LST:XNYS:WEC"
+]
+},
+"MC03BE980009": {
+"first_seen": "2026-12-13T19:41:46Z",
+"keys": [
+"LST:XSTO:HEXA B"
+]
+},
+"MC0447B199C1": {
+"first_seen": "2026-12-13T19:41:46Z",
+"keys": [
+"USLST:VICI"
+]
+},
+"MC04A6F37462": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S7F0R5",
+"LST:XTKS:9020"
+]
+},
+"MC04CD92B82E": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:ADP"
+]
+},
+"MC04DE764916": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XLON:UU."
+]
+},
+"MC053271F43F": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:TER"
+]
+},
+"MC0561B91F6B": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:CME"
+]
+},
+"MC057A50C2E0": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG012SQ7TC2",
+"LST:XETR:DTG"
+]
+},
+"MC059B897075": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SF7CB7",
+"LST:XMEX:GMEXICOB"
+]
+},
+"MC05E947E6D8": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S8PSV6",
+"LST:XMEX:AC*"
+]
+},
+"MC066B4C23CE": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG01186DMM7",
+"LST:XNYS:YMM"
+]
+},
+"MC06884118EA": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XMIL:PRY"
+]
+},
+"MC070BD9F347": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SDLP09",
+"LST:XNYS:CRM"
+]
+},
+"MC079722F7B7": {
+"first_seen": "2026-12-13T19:41:46Z",
+"keys": [
+"USLST:CTVA"
+]
+},
+"MC07EC018B61": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S61NK9",
+"LST:XNYS:CRH"
+]
+},
+"MC08141B6E46": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5Q9M3",
+"LST:XNYS:CMI"
+]
+},
+"MC08D5BAE03E": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5QRL4",
+"LST:XNYS:ED"
+]
+},
+"MC08E11C3CD6": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SCX147",
+"LST:XSWX:ABBN"
+]
+},
+"MC0912D3D646": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S72C84",
+"LST:XKRX:000810"
+]
+},
+"MC0A56727DD7": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6KBQ8",
+"LST:XNYS:ELV"
+]
+},
+"MC0AA4297F1F": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6PW05",
+"LST:XNYS:KKR"
+]
+},
+"MC0AB5F2562F": {
+"first_seen": "2026-12-13T19:41:46Z",
+"keys": [
+"USLST:AVB"
+]
+},
+"MC0AE089DA27": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:GRAB"
+]
+},
+"MC0B2ED5EF6F": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5NB14",
+"LST:XTKS:8001"
+]
+},
+"MC0B3020B2B4": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XBKK:BDMS.R"
+]
+},
+"MC0B5159CEA9": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5TRV0",
+"LST:XNYS:NUE"
+]
+},
+"MC0B78F86701": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S61SX4",
+"LST:XJSE:GFI"
+]
+},
+"MC0BC024B4D8": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SDC4D2",
+"LST:XKRX:033780"
+]
+},
+"MC0C8642EB71": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S7GW03",
+"LST:XSGO:COPEC"
+]
+},
+"MC0CA856F801": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6W9Q0",
+"LST:XLON:RIO"
+]
+},
+"MC0D36FFC5BF": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XCSE:CARL B"
+]
+},
+"MC0E50AD5653": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001T94CS5",
+"LST:XKRX:138040"
+]
+},
+"MC0E9856D2CC": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S64CC9",
+"LST:XASX:WOW"
+]
+},
+"MC0EC285E2DC": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:ADBE"
+]
+},
+"MC0F1B621EF8": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6G327",
+"LST:XLON:SGE"
+]
+},
+"MC0F317F216A": {
+"first_seen": "2026-12-13T19:41:46Z",
+"keys": [
+"LST:XSTO:ATCO B"
+]
+},
+"MC0F39F94E3B": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001TFLWL5",
+"LST:XNYS:XYZ"
+]
+},
+"MC0F790E4134": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG003T4VFD1",
+"LST:XNYS:SPOT"
+]
+},
+"MC0FA8863E5F": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG00DXDL6R0",
+"LST:XNYS:VST"
+]
+},
+"MC0FD65F90F1": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S61J73",
+"LST:XNYS:CIEN"
+]
+},
+"MC107FAF7E38": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG00CM52ZD3",
+"LST:XSWX:VACN"
+]
+},
+"MC1095E1F239": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S65JV2",
+"LST:XSHG:600519"
+]
+},
+"MC115BBC3F8F": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6RKC6",
+"LST:XAMS:INGA"
+]
+},
+"MC1165A6262D": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:ADSK"
+]
+},
+"MC1218B1D24B": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S683N3",
+"LST:XETR:DBK"
+]
+},
+"MC122273FA4C": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNSE:DRREDDY"
+]
+},
+"MC12ACD9430A": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S7JQ30",
+"LST:XNYS:YUM"
+]
+},
+"MC1301529D6F": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5SHQ9",
+"LST:XNYS:JNJ"
+]
+},
+"MC1358407FC3": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG00WR0QQ21",
+"LST:XHKG:9633"
+]
+},
+"MC141C076271": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNSE:TVSMOTOR"
+]
+},
+"MC14208AC6F6": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S8C4T6",
+"LST:XHKG:700"
+]
+},
+"MC14623ED834": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S77RY7",
+"LST:XPAR:AI"
+]
+},
+"MC14632B6095": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S65PV8",
+"LST:XNYS:COF"
+]
+},
+"MC14933D3B8B": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG0149N4YG4",
+"LST:XLON:SHEL"
+]
+},
+"MC14AD2E1919": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5T8T5",
+"LST:XNYS:MO"
+]
+},
+"MC14DA9CCD5D": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SPCR35",
+"LST:XKRX:086790"
+]
+},
+"MC15108E3CC2": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001TQF3C2",
+"LST:XWAR:DNP"
+]
+},
+"MC15825F20F4": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SQJ6C2",
+"LST:BVMF:EQTL3"
+]
+},
+"MC15B8D1D94D": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001V0GFM7",
+"LST:XBRU:ARGX"
+]
+},
+"MC15B9DDE3E9": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001T51KQ0",
+"LST:XNYS:ANET"
+]
+},
+"MC163F5DA2A0": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG01LYFLBY6",
+"LST:XSWX:GALD"
+]
+},
+"MC164208ADB6": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6D3N7",
+"LST:XKRX:000270"
+]
+},
+"MC1643A85BF4": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XTSE:TECK.B"
+]
+},
+"MC167618E556": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SG9D58",
+"LST:XHKG:2899"
+]
+},
+"MC1692719995": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG005SBPK56",
+"LST:XHKG:1347"
+]
+},
+"MC16A63F0EA1": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5YVM5",
+"LST:XTSE:FTS"
+]
+},
+"MC176B860E7C": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S68S49",
+"LST:XBRU:KBC"
+]
+},
+"MC1770D9909B": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SDK0P8",
+"LST:XLON:GLEN"
+]
+},
+"MC17C69B9AEC": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:NXPI"
+]
+},
+"MC1839991FB8": {
+"first_seen": "2026-12-13T19:41:46Z",
+"keys": [
+"USLST:NGG"
+]
+},
+"MC18E4D51401": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S77WX7",
+"LST:XTKS:4901"
+]
+},
+"MC18F6F30C1E": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XIST:EREGL.E"
+]
+},
+"MC194FA0DD8D": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SNFZR3",
+"LST:XKRX:068270"
+]
+},
+"MC197B0F516A": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG019C5W277",
+"LST:XASX:TLS"
+]
+},
+"MC19962D455B": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SB3428",
+"LST:XTKS:8411"
+]
+},
+"MC19C9F96589": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:PEP"
+]
+},
+"MC19D9D9EB7C": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S60869",
+"LST:XTSE:RY"
+]
+},
+"MC19DE0B6A82": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S8QBG9",
+"LST:XTAE:PHOE"
+]
+},
+"MC1A396D2D83": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S7XWH6",
+"LST:XTSE:SLF"
+]
+},
+"MC1A9E68516D": {
+"first_seen": "2026-12-13T19:41:46Z",
+"keys": [
+"LST:XSTO:SAND"
+]
+},
+"MC1AA3952287": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S9RZP3",
+"LST:XMAD:ACS"
+]
+},
+"MC1AD7B8D9AE": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG023CY9NL0",
+"LST:XNYS:XOM"
+]
+},
+"MC1B02925FE2": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG0178BHHC1",
+"LST:XHKG:2423"
+]
+},
+"MC1B30854EEA": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S77WM9",
+"LST:XNYS:SPG"
+]
+},
+"MC1B625B9EC1": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SJ8PS1",
+"LST:XHKG:939"
+]
+},
+"MC1BDFB2F276": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG00732Y4K8",
+"LST:XHKG:1816"
+]
+},
+"MC1C11D25840": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S696H2",
+"LST:XLON:HSBA"
+]
+},
+"MC1C2DCA3634": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:LRCX"
+]
+},
+"MC1C3426ABEF": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S8F6H1",
+"LST:XTSE:ATD"
+]
+},
+"MC1C36EC603F": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S9FQV9",
+"LST:XSHG:600036"
+]
+},
+"MC1C92383667": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S884K0",
+"LST:XNYS:O"
+]
+},
+"MC1CAA5FF961": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S82FV9",
+"LST:XTKS:9983"
+]
+},
+"MC1CC1F4B76B": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S67WQ7",
+"LST:XETR:CBK"
+]
+},
+"MC1CEC005F7F": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SV2QM4",
+"LST:XTKS:7182"
+]
+},
+"MC1D5E7F4E5C": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SDJ4R0",
+"LST:XNYS:ICE"
+]
+},
+"MC1D92575C30": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6Q6D7",
+"LST:XTSE:ENB"
+]
+},
+"MC1E12533E1F": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6PFQ4",
+"LST:XNSE:NTPC"
+]
+},
+"MC1E194BB59E": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5P374",
+"LST:XNYS:BDX"
+]
+},
+"MC1E3D77D21F": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XIST:YKBNK.E"
+]
+},
+"MC1E503C8126": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S8FQ23",
+"LST:XLON:INF"
+]
+},
+"MC1E6C8A7446": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:ROST"
+]
+},
+"MC1E82B5C197": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XMIL:G"
+]
+},
+"MC1ECD28CB05": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:TXN"
+]
+},
+"MC1EE33C0D56": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG00ZN6CKS5",
+"LST:XKRX:373220"
+]
+},
+"MC1EFA50BD47": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S8WVQ7",
+"LST:XTSE:CNR"
+]
+},
+"MC1F356532FE": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5RMJ7",
+"LST:XNYS:RCL"
+]
+},
+"MC1F9E34544B": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SJQ7M7",
+"LST:XBRU:ELI"
+]
+},
+"MC200B2B968E": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG0059FN820",
+"LST:XNYS:KEYS"
+]
+},
+"MC2149CF97C3": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:META"
+]
+},
+"MC21783977BE": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S7VBR3",
+"LST:XPAR:ERF"
+]
+},
+"MC2187015C90": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SLL8P2",
+"LST:XSGO:CENCOSUD"
+]
+},
+"MC21D72B3563": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001T8NTY2",
+"LST:XNYS:HCA"
+]
+},
+"MC21E88A1FBE": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SNX4Y4",
+"LST:XNYS:AER"
+]
+},
+"MC21E98C4205": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:VRTX"
+]
+},
+"MC221E8C1AB5": {
+"first_seen": "2026-12-13T19:41:46Z",
+"keys": [
+"USLST:SHEL"
+]
+},
+"MC22CBB03B9A": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5PVD5",
+"LST:XNYS:GE"
+]
+},
+"MC22FAEE7ED2": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S70GF9",
+"LST:XIDX:TLKM"
+]
+},
+"MC22FC1C308D": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S69K18",
+"LST:XPAR:GLE"
+]
+},
+"MC22FE9359DD": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG00T5THCR3",
+"LST:XHKG:9926"
+]
+},
+"MC231FC8984F": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:FTNT"
+]
+},
+"MC2354FEF11A": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SCXW30",
+"LST:XSWX:GEBN"
+]
+},
+"MC235E87DC53": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S68YG3",
+"LST:XPAR:ML"
+]
+},
+"MC236AEDF2DC": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S68N31",
+"LST:XMAD:IBE"
+]
+},
+"MC237DCAFF16": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SBGZ25",
+"LST:XNYS:URI"
+]
+},
+"MC23977B417D": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SKJ4K1",
+"LST:XNYS:WCN"
+]
+},
+"MC2427F583F6": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S87GR7",
+"LST:XBRU:GBLB"
+]
+},
+"MC24A52587F8": {
+"first_seen": "2026-12-13T19:41:46Z",
+"keys": [
+"USLST:GOOGL"
+]
+},
+"MC24A8ED23AF": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:GM"
+]
+},
+"MC24AD2934E4": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S67NP8",
+"LST:XETR:BAYN"
+]
+},
+"MC25C4BA5936": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001T9LDJ4",
+"LST:BVMF:PRIO3"
+]
+},
+"MC25DC34B8D2": {
+"first_seen": "2026-12-13T19:41:46Z",
+"keys": [
+"USLST:DOW"
+]
+},
+"MC2611906418": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S8X7P0",
+"LST:XNYS:COR"
+]
+},
+"MC2632FCE9F0": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SCNVY9",
+"LST:XWAR:PZU"
+]
+},
+"MC2657A65413": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG00NPWGYR0",
+"LST:XSWX:ALC"
+]
+},
+"MC267E4D0D31": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG020ZHBNT7",
+"LST:XSWX:ROP"
+]
+},
+"MC26E121E51E": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5W777",
+"LST:XNYS:SO"
+]
+},
+"MC2729BFDA7D": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S67ZC5",
+"LST:XNYS:CVX"
+]
+},
+"MC2770788354": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5SYB8",
+"LST:XETR:BAS"
+]
+},
+"MC2781A46AD1": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNSE:NESTLEIND"
+]
+},
+"MC2789D9AF1C": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:NDAQ"
+]
+},
+"MC27DE1FC290": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6C2L2",
+"LST:XTKS:9432"
+]
+},
+"MC27F83E5933": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNSE:M&M"
+]
+},
+"MC2925F33DB6": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SFVD28",
+"LST:XETR:HNR1"
+]
+},
+"MC297F769143": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG00MS8XY66",
+"LST:XOSL:VAR"
+]
+},
+"MC2A9D201A84": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5RRD2",
+"LST:XNYS:GWW"
+]
+},
+"MC2AB4588465": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:AMZN"
+]
+},
+"MC2B292BBC6C": {
+"first_seen": "2026-12-13T19:41:46Z",
+"keys": [
+"LST:XSTO:SWED A"
+]
+},
+"MC2C4B2919C1": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SLHNX5",
+"LST:XHKG:1339"
+]
+},
+"MC2C4FFA6B54": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:APP"
+]
+},
+"MC2C71F6AB28": {
+"first_seen": "2026-12-13T19:41:46Z",
+"keys": [
+"LST:XSTO:TELIA"
+]
+},
+"MC2CE7D2E320": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6K037",
+"LST:XKRX:005930"
+]
+},
+"MC2CEA1AE706": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S83XC0",
+"LST:XNSE:TRENT"
+]
+},
+"MC2D204CE082": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S7BW08",
+"LST:XTAI:2317"
+]
+},
+"MC2D34490720": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S8C6V8",
+"LST:XPAR:ORA"
+]
+},
+"MC2D84150856": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6ZD33",
+"LST:XLON:REL"
+]
+},
+"MC2DAB99F996": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5QZ45",
+"LST:XNYS:ETN"
+]
+},
+"MC2DE10A794F": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S67SB2",
+"LST:XPAR:BNP"
+]
+},
+"MC2ECC2AEC40": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5WQ93",
+"LST:XNYS:TJX"
+]
+},
+"MC2F3D3C2A8C": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:FAST"
+]
+},
+"MC2FFD14AED0": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S8FT90",
+"LST:XOSL:KOG"
+]
+},
+"MC30075C144E": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S9V5Z3",
+"LST:XNYS:MS"
+]
+},
+"MC30BEC9D5F6": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5YD27",
+"LST:XTKS:7751"
+]
+},
+"MC31DEE9AFDA": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S8ZTR8",
+"LST:XKRX:010120"
+]
+},
+"MC3223DA8E47": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:BIIB"
+]
+},
+"MC3226C4224D": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6B4W7",
+"LST:XTKS:6503"
+]
+},
+"MC3263735224": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S7L828",
+"LST:XLON:III"
+]
+},
+"MC32BC76CE24": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5XBT3",
+"LST:XNYS:WAB"
+]
+},
+"MC32D3FF6202": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S63VG4",
+"LST:XNYS:DVN"
+]
+},
+"MC32F4D7B032": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5RB29",
+"LST:XNYS:NEE"
+]
+},
+"MC33125A0199": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:HTHT"
+]
+},
+"MC33B9DD2465": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5T5M8",
+"LST:XNYS:SPGI"
+]
+},
+"MC33EF15ECFC": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S692M5",
+"LST:XTKS:8604"
+]
+},
+"MC33F05513EC": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG00J4ZF090",
+"LST:XTAI:6669"
+]
+},
+"MC3402F53051": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5WX25",
+"LST:XAMS:AKZA"
+]
+},
+"MC343272E162": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S875B8",
+"LST:XJSE:SBK"
+]
+},
+"MC345530ED86": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNSE:SUNPHARMA"
+]
+},
+"MC34C04D6458": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG006GX5509",
+"LST:XHKG:9618"
+]
+},
+"MC355D5A1C61": {
+"first_seen": "2026-12-13T19:41:46Z",
+"keys": [
+"USLST:RIO"
+]
+},
+"MC35AF8F61EF": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG00W283H26",
+"LST:XHKG:2015"
+]
+},
+"MC3627589AF0": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:PDD"
+]
+},
+"MC363CA6788A": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001TX0CB4",
+"LST:XNYS:VEEV"
+]
+},
+"MC364BE4C4AA": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:SPCX"
+]
+},
+"MC3680459E58": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6JRQ5",
+"LST:XTAI:1303"
+]
+},
+"MC3686BC315B": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SKG0B2",
+"LST:XKRX:066570"
+]
+},
+"MC36A038C202": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XMIL:TRN"
+]
+},
+"MC36B6A37566": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5NKC2",
+"LST:XNYS:AJG"
+]
+},
+"MC3724E295B6": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5V8R4",
+"LST:XAMS:AGN"
+]
+},
+"MC3738E07AF7": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5TH79",
+"LST:XNYS:PSA"
+]
+},
+"MC375212307F": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNSE:TITAN"
+]
+},
+"MC3808008800": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SC6F91",
+"LST:XIDX:BMRI"
+]
+},
+"MC38ED44955A": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG00BDTXC86",
+"LST:XAMS:ABN"
+]
+},
+"MC3976809E48": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S92GN4",
+"LST:XASX:MQG"
+]
+},
+"MC3989C8FB2D": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5TZG9",
+"LST:XNYS:OXY"
+]
+},
+"MC39CB8E5B8B": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG00JNDLLX8",
+"LST:XTAI:3711"
+]
+},
+"MC39F315E763": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S62G78",
+"LST:XTKS:4502"
+]
+},
+"MC3ABEDE9025": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SHX5W6",
+"LST:XTAE:ENLT"
+]
+},
+"MC3AF13DAAF4": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5T1N6",
+"LST:XTSE:IMO"
+]
+},
+"MC3B00A11511": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5P0Y0",
+"LST:XNYS:BAC"
+]
+},
+"MC3B2ED56083": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG00286S4P7",
+"LST:XNYS:PSX"
+]
+},
+"MC3B6D21E65E": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5S0N9",
+"LST:XNYS:LHX"
+]
+},
+"MC3B6F6129A8": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SG27P6",
+"LST:XTAI:2412"
+]
+},
+"MC3B72B17275": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5VWH2",
+"LST:XNYS:T"
+]
+},
+"MC3BC5502BA4": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S7CQQ2",
+"LST:XKRX:012330"
+]
+},
+"MC3C3421D0A4": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5R2R2",
+"LST:XASX:NAB"
+]
+},
+"MC3C3E1732E0": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S67TP5",
+"LST:XPAR:BN"
+]
+},
+"MC3C8AA39999": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNSE:INFY"
+]
+},
+"MC3C8C7CA373": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XSAU:1010"
+]
+},
+"MC3C9C684909": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:GEHC"
+]
+},
+"MC3CFDFDFCC3": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG01B9NC439",
+"LST:XASX:ANZ"
+]
+},
+"MC3D5EE04AB0": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5TP26",
+"LST:XNYS:NOC"
+]
+},
+"MC3DA2887DC7": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S83XT2",
+"LST:XNSE:LT"
+]
+},
+"MC3DBAE16914": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XSGO:SQM.B"
+]
+},
+"MC3E64F7F5D2": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG026MQZD05",
+"LST:XTSE:BIP"
+]
+},
+"MC3E94655D78": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S67RN1",
+"LST:XMAD:BKT"
+]
+},
+"MC3EE8A696C8": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XMIL:BAMI"
+]
+},
+"MC3F12838906": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S9JRX1",
+"LST:XCSE:DANSKE"
+]
+},
+"MC3F4F0FD405": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SJB4R5",
+"LST:XTKS:4568"
+]
+},
+"MC3FAE04616C": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5RSN9",
+"LST:XTKS:5803"
+]
+},
+"MC3FB8AB9A09": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5ZQ81",
+"LST:XTSE:NA"
+]
+},
+"MC3FBE06D6E9": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6LBX9",
+"LST:XBRU:UCB"
+]
+},
+"MC3FF929CFFE": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SK2YZ7",
+"LST:XTAI:2882"
+]
+},
+"MC40005DC9E4": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:INSM"
+]
+},
+"MC4022FC78F1": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG00HTBWMH4",
+"LST:XNYS:SE"
+]
+},
+"MC403E2B708C": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNSE:AXISBANK"
+]
+},
+"MC4060A16847": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SC70V8",
+"LST:XTAI:2383"
+]
+},
+"MC4068265218": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S7PW94",
+"LST:XTKS:8316"
+]
+},
+"MC40BDF88986": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XSAU:2082"
+]
+},
+"MC40C3A5F38F": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SG5DW2",
+"LST:XASX:IAG"
+]
+},
+"MC414D423C13": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XIST:THYAO.E"
+]
+},
+"MC4212A27595": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S67KF5",
+"LST:XNYS:ETR"
+]
+},
+"MC4348766874": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG00LLV9WX5",
+"LST:XHKG:3690"
+]
+},
+"MC434A4BDD59": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6HY00",
+"LST:XPAR:DG"
+]
+},
+"MC437C70962C": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S8X609",
+"LST:XHKG:857"
+]
+},
+"MC4482583F13": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S8S1L3",
+"LST:XNYS:CB"
+]
+},
+"MC44ABAB296F": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XMIL:SRG"
+]
+},
+"MC44C3FF56E2": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SF7D61",
+"LST:XMEX:GFNORTEO"
+]
+},
+"MC44EC9677EE": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S7F4Z8",
+"LST:XTSE:CP"
+]
+},
+"MC4553121CF5": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5WS08",
+"LST:XNYS:TMO"
+]
+},
+"MC455C8DC519": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XMIL:ENEL"
+]
+},
+"MC45711C6F4A": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:LIN"
+]
+},
+"MC4577D94B69": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6DMN5",
+"LST:XMAD:REP"
+]
+},
+"MC458756ED94": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6BGT4",
+"LST:XTKS:7203"
+]
+},
+"MC45D3ED6A21": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S9BFH3",
+"LST:XHKG:1109"
+]
+},
+"MC45E633BEB3": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5NPQ6",
+"LST:XNYS:AMT"
+]
+},
+"MC4697DB0503": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5QC55",
+"LST:XASX:CPU"
+]
+},
+"MC46987EB31D": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6DSP0",
+"LST:XTSE:WPM"
+]
+},
+"MC46BFFF8389": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6FK57",
+"LST:XTKS:6367"
+]
+},
+"MC470A869C60": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S69RM0",
+"LST:XETR:EOAN"
+]
+},
+"MC471761D637": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG01P31KPK7",
+"LST:XNSE:TMCV"
+]
+},
+"MC47293564FA": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG026SRVW18",
+"LST:XTSE:BN"
+]
+},
+"MC472D9FB857": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:PYPL"
+]
+},
+"MC476C04B4C3": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XBKK:DELTA.R"
+]
+},
+"MC47A1C247F7": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG01HGVLP60",
+"LST:XJSE:ANG"
+]
+},
+"MC47A86B3926": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5TQJ6",
+"LST:XNYS:NSC"
+]
+},
+"MC47BAF1ECF0": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5XH47",
+"LST:XNYS:WM"
+]
+},
+"MC47E080D7BD": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5V466",
+"LST:XNYS:PFE"
+]
+},
+"MC47FA35977F": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001WMKHJ3",
+"LST:XNYS:NET"
+]
+},
+"MC4803EC1D6F": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5ZHY2",
+"LST:XJSE:VAL"
+]
+},
+"MC4865F9C9B7": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:KDP"
+]
+},
+"MC486D35ECD5": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6SXH2",
+"LST:XLON:SVT"
+]
+},
+"MC488C7F151C": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5YYC0",
+"LST:XNYS:TFC"
+]
+},
+"MC48F2249C8F": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S7FG90",
+"LST:XTKS:9433"
+]
+},
+"MC491E07E017": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S76MZ8",
+"LST:XASX:TCL"
+]
+},
+"MC491FD492D0": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG00389H4K6",
+"LST:XAMS:ADYEN"
+]
+},
+"MC49512D1215": {
+"first_seen": "2026-12-13T19:41:46Z",
+"keys": [
+"USLST:IRM"
+]
+},
+"MC4A491CF970": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6P7Q2",
+"LST:XSWX:SGSN"
+]
+},
+"MC4A796DE64F": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SCHTR9",
+"LST:XSWX:ZURN"
+]
+},
+"MC4A7F21B16C": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SK8CJ7",
+"LST:XTAI:2887"
+]
+},
+"MC4AA70A8348": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:MELI"
+]
+},
+"MC4AC24471DC": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SFLVP4",
+"LST:XSES:CICT"
+]
+},
+"MC4AE59A8C5D": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG0064P2CZ9",
+"LST:XASX:SCG"
+]
+},
+"MC4AEE5432F0": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S9P2H7",
+"LST:XPAR:ACA"
+]
+},
+"MC4AF73FA74C": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6B2Q8",
+"LST:XMAD:SAB"
+]
+},
+"MC4B19EE9AE8": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG00LLCFC00",
+"LST:XHKG:6160"
+]
+},
+"MC4B357E305E": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SL9SX3",
+"LST:XKRX:035420"
+]
+},
+"MC4B64E9E2D8": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5RBB9",
+"LST:XTKS:8053"
+]
+},
+"MC4B77ABBC61": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5WR46",
+"LST:XHKG:267"
+]
+},
+"MC4BB06F621F": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG013G17W77",
+"LST:XNYS:GEV"
+]
+},
+"MC4BE4DDA4BB": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SQTD63",
+"LST:XKRX:105560"
+]
+},
+"MC4CCBAB31B0": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:CTAS"
+]
+},
+"MC4D01E1716A": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5PVX3",
+"LST:XASX:QBE"
+]
+},
+"MC4D0B3760DC": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SF3NM5",
+"LST:XTKS:8308"
+]
+},
+"MC4D154E9AAF": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5Z1X8",
+"LST:XLON:AAL"
+]
+},
+"MC4D5F53E6E4": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S694D1",
+"LST:XPAR:OR"
+]
+},
+"MC4DC9FF3F4E": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SD2R79",
+"LST:XLON:ITRK"
+]
+},
+"MC4E1B9FB301": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S7YWZ5",
+"LST:XJSE:MTN"
+]
+},
+"MC4E2D1F9549": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S67Y74",
+"LST:XPAR:TTE"
+]
+},
+"MC4EA24C69F3": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5RLD5",
+"LST:XNYS:STT"
+]
+},
+"MC4EBB602461": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG00J5Q0BY3",
+"LST:BVMF:SUZB3"
+]
+},
+"MC4ECAF167EF": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:STX"
+]
+},
+"MC4EDAEFB478": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S68BK8",
+"LST:XTAE:TSEM"
+]
+},
+"MC4F023E1126": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S62VV8",
+"LST:XLON:NXT"
+]
+},
+"MC4F1CC4B0BA": {
+"first_seen": "2026-12-13T19:41:46Z",
+"keys": [
+"USLST:BP"
+]
+},
+"MC4FAD3AB436": {
+"first_seen": "2026-12-13T19:41:46Z",
+"keys": [
+"LST:XSTO:EQT"
+]
+},
+"MC500B5245A9": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001T402N7",
+"LST:XTAI:3653"
+]
+},
+"MC5046FE48CF": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG00CP99BN7",
+"LST:XJSE:BID"
+]
+},
+"MC50587ABDE0": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNSE:ADANIPORTS"
+]
+},
+"MC50DF9632A4": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S8QSS9",
+"LST:XWAR:EBP"
+]
+},
+"MC512289F980": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S676R3",
+"LST:XETR:BMW"
+]
+},
+"MC5173EC9828": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:XP"
+]
+},
+"MC51DF39C244": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SC7XF4",
+"LST:XTAI:2382"
+]
+},
+"MC521EF60D14": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5WQW7",
+"LST:XTKS:6701"
+]
+},
+"MC527B2F6FFF": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SF7C72",
+"LST:XMEX:BIMBOA"
+]
+},
+"MC529A568424": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001T4JFC0",
+"LST:XNYS:NOW"
+]
+},
+"MC5302C0A648": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SK6GC7",
+"LST:XTAI:2892"
+]
+},
+"MC5349AE2DD5": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:MAR"
+]
+},
+"MC53621F6BEB": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S7RS91",
+"LST:BVMF:VALE3"
+]
+},
+"MC53CC5C1D52": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6G3N4",
+"LST:XTKS:8591"
+]
+},
+"MC53DF9A2516": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNSE:EICHERMOT"
+]
+},
+"MC540375EF6C": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S8J8Q3",
+"LST:XETR:ADS"
+]
+},
+"MC54FEBBA233": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNSE:HDFCBANK"
+]
+},
+"MC558225AE63": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S9BM06",
+"LST:XNYS:ALL"
+]
+},
+"MC5657A16698": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XMIL:ENI"
+]
+},
+"MC568833F035": {
+"first_seen": "2026-12-13T19:41:46Z",
+"keys": [
+"LST:XSTO:ESSITY B"
+]
+},
+"MC569173367F": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S7PS57",
+"LST:XNYS:LMT"
+]
+},
+"MC56E41BBB04": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNSE:HAL"
+]
+},
+"MC570A4BB0E2": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5RTQ4",
+"LST:XNYS:WELL"
+]
+},
+"MC5723F42007": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:SNPS"
+]
+},
+"MC5731373BD9": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG00DQ4YZ27",
+"LST:XBRU:ABI"
+]
+},
+"MC5749EA4C64": {
+"first_seen": "2026-12-13T19:41:46Z",
+"keys": [
+"LST:XSTO:SHB A"
+]
+},
+"MC576C7D2898": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S7DVK6",
+"LST:BVMF:ITSA4"
+]
+},
+"MC577D057467": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SBXGD6",
+"LST:XKRX:055550"
+]
+},
+"MC57986A45AB": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S628X7",
+"LST:XTKS:7267"
+]
+},
+"MC579E0A9E18": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S8LHJ8",
+"LST:XIDX:BBNI"
+]
+},
+"MC57A0CDC939": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S68MH8",
+"LST:XSWX:HOLN"
+]
+},
+"MC58082C36A4": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SKM3S1",
+"LST:XTAI:3231"
+]
+},
+"MC5815A885AA": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S99R26",
+"LST:XMAD:ITX"
+]
+},
+"MC5840E4B301": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S8ZTM3",
+"LST:XKRX:012450"
+]
+},
+"MC5860E55363": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5X5Q9",
+"LST:XNYS:RTX"
+]
+},
+"MC587D59596B": {
+"first_seen": "2026-12-13T19:41:46Z",
+"keys": [
+"LST:XSTO:ATCO A"
+]
+},
+"MC58A832D6C6": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S9T9J6",
+"LST:XSWX:LOGN"
+]
+},
+"MC58ABC45234": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5ZD62",
+"LST:XTSE:L"
+]
+},
+"MC58EA3E6C5F": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG00KXRCDQ9",
+"LST:XNYS:CI"
+]
+},
+"MC590B4DE049": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S73XN0",
+"LST:BVMF:AXIA3"
+]
+},
+"MC5934D99E57": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S63ND5",
+"LST:XPAR:EL"
+]
+},
+"MC5A00CE9F6D": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:BKNG"
+]
+},
+"MC5A11DB7384": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XMIL:BPE"
+]
+},
+"MC5A3BD25FF6": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNYS:BRK B"
+]
+},
+"MC5B6CAEDF68": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S68807",
+"LST:XMAD:ELE"
+]
+},
+"MC5B78681FC0": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG002B04MW4",
+"LST:XNYS:UBER"
+]
+},
+"MC5BF05E9F84": {
+"first_seen": "2026-12-13T19:41:46Z",
+"keys": [
+"USLST:GIS"
+]
+},
+"MC5BF9733DBF": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S8CRC3",
+"LST:XNYS:JPM"
+]
+},
+"MC5C0502B4CE": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG00DYNJH69",
+"LST:XNYS:HWM"
+]
+},
+"MC5C6A9AF601": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SMYH12",
+"LST:XPAR:LR"
+]
+},
+"MC5D0F1DE2EF": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6TB61",
+"LST:XLON:DGE"
+]
+},
+"MC5D2EEF8522": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S601L7",
+"LST:XTSE:POW"
+]
+},
+"MC5E47308FB4": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG01NMRD786",
+"LST:XNYS:FERG"
+]
+},
+"MC5E69FF781F": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:DASH"
+]
+},
+"MC5E8040AF7A": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG005KLVT65",
+"LST:BVMF:ABEV3"
+]
+},
+"MC5EA80220E9": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5QCP3",
+"LST:XNYS:D"
+]
+},
+"MC5F455EF8BE": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001T24KW7",
+"LST:XTKS:4578"
+]
+},
+"MC5F53382F69": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SK08N9",
+"LST:XTAI:2883"
+]
+},
+"MC5FA940539C": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5T3R8",
+"LST:XNYS:MET"
+]
+},
+"MC5FE479B9B8": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SF6YK0",
+"LST:XMEX:GCARSOA1"
+]
+},
+"MC6023AFDE29": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XMIL:TEN"
+]
+},
+"MC608245F281": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SM1D62",
+"LST:XNSE:TCS"
+]
+},
+"MC60DAF2A36F": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001T5DBT4",
+"LST:XHKG:9988"
+]
+},
+"MC611984F04A": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S7Q066",
+"LST:XAMS:ASML"
+]
+},
+"MC622B5BAC48": {
+"first_seen": "2026-12-13T19:41:46Z",
+"keys": [
+"LST:XSTO:INVE B"
+]
+},
+"MC62322B51AC": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S79ZS4",
+"LST:XTAE:LUMI"
+]
+},
+"MC62B31EEA09": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNSE:TATASTEEL"
+]
+},
+"MC62B8E1FE6A": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5Y203",
+"LST:XTSE:BMO"
+]
+},
+"MC638A52906E": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5WW27",
+"LST:XTSE:TRP"
+]
+},
+"MC642BA5FAAD": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SD47H0",
+"LST:XHKG:2328"
+]
+},
+"MC6433CBEB09": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:MRNA"
+]
+},
+"MC64CCB5C9E4": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:WDAY"
+]
+},
+"MC65283A2F13": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S69H51",
+"LST:XSWX:SIKA"
+]
+},
+"MC652E899E3C": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5VRF5",
+"LST:XNYS:ROK"
+]
+},
+"MC659EEB60BD": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001TSSPX2",
+"LST:XHKG:1378"
+]
+},
+"MC65C1FD15BA": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XSAU:1180"
+]
+},
+"MC6653F6A267": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6BX08",
+"LST:XSWX:NESN"
+]
+},
+"MC66A52F7921": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6K019",
+"LST:XKRX:009150"
+]
+},
+"MC66A70EC9DE": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG01TQ4TF76",
+"LST:XAMS:MICC"
+]
+},
+"MC66AFDFE873": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XCSE:COLO B"
+]
+},
+"MC671206C376": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XSES:C6L"
+]
+},
+"MC6720312C6A": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5QVC5",
+"LST:XTKS:8035"
+]
+},
+"MC689F7F8CEB": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5TZM2",
+"LST:XNYS:COP"
+]
+},
+"MC68EEEA6521": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S60L15",
+"LST:XTSE:TD"
+]
+},
+"MC691F839969": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5P0V3",
+"LST:XNYS:BA"
+]
+},
+"MC6922015FA9": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S7N586",
+"LST:XMEX:CEMEXCPO"
+]
+},
+"MC692C118B2F": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SBM3X5",
+"LST:XHKG:1211"
+]
+},
+"MC69951834CD": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5SVL3",
+"LST:XNYS:LOW"
+]
+},
+"MC69AEC6C58A": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XBKK:ADVANC.R"
+]
+},
+"MC69B9905D7A": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6NTK2",
+"LST:XNYS:NKE"
+]
+},
+"MC6A33B33E10": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5WZ84",
+"LST:XNYS:JCI"
+]
+},
+"MC6A5C28E5E5": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5PJ06",
+"LST:XNYS:CAT"
+]
+},
+"MC6A808CD0B7": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SFXZ36",
+"LST:XWAR:PEO"
+]
+},
+"MC6AE66D5C66": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG00GCTWF71",
+"LST:XNYS:CVNA"
+]
+},
+"MC6B3D952C3E": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:CSX"
+]
+},
+"MC6B754CD1FF": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S74DW3",
+"LST:BVMF:EMBJ3"
+]
+},
+"MC6B86EA6BE2": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SRCFY3",
+"LST:XNYS:V"
+]
+},
+"MC6B8AB0AAA4": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNSE:MAXHEALTH"
+]
+},
+"MC6BBE28FA48": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5YVP2",
+"LST:XAMS:KPN"
+]
+},
+"MC6BE1D5D491": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001T1LPC1",
+"LST:XHKG:2601"
+]
+},
+"MC6C2BE46E8A": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6LNJ9",
+"LST:XETR:MUV2"
+]
+},
+"MC6C43BF022D": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SC70Q4",
+"LST:XTAI:3037"
+]
+},
+"MC6C83BD60A2": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6FRV3",
+"LST:XTKS:6981"
+]
+},
+"MC6D210402CC": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SD3709",
+"LST:XASX:SUN"
+]
+},
+"MC6DB1585131": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:SNDK"
+]
+},
+"MC6DCEC5EDC1": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5QHF3",
+"LST:XNYS:DIS"
+]
+},
+"MC6DEAB6AB66": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6BGF9",
+"LST:XTKS:6971"
+]
+},
+"MC6E63EAA42A": {
+"first_seen": "2026-12-13T19:41:46Z",
+"keys": [
+"USLST:TTE"
+]
+},
+"MC6EB95961E3": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG00SSQFPR9",
+"LST:XNYS:AON"
+]
+},
+"MC6ECF472B0A": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S84HH9",
+"LST:XNSE:RELIANCE"
+]
+},
+"MC6ED7DEC731": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5R103",
+"LST:XNYS:TRV"
+]
+},
+"MC6EF27B8E47": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S95ZD0",
+"LST:XLON:RKT"
+]
+},
+"MC6F10602799": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6B9T0",
+"LST:XTKS:4503"
+]
+},
+"MC6F53998629": {
+"first_seen": "2026-12-13T19:41:46Z",
+"keys": [
+"USLST:RACE"
+]
+},
+"MC6F5F43B60A": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6JSH3",
+"LST:XTAI:2303"
+]
+},
+"MC6FA044AD99": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XSAU:2222"
+]
+},
+"MC6FC5110B6D": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S95CV1",
+"LST:XMEX:GAPB"
+]
+},
+"MC6FCFC049D5": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001STGSR5",
+"LST:XTSE:FNV"
+]
+},
+"MC6FD3E3B0C3": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SG3TN9",
+"LST:XMEX:ASURB"
+]
+},
+"MC701357E760": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S7W5T3",
+"LST:XNYS:CCI"
+]
+},
+"MC7039827405": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XSGO:BSANTANDER"
+]
+},
+"MC70428B40E3": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S629P4",
+"LST:XTKS:6758"
+]
+},
+"MC708D7A2CFC": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XLON:RR."
+]
+},
+"MC711BC2E4F0": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S7FDP9",
+"LST:XLON:IMB"
+]
+},
+"MC71622474D0": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XSES:S68"
+]
+},
+"MC71CF3B095A": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6BFL4",
+"LST:XTKS:6752"
+]
+},
+"MC71DBC0FFD4": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6P853",
+"LST:XMAD:BBVA"
+]
+},
+"MC72C125591F": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5T7X2",
+"LST:XNYS:MMM"
+]
+},
+"MC72CD5BADE1": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNSE:BAJFINANCE"
+]
+},
+"MC72F8EEAA83": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SD4Y36",
+"LST:XHKG:175"
+]
+},
+"MC7314B45195": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S681J2",
+"LST:XETR:CON"
+]
+},
+"MC738BFA350C": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SM2MF1",
+"LST:XHKG:9888"
+]
+},
+"MC739EE990B4": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SG9KV3",
+"LST:XTAI:2891"
+]
+},
+"MC73BBE1A1C2": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:CCEP"
+]
+},
+"MC73D1751979": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG00CWZ0HK0",
+"LST:XAMS:ASRNL"
+]
+},
+"MC749D9D70B1": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:IBKR"
+]
+},
+"MC74CBB4A411": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SCTQY4",
+"LST:XNYS:A"
+]
+},
+"MC74E0F817A2": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG0063GF1X2",
+"LST:XTAI:6446"
+]
+},
+"MC753861AFDD": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5QFF7",
+"LST:XNYS:DE"
+]
+},
+"MC756D784078": {
+"first_seen": "2026-12-13T19:41:46Z",
+"keys": [
+"USLST:BABA"
+]
+},
+"MC7603014454": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG003DKJ5D8",
+"LST:XNSE:ETERNAL"
+]
+},
+"MC768403AEAD": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6KD57",
+"LST:XTAI:2308"
+]
+},
+"MC76CF2959DE": {
+"first_seen": "2026-12-13T19:41:46Z",
+"keys": [
+"USLST:AZN"
+]
+},
+"MC77FAF86C06": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XLON:BP."
+]
+},
+"MC7844B0F456": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6RZ79",
+"LST:XLON:LSEG"
+]
+},
+"MC78F4DF8064": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6BDL9",
+"LST:XTKS:6301"
+]
+},
+"MC79550BFE77": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S60MV0",
+"LST:XOSL:TEL"
+]
+},
+"MC79FBED98AE": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNSE:MARUTI"
+]
+},
+"MC7A7C224E46": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S9HL57",
+"LST:XAMS:ASM"
+]
+},
+"MC7AC076CB23": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XTSE:BBD.B"
+]
+},
+"MC7AC4E218E3": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5PL01",
+"LST:XNYS:CCL"
+]
+},
+"MC7AD1E1A52A": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6FJ87",
+"LST:XTKS:6273"
+]
+},
+"MC7AEAA4C5FF": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6PJ31",
+"LST:XLON:VOD"
+]
+},
+"MC7B098CB8AE": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5NSB6",
+"LST:XNYS:APD"
+]
+},
+"MC7B39E1C026": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SGYQP9",
+"LST:XTAI:3017"
+]
+},
+"MC7B6F6B6E52": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SQB1N9",
+"LST:XTKS:8725"
+]
+},
+"MC7B7953551E": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:MSFT"
+]
+},
+"MC7BE19D782A": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SFCJK6",
+"LST:XIDX:BBCA"
+]
+},
+"MC7C3D9E0D4B": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5YBT2",
+"LST:XASX:BHP"
+]
+},
+"MC7C50253A6A": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XMIL:ISP"
+]
+},
+"MC7CFAA95C01": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XSAU:2020"
+]
+},
+"MC7D34436EC6": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S7BMJ0",
+"LST:XCSE:ORSTED"
+]
+},
+"MC7D85567B76": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SHX8H7",
+"LST:XSHG:600900"
+]
+},
+"MC7DAC8B5527": {
+"first_seen": "2026-12-13T19:41:46Z",
+"keys": [
+"USLST:RY"
+]
+},
+"MC7DE591D1B4": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SBVZ73",
+"LST:XNYS:SRE"
+]
+},
+"MC7DE814B61C": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:AMD"
+]
+},
+"MC7E54EB91AD": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNSE:FEDERALBNK"
+]
+},
+"MC7E55DEA11C": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:NFLX"
+]
+},
+"MC7E8393384F": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:QCOM"
+]
+},
+"MC7EEF741090": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNSE:BHARTIARTL"
+]
+},
+"MC7EF0D7F202": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG00RP5HZM1",
+"LST:XNYS:CARR"
+]
+},
+"MC7F2AE06EF5": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG00Y6QRDN8",
+"LST:XHKG:6690"
+]
+},
+"MC7F6CFB51B2": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5VH85",
+"LST:XNYS:PWR"
+]
+},
+"MC7F8187C7F1": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SB2PP7",
+"LST:XOSL:MOWI"
+]
+},
+"MC7F87DF0114": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNSE:APOLLOHOSP"
+]
+},
+"MC7FA87193BA": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S9BLP1",
+"LST:XTAI:2357"
+]
+},
+"MC7FC39434B3": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:COST"
+]
+},
+"MC7FDA31D7B6": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S678H0",
+"LST:XASX:WES"
+]
+},
+"MC8078001143": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S61680",
+"LST:XMAD:IAG"
+]
+},
+"MC80BE643ED9": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XMIL:PST"
+]
+},
+"MC813CFD12C7": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SCXK90",
+"LST:XNYS:ACN"
+]
+},
+"MC8205339564": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5P034",
+"LST:XNYS:AXP"
+]
+},
+"MC822C48E107": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XSAU:2280"
+]
+},
+"MC82518742A1": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SLX9R5",
+"LST:XHKG:2319"
+]
+},
+"MC825A2CFF10": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SF5VZ1",
+"LST:XTKS:3382"
+]
+},
+"MC827C3A1A4C": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XLON:AV."
+]
+},
+"MC8294BFCCF8": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S7JF34",
+"LST:XJSE:ABG"
+]
+},
+"MC83360DF5E6": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S92PG2",
+"LST:XBRU:AGS"
+]
+},
+"MC8340C4F9AD": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:AMAT"
+]
+},
+"MC8354A3F3DA": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG00FZW5NN6",
+"LST:BVMF:BPAC11"
+]
+},
+"MC8363A44C07": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNSE:JSWSTEEL"
+]
+},
+"MC836F16598E": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:CHKP"
+]
+},
+"MC83B1659374": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5TZ33",
+"LST:XNYS:F"
+]
+},
+"MC83BBF15768": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SPNK29",
+"LST:XHKG:3968"
+]
+},
+"MC83F0011338": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SK1ZK1",
+"LST:XTAI:2884"
+]
+},
+"MC84376296F2": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5T7M4",
+"LST:XNYS:MRSH"
+]
+},
+"MC8480BD7DCB": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5RNJ5",
+"LST:XTKS:8058"
+]
+},
+"MC84B723C099": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S8G9D8",
+"LST:XTAE:POLI"
+]
+},
+"MC852DD5FEA0": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S7QWD8",
+"LST:XHKG:1093"
+]
+},
+"MC8576241C33": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG006KCQPT2",
+"LST:XPAR:ENX"
+]
+},
+"MC85FB86C1C1": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S639R1",
+"LST:XLON:SGRO"
+]
+},
+"MC85FC9E49F8": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5S1X6",
+"LST:XNYS:HUM"
+]
+},
+"MC86A1E4782F": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:BKR"
+]
+},
+"MC874FD812A7": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6FY84",
+"LST:XTKS:8015"
+]
+},
+"MC877BFB5BF5": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SDW6Y2",
+"LST:XWAR:PKN"
+]
+},
+"MC8793631443": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S8ZYV2",
+"LST:XNSE:SBIN"
+]
+},
+"MC87AE602D65": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SPV1C1",
+"LST:XNYS:TDG"
+]
+},
+"MC87EEA13286": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001T8K960",
+"LST:XMAD:AMS"
+]
+},
+"MC8835B60810": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SJZWR7",
+"LST:XHKG:2318"
+]
+},
+"MC884F49F3B2": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XIST:BIMAS.E"
+]
+},
+"MC8889BAD1AB": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:INTU"
+]
+},
+"MC8938601E2E": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6B9P4",
+"LST:XTKS:4452"
+]
+},
+"MC8984C8EBD2": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:EXC"
+]
+},
+"MC8A1E5AD684": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5V3C1",
+"LST:XNYS:PEG"
+]
+},
+"MC8AB6B4D85D": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XIST:ISCTR.E"
+]
+},
+"MC8B4A8DFAA7": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S7TVH3",
+"LST:XCSE:VWS"
+]
+},
+"MC8B6539F93A": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S62JS9",
+"LST:XLON:LLOY"
+]
+},
+"MC8B7DEE0430": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SGNPK8",
+"LST:XLON:GSK"
+]
+},
+"MC8BD36345B5": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XCSE:NOVO B"
+]
+},
+"MC8CE829EAAB": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:CMCSA"
+]
+},
+"MC8D16F8C83D": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S62RL8",
+"LST:XPAR:DSY"
+]
+},
+"MC8D712FEC38": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5Y2B1",
+"LST:XTSE:BNS"
+]
+},
+"MC8DDB8D7FC6": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5WMP4",
+"LST:XAMS:AD"
+]
+},
+"MC8E137DCA84": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S698B4",
+"LST:XPAR:KER"
+]
+},
+"MC8E21C48DF4": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5VP87",
+"LST:XNYS:MCO"
+]
+},
+"MC8E2600FFF1": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XSAU:4013"
+]
+},
+"MC8E31EF969B": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:MNST"
+]
+},
+"MC8E68338ABE": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S7YNK1",
+"LST:XASX:CSL"
+]
+},
+"MC8EB8F78B92": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:CSCO"
+]
+},
+"MC8EE0F2125E": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG024CQR6Z7",
+"LST:XNYS:VYLR"
+]
+},
+"MC8EE2A9512B": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5X8K9",
+"LST:XNYS:VLO"
+]
+},
+"MC8EE8D96827": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG0070L8ZV7",
+"LST:XASX:S32"
+]
+},
+"MC8F3E5734D3": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SC2D27",
+"LST:XNYS:CBRE"
+]
+},
+"MC8F522848BE": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5NMX5",
+"LST:XTKS:8002"
+]
+},
+"MC8F67211D07": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S7H949",
+"LST:XNYS:BX"
+]
+},
+"MC8FCC3A1542": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5N9M6",
+"LST:XNYS:ABT"
+]
+},
+"MC9040E788AF": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S8PXF3",
+"LST:XNYS:HIG"
+]
+},
+"MC9097D0CB3B": {
+"first_seen": "2026-12-13T19:41:46Z",
+"keys": [
+"LST:XSTO:BOL"
+]
+},
+"MC90D88211A5": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S79GY9",
+"LST:XETR:MRK"
+]
+},
+"MC90FEF01B4A": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S7WZZ0",
+"LST:XSGO:LTM"
+]
+},
+"MC9101F4159C": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG00FB1L9S8",
+"LST:XKRX:267260"
+]
+},
+"MC91EEBA8A7E": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001T53F25",
+"LST:XSWX:SREN"
+]
+},
+"MC91F807EFDD": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5T110",
+"LST:XNYS:MCD"
+]
+},
+"MC9218DB6946": {
+"first_seen": "2026-12-13T19:41:46Z",
+"keys": [
+"LST:XSTO:ERIC B"
+]
+},
+"MC9320D2702F": {
+"first_seen": "2026-12-13T19:41:46Z",
+"keys": [
+"USLST:EA"
+]
+},
+"MC9321C011FE": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SCDDY0",
+"LST:XPAR:SAF"
+]
+},
+"MC934F62DB2D": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S8N8J6",
+"LST:XNYS:BMY"
+]
+},
+"MC936253E435": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SDCST2",
+"LST:XETR:DHL"
+]
+},
+"MC939A3E71A7": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG01X2HQSK4",
+"LST:XASX:SOL"
+]
+},
+"MC93D9B6F309": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S83DZ9",
+"LST:XNSE:GRASIM"
+]
+},
+"MC94F986C99C": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XLON:NG."
+]
+},
+"MC95011F6972": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SP50B3",
+"LST:XNYS:CMG"
+]
+},
+"MC954B040AA1": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S8TFZ6",
+"LST:XPAR:AIR"
+]
+},
+"MC9586423BE8": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:AAPL"
+]
+},
+"MC95B11F5A23": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SJL7Z8",
+"LST:XOSL:YAR"
+]
+},
+"MC95B214CC6D": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SDM4Q7",
+"LST:XOSL:EQNR"
+]
+},
+"MC965BB58ECE": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG008G74ZH9",
+"LST:XMAD:CLNX"
+]
+},
+"MC966715F5DE": {
+"first_seen": "2026-12-13T19:41:46Z",
+"keys": [
+"USLST:PCG"
+]
+},
+"MC967F1FAFFB": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5TC52",
+"LST:XNYS:MRK"
+]
+},
+"MC96887C557A": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6M6N0",
+"LST:XMEX:PE&OLES*"
+]
+},
+"MC969309B614": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XLON:BT.A"
+]
+},
+"MC96DE047F49": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S628F7",
+"LST:XLON:HLMA"
+]
+},
+"MC9792471D33": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6RK27",
+"LST:XETR:SAP"
+]
+},
+"MC980689063C": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:CEG"
+]
+},
+"MC9806B01CAC": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNSE:LAURUSLABS"
+]
+},
+"MC980AC5BCFD": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5NSK6",
+"LST:XNYS:APH"
+]
+},
+"MC980DF19813": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SC00P2",
+"LST:XETR:VNA"
+]
+},
+"MC9839A737B4": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S67MN2",
+"LST:XPAR:SU"
+]
+},
+"MC988DD6C102": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S81QM6",
+"LST:XTKS:8306"
+]
+},
+"MC98C9C54017": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XMIL:STLAM"
+]
+},
+"MC992DA4E0FD": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5T2S9",
+"LST:XNYS:MDT"
+]
+},
+"MC9984C5569A": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:KLAC"
+]
+},
+"MC999A77AEBD": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SG2954",
+"LST:XJSE:CPI"
+]
+},
+"MC99B69314E3": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XMIL:RACE"
+]
+},
+"MC99B9AD63FD": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SD6DW8",
+"LST:XASX:MPL"
+]
+},
+"MC9A1C3A1BFA": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:PAYX"
+]
+},
+"MC9A9BA0882B": {
+"first_seen": "2026-12-13T19:41:46Z",
+"keys": [
+"LST:XSTO:ASSA B"
+]
+},
+"MC9B177498C1": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5NJG1",
+"LST:XNYS:AIG"
+]
+},
+"MC9B228088A4": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S8MK37",
+"LST:XTAI:2345"
+]
+},
+"MC9B27D56C92": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SCT721",
+"LST:XTKS:7832"
+]
+},
+"MC9B495AD6D9": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6ZZK5",
+"LST:XLON:SSE"
+]
+},
+"MC9B7C8ACF4E": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG011CLDZD0",
+"LST:XKRX:402340"
+]
+},
+"MC9B7CD564F9": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S7WYZ3",
+"LST:XSWX:KNIN"
+]
+},
+"MC9BC747FA5F": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S7MYP5",
+"LST:XHKG:992"
+]
+},
+"MC9C179D65DC": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:ADI"
+]
+},
+"MC9C9409F508": {
+"first_seen": "2026-12-13T19:41:46Z",
+"keys": [
+"USLST:NVO"
+]
+},
+"MC9D208D617B": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:REGN"
+]
+},
+"MC9D5DBE02F4": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6FG47",
+"LST:XTKS:5802"
+]
+},
+"MC9D6E217453": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5YXD1",
+"LST:XTKS:8766"
+]
+},
+"MC9DB93A17A5": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S9RR08",
+"LST:XASX:FMG"
+]
+},
+"MC9DD5044E62": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SGWL36",
+"LST:XTAI:3443"
+]
+},
+"MC9E5955E7A2": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XSES:U11"
+]
+},
+"MC9E8F5E9684": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNSE:ULTRACEMCO"
+]
+},
+"MC9F18C67C7B": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S74FS3",
+"LST:XTAE:DSCT"
+]
+},
+"MC9F585A3753": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:KMB"
+]
+},
+"MC9F9ACF7F2E": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XCSE:MAERSK B"
+]
+},
+"MC9FD09B4D07": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XIST:ASELS.E"
+]
+},
+"MC9FDEA45443": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XCSE:NSIS B"
+]
+},
+"MC9FE849D4C5": {
+"first_seen": "2026-12-13T19:41:46Z",
+"keys": [
+"LST:XSTO:SAAB B"
+]
+},
+"MC9FEE5A81D9": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S873B3",
+"LST:XWAR:MBK"
+]
+},
+"MCA0C7F08ADA": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5S399",
+"LST:XNYS:IBM"
+]
+},
+"MCA0DD67CD52": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5RTW7",
+"LST:XNYS:HD"
+]
+},
+"MCA168FD2B5D": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SHRPJ4",
+"LST:XHKG:3328"
+]
+},
+"MCA16B241685": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XSAU:1060"
+]
+},
+"MCA172183363": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5ZB93",
+"LST:XNYS:EOG"
+]
+},
+"MCA19539B840": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5V509",
+"LST:XNYS:PGR"
+]
+},
+"MCA1A93E4576": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:PCAR"
+]
+},
+"MCA1C6F8F38C": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6JKB6",
+"LST:XKRX:005380"
+]
+},
+"MCA1E7A26D72": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6MCX6",
+"LST:XOSL:ORK"
+]
+},
+"MCA214A63512": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:EBAY"
+]
+},
+"MCA2365B29C6": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XMIL:BMPS"
+]
+},
+"MCA279C8C779": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S68XM8",
+"LST:XPAR:CS"
+]
+},
+"MCA2CFED3E33": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG007936GX0",
+"LST:XSWX:UBSG"
+]
+},
+"MCA2E6778124": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5T9L1",
+"LST:XNYS:MSI"
+]
+},
+"MCA3BA7F5D5F": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG00Q52G5K1",
+"LST:XTKS:285A"
+]
+},
+"MCA3D8AFBD96": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S69JW7",
+"LST:XETR:MBG"
+]
+},
+"MCA3DD5C9B2C": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:ABNB"
+]
+},
+"MCA43BCA8E77": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5XH10",
+"LST:XNYS:WMB"
+]
+},
+"MCA4801826A5": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:XEL"
+]
+},
+"MCA630458A27": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG00DYQ3MK2",
+"LST:XSHE:300750"
+]
+},
+"MCA68CB600FD": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG003GW1879",
+"LST:XLON:CCH"
+]
+},
+"MCA693C932AE": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5XF23",
+"LST:XNYS:WFC"
+]
+},
+"MCA6A0197C58": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:PLTR"
+]
+},
+"MCA6DC3E83F1": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001T53509",
+"LST:XNYS:BE"
+]
+},
+"MCA700F58CD9": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:HOOD"
+]
+},
+"MCA7479DB5CA": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SDGSH1",
+"LST:XNYS:UPS"
+]
+},
+"MCA7506274D6": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5QBD8",
+"LST:XNYS:CVS"
+]
+},
+"MCA770C3FA84": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SLZF44",
+"LST:XHKG:998"
+]
+},
+"MCA7A62E79F4": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SG0JW4",
+"LST:XHKG:386"
+]
+},
+"MCA7AEF58F6D": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S69F37",
+"LST:XSWX:SCHP"
+]
+},
+"MCA8390C0671": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XBKK:AOT.R"
+]
+},
+"MCA84E0964A1": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SCTW53",
+"LST:XHKG:1177"
+]
+},
+"MCA893A0DAB3": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNSE:KOTAKBANK"
+]
+},
+"MCA897177F65": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG024TZWVS6",
+"LST:XNYS:OKE"
+]
+},
+"MCA8B59EE98A": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S62JD5",
+"LST:XLON:LGEN"
+]
+},
+"MCA8D53B8A59": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6C8G5",
+"LST:XTKS:2802"
+]
+},
+"MCA8F59FE85A": {
+"first_seen": "2026-12-13T19:41:46Z",
+"keys": [
+"LST:XSTO:INDU C"
+]
+},
+"MCA9679DAC59": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XSAU:1080"
+]
+},
+"MCA972A9CF6C": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6CF60",
+"LST:XTKS:4519"
+]
+},
+"MCA99E2C3A9E": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5N9P3",
+"LST:XTSE:ABX"
+]
+},
+"MCA9D02F36C9": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001TC94B9",
+"LST:XNYS:TRGP"
+]
+},
+"MCA9DC24BAF3": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SGXPY2",
+"LST:XHKG:2628"
+]
+},
+"MCA9DD8090F6": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SMBVP0",
+"LST:XASX:BXB"
+]
+},
+"MCA9F4A3C6D7": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG00HJ4MFP8",
+"LST:XSHG:688256"
+]
+},
+"MCAA1471E18C": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG00JC2B3D7",
+"LST:BVMF:VBBR3"
+]
+},
+"MCAA1F4C2C7B": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001TG2YZ5",
+"LST:XNYS:KMI"
+]
+},
+"MCAA4EAAADBA": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SM0K30",
+"LST:XNYS:DLR"
+]
+},
+"MCAA5C9634BF": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SF7FT1",
+"LST:XMEX:GFINBURO"
+]
+},
+"MCAA61F3093E": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S68KT9",
+"LST:XAMS:HEIA"
+]
+},
+"MCAAB861ED70": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XSES:S63"
+]
+},
+"MCAADD96C599": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001T2R9J2",
+"LST:BVMF:B3SA3"
+]
+},
+"MCAB1755D9EB": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S68KS0",
+"LST:XETR:HEI"
+]
+},
+"MCAB4D845E9B": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:EQIX"
+]
+},
+"MCABD5C7992C": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNSE:BEL"
+]
+},
+"MCAC5683F754": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XBKK:PTT.R"
+]
+},
+"MCAC5C15F84E": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6Q5D9",
+"LST:XNYS:AZO"
+]
+},
+"MCACDB4D6A93": {
+"first_seen": "2026-12-13T19:41:46Z",
+"keys": [
+"LST:XSTO:ALFA"
+]
+},
+"MCACF9244342": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SJC2K5",
+"LST:XTAI:2890"
+]
+},
+"MCAD2AD5D98B": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SC44D3",
+"LST:BVMF:VIVT3"
+]
+},
+"MCAD6EDED40C": {
+"first_seen": "2026-12-13T19:41:46Z",
+"keys": [
+"USLST:DEO"
+]
+},
+"MCAE02204982": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5X2M0",
+"LST:XNYS:UNP"
+]
+},
+"MCAF18B983F0": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG00JRNPKY9",
+"LST:XETR:SHL"
+]
+},
+"MCAFD9E7E0FF": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6MP58",
+"LST:XETR:VOW3"
+]
+},
+"MCAFF4E2585E": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SD31N7",
+"LST:XSWX:NOVN"
+]
+},
+"MCB004D980D8": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:HON"
+]
+},
+"MCB048C4519B": {
+"first_seen": "2026-12-13T19:41:46Z",
+"keys": [
+"LST:XSTO:SEB A"
+]
+},
+"MCB04FAA4E53": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SJPD90",
+"LST:XASX:EVN"
+]
+},
+"MCB08F331003": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5YSP9",
+"LST:XTSE:FFH"
+]
+},
+"MCB0A49BEB17": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6Q004",
+"LST:XTAI:2330"
+]
+},
+"MCB0B70868D6": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SCK8M6",
+"LST:XKRX:034730"
+]
+},
+"MCB0FB1B87C9": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S983J2",
+"LST:XSWX:SCMN"
+]
+},
+"MCB11C438042": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S69TQ2",
+"LST:XAMS:WKL"
+]
+},
+"MCB1ED615A61": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNSE:ICICIBANK"
+]
+},
+"MCB204F3D632": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5RHP1",
+"LST:XNYS:GD"
+]
+},
+"MCB267F523A5": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S696G3",
+"LST:XAMS:PHIA"
+]
+},
+"MCB277EFD39B": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNSE:HINDALCO"
+]
+},
+"MCB2B1F9359A": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001STP9N1",
+"LST:XNYS:PM"
+]
+},
+"MCB2CB5AD64F": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SP3BL0",
+"LST:XNSE:INDIGO"
+]
+},
+"MCB2F42DBDE2": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:AEP"
+]
+},
+"MCB3AA48D36E": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SF8L44",
+"LST:XMEX:AMXB"
+]
+},
+"MCB41F517FDE": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6BG50",
+"LST:XTKS:6902"
+]
+},
+"MCB438F4BB28": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG003T4Y489",
+"LST:XMAD:AENA"
+]
+},
+"MCB44BDBD6FC": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001T8HNS9",
+"LST:XHKG:1288"
+]
+},
+"MCB49B416719": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XSES:BN4"
+]
+},
+"MCB4B30478F0": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S7W158",
+"LST:XNYS:LNG"
+]
+},
+"MCB4B6E85509": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5SDX0",
+"LST:XNYS:ITW"
+]
+},
+"MCB4C912B77B": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XSAU:1140"
+]
+},
+"MCB4FFF1D421": {
+"first_seen": "2026-12-13T19:41:46Z",
+"keys": [
+"LST:XSTO:EPI A"
+]
+},
+"MCB506C8E828": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S9RSB4",
+"LST:XMAD:ANA"
+]
+},
+"MCB54204800B": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S7WV70",
+"LST:XMEX:WALMEX*"
+]
+},
+"MCB5A21BEB0F": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SB1GG8",
+"LST:XNYS:FIX"
+]
+},
+"MCB5C31E6A51": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6FHB7",
+"LST:XOSL:NHY"
+]
+},
+"MCB6A6FFBEB7": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XLON:SN."
+]
+},
+"MCB6DA346AD2": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6GDL4",
+"LST:XPAR:ENGI"
+]
+},
+"MCB7186D80DA": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG00FH36G81",
+"LST:XAMS:EXO"
+]
+},
+"MCB728A18D4A": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5XGR4",
+"LST:XETR:ALV"
+]
+},
+"MCB74A40BB42": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5V554",
+"LST:XNYS:PH"
+]
+},
+"MCB74CCDD224": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SKMNW2",
+"LST:XETR:SY1"
+]
+},
+"MCB76526B6DE": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SK6096",
+"LST:XNYS:AMP"
+]
+},
+"MCB766322051": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6GQ80",
+"LST:XMAD:SAN"
+]
+},
+"MCB7FB888C89": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S77PM4",
+"LST:XTKS:8031"
+]
+},
+"MCB85FD8DFE6": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SFKKH8",
+"LST:XHKG:9999"
+]
+},
+"MCB869A8CB87": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5SMQ8",
+"LST:XNYS:KO"
+]
+},
+"MCB8761B5B88": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5QVT7",
+"LST:XNYS:EMR"
+]
+},
+"MCB8A5DDE814": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S9S3N5",
+"LST:XMAD:RED"
+]
+},
+"MCB9AC5AA7C9": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5QGT0",
+"LST:XNYS:DHR"
+]
+},
+"MCBA78EF70CA": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG011M0SYF0",
+"LST:XOSL:DNB"
+]
+},
+"MCBA99EAD65B": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SCNW31",
+"LST:XLON:AZN"
+]
+},
+"MCBA9ADACF2D": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XBKK:GULF.R"
+]
+},
+"MCBB27EFBEBA": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SBGRC2",
+"LST:XNYS:RMD"
+]
+},
+"MCBB355DE62E": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6BMQ4",
+"LST:XTKS:8802"
+]
+},
+"MCBB6580D494": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG0060N9DT6",
+"LST:XKRX:207940"
+]
+},
+"MCBB7C7E481D": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SLQNX5",
+"LST:XKRX:032830"
+]
+},
+"MCBC0A5BD65B": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SB0CJ5",
+"LST:XTSE:PPL"
+]
+},
+"MCBC3A6C66C6": {
+"first_seen": "2026-12-13T19:41:46Z",
+"keys": [
+"USLST:TM"
+]
+},
+"MCBC6EE881F1": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S9BPK7",
+"LST:XTKS:4661"
+]
+},
+"MCBCA7F52F2F": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S9F9B9",
+"LST:XWAR:PKO"
+]
+},
+"MCBCB7F34E12": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S72ZG4",
+"LST:XNYS:C"
+]
+},
+"MCBCDFA2F18D": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S723L9",
+"LST:XNYS:VMRK"
+]
+},
+"MCBCF43AAED7": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:TTWO"
+]
+},
+"MCBCF56EF19C": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG01J3DD420",
+"LST:XSWX:SDZ"
+]
+},
+"MCBD4D703435": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S7LMT8",
+"LST:BVMF:PETR3"
+]
+},
+"MCBD87183C56": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S9PLX7",
+"LST:XTSE:CSU"
+]
+},
+"MCBDA9016325": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5PVM5",
+"LST:XNYS:CL"
+]
+},
+"MCBDBD943C40": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SB9X73",
+"LST:XETR:G1A"
+]
+},
+"MCBE1EB7310A": {
+"first_seen": "2026-12-13T19:41:46Z",
+"keys": [
+"USLST:HSBC"
+]
+},
+"MCBE4F5630D7": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S69MN0",
+"LST:XPAR:HO"
+]
+},
+"MCBED8630981": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S9T7M6",
+"LST:XNYS:VTR"
+]
+},
+"MCBF148854D1": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:ROP"
+]
+},
+"MCBF265CAFA7": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNSE:DIVISLAB"
+]
+},
+"MCBF3DA2576A": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5W4C8",
+"LST:XNYS:SLB"
+]
+},
+"MCBFD38B0113": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XLON:BA."
+]
+},
+"MCC003DDCD61": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:SBUX"
+]
+},
+"MCC0067E3E56": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SDFZX8",
+"LST:XSWX:LONN"
+]
+},
+"MCC077DCE67F": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S740P9",
+"LST:BVMF:WEGE3"
+]
+},
+"MCC0EDF42647": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNSE:POWERGRID"
+]
+},
+"MCC10AE499F5": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S82FT2",
+"LST:XTKS:9984"
+]
+},
+"MCC15CA38C24": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S8FQ87",
+"LST:XMAD:IDR"
+]
+},
+"MCC1A546A94E": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG0076WG2T4",
+"LST:XTSE:QSR"
+]
+},
+"MCC1BC9AF697": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:IDXX"
+]
+},
+"MCC1C9F1719D": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6D9N4",
+"LST:XTKS:6501"
+]
+},
+"MCC2231B0441": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:FANG"
+]
+},
+"MCC265ABA527": {
+"first_seen": "2026-12-13T19:41:46Z",
+"keys": [
+"USLST:VALE"
+]
+},
+"MCC2CD229602": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6RP99",
+"LST:XMEX:FEMSAUBD"
+]
+},
+"MCC2FFEEAA19": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SS78R1",
+"LST:XOSL:AKRBP"
+]
+},
+"MCC34E82E4B4": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S77T37",
+"LST:XLON:BATS"
+]
+},
+"MCC3544D3130": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S7KY59",
+"LST:XJSE:SHP"
+]
+},
+"MCC360FF4827": {
+"first_seen": "2026-12-13T19:41:46Z",
+"keys": [
+"USLST:SCCO"
+]
+},
+"MCC365F56BA2": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG00YYT9BF4",
+"LST:XHKG:1024"
+]
+},
+"MCC389B9E9F6": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S7CH28",
+"LST:XPAR:RMS"
+]
+},
+"MCC39C5A8F14": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6T8C1",
+"LST:XNYS:USB"
+]
+},
+"MCC3DB9D6AF7": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SPLNK5",
+"LST:XHKG:1398"
+]
+},
+"MCC3F6C10073": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XMIL:FBK"
+]
+},
+"MCC406D4A7D8": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5V4L9",
+"LST:XNYS:PG"
+]
+},
+"MCC4262A2914": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG00F0R66Q8",
+"LST:XHKG:2057"
+]
+},
+"MCC42DE70C71": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XSES:O39"
+]
+},
+"MCC433BC477C": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5NMN6",
+"LST:XNYS:PLD"
+]
+},
+"MCC4779633AF": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S69GV4",
+"LST:XETR:SIE"
+]
+},
+"MCC495035028": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SMH2T4",
+"LST:XTSE:IFC"
+]
+},
+"MCC4C5D5FDBF": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5Y5S6",
+"LST:XTSE:CCO"
+]
+},
+"MCC4F6D19211": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:CDNS"
+]
+},
+"MCC53E10CB61": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S62DC9",
+"LST:XJSE:IMP"
+]
+},
+"MCC570FCFCD4": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XSES:D05"
+]
+},
+"MCC5C7280038": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:GOOG"
+]
+},
+"MCC6967F26A9": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG00NQKSQ35",
+"LST:XAMS:PRX"
+]
+},
+"MCC6DB41F28B": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SBZ7Q0",
+"LST:XTKS:8309"
+]
+},
+"MCC6F34CA9EC": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S631T6",
+"LST:XLON:NWG"
+]
+},
+"MCC72AE0A38E": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S699S4",
+"LST:XETR:RHM"
+]
+},
+"MCC778D33087": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5NGJ4",
+"LST:XNYS:AFL"
+]
+},
+"MCC78F5604D8": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG00ZNLTFL2",
+"LST:XNYS:APO"
+]
+},
+"MCC7FAB51E48": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S8M692",
+"LST:XNYS:DHI"
+]
+},
+"MCC800BA92DA": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNSE:HINDUNILVR"
+]
+},
+"MCC8448EC517": {
+"first_seen": "2026-12-13T19:41:46Z",
+"keys": [
+"LST:XSTO:VOLV B"
+]
+},
+"MCC885B52F4B": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SCHLC2",
+"LST:XETR:MTX"
+]
+},
+"MCC8AD0A4084": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S169P1",
+"LST:XNYS:MPC"
+]
+},
+"MCC8D06CFBED": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6VFV1",
+"LST:XASX:CBA"
+]
+},
+"MCC8EA87E820": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5YSF0",
+"LST:XTSE:SU"
+]
+},
+"MCC95B5B4859": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S9M3H8",
+"LST:XSWX:SOON"
+]
+},
+"MCCA073F34E1": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SFPMM3",
+"LST:XSWX:SLHN"
+]
+},
+"MCCA881C95CF": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SD8R91",
+"LST:XLON:CPG"
+]
+},
+"MCCAE7946278": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6B8K1",
+"LST:XTKS:4063"
+]
+},
+"MCCB31679923": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5YH82",
+"LST:XPAR:EN"
+]
+},
+"MCCB43CAE14D": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SSSBF4",
+"LST:XHKG:2020"
+]
+},
+"MCCBC4E8DA82": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S61YV3",
+"LST:XETR:HEN"
+]
+},
+"MCCC7DAA04E2": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG00XLWSWN7",
+"LST:XETR:ENR"
+]
+},
+"MCCCA411D249": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S612G0",
+"LST:XLON:ANTO"
+]
+},
+"MCCCDA63AD5D": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG00LLPTRW8",
+"LST:XKRX:316140"
+]
+},
+"MCCD3EBB7BDA": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S67W78",
+"LST:XPAR:CAP"
+]
+},
+"MCCD426E6C10": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6BFQ9",
+"LST:XTKS:6762"
+]
+},
+"MCCDB1A86335": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XSES:Z74"
+]
+},
+"MCCDC2F0D79A": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S7NG73",
+"LST:BVMF:SBSP3"
+]
+},
+"MCCDCDCA8A27": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:MDLZ"
+]
+},
+"MCCE0EC7CE47": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S7GRB2",
+"LST:BVMF:PETR4"
+]
+},
+"MCCF4A4B87EF": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:ISRG"
+]
+},
+"MCCF51454B7C": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG00N86FP41",
+"LST:XMEX:KOFUBL"
+]
+},
+"MCCF55709F79": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:LITE"
+]
+},
+"MCCF7476836C": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XIST:KCHOL.E"
+]
+},
+"MCCF74E95161": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SFJRV9",
+"LST:XPAR:VIE"
+]
+},
+"MCCF9514CACD": {
+"first_seen": "2026-12-13T19:41:46Z",
+"keys": [
+"USLST:BIDU"
+]
+},
+"MCCFA0E2B572": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5XVG3",
+"LST:XLON:IHG"
+]
+},
+"MCCFB97A1915": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S63RB8",
+"LST:XASX:WBC"
+]
+},
+"MCCFBB8EF1F0": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6FGJ1",
+"LST:XTKS:7974"
+]
+},
+"MCD030BFE21E": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG00MJLWHJ1",
+"LST:XTKS:9434"
+]
+},
+"MCD038384E69": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5W2F9",
+"LST:XNYS:SHW"
+]
+},
+"MCD0695FE8B3": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SV8B05",
+"LST:XNYS:MSCI"
+]
+},
+"MCD0789FED3E": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S61626",
+"LST:XLON:BARC"
+]
+},
+"MCD111BA8D11": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5S6N6",
+"LST:XNYS:COHR"
+]
+},
+"MCD12189AB12": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6BFF1",
+"LST:XTKS:6702"
+]
+},
+"MCD135B42CC0": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S63063",
+"LST:XLON:PRU"
+]
+},
+"MCD1A204C61C": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6BG41",
+"LST:XTKS:6857"
+]
+},
+"MCD22695445E": {
+"first_seen": "2026-12-13T19:41:46Z",
+"keys": [
+"USLST:CNQ"
+]
+},
+"MCD22D259D42": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SHWTL7",
+"LST:XHKG:3988"
+]
+},
+"MCD293E85A03": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SHSGD9",
+"LST:XKRX:051910"
+]
+},
+"MCD2CF2B1DD1": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG007DHGNK2",
+"LST:XNYS:SNOW"
+]
+},
+"MCD2DA9B13C0": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SC0K41",
+"LST:XNYS:TGT"
+]
+},
+"MCD30CB1ACB9": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SC03W8",
+"LST:XMAD:CABK"
+]
+},
+"MCD312A331BE": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG019Z17GF9",
+"LST:XTSE:BAM"
+]
+},
+"MCD31C8DF7AE": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNSE:SHRIRAMFIN"
+]
+},
+"MCD3CB48B4FD": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SKNNS6",
+"LST:XNYS:MA"
+]
+},
+"MCD3E7A08F3A": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6BGK3",
+"LST:XTKS:7011"
+]
+},
+"MCD450C21552": {
+"first_seen": "2026-12-13T19:41:46Z",
+"keys": [
+"USLST:SAP"
+]
+},
+"MCD463FB6A8D": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S63D38",
+"LST:XLON:STAN"
+]
+},
+"MCD477CAC39C": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG01Q08MMX4",
+"LST:XNYS:TEL"
+]
+},
+"MCD489D03419": {
+"first_seen": "2026-12-13T19:41:46Z",
+"keys": [
+"USLST:TSM"
+]
+},
+"MCD49F0D0621": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S68KR1",
+"LST:XAMS:HEIO"
+]
+},
+"MCD4A950BCA5": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5R6S2",
+"LST:XNYS:FITB"
+]
+},
+"MCD4BDE8E66B": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNSE:HCLTECH"
+]
+},
+"MCD4C935C644": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6J672",
+"LST:XTKS:6146"
+]
+},
+"MCD4D8E267AC": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SLSXK5",
+"LST:XNYS:EXR"
+]
+},
+"MCD4EE591457": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:HONA"
+]
+},
+"MCD50D713CFE": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SF21Q0",
+"LST:XAMS:UMG"
+]
+},
+"MCD5413FE95E": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SCSQN7",
+"LST:XPAR:SAN"
+]
+},
+"MCD59079C629": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S97MM7",
+"LST:XNYS:PRU"
+]
+},
+"MCD5AE771BE1": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S91C72",
+"LST:XTAI:2886"
+]
+},
+"MCD602CC799E": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6PJP7",
+"LST:XIDX:ASII"
+]
+},
+"MCD623236498": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S9CXM7",
+"LST:XTSE:CLS"
+]
+},
+"MCD65A06339C": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5V947",
+"LST:XNYS:PNC"
+]
+},
+"MCD65E693728": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S8MDG9",
+"LST:XNYS:WAT"
+]
+},
+"MCD72CDF64E1": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5QRB5",
+"LST:XNYS:ECL"
+]
+},
+"MCD74A5C30CC": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG00L16DLC4",
+"LST:XPAR:URW"
+]
+},
+"MCD74D785605": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG00GTY47J8",
+"LST:XHKG:2269"
+]
+},
+"MCD77750539A": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SJVNZ2",
+"LST:XSWX:PGHN"
+]
+},
+"MCD77D21B080": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S8RMF5",
+"LST:XTAE:ESLT"
+]
+},
+"MCD7C28B0E13": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6KQ49",
+"LST:XASX:STO"
+]
+},
+"MCD8743FA46A": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XMIL:IG"
+]
+},
+"MCD8D4DD6581": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5VXD4",
+"LST:XNYS:SCHW"
+]
+},
+"MCD8DF366BB6": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S7PC34",
+"LST:XNYS:CAH"
+]
+},
+"MCD9414E1883": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S63L94",
+"LST:XNYS:BSX"
+]
+},
+"MCD963DA3165": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG00MK2SRV0",
+"LST:XASX:COL"
+]
+},
+"MCD965F11224": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:INTC"
+]
+},
+"MCDAA6B00559": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6BBP9",
+"LST:XTKS:5108"
+]
+},
+"MCDAE4BD9194": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNSE:ASIANPAINT"
+]
+},
+"MCDB162141EE": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SFCTN1",
+"LST:XWAR:KGH"
+]
+},
+"MCDB831963DF": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S8QDL9",
+"LST:XASX:ALL"
+]
+},
+"MCDB8A0BC22C": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG00KVR9RT1",
+"LST:XHKG:1810"
+]
+},
+"MCDBAAC66B0B": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S87KN2",
+"LST:XAMS:BESI"
+]
+},
+"MCDBFB7CD057": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001T2CR53",
+"LST:XCSE:PNDORA"
+]
+},
+"MCDC524EC1A3": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG00333FZ54",
+"LST:XNYS:IQV"
+]
+},
+"MCDC646E357D": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:MRVL"
+]
+},
+"MCDC8F43E19D": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XSGO:FALABELLA"
+]
+},
+"MCDC93615BCE": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S7WQK6",
+"LST:XSGO:BCI"
+]
+},
+"MCDCC29F96C4": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6K581",
+"LST:XKRX:005490"
+]
+},
+"MCDCD5A8379D": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001T71BP7",
+"LST:BATS:CBOE"
+]
+},
+"MCDCF65E6FF5": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XSAU:2010"
+]
+},
+"MCDD47056707": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S61ML0",
+"LST:XPAR:SGO"
+]
+},
+"MCDD52061BB1": {
+"first_seen": "2026-12-13T19:41:46Z",
+"keys": [
+"USLST:ASML"
+]
+},
+"MCDD754868F4": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:ACGL"
+]
+},
+"MCDD77CF073C": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SBSDZ5",
+"LST:XSWX:STMN"
+]
+},
+"MCDD7ED07707": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XSAU:1211"
+]
+},
+"MCDDE875D75F": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001STBRR2",
+"LST:XHKG:1658"
+]
+},
+"MCDE59D84FBC": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XMIL:MONC"
+]
+},
+"MCDE6DFC618A": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S69MY8",
+"LST:XMAD:TEF"
+]
+},
+"MCDEC9647542": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:AVGO"
+]
+},
+"MCDF121B838A": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SF2HF7",
+"LST:XSWX:SPSN"
+]
+},
+"MCDF2E3FA8F7": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5YBB1",
+"LST:XTSE:CM"
+]
+},
+"MCDF578B5314": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:MU"
+]
+},
+"MCDF5D9650D3": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SK0SG3",
+"LST:XPAR:BVI"
+]
+},
+"MCDF65E9DC00": {
+"first_seen": "2026-12-13T19:41:46Z",
+"keys": [
+"USLST:CP"
+]
+},
+"MCDFAA8A372B": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5TKX3",
+"LST:XNYS:NEM"
+]
+},
+"MCDFCBEEE821": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6BD20",
+"LST:XSWX:RO"
+]
+},
+"MCDFCD981046": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SM0GX6",
+"LST:XMEX:OMAB"
+]
+},
+"MCDFE33881BB": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:AMGN"
+]
+},
+"MCDFE73EF986": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG00M5B6BG3",
+"LST:XNYS:TME"
+]
+},
+"MCE02B568E4C": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SJFZ92",
+"LST:XHKG:1088"
+]
+},
+"MCE116F52E91": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG004DW5NC7",
+"LST:XTSE:SHOP"
+]
+},
+"MCE1ACF8CA73": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S99KC0",
+"LST:XETR:DB1"
+]
+},
+"MCE1EBF69E7B": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S9TZW3",
+"LST:XWAR:LPP"
+]
+},
+"MCE1F0CCA054": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S7XH07",
+"LST:XSGO:CHILE"
+]
+},
+"MCE1F10B24CC": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S8F0C9",
+"LST:XJSE:FSR"
+]
+},
+"MCE205647486": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5R3M5",
+"LST:XNYS:FDX"
+]
+},
+"MCE24BA7A22F": {
+"first_seen": "2026-12-13T19:41:46Z",
+"keys": [
+"USLST:UL"
+]
+},
+"MCE259DAB164": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S63LX7",
+"LST:XLON:ULVR"
+]
+},
+"MCE26893499A": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG0078W3NP4",
+"LST:XNYS:HPE"
+]
+},
+"MCE282A5185C": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S63K96",
+"LST:XLON:TSCO"
+]
+},
+"MCE2A23ECBFA": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S90LC7",
+"LST:XSWX:HBAN"
+]
+},
+"MCE2C8B45881": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SDC291",
+"LST:XCSE:DSV"
+]
+},
+"MCE351715C32": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S72847",
+"LST:XETR:IFX"
+]
+},
+"MCE3F015D529": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG00WHMQQ42",
+"LST:XHKG:9992"
+]
+},
+"MCE406BACE5E": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG00JM9SM69",
+"LST:XTSE:NTR"
+]
+},
+"MCE41F94741B": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S90F76",
+"LST:XKRX:000660"
+]
+},
+"MCE432F4CDF8": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG00DW3SZT0",
+"LST:XNYS:DELL"
+]
+},
+"MCE4821FD342": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5WJS8",
+"LST:XNYS:SYY"
+]
+},
+"MCE4A81E7DBF": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SDRG21",
+"LST:XIDX:BBRI"
+]
+},
+"MCE534C99C6B": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S69DK3",
+"LST:XPAR:STMPA"
+]
+},
+"MCE5AF647295": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XSAU:7010"
+]
+},
+"MCE5D3F6A552": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S83T20",
+"LST:XJSE:NPN"
+]
+},
+"MCE5D7C719D1": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG01MJ9HV94",
+"LST:XAMS:CVC"
+]
+},
+"MCE5D9DBEDD0": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S609B1",
+"LST:XASX:RIO"
+]
+},
+"MCE5E30E1CC1": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG00XC93563",
+"LST:XWAR:ALE"
+]
+},
+"MCE603541D42": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001T6WHS9",
+"LST:XTKS:8630"
+]
+},
+"MCE607A4FC36": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5QNR7",
+"LST:XNYS:DUK"
+]
+},
+"MCE60E9B207F": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG01TYB8S49",
+"LST:XHKG:3750"
+]
+},
+"MCE629CD9AB5": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XIST:TUPRS.E"
+]
+},
+"MCE66B2DA210": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XBKK:CPN.R"
+]
+},
+"MCE69462EAE3": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S717L1",
+"LST:XKRX:005935"
+]
+},
+"MCE6B00394B9": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5SJG6",
+"LST:XNYS:ORCL"
+]
+},
+"MCE6B3425464": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5X8R2",
+"LST:XNYS:VMC"
+]
+},
+"MCE6DDED1375": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:MPWR"
+]
+},
+"MCE6E69D5C97": {
+"first_seen": "2026-12-13T19:41:46Z",
+"keys": [
+"USLST:BHP"
+]
+},
+"MCE76D13EEAC": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG0025Y4RZ3",
+"LST:XNYS:ABBV"
+]
+},
+"MCE7920260EF": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S9HD19",
+"LST:XSWX:CFR"
+]
+},
+"MCE817745E85": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S9CVP8",
+"LST:XTKS:8750"
+]
+},
+"MCE836FC64C4": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SF2288",
+"LST:XNYS:EW"
+]
+},
+"MCE83BF7DC96": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S64570",
+"LST:XETR:RWE"
+]
+},
+"MCE8AC3337AB": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XMIL:LDO"
+]
+},
+"MCE8EB3475F7": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S68L17",
+"LST:XETR:HEN3"
+]
+},
+"MCE9C5ABFFED": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S76KD6",
+"LST:XTSE:MFC"
+]
+},
+"MCEA4CF3755C": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6BJJ9",
+"LST:XTKS:7741"
+]
+},
+"MCEA9ED8F2D5": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG00L2B8LM7",
+"LST:XNYS:VRT"
+]
+},
+"MCEAADCAE47F": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5T4S5",
+"LST:XETR:DTE"
+]
+},
+"MCEB4E979FFF": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG01H0DF6H4",
+"LST:XMAD:FER"
+]
+},
+"MCEB8AB56C81": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:ANT"
+]
+},
+"MCEC4EE0A1D2": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S77MK3",
+"LST:XTSE:AEM"
+]
+},
+"MCEC99A24E43": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S641T5",
+"LST:XPAR:MC"
+]
+},
+"MCECBDEB11B4": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001T2PJV8",
+"LST:XTSE:CVE"
+]
+},
+"MCECC811079B": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:CRWD"
+]
+},
+"MCECE61200B8": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XBKK:CPALL.R"
+]
+},
+"MCED18A9D79E": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:TSLA"
+]
+},
+"MCED1F75F103": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5SBV6",
+"LST:XNYS:TT"
+]
+},
+"MCED3C926123": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:NTAP"
+]
+},
+"MCED8216E426": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S64V91",
+"LST:BVMF:BBDC4"
+]
+},
+"MCEDBDD329F6": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S87PK4",
+"LST:XTKS:2914"
+]
+},
+"MCEE1D39ECE4": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:WMT"
+]
+},
+"MCEE28BE0AEE": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SC07Z6",
+"LST:XNYS:GS"
+]
+},
+"MCEE6EC61D24": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XSAU:7203"
+]
+},
+"MCEE9CC02D26": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG00MP10HC0",
+"LST:XHKG:2359"
+]
+},
+"MCEECD2035F6": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SKDHC7",
+"LST:XTKS:6723"
+]
+},
+"MCEF291FF118": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6JLS6",
+"LST:XTKS:6861"
+]
+},
+"MCEFC86E8BF5": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S9YCX7",
+"LST:XTAE:MZTF"
+]
+},
+"MCF095F5941D": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XSES:BS6"
+]
+},
+"MCF139908B20": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SGK1B4",
+"LST:XHKG:9961"
+]
+},
+"MCF14D0910FB": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S9NDP6",
+"LST:XETR:FRE"
+]
+},
+"MCF14D3DBD3D": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5NBN0",
+"LST:XASX:WDS"
+]
+},
+"MCF1637145B3": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S91B01",
+"LST:XETR:QIA"
+]
+},
+"MCF1A154F7A6": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6BML9",
+"LST:XTKS:8801"
+]
+},
+"MCF222857EAF": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5NN54",
+"LST:XNYS:AME"
+]
+},
+"MCF24A6A3432": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:ORLY"
+]
+},
+"MCF26AD38E72": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:PANW"
+]
+},
+"MCF300CD19B4": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001T5NN62",
+"LST:XSWX:BAER"
+]
+},
+"MCF311FC5B8F": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SB5PV7",
+"LST:XAMS:MT"
+]
+},
+"MCF38B73F7A3": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6FRG0",
+"LST:XTKS:6954"
+]
+},
+"MCF390E17069": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S9D226",
+"LST:XTKS:6178"
+]
+},
+"MCF4020922B4": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG01PSW2WR0",
+"LST:XNYS:BLK"
+]
+},
+"MCF406A8A78E": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SK08Q6",
+"LST:XTAI:2881"
+]
+},
+"MCF40FE2968F": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XMIL:UNI"
+]
+},
+"MCF4258B252B": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG015L9B5F4",
+"LST:XLON:HLN"
+]
+},
+"MCF438E99014": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S758G1",
+"LST:XASX:ORG"
+]
+},
+"MCF4C7658EFC": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XCSE:MAERSK A"
+]
+},
+"MCF50FC43D2B": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S832Y4",
+"LST:XNSE:CIPLA"
+]
+},
+"MCF5122EA2DB": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG0136WM2Y9",
+"LST:XNYS:NU"
+]
+},
+"MCF52654B86B": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG002R1CW36",
+"LST:XNYS:IR"
+]
+},
+"MCF55F65EBAE": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5RLH1",
+"LST:XNYS:GLW"
+]
+},
+"MCF5FD69A8A1": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SDZCG6",
+"LST:XNYS:TEVA"
+]
+},
+"MCF609C9BE1A": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XIST:TCELL.E"
+]
+},
+"MCF60AA89066": {
+"first_seen": "2026-12-13T19:41:46Z",
+"keys": [
+"USLST:CHTR"
+]
+},
+"MCF637D328A6": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG00212PW10",
+"LST:XNYS:P"
+]
+},
+"MCF63EDF8606": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SNF4L8",
+"LST:XASX:GMG"
+]
+},
+"MCF68C249B9C": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:TMUS"
+]
+},
+"MCF6ADF50EEB": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:HLT"
+]
+},
+"MCF6ADFB8347": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S8FR03",
+"LST:XNYS:SYK"
+]
+},
+"MCF709B35992": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S83LW4",
+"LST:XNSE:ITC"
+]
+},
+"MCF776B9C2A4": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:NBIS"
+]
+},
+"MCF796888424": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XSAU:7020"
+]
+},
+"MCF7E633E8FE": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:DDOG"
+]
+},
+"MCF85360D695": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SCV1W8",
+"LST:XCSE:GMAB"
+]
+},
+"MCF8A4FB9506": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SB87G1",
+"LST:XNYS:MTD"
+]
+},
+"MCF921030517": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SBZ762",
+"LST:XKRX:034020"
+]
+},
+"MCF97EE0FEEE": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5P6Q6",
+"LST:XNYS:BNY"
+]
+},
+"MCF9E72D883B": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SCNVC3",
+"LST:XLON:EXPN"
+]
+},
+"MCF9FB91C4FC": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5SN40",
+"LST:XNYS:KR"
+]
+},
+"MCFA21E48239": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5STL8",
+"LST:XNYS:LLY"
+]
+},
+"MCFA81502082": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG00B8N0HH0",
+"LST:XHKG:9987"
+]
+},
+"MCFAE9E8524C": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:GILD"
+]
+},
+"MCFB44EB8F84": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SG0H12",
+"LST:XNYS:GRMN"
+]
+},
+"MCFBE2BB13C9": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XNAS:NTRA"
+]
+},
+"MCFC7807FCCE": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5R0C2",
+"LST:XTSE:K"
+]
+},
+"MCFC8F8439C2": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001T5KQY7",
+"LST:XTSE:DOL"
+]
+},
+"MCFCB09415CD": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"LST:XMIL:UCG"
+]
+},
+"MCFCDC57BBD4": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S7QC51",
+"LST:XNYS:MLM"
+]
+},
+"MCFD21446001": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG0039320P7",
+"LST:XNYS:ZTS"
+]
+},
+"MCFD28F8CEB4": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001V1Y6Z1",
+"LST:XNYS:RBLX"
+]
+},
+"MCFD923B9C24": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SD2CM5",
+"LST:XKRX:028260"
+]
+},
+"MCFE2B18FE7D": {
+"first_seen": "2026-12-13T19:41:46Z",
+"keys": [
+"USLST:EQR"
+]
+},
+"MCFE36BD0E2A": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S6WCJ1",
+"LST:XNYS:UNH"
+]
+},
+"MCFE3E1D144B": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001SK9WZ4",
+"LST:XTKS:6098"
+]
+},
+"MCFE5ED1188C": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG0067S6N46",
+"LST:XAMS:NN"
+]
+},
+"MCFEBEDE7360": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S5YC56",
+"LST:XTSE:CNQ"
+]
+},
+"MCFF7E5FD0F2": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S50HF1",
+"LST:XASX:NST"
+]
+},
+"MCFFE0D69533": {
+"first_seen": "2026-12-13T19:41:22Z",
+"keys": [
+"SCFIGI:BBG001S67QY1",
+"LST:XNYS:VZ"
+]
+}
+},
+"note": "permanent security ids; never edit or delete entries"
+}

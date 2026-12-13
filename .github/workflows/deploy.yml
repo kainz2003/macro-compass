@@ -5,12 +5,12 @@ name: deploy
 # privacy guard fails, the tests fail, or Cloudflare credentials are missing.
 on:
   workflow_run:
-    workflows: ["update-data", "events-earnings", "market-data", "research"]
+    workflows: ["update-data", "events-earnings", "market-data", "research", "paper-portfolio", "universe"]
     types: [completed]
     branches: [main]
   push:
     branches: [main]
-    paths: ["docs/js/**", "docs/css/**", "docs/index.html", "docs/data.json", "functions/**", "migrations/**", "wrangler.toml"]
+    paths: ["docs/js/**", "docs/css/**", "docs/index.html", "docs/data.json", "docs/universe/**", "functions/**", "migrations/**", "wrangler.toml"]
   workflow_dispatch: {}
 
 permissions:
@@ -52,6 +52,19 @@ jobs:
       - name: JavaScript tests (portfolio core, API, Access verification)
         if: steps.cf.outputs.ok == 'true'
         run: node --test --no-warnings tests/js/*.test.mjs
+      - name: Private paper-portfolio dashboard files (deployed behind Cloudflare Access, never committed here)
+        if: steps.cf.outputs.ok == 'true'
+        env:
+          R: ${{ vars.PAPER_STATE_REPO }}
+          T: ${{ secrets.PAPER_STATE_TOKEN }}
+        run: |
+          if [ -z "$R" ] || [ -z "$T" ]; then echo "private state store not configured: dashboard shows the labelled historical replay"; exit 0; fi
+          git clone -q --depth 1 "https://x-access-token:${T}@github.com/${R}.git" /tmp/paper-state
+          mkdir -p docs/autopilot
+          for f in latest.json performance.json monitor.json health.json journal.jsonl; do
+            [ -f "/tmp/paper-state/autopilot/$f" ] && cp "/tmp/paper-state/autopilot/$f" docs/autopilot/ || true
+          done
+          rm -rf /tmp/paper-state
       - name: Deploy to Cloudflare Pages (migrations, then site + functions)
         if: steps.cf.outputs.ok == 'true'
         env:

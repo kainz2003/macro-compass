@@ -193,12 +193,16 @@ window.MCViews._stockExtras = async (t) => {
   const p = await load(`market/profiles/${encodeURIComponent(t)}.json`);
   const host = document.createElement('section'); host.className = 'sect'; host.id = 'yahoo-panel';
   if (!p) { host.innerHTML = `<h2>Market data (Yahoo Finance)</h2><p class="small">No Yahoo profile for ${esc(t)} yet; profiles refresh daily (stalest first).</p>`; $('#view').append(host); return; }
-  const i = p.info || {}, v = p.valuation || {}, st = p.parts_status || {};
+  const i = p.info || {}, st = p.parts_status || {};
+  const v = { ...(p.valuation || {}) };
+  const mixed = i.currency && i.financialCurrency && i.currency !== i.financialCurrency && !v.currency_note;
+  if (mixed) ['enterprise_value', 'ev_to_ebitda', 'ev_to_revenue', 'price_to_sales', 'price_to_book', 'fcf_yield', 'net_margin'].forEach(k => { v[k] = null; });
+  if (v.dividend_yield === 0 && !(p.dividends || []).length) v.dividend_yield = null;      // no dividends found is not the same as zero
   const tgt = p.analyst?.analyst_price_targets, rec = (p.analyst?.recommendations_summary || [])[0] || {};
   const nextE = (p.earnings?.earnings_dates || []).filter(r => r['EPS Estimate'] != null && r['Reported EPS'] == null).map(r => r['Earnings Date'] || r.index).sort()[0];
   const kv = (l, x) => `<div class="kpi"><b>${x}</b><span>${esc(l)}</span></div>`;
   host.innerHTML = `<h2>Market data ${badge('Yahoo Finance · unverified', 'b-mute')}</h2>
-    <p class="sub small">Yahoo-reported values, retrieved ${esc((p.retrieved_at || '').replace('T', ' '))}. SEC-verified statements and the model valuation above take precedence; these never overwrite them.</p>
+    <p class="sub small">Yahoo-reported values, retrieved ${esc((p.retrieved_at || '').replace('T', ' '))}. SEC-verified statements and the model valuation above take precedence; these never overwrite them.${mixed ? ` Statement-based ratios (EV, EV/EBITDA, P/S, P/B, FCF yield) are unavailable: the provider mixed ${esc(i.financialCurrency)} statements with a ${esc(i.currency)} market value.` : v.currency_note ? ' ' + esc(v.currency_note) + '.' : ''}</p>
     <div class="kpis">${kv('Market cap', M.money(v.market_cap))}${kv('Enterprise value', M.money(v.enterprise_value))}${kv('P/E trailing', num(v.pe_trailing, 1))}${kv('P/E forward', num(v.pe_forward, 1))}
       ${kv('PEG', num(v.peg, 2))}${kv('EV/EBITDA', num(v.ev_to_ebitda, 1))}${kv('P/S', num(v.price_to_sales, 2))}${kv('P/B', num(v.price_to_book, 2))}${kv('FCF yield', pctu(v.fcf_yield, 1))}${kv('Dividend yield', pctu(v.dividend_yield, 2))}</div>
     <div class="grid g3"><div><h3>Analysts</h3><p>${esc(i.recommendationKey || '–')} · ${num(i.numberOfAnalystOpinions, 0)} analysts<br>Target mean ${num(i.targetMeanPrice, 2)} (low ${num(i.targetLowPrice, 2)}, high ${num(i.targetHighPrice, 2)})</p>
@@ -217,7 +221,7 @@ window.MCViews._stockExtras = async (t) => {
     ${p.fund ? fundBlock(p.fund, i) : ''}
     <div class="sect"><h3>News</h3>${(p.news || []).slice(0, 8).map(n => `<p class="small"><a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${esc(n.title)}</a> · ${esc(n.publisher || '')} · ${esc((n.published || '').slice(0, 16).replace('T', ' '))}</p>`).join('') || '<p class="small">No recent news.</p>'}</div>
     <p class="small">Parts: ${Object.entries(st).map(([k, s]) => `${esc(k)} ${s.ok ? (s.stale ? badge('stale', 'b-warn') : badge('ok', 'b-ok')) : badge('unavailable', 'b-mute')}`).join(' ')}</p>`;
-  $('#view').append(host);
+  ($('#yhost') || $('#view')).append(host);
   const ch = [...(p.options?.calls || []).map(r => ({ ...r, side: 'call' })), ...(p.options?.puts || []).map(r => ({ ...r, side: 'put' }))];
   if (ch.length) table($('#yopt'), [{ key: 'side', label: 'Type' }, { key: 'strike', label: 'Strike', num: true, fmt: r => num(r.strike, 2) }, { key: 'bid', label: 'Bid', num: true, fmt: r => num(r.bid, 2) },
     { key: 'ask', label: 'Ask', num: true, fmt: r => num(r.ask, 2) }, { key: 'impliedVolatility', label: 'IV', num: true, fmt: r => pctu(r.impliedVolatility, 0) },

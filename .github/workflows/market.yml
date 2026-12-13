@@ -27,6 +27,7 @@ on:
 permissions:
   contents: write            # commit step only
   pages: read                # privacy guard reads the GitHub Pages status
+  actions: read              # paper-portfolio watchdog reads workflow run history
 
 concurrency:
   group: update-data
@@ -77,6 +78,14 @@ jobs:
             python -m compass.growth_risk || echo "::warning::compass.growth_risk failed; previous output kept"     # US growth-at-risk (quantile regression, walk-forward)
             python -m compass.news                # news intelligence: Yahoo news + free central-bank / media RSS feeds
           fi
+          # the paper portfolio runs in its own scheduled workflow (paper-portfolio.yml); see the watchdog step below
+      - name: Paper portfolio watchdog (NYSE calendar; GitHub run history only, no private data)
+        if: env.SCOPE == 'daily'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh run list --workflow paper-portfolio.yml --limit 40 --json conclusion,createdAt > paper_runs.json || echo "[]" > paper_runs.json
+          python -m compass.autopilot watchdog --runs-json paper_runs.json || echo "::error::paper portfolio: no successful run after the last completed NYSE session"
       - name: Validate generated files
         run: |
           set -euo pipefail

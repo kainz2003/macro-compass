@@ -52,6 +52,7 @@ jobs:
           if [ "${{ inputs.stage }}" = "global" ]; then
             # free sources only (IMF, World Bank, OECD, BIS, Yahoo, iShares holdings, OpenFIGI, GLEIF, SEC); raw files stay in the cache
             python -m compass.globalcollect --out docs/research/global --cache research/cache/global
+            python -m compass.regime_backtest      # rebuild the regime history on the new panel (stored months are never rewritten)
           elif [ "${{ inputs.stage }}" = "audit" ]; then
             # reads docs/backtest.json and docs/research/stock_backtest.json; writes docs/research/phase6b_audit.json and, with --long,
             # the long free-data reconstruction docs/research/backtest_long.json (same rules, max Yahoo history, OECD CLI from 1990)
@@ -67,6 +68,7 @@ jobs:
             python -m compass.equity_forecast --french-cache research/cache
             python -m compass.trading.research     # walk-forward strategy research (country ETFs; parameters chosen on training windows only)
             python -m compass.signal_research      # pre-registered signal tests with Benjamini-Hochberg FDR control
+            python -m compass.regime_backtest      # point-in-time regime history and macro-strategy backtests by economy
             python -m compass.model_governance     # model governance: baselines, deterioration, calibration, stability, locked rejections
                     elif [ "${{ inputs.stage }}" = "separation" ]; then
             # keep source downloads in the GitHub Actions cache; do not commit the raw French panel to the public repository
