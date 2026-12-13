@@ -1,0 +1,44 @@
+name: universe
+
+# Weekly, repeatable universe ingestion: iShares holdings files (ITOT, IEFA, IEMG) and SEC's ticker/exchange list are
+# downloaded to data/universe/sources (git-ignored raw inputs), then the security master and coverage tiers are rebuilt.
+# Commits docs/universe only: identifiers, names, sectors and coverage flags (no prices, no holdings weights).
+on:
+  schedule:
+    - cron: "17 9 * * 0"      # Sundays 09:17 UTC
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pages: read
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  universe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Privacy guard
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python -m compass.privacy
+      - run: python -m compass.universe ingest
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "macro-compass-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add docs/universe
+          git diff --cached --quiet || git commit -m "universe: weekly ingestion $(date -u +%F)"
+          git pull --rebase && git push

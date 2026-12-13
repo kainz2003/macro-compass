@@ -229,3 +229,51 @@ No navigation item was added without a working view behind it.
 **Backend:**
 - No new D1 migration and no API change.
 - Business segments are parsed from the same XBRL instances the geography pipeline already downloads, so no extra SEC requests.
+
+## Autonomous paper portfolio (branch `autonomous-paper-portfolio`)
+
+`compass/autopilot/` runs inside the `market-data` workflow:
+- the quotes runs settle orders at the open and value positions intraday;
+- the daily run after the close runs the investment cycle.
+
+It writes `docs/autopilot/`: an append-only hash-chained ledger, the journal, the forecast tracker, `latest.json`, `performance.json` and `monitor.json`. It reuses `trading.journal.Journal` and `trading.evaluate.round_trips`.
+
+The methodology is in AUTOPILOT.md; the redundancy map and governance assessment are in PLATFORM_AUDIT.md.
+
+The navigation has 8 sections: Dashboard · Portfolio · Journal · Performance · Global Macro · Research · Scenarios & Risk · Governance.
+
+## Research UX, data integrity and regime history (branch `research-ux-regime-backtest`)
+
+### Tables
+
+Every table inside a view is wrapped by `enhanceTables` (app.js, MutationObserver):
+- its own focusable scroll frame (`role=region`): trackpad, Shift + wheel, touch and arrow keys all work;
+- edge indicators and a hint when more columns exist;
+- a sticky first column on tables with 5 or more columns;
+- sticky headings in a capped-height frame on tables with more than 30 rows;
+- `min-width: 0` on grid and section containers, so tables never widen the page.
+
+### Company pages
+
+**Layout:**
+- **Header:** exchange, quote vs reporting currency, domicile note, price, score, stance, data confidence, last update.
+- **Tabs:** Overview · Valuation · Fundamentals · Scores · Market · Exposure · Analysts & market data · Evidence & audit. Shareable `?tab=`.
+
+**Data integrity review** (Overview tab): every anomaly is reconciled, explained or marked unavailable.
+
+**Currency:** provider statements in the reporting currency are converted to the quote currency (`compass/fx.py`, stored Yahoo FX closes) before any ratio with market value (EV, FCF yield, EV/EBITDA, P/S). With no rate, the ratio is unavailable, never mixed. The provider `enterpriseValue` is no longer used.
+
+**Valuation gaps:** `valuation.py` lists every missing input and explains the IFRS/foreign-filer case. The score explanation is rebuilt after the data-state confidence adjustment.
+
+### Regime history
+
+`compass/regime_backtest.py` → `docs/research/regime_backtest/<version>/`. It reconstructs a monthly point-in-time regime per economy and records it permanently. It simulates 8 pre-registered strategy variants and compares them with local and passive benchmarks, reporting:
+- Newey-West t-statistics, bootstrap intervals and BH q-values;
+- early/late halves, rolling windows and deterioration flags;
+- classification accuracy, kept separate from investment performance.
+
+It runs in the research workflow (stages `global` and `equity`). The view is `#/regimes`, with a global comparison at `?view=global`.
+
+### Expected returns
+
+`cross_asset.forward_returns` gives the primary forward-looking estimates, built from yields, spreads, inflation expectations and stated assumptions. Historical baseline and regime-conditioned returns are labelled as research.

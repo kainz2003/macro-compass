@@ -5,3 +5,14 @@ research/cache/
 node_modules/
 .wrangler/
 paper/
+
+# research datasets: raw and processed data stay local (licences, size); manifests and DATASET.md are committed
+data/research/*/raw/
+data/research/*/processed/
+
+# paper-portfolio runtime state lives in the PRIVATE state repository (vars.PAPER_STATE_REPO), never here;
+# only the labelled historical replay fixture is public
+/docs/autopilot/*
+!/docs/autopilot/replay/
+/private/
+/data/universe/sources/

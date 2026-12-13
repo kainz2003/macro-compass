@@ -171,8 +171,15 @@ def value_company(t: str, I: dict, rec: dict, price: float | None, market: dict,
     method, why = select_method(arch, life, industry, I)
     out.update(method=method, method_reason=why)
     missing = [k for k, v in (("price", price), ("diluted shares", shares)) if not v]
+    if not fl.get("revenue") and not fl.get("ocf"):
+        missing.append("filed income and cash-flow statements")
     if missing:
-        return out | {"status": "not_valued", "reason": "reliable valuation cannot be produced: missing " + ", ".join(missing)}
+        why_missing = ""
+        if not fl and not ins:
+            why_missing = (" (no SEC XBRL financial statements: IFRS / foreign filers report outside us-gaap, so no filed figures are available "
+                           "to this model; provider figures alone are not used for intrinsic value)")
+        return out | {"status": "not_valued", "missing_inputs": missing,
+                      "reason": "reliable valuation cannot be produced: missing " + ", ".join(missing) + why_missing}
     rf = assume("risk-free rate (10y Treasury)", market.get("rf") or DEFAULT_RF, "sourced" if market.get("rf") else "modelled", "FRED DGS10" if market.get("rf") else "default (no 10y yield available)")
     beta_p = _f(market.get("beta"))
     beta = assume("beta", float(np.clip(beta_p, 0.6, 2.0)) if beta_p else DEFAULT_BETA.get(arch, 1.0), "sourced (unverified provider)" if beta_p else "modelled",

@@ -1,0 +1,43 @@
+name: research-datasets
+
+# Manual only. Downloads free research datasets (OSAP portfolios, JKP factors, SEC Forms 3/4/5 + 13F data sets, DBnomics
+# coverage check) with checksums and manifests. Raw files are uploaded as a workflow artifact, NOT committed: JKP is
+# CC BY-NC 4.0 and the repository is public. Only manifests and DATASET.md are committed.
+on:
+  workflow_dispatch:
+    inputs:
+      what:
+        description: "osap | jkp | sec | dbnomics | all"
+        default: all
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: research-datasets
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT }}      # "Name email@example.com" (SEC fair-access rule)
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m compass.research_store fetch "${{ inputs.what }}"
+      - run: python -m compass.research_store verify
+      - name: Commit manifests only
+        run: |
+          set -euo pipefail
+          git config user.name "macro-compass-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/research/*/manifest.jsonl data/research/*/DATASET.md
+          git diff --cached --quiet || git commit -m "research datasets: manifests $(date -u +%F)"
+          git pull --rebase && git push

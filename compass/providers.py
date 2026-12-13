@@ -138,6 +138,31 @@ class CRSPProvider(Provider):
         raise ProviderUnavailable("prices_delisted", ["CRSP: WRDS adapter not implemented without an institutional licence"])
 
 
+class TiingoProvider(Provider):
+    """Tiingo end-of-day prices: the SECOND, cross-checking source for the paper portfolio (never the primary).
+
+    Free plan: 1,000 requests/day, 50/hour, 1 GB/month; "data is for internal and personal use only. You may not
+    redistribute the data in any form" (api.tiingo.com/documentation, checked 2026-12-13). Therefore raw Tiingo values are
+    held in memory only and never written to the repository or the site: only derived verdicts (ok / disagree / stale and
+    the relative difference) are recorded. The key is read from TIINGO_API_KEY and sent in a header, never logged."""
+
+    def daily(self, symbol: str, start: str, end: str | None = None, session=None) -> list[dict]:
+        import requests
+        key = self._key()
+        params = {"startDate": start, **({"endDate": end} if end else {}), "format": "json"}
+        r = (session or requests).get(f"{self.base_url}/tiingo/daily/{symbol.lower()}/prices", params=params, timeout=30,
+                                      headers={"Authorization": f"Token {key}", "Content-Type": "application/json"})
+        if r.status_code == 404:
+            return []
+        if r.status_code != 200:
+            raise ProviderUnavailable(f"tiingo prices {symbol}", [f"tiingo: HTTP {r.status_code}"])
+        return [{"date": x["date"][:10], "close": x.get("close"), "adj_close": x.get("adjClose"), "split_factor": x.get("splitFactor", 1.0),
+                 "dividend": x.get("divCash", 0.0)} for x in r.json()]
+
+    def prices(self, symbol, start, end=None):
+        return _frame(self.daily(symbol, start, end), close="close", adj="adj_close")
+
+
 class GLEIFProvider(Provider):
     """GLEIF LEI records: free, no key, CC0 licence."""
 
@@ -171,6 +196,11 @@ REGISTRY: dict[str, Provider] = {p.name: p for p in [
                  "Institutional licence through WRDS; no redistribution.", "institutional (university / firm)",
                  "US from 1925 including delisting returns (DLRET).", ["Gold standard for US survivorship-free backtests; US only.",
                                                                       "Compustat point-in-time fundamentals are a separate licence."]),
+    TiingoProvider("tiingo", frozenset({"prices_eod_check", "corporate_actions_check"}), "TIINGO_API_KEY",
+                   "Free/Power plans: internal and personal use only, no redistribution in any form. Raw values are not stored.",
+                   "free (1,000 requests/day, 50/hour, 1 GB/month)", "US equities and ETFs, decades of EOD history, split factors.",
+                   ["Cross-check only: both Tiingo and Yahoo derive from the consolidated US tape, so agreement catches feed, "
+                    "transcription and corporate-action errors, not exchange errors."], "https://api.tiingo.com"),
     GLEIFProvider("gleif", frozenset({"identifiers_lei"}), None, "CC0 (free reuse).", "free", "Current LEI records and relationship data.",
                   ["Identifiers only."], "https://api.gleif.org/api/v1"),
 ]}

@@ -1,0 +1,102 @@
+name: paper-portfolio
+
+# Autonomous PAPER portfolio (simulated; no broker, no live orders). Runs after the US close every weekday, plus two
+# recovery runs (evening and pre-open) in case GitHub delays or drops the first: each run is idempotent per market
+# date, so recovery runs only act when the main run did not complete. Holidays and early closes: NYSE calendar
+# (compass/autopilot/sessions.py); a run on a holiday finds the last session already done and does nothing.
+# PRIVATE STATE: the ledger, holdings, decisions and journal live in a PRIVATE repository (vars.PAPER_STATE_REPO,
+# token secrets.PAPER_STATE_TOKEN, both free). Nothing from this workflow is committed to this public repository,
+# and the public log and alert issue carry status and counts only. Without the private store the job fails closed.
+# Kill switch: set repository variable AUTOPILOT_KILL_SWITCH=true (valuation continues, open orders are cancelled).
+# Alerts: a failed run fails this workflow (GitHub notifies) and opens/updates an issue labelled paper-portfolio-alert.
+# NOTE: GitHub runs scheduled workflows only from the default branch; nothing here runs until merged to main.
+on:
+  schedule:
+    - cron: "40 21 * * 1-5"   # main run: 16:40 New York (EST) / 17:40 (EDT), after final daily bars
+    - cron: "10 1 * * 2-6"    # recovery: 20:10 / 21:10 New York the same evening
+    - cron: "20 12 * * 2-6"   # recovery: 07:20 / 08:20 New York next morning, before the open
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: "Commit the outputs (false = dry run)"
+        default: "true"
+        required: true
+
+permissions:
+  contents: read             # nothing is committed to this public repository
+  issues: write              # failure alerts (status and counts only)
+  pages: read                # privacy guard
+
+concurrency:
+  group: paper-portfolio
+  cancel-in-progress: false
+
+jobs:
+  cycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      DO_COMMIT: ${{ github.event_name == 'schedule' && 'true' || inputs.commit }}
+      TIINGO_API_KEY: ${{ secrets.TIINGO_API_KEY }}           # second price source; never printed; without it the cycle fails closed
+      PAPER_STATE_REPO: ${{ vars.PAPER_STATE_REPO }}           # e.g. owner/macro-compass-paper-state (private)
+      AUTOPILOT_KILL_SWITCH: ${{ vars.AUTOPILOT_KILL_SWITCH }}
+      YAHOO_CACHE_DIR: research/cache/yahoo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Privacy guard (GitHub Pages must be disabled)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python -m compass.privacy
+      - name: Require the private state store
+        env:
+          T: ${{ secrets.PAPER_STATE_TOKEN }}
+        run: |
+          if [ -z "$PAPER_STATE_REPO" ] || [ -z "$T" ]; then
+            echo "::error::PAPER_STATE_REPO (variable) and PAPER_STATE_TOKEN (secret) are required: portfolio state is never written to this public repository"; exit 1
+          fi
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.PAPER_STATE_REPO }}
+          token: ${{ secrets.PAPER_STATE_TOKEN }}
+          path: private
+      - name: Fetch end-of-day prices (Yahoo, primary)
+        run: python -m compass.market --scope quotes || echo "::warning::price fetch failed; the cycle will halt on stale data"
+      - name: Second price source authentication (Tiingo; status only)
+        run: python -m compass.autopilot tiingo-check || echo "::warning::Tiingo authentication failed; the cycle fails closed"
+      - name: Scheduled cycle (second-source check, cycle, reconciliation, audit)
+        id: cycle
+        run: |
+          set -uo pipefail
+          python -m compass.autopilot scheduled --trigger "${{ github.event_name }}" --run-id "${{ github.run_id }}-${{ github.run_attempt }}" \
+            --out private/autopilot --require-private | tee cycle.json
+          code=${PIPESTATUS[0]}
+          python -c "import json;h=json.load(open('private/autopilot/health.json'));print('alerts=' + ('true' if h['alerts'] else 'false'))" >> "$GITHUB_OUTPUT" || true
+          exit $code
+      - name: Commit audit records to the PRIVATE state repository
+        if: always() && env.DO_COMMIT == 'true'
+        working-directory: private
+        run: |
+          set -euo pipefail
+          git config user.name "macro-compass-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add autopilot
+          git diff --cached --quiet && exit 0
+          git commit -q -m "paper: ${{ github.event_name }} $(date -u +%FT%H:%MZ)"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep $((i * 15)); done
+          echo "::error::push to the private state repository failed three times"; exit 1
+      - name: Alert (issue; status and counts only)
+        if: failure() || steps.cycle.outputs.alerts == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh label create paper-portfolio-alert --color B60205 --description "Paper portfolio needs attention" 2>/dev/null || true
+          body="Run ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          Summary: $(cat cycle.json 2>/dev/null || echo 'workflow failed before the cycle ran')
+          Details are in the private state repository (health.json)."
+          n=$(gh issue list --label paper-portfolio-alert --state open --json number -q '.[0].number')
+          if [ -n "$n" ]; then gh issue comment "$n" --body "$body"; else gh issue create --title "Paper portfolio alert" --label paper-portfolio-alert --body "$body"; fi

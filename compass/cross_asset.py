@@ -183,12 +183,67 @@ def build(docs: Path, today: str | None = None) -> dict:
             b = float(np.polyfit(dr, dg, 1)[0])
             gold = {"price": g[ks[-1]], "beta_to_real_yield_change": b, "months": len(dg),
                     "reading": f"historically gold moved {b * 100:+.1f}% per +1pp in the 10-year real yield (association, not causation)"}
-    out = {"meta": {"generated": today, "method": __doc__.strip()}, "rates": rates_block(P, today), "credit": credit_block(P, today), "fx": fx_block(panel, P, today),
+    rb, cb = rates_block(P, today), credit_block(P, today)
+    out = {"meta": {"generated": today, "method": __doc__.strip()}, "rates": rb, "credit": cb, "fx": fx_block(panel, P, today),
+           "forward_expected": forward_returns(rb, cb, docs),
            "assets": rows, "correlation": corr, "gold": gold, "equity_risk_premium": eq.get("us_equity_risk_premium"),
            "equity_expected": {k: {"expected_12m": v.get("expected_12m"), "basis": v.get("basis")} for k, v in ((eq.get("markets") or {}).get("assets") or {}).items()},
+           "equity_expected_note": "historical baseline (research): an expanding historical mean, not a forward-looking estimate; see forward_expected",
            "diversification": diversification(M) if not M.empty else None}
     write_json_atomic(docs / "cross_asset.json", json.loads(json.dumps(out, default=float)))
     return {"assets": len(rows), "rates": out["rates"].get("available", True), "fx": len(out["fx"])}
+
+
+# building-block assumptions (stated, not fitted): long-run real earnings growth and credit losses
+REAL_GROWTH = {"SPY": 0.015, "EFA": 0.010, "EEM": 0.020}
+CREDIT_LOSS = {"investment grade": 0.002, "high yield": 0.021}      # IG ~0.2%/yr; HY 3.5% default x 60% loss
+
+
+def _trailing_yield(docs: Path, sym: str) -> tuple[float, str] | None:
+    d = read_json(Path(docs) / "market/prices" / f"{sym}.json", None)
+    if not d or not d.get("bars"):
+        return None
+    last = d["bars"][-1]
+    cut = f"{int(last[0][:4]) - 1}{last[0][4:]}"
+    dv = sum(a for x, a in d.get("dividends", []) if x > cut)
+    return (dv / last[4], last[0]) if last[4] and dv > 0 else None
+
+
+def forward_returns(rates: dict, credit: dict, docs: Path) -> dict:
+    """FORWARD-LOOKING expected returns (about 10 years, nominal USD, a year) from today's yields and stated assumptions.
+    Not historical averages: cash and bonds use current yields (observed), credit adds spread minus expected losses,
+    equities use trailing distribution yield + long-run real growth + market inflation expectations (no valuation
+    mean-reversion term). Historical and regime-conditioned returns are reported separately as research."""
+    rows = []
+    if not rates.get("available"):
+        return {"available": False, "reason": "needs the point-in-time rates store (DGS3MO, DGS10, T10YIE)", "rows": []}
+    y10, y3m, be, real = rates.get("y10"), rates.get("y3m"), rates.get("breakeven_10y"), rates.get("real_10y")
+    infl = (be or 2.0) / 100
+    rows.append({"asset": "US T-bills (cash)", "symbol": "BIL", "expected": y3m / 100, "kind": "observed", "components": {"3-month yield": y3m / 100},
+                 "note": "today's yield; the 10-year path of short rates is uncertain"})
+    rows.append({"asset": "US Treasuries (10-year)", "symbol": "IEF", "expected": y10 / 100, "kind": "observed", "components": {"10-year yield": y10 / 100},
+                 "note": "yield to maturity approximates the 10-year return of a held bond"})
+    if real is not None:
+        rows.append({"asset": "US TIPS (10-year)", "symbol": "TIP", "expected": real / 100 + infl, "kind": "observed + market inflation expectation",
+                     "components": {"real yield": real / 100, "breakeven inflation": infl}, "note": "real yield plus breakeven inflation"})
+    for name, sym in (("investment grade", "LQD"), ("high yield", "HYG")):
+        c = credit.get(name)
+        if c:
+            rows.append({"asset": f"US {name} credit", "symbol": sym, "expected": y10 / 100 + c["oas"] / 100 - CREDIT_LOSS[name], "kind": "estimate",
+                         "components": {"Treasury yield": y10 / 100, "spread": c["oas"] / 100, "expected credit losses": -CREDIT_LOSS[name]},
+                         "note": "spread minus long-run average default losses (assumption); duration mismatch with the 10-year yield ignored"})
+    for sym, name in (("SPY", "US equities"), ("EFA", "Developed ex-US equities"), ("EEM", "Emerging-market equities")):
+        dy = _trailing_yield(docs, sym)
+        if dy:
+            rows.append({"asset": name, "symbol": sym, "expected": dy[0] + REAL_GROWTH[sym] + infl, "kind": "model (building blocks)",
+                         "components": {"distribution yield (trailing 12m)": dy[0], "real earnings growth (assumption)": REAL_GROWTH[sym], "inflation (breakeven)": infl},
+                         "note": "no valuation mean-reversion term; non-US returns in USD exclude any currency view", "as_of": dy[1]})
+        else:
+            rows.append({"asset": name, "symbol": sym, "expected": None, "kind": "unavailable", "note": f"no stored distribution history for {sym}"})
+    rows.append({"asset": "Gold", "symbol": "GLD", "expected": infl, "kind": "assumption", "components": {"inflation (breakeven)": infl},
+                 "note": "no yield; long-run real return assumed zero (low confidence)"})
+    return {"available": True, "horizon": "about 10 years, annualised, nominal USD", "as_of": rates.get("as_of"), "rows": rows,
+            "method": forward_returns.__doc__.strip()}
 
 
 def diversification(M: pd.DataFrame) -> dict | None:

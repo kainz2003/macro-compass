@@ -58,7 +58,7 @@ function table(el, cols, rows, opt = {}) {
     const full = data.length, shown = opt.limit && !opt._all ? data.slice(0, opt.limit) : data;
     data = shown;
     el.innerHTML = `<div class="scroll"><table><thead><tr>${cols.map(c => `<th class="sort ${c.num ? 'r' : ''}" data-k="${c.key}" ${c.key === key ? `aria-sort="${dir > 0 ? 'ascending' : 'descending'}"` : ''} title="${esc(c.title || 'Sort')}">${esc(c.label)}${c.key === key ? (dir > 0 ? ' ↑' : ' ↓') : ''}</th>`).join('')}</tr></thead>
-      <tbody>${data.map((r, i) => `<tr class="${opt.href ? 'click' : ''}" ${opt.href ? `data-h="${esc(opt.href(r))}"` : ''}>${cols.map(c => `<td class="${c.cls ? c.cls(r) : c.num ? 'r' : ''}" ${c.style ? `style="${c.style(r)}"` : ''}>${c.fmt ? c.fmt(r, i) : esc(r[c.key])}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="${cols.length}" class="small">${esc(opt.empty || 'No rows')}</td></tr>`}</tbody></table></div>${full > data.length ? `<p class="small">Showing ${data.length} of ${full} rows (sorted). <button class="btn ghost tmore">Show all ${full}</button></p>` : ''}`;
+      <tbody>${data.map((r, i) => `<tr class="${opt.href && opt.href(r) ? 'click' : ''}" ${opt.href && opt.href(r) ? `data-h="${esc(opt.href(r))}"` : ''}>${cols.map(c => `<td class="${c.cls ? c.cls(r) : c.num ? 'r' : ''}" ${c.style ? `style="${c.style(r)}"` : ''}>${c.fmt ? c.fmt(r, i) : esc(r[c.key])}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="${cols.length}" class="small">${esc(opt.empty || 'No rows')}</td></tr>`}</tbody></table></div>${full > data.length ? `<p class="small">Showing ${data.length} of ${full} rows (sorted). <button class="btn ghost tmore">Show all ${full}</button></p>` : ''}`;
     const more = $('.tmore', el); if (more) more.onclick = () => { opt._all = true; draw(); };
     $$('th.sort', el).forEach(th => th.onclick = () => { const k = th.dataset.k; dir = k === key ? -dir : (cols.find(c => c.key === k).num ? -1 : 1); key = k; draw(); });
     if (opt.href) $$('tr.click', el).forEach(tr => tr.onclick = () => { location.hash = tr.dataset.h; });
@@ -66,6 +66,33 @@ function table(el, cols, rows, opt = {}) {
   };
   draw();
 }
+
+/* wide tables: wrap every table in its own focusable scroll frame with indicators; long tables get a sticky header */
+function enhanceTables(root = document) {
+  root.querySelectorAll('table').forEach(tb => {
+    if (tb.closest('.chart, svg') || tb.dataset.noscroll != null) return;
+    let sc = tb.parentElement;
+    if (!sc.classList.contains('scroll')) { sc = document.createElement('div'); sc.className = 'scroll'; tb.replaceWith(sc); sc.append(tb); }
+    if (sc.dataset.enh) return;
+    sc.dataset.enh = '1';
+    const fr = document.createElement('div'); fr.className = 'tfr'; sc.replaceWith(fr); fr.append(sc);
+    const hint = document.createElement('p'); hint.className = 'thint'; hint.textContent = 'More columns: scroll sideways (trackpad, Shift + wheel, arrow keys)'; fr.append(hint);
+    const cols = tb.rows[0]?.cells.length || 0, rows = tb.tBodies[0]?.rows.length || 0;
+    if (cols >= 5) sc.classList.add('sticky1');
+    if (rows > 30) sc.classList.add('tall');
+    sc.tabIndex = 0; sc.setAttribute('role', 'region');
+    const h = sc.closest('section, div')?.querySelector('h2, h3');
+    sc.setAttribute('aria-label', (h ? h.textContent.trim() + ' — ' : '') + 'table, scrollable');
+    const upd = () => { const max = sc.scrollWidth - sc.clientWidth;
+      fr.classList.toggle('more-r', max > 2 && sc.scrollLeft < max - 2); fr.classList.toggle('more-l', sc.scrollLeft > 2); };
+    sc.addEventListener('scroll', upd, { passive: true });
+    new ResizeObserver(upd).observe(sc);
+    upd();
+  });
+}
+let _enhPending = false;
+new MutationObserver(() => { if (_enhPending) return; _enhPending = true; requestAnimationFrame(() => { _enhPending = false; enhanceTables(document.getElementById('view') || document); }); })
+  .observe(document.documentElement, { childList: true, subtree: true });
 
 /* ---------------- charts (drawn at real pixel size) ---------------- */
 function watch(el, fn) { const ro = new ResizeObserver(() => fn()); ro.observe(el); S.obs.push(ro); fn(); }
@@ -110,8 +137,9 @@ async function priceChart(el, tickers, opt = {}) {
   if (!P || !P.dates || !P.dates.length) { el.innerHTML = '<p class="small">Price history appears after the next pipeline run writes docs/history/prices_weekly.json.</p>'; return; }
   const host = document.createElement('div'); host.className = 'fig'; host.style.height = (opt.h || 260) + 'px';
   const ctl = document.createElement('div'); ctl.className = 'seg';
-  const ranges = [['1Y', 52], ['3Y', 156], ['5Y', 9999]];
+  const ranges = [['1Y', 52], ['3Y', 156], ['5Y', 260], ['10Y', 520], ['Max', 99999]].filter(([, n], k, all) => n < P.dates.length || k === all.findIndex(([, m]) => m >= P.dates.length));
   let pick = opt.range || '3Y';
+  if (!ranges.some(r => r[0] === pick)) pick = ranges.at(-1)[0];
   ctl.innerHTML = ranges.map(([l]) => `<button id="r-${l}-${tickers[0]}" aria-pressed="${l === pick}">${l}</button>`).join('') + `<span class="small" style="margin-left:8px">Rebased to 100 · weekly adjusted closes to ${esc(P.asof)}</span>`;
   el.innerHTML = ''; el.append(ctl, host);
   const cols = [C.slate, C.red, C.mute, C.ink];
@@ -465,44 +493,141 @@ function viewStock(t) {
   const est = v.estimates || {}, rep = v.reported || {}, at = est.analyst_target || {};
   const row = (name, m, f = x => x) => `<tr><td>${name}</td><td>${stBadge(m?.status)}</td><td class="r">${m?.provider == null ? '–' : esc(f(m.provider))}</td><td class="r">${m?.sec != null ? esc(f(m.sec)) + ' <span class="small">SEC</span>' : m?.recomputed != null ? esc(f(m.recomputed)) + ' <span class="small">recalc.</span>' : '–'}</td><td class="small">${esc([m?.period_end ? `TTM to ${m.period_end}` : '', m?.filed ? `filed ${m.filed}` : '', m?.note || m?.sec_reason || '', m?.used_in_score === false && m?.status !== 'missing' ? 'excluded from score' : ''].filter(Boolean).join(' · '))}</td></tr>`;
   $('#view').innerHTML = `<p class="small"><a href="#/screener">Screener</a> › <a href="#/sector/${esc(s.sector)}">${esc(SEC[s.sector])}</a> › ${esc(s.ticker)}</p>
-  <h1>${esc(s.name)} <span class="small" style="font:600 18px Inter">${esc(s.ticker)}</span></h1>
-  <p class="sub">${esc(SEC[s.sector] || s.sector)} · ${esc(s.industry || 'industry n/a')}${ind ? ` (proxy ${esc(ind.etf)})` : ''} · HQ ${esc(s.country || 'n/a')}</p>
+  <h1>${esc(s.name)} <span class="small" style="font:600 18px Inter">${esc(s.ticker)}</span> <span id="coexch" class="small mute"></span></h1>
+  <p class="sub">${esc(SEC[s.sector] || s.sector)} · ${esc(s.industry || 'industry n/a')}${ind ? ` (proxy ${esc(ind.etf)})` : ''} · headquarters ${esc(s.country || 'n/a')} <span class="small mute" title="Headquarters is the legal domicile; economic exposure follows revenue (see Exposure)">(domicile, not necessarily economic exposure)</span> <span id="coccy" class="small"></span></p>
   ${s.provisional ? `<div class="warnbox"><b>Provisional score.</b> ${(s.provisional_reasons || []).map(esc).join('; ')}</div>` : ''}
-  <div class="kpis"><div class="kpi"><b>${sc(s.score)}</b><span>Composite score</span></div><div class="kpi"><b>#${sc(s.rank)}</b><span>of ${S.d.stocks.length} stocks</span></div>
-    <div class="kpi"><b>${money(s.mcap)}</b><span>Market cap</span></div><div class="kpi"><b>${mult(s.fpe)}</b><span>Forward P/E (scored)</span></div>
-    <div class="kpi"><b>${pct(s.mom_12_1)}</b><span>12-1m return</span></div><div class="kpi"><b>${stBadge(v.status)}</b><span>Verification</span></div></div>
+  <div class="kpis cohead"><div class="kpi"><b>${sc(s.score)}</b><span>Composite score (production) · #${sc(s.rank)} of ${S.d.stocks.length}</span></div>
+    <div class="kpi"><b id="coprice">–</b><span id="cochg">Price</span></div><div class="kpi"><b>${money(s.mcap)}</b><span>Market cap (quote currency)</span></div>
+    <div class="kpi"><b id="costance">–</b><span>Research stance</span></div><div class="kpi"><b>${esc(s.confidence_v2 || '–')}</b><span>Data confidence</span></div>
+    <div class="kpi"><b>${stBadge(v.status)}</b><span>Verification</span></div><div class="kpi"><b class="small" id="coupd">${esc((raw.retrieved_at || S.d.meta.generated || '').replace('T', ' ').slice(0, 16))}</b><span>Last updated (UTC)</span></div></div>
+  <nav class="cotabs" role="tablist" aria-label="Company research sections">${CO_TABS.map(([k, l]) => `<button role="tab" data-t="${k}" aria-selected="false">${l}</button>`).join('')}</nav>
+  <div class="tabp" data-tab="overview" role="tabpanel" hidden>
+  <section class="sect" id="dqsec"></section>
   <section class="overview" id="ovsec"></section>
-  <section class="grid g2">
-    <div><h2>Why it scores ${sc(s.score)}</h2><p class="sub">Each factor's points above or below 50, weighted by its share of the weight that had data (score ≈ 50 + sum).</p>
+  <section class="sect" id="thsec"></section>
+  </div>
+  <div class="tabp" data-tab="valuation" role="tabpanel" hidden>
+  <section class="sect" id="valsec"></section>
+  <section class="sect grid g2">    <div><h2>Valuation</h2><dl class="kv"><dt>Price</dt><dd>${isNum(raw.price) ? '$' + raw.price.toFixed(2) : '–'}</dd><dt>Market cap</dt><dd>${money(raw.market_cap)}</dd><dt>Trailing P/E</dt><dd>${mult(s.tpe)}</dd><dt>Forward P/E (provider)</dt><dd>${mult(raw.forward_pe)}</dd><dt>Forward P/E (scored)</dt><dd>${mult(s.fpe)}</dd><dt>Forward EPS (estimate)</dt><dd>${isNum(raw.forward_eps) ? raw.forward_eps.toFixed(2) : '–'}</dd></dl></div><div id="yval"></div></section>
+  </div>
+  <div class="tabp" data-tab="fundamentals" role="tabpanel" hidden>
+  <section class="sect" id="fhsec"><h2>Industry Fundamentals &amp; Financial Health</h2><p class="small">Loading…</p></section>
+  <section class="sect" id="eqsec"></section>
+  <section class="sect grid g2">    <div><h2>Quality</h2><dl class="kv"><dt>ROE (scored)</dt><dd>${pctu(s.roe, 1)}</dd><dt>ROE (SEC TTM)</dt><dd>${pctu(rep.roe?.sec, 1)}</dd><dt>Operating margin (scored)</dt><dd>${pctu(s.op_margin, 1)}</dd><dt>Operating margin (SEC TTM)</dt><dd>${pctu(rep.op_margin?.sec, 1)}</dd><dt>Debt / equity</dt><dd>${isNum(raw.debt_to_equity) ? raw.debt_to_equity.toFixed(0) + '%' : '–'}</dd><dt>6-month return</dt><dd>${pct(s.mom_6m)}</dd></dl></div></section>
+  </div>
+  <div class="tabp" data-tab="scores" role="tabpanel" hidden>
+  <section class="sect"><div><h2>Why it scores ${sc(s.score)}</h2><p class="sub">Each factor's points above or below 50, weighted by its share of the weight that had data (score ≈ 50 + sum).</p>
       <div class="scroll"><table><thead><tr><th>Factor</th><th class="r">Weight</th><th class="r">Score</th><th style="width:34%">vs average</th><th class="r">Points</th></tr></thead><tbody>
       ${contrib.map(x => `<tr><td>${esc(FACT[x.k])}</td><td class="r">${pctu(x.w)}</td><td class="r">${sc(x.s)}</td><td>${dbar(x.c, 12)}</td><td class="r">${x.c == null ? 'n/a' : (x.c >= 0 ? '+' : '') + x.c.toFixed(1)}</td></tr>`).join('')}
       <tr><td><b>Composite</b></td><td class="r">${pctu(wsum)}</td><td class="r"><b>${sc(s.score)}</b></td><td></td><td class="r">${(contrib.reduce((a, x) => a + (x.c || 0), 0) >= 0 ? '+' : '') + contrib.reduce((a, x) => a + (x.c || 0), 0).toFixed(1)}</td></tr></tbody></table></div>
-      <p class="small">${esc(s.why || '')}${wsum < 1 ? ` Factors without data are dropped and the rest re-weighted (${pctu(wsum)} of weight available).` : ''} Sector cycle fit uses ${esc(SEC[s.sector])} (tilt ${f2(sec?.tilt)}, sector #${sc(sec?.rank)}).</p></div>
-    <div><h2>Price and relative performance</h2><div id="pch"></div></div>
-  </section>
-  <section class="sect grid g3">
-    <div><h2>Valuation</h2><dl class="kv"><dt>Price</dt><dd>${isNum(raw.price) ? '$' + raw.price.toFixed(2) : '–'}</dd><dt>Market cap</dt><dd>${money(raw.market_cap)}</dd><dt>Trailing P/E</dt><dd>${mult(s.tpe)}</dd><dt>Forward P/E (provider)</dt><dd>${mult(raw.forward_pe)}</dd><dt>Forward P/E (scored)</dt><dd>${mult(s.fpe)}</dd><dt>Forward EPS (estimate)</dt><dd>${isNum(raw.forward_eps) ? raw.forward_eps.toFixed(2) : '–'}</dd></dl></div>
-    <div><h2>Quality</h2><dl class="kv"><dt>ROE (scored)</dt><dd>${pctu(s.roe, 1)}</dd><dt>ROE (SEC TTM)</dt><dd>${pctu(rep.roe?.sec, 1)}</dd><dt>Operating margin (scored)</dt><dd>${pctu(s.op_margin, 1)}</dd><dt>Operating margin (SEC TTM)</dt><dd>${pctu(rep.op_margin?.sec, 1)}</dd><dt>Debt / equity</dt><dd>${isNum(raw.debt_to_equity) ? raw.debt_to_equity.toFixed(0) + '%' : '–'}</dd><dt>6-month return</dt><dd>${pct(s.mom_6m)}</dd></dl></div>
-    <div><h2>Analyst coverage</h2><dl class="kv"><dt>Analysts</dt><dd>${isNum(at.analyst_count) ? at.analyst_count : '–'}</dd><dt>Mean target</dt><dd>${isNum(at.target) ? '$' + at.target.toFixed(2) : '–'}</dd><dt>Implied upside</dt><dd>${pct(at.upside)}</dd><dt>Recommendation (1 = buy)</dt><dd>${f2(raw.recommendation_mean)}</dd><dt>Target used in score</dt><dd>${at.reliable ? 'yes' : 'no'}</dd><dt>Recommendation used</dt><dd>${at.recommendation_used ? 'yes' : 'no'}</dd></dl><p class="small">${esc(at.note || 'Consensus estimates cannot be verified against filings; used only with 5+ analysts.')}</p></div>
-  </section>
-  <section class="sect" id="fhsec"><h2>Industry Fundamentals &amp; Financial Health</h2><p class="small">Loading…</p></section>
-  <section class="sect" id="eqsec"></section>
-  <section class="sect" id="valsec"></section>
-  <section class="sect" id="thsec"></section>
+      <p class="small">${esc(s.why || '')}${wsum < 1 ? ` Factors without data are dropped and the rest re-weighted (${pctu(wsum)} of weight available).` : ''} Sector cycle fit uses ${esc(SEC[s.sector])} (tilt ${f2(sec?.tilt)}, sector #${sc(sec?.rank)}).</p></div></section>
   <section class="sect" id="v2sec"><h2>Industry-aware score (stock-v2, research)</h2><p class="small">Loading…</p></section>
-  <section class="sect grid g2">
-    <div><h2>Geographic revenue exposure</h2><p class="sub">From the latest annual report's geographic segments, mapped to the 20 economies' current macro scores</p>${exposureTable(s.geo)}
-      <p class="small"><a href="#/history?t=${esc(s.ticker)}">Analyse ${esc(s.ticker)} on a past date →</a></p></div>
-    <div><h2>Fundamental verification</h2><p class="sub">Provider values against recalculation or SEC Company Facts</p>
+  </div>
+  <div class="tabp" data-tab="market" role="tabpanel" hidden>
+  <section class="sect">    <div><h2>Price and relative performance</h2><div id="pch"></div></div></section><section class="sect" id="comkt"></section>
+  </div>
+  <div class="tabp" data-tab="exposure" role="tabpanel" hidden>
+  <section class="sect grid g2">    <div><h2>Geographic revenue exposure</h2><p class="sub">From the latest annual report's geographic segments, mapped to the 20 economies' current macro scores</p>${exposureTable(s.geo)}
+      <p class="small"><a href="#/history?t=${esc(s.ticker)}">Analyse ${esc(s.ticker)} on a past date →</a></p></div><div id="coexp"></div></section>
+  </div>
+  <div class="tabp" data-tab="analysts" role="tabpanel" hidden>
+  <section class="sect grid g2">    <div><h2>Analyst coverage</h2><dl class="kv"><dt>Analysts</dt><dd>${isNum(at.analyst_count) ? at.analyst_count : '–'}</dd><dt>Mean target</dt><dd>${isNum(at.target) ? '$' + at.target.toFixed(2) : '–'}</dd><dt>Implied upside</dt><dd>${pct(at.upside)}</dd><dt>Recommendation (1 = buy)</dt><dd>${f2(raw.recommendation_mean)}</dd><dt>Target used in score</dt><dd>${at.reliable ? 'yes' : 'no'}</dd><dt>Recommendation used</dt><dd>${at.recommendation_used ? 'yes' : 'no'}</dd></dl><p class="small">${esc(at.note || 'Consensus estimates cannot be verified against filings; used only with 5+ analysts.')}</p></div><div></div></section><div id="yhost"></div>
+  </div>
+  <div class="tabp" data-tab="evidence" role="tabpanel" hidden>
+  <section class="sect">    <div><h2>Fundamental verification</h2><p class="sub">Provider values against recalculation or SEC Company Facts</p>
       <div class="scroll"><table><thead><tr><th>Metric</th><th>Status</th><th class="r">Provider</th><th class="r">Independent</th><th>Detail</th></tr></thead><tbody>
       ${row('Market cap', rep.market_cap, money)}${row('Shares outstanding', rep.shares_outstanding, x => (x / 1e9).toFixed(3) + 'B')}${row('ROE', rep.roe, x => pctu(x, 1))}${row('Operating margin', rep.op_margin, x => pctu(x, 1))}${row('Debt / equity', rep.debt_to_equity, x => x.toFixed(0) + '%')}${row('Forward P/E', est.forward_pe, mult)}${row('Analyst target', { ...at, provider: at.target }, x => '$' + x.toFixed(2))}
       </tbody></table></div>
       ${(v.discrepancies || []).length ? `<p class="small"><b>Discrepancies:</b> ${v.discrepancies.map(x => esc(`${x.metric}: provider ${x.provider ?? '–'} vs ${x.independent ?? '–'} (${x.source || x.note || ''})`)).join('; ')}</p>` : ''}
       ${(v.missing || []).length ? `<p class="small"><b>Missing:</b> ${v.missing.map(esc).join(', ')}</p>` : ''}
-      <p class="small">SEC: ${v.sec?.eligible ? `CIK ${esc(v.sec.cik)}, ${esc(v.sec.entity || '')}, latest period ${esc(v.sec.latest_period_end || 'n/a')}${v.sec.stale_filing ? ' (stale)' : ''}` : esc(v.sec?.reason || 'not checked')}. Provider data retrieved ${esc(raw.retrieved_at || 'n/a')}.</p></div>
-  </section>`;
+      <p class="small">SEC: ${v.sec?.eligible ? `CIK ${esc(v.sec.cik)}, ${esc(v.sec.entity || '')}, latest period ${esc(v.sec.latest_period_end || 'n/a')}${v.sec.stale_filing ? ' (stale)' : ''}` : esc(v.sec?.reason || 'not checked')}. Provider data retrieved ${esc(raw.retrieved_at || 'n/a')}.</p></div></section>
+  </div>`;
+  coTabs();
   priceChart($('#pch'), [s.ticker, sec?.etf, 'SPY'].filter(Boolean));
   stockV2Section(s);
+  coHeader(s);
+}
+/* company header, data-integrity review, market statistics and exposure notes (async; each part degrades to "unavailable") */
+const FLAG_TEXT = {
+  quote_and_reporting_currency_differ: ['Quote and reporting currencies differ', 'Price and market value are in the quote currency; statements are in the reporting currency. Ratios mixing them must be converted.'],
+  roe_disagrees_with_sec: ['ROE disagrees with SEC filings', 'Provider ROE differs from the value recomputed from filed statements; the filed value takes precedence.'],
+  op_margin_disagrees_with_sec: ['Operating margin disagrees with SEC filings', 'Provider margin differs from filed statements; the filed value takes precedence.'],
+  shares_disagree_with_sec: ['Shares disagree with the SEC cover page', 'Provider share count differs from the filed cover page (ADR ratios and buybacks are common causes).'],
+  stale_sec_filing: ['Stale SEC filing', 'The latest filed period is old; recent quarters are not reflected.'],
+  low_analyst_count: ['Few analysts', 'Consensus estimates rest on too few analysts to be reliable.'],
+  price_disagrees_with_last_close: ['Price disagrees with the last close', 'The provider price and the stored daily close differ.'],
+};
+async function coHeader(s) {
+  const t = s.ticker, raw = s.verification?.raw || {};
+  const [c, p, q, W] = await Promise.all([companyFile(t), getJSON(`market/profiles/${encodeURIComponent(t)}.json`, true).catch(() => null),
+    getJSON('market/quotes.json', true).catch(() => null), hist('prices_weekly.json')]);
+  const i = p?.info || {}, qc = raw.currency || i.currency, fc = raw.financial_currency || i.financialCurrency;
+  const fx = qc && fc && qc !== fc ? q?.quotes?.[`${fc}USD=X`] : null, fxRate = fx?.last && qc === 'USD' ? fx.last : null;
+  const set = (id, h) => { const e = $('#' + id); if (e) e.innerHTML = h; };
+  set('coexch', esc([i.fullExchangeName || i.exchange, qc].filter(Boolean).join(' · ')));
+  set('coccy', qc && fc && qc !== fc ? badge(`quote ${qc} · statements ${fc}`, 'b-warn') : qc ? `· ${esc(qc)}` : '');
+  const px = raw.price ?? raw.last_close, ser = W?.series?.[t];
+  const lastTwo = ser ? ser.filter(isNum).slice(-2) : [];
+  set('coprice', isNum(px) ? px.toFixed(2) + ' ' + esc(qc || '') : '–');
+  set('cochg', lastTwo.length === 2 ? `Price · ${pct(lastTwo[1] / lastTwo[0] - 1, 1)} last week (weekly closes; delayed)` : 'Price (delayed)');
+  set('costance', esc(c?.overview?.stance || c?.thesis?.stance || '–'));
+  // ---- data integrity review: every anomaly is reconciled, explained or marked unavailable
+  const it = [];
+  const add = (sev, what, why, res) => it.push({ sev, what, why, res });
+  (s.verification?.flags || []).forEach(f => { const x = FLAG_TEXT[f] || [f.replace(/_/g, ' '), '']; add(f.includes('disagree') ? 'bad' : 'warn', x[0], x[1], f === 'quote_and_reporting_currency_differ' ? (fxRate ? `Converted at ${fc}/USD ${fxRate.toPrecision(4)} (${esc(fx.bar_date || '')}, Yahoo FX close).` : 'No stored FX rate: mixed-currency ratios are shown as unavailable.') : 'Filed values take precedence where they exist.'); });
+  const pv = p?.valuation || {};
+  if (qc && fc && qc !== fc && !pv.currency_note) {
+    if (isNum(pv.fcf_yield)) add('bad', `Provider FCF yield ${pctu(pv.fcf_yield, 1)}`, `Free cash flow (${fc}) divided by market value (${qc}).`, fxRate ? `Reconciled: ${pctu(pv.fcf_yield * fxRate, 1)} after converting ${fc}→${qc}. The provider figure is not used.` : 'Unavailable until an FX rate is stored.');
+    if (isNum(pv.enterprise_value) && pv.enterprise_value < 0) add('bad', 'Negative enterprise value', `The provider adds ${fc} debt and subtracts ${fc} cash from a ${qc} market value.`, 'Not used: EV, EV/EBITDA and EV/revenue are shown as unavailable until recomputed in one currency (next data run).');
+  }
+  const sv = c?.stock_v2;
+  const fy = (sv?.metrics || []).find(m => m.id === 'fcf_yield');
+  if (fy && isNum(fy.value) && fy.value > 0.25) add('bad', `Scored FCF yield ${pctu(fy.value, 1)} is implausible`, 'Above 25% usually means mixed currencies or a stale market value.', fxRate && qc !== fc ? `Reconciled: about ${pctu(fy.value * fxRate, 1)} in ${qc}; the next pipeline run converts it before scoring.` : 'Treated as unreliable.');
+  const V = c?.valuation;
+  if (V && V.status === 'not_valued') add('warn', 'No intrinsic valuation', V.reason || 'missing inputs', (V.missing_inputs || []).length ? 'Missing: ' + V.missing_inputs.map(esc).join(', ') + '.' : 'See the valuation tab.');
+  const ds = c?.fundamentals?.data_state;
+  if (ds && ds.state !== 'filings') add('warn', 'Historical financial statements', `Data state: ${ds.state.replace(/_/g, ' ')} (${ds.reason || ''}).`, 'Trends and earnings quality need filed statements; metrics fall back to unverified provider values and are labelled.');
+  const est = s.verification?.estimates || {};
+  if (Object.keys(est).length) add('warn', 'Analyst estimates are unverified', 'Consensus EPS, targets and recommendations come from the provider and cannot be checked against filings.', `Used only where at least the minimum number of analysts contribute; shown with an "unverified" label.${qc !== fc ? ' Per-share figures refer to the listed security (e.g. one ADR).' : ''}`);
+  const miss = (sv?.metrics || []).filter(m => m.value == null).map(m => m.label || m.id);
+  if (miss.length) add('mute', `${miss.length} scoring metrics unavailable`, miss.map(esc).join(', '), 'Shown as missing (never as zero); the score re-weights the factors that have data and its confidence falls.');
+  set('dqsec', `<h2>Data integrity review</h2><p class="sub">Questionable figures are reconciled, explained or marked unavailable — never silently hidden.</p>
+    ${it.length ? `<div class="scroll"><table><thead><tr><th>Issue</th><th>Explanation</th><th>Resolution</th></tr></thead><tbody>${it.map(x => `<tr><td>${badge(x.sev === 'bad' ? 'anomaly' : x.sev === 'warn' ? 'caution' : 'gap', x.sev === 'bad' ? 'b-bad' : x.sev === 'warn' ? 'b-warn' : 'b-mute')} ${esc(x.what)}</td><td class="small">${esc(x.why)}</td><td class="small">${x.res}</td></tr>`).join('')}</tbody></table></div>` : '<p class="small">No anomalies detected.</p>'}`);
+  // ---- market statistics from weekly closes
+  if (ser) {
+    const d = W.dates, ok = ser.map((x, k) => [d[k], x]).filter(([, x]) => isNum(x));
+    const stats = n => { const xs = ok.slice(-n - 1).map(([, x]) => x); if (xs.length < 10) return null;
+      const r = xs.slice(1).map((x, k) => x / xs[k] - 1), m = r.reduce((a, b) => a + b, 0) / r.length;
+      let pk = xs[0], dd = 0; xs.forEach(x => { pk = Math.max(pk, x); dd = Math.min(dd, x / pk - 1); });
+      return { ret: xs.at(-1) / xs[0] - 1, vol: Math.sqrt(r.reduce((a, b) => a + (b - m) ** 2, 0) / (r.length - 1) * 52), dd, n: xs.length }; };
+    const rows = [['1Y', 52], ['3Y', 156], ['5Y', 260], ['10Y', 520]].map(([l, n]) => [l, ok.length > n ? stats(n) : null]);
+    set('comkt', `<h2>Return, volatility and drawdown</h2><table><thead><tr><th>Window</th><th class="r">Return</th><th class="r">Volatility</th><th class="r">Max drawdown</th></tr></thead><tbody>
+      ${rows.map(([l, x]) => `<tr><td>${l}</td>${x ? `<td class="r">${pct(x.ret, 1)}</td><td class="r">${pctu(x.vol, 1)}</td><td class="r">${pct(x.dd, 1)}</td>` : '<td colspan="3" class="small">insufficient history</td>'}</tr>`).join('')}</tbody></table>
+      <p class="small">From weekly closes (price return, dividends excluded). Trading volume, valuation history and daily data are not archived for this security${(p?.dividends || []).length ? '' : '; no dividends appear in the stored price history (not shown as zero)'}.</p>`);
+  }
+  // ---- exposure notes
+  const ms = c?.thesis?.macro_sensitivity || [];
+  set('coexp', `<h3>Macro, currency and commodity exposure</h3><p class="small"><b>Geography above is reported</b> (segments in the latest annual filing); regions the filing does not attribute, or that map to no scored economy, are shown as unattributed rather than inferred.
+    ${qc && fc && qc !== fc ? `<br><b>Currency:</b> statements in ${esc(fc)}, listing in ${esc(qc)} — the holder bears ${esc(fc)}/${esc(qc)} exchange-rate risk on top of business exposure.` : ''}
+    <br><b>Macro sensitivity (scenario map, directional):</b> ${ms.length ? ms.map(esc).join('; ') : 'none mapped for this sector'}.
+    <br><b>Interest-rate and commodity sensitivity:</b> not estimated for individual companies (no validated model); see the sector view and Scenario Lab.</p>`);
+}
+const CO_TABS = [['overview', 'Overview'], ['valuation', 'Valuation'], ['fundamentals', 'Fundamentals'], ['scores', 'Scores'], ['market', 'Market'],
+  ['exposure', 'Exposure'], ['analysts', 'Analysts &amp; market data'], ['evidence', 'Evidence &amp; audit']];
+function coTabs() {
+  const pick = k => {
+    $$('.cotabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.t === k)));
+    $$('.tabp').forEach(p => { p.hidden = p.dataset.tab !== k; });
+    const base = location.hash.split('?')[0];
+    history.replaceState(null, '', `${base}?tab=${k}`);                 // shareable, without re-rendering the page
+  };
+  $$('.cotabs button').forEach(b => {
+    b.onclick = () => pick(b.dataset.t);
+    b.onkeydown = e => { if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; const bs = $$('.cotabs button'), i = bs.indexOf(b);
+      const n = bs[(i + (e.key === 'ArrowRight' ? 1 : bs.length - 1)) % bs.length]; n.focus(); pick(n.dataset.t); };
+  });
+  const want = new URLSearchParams(location.hash.split('?')[1] || '').get('tab');
+  pick(CO_TABS.some(([k]) => k === want) ? want : 'overview');
 }
 const CO = {}; let COIDX;
 async function companyFile(t) { if (!(t in CO)) CO[t] = await getJSON(`companies/${t}.json`, true).catch(() => null); return CO[t]; }
@@ -1300,18 +1425,14 @@ function notFound(what) { $('#view').innerHTML = `<h1>Not found</h1><p class="su
 
 /* ---------------- navigation: eight sections, each with sub-views ---------------- */
 const TABS = [
-  { key: 'overview', label: 'Global Macro', subs: [['overview', 'Global overview'], ['macro', 'Macro dashboard']] },
-  { key: 'economies', label: 'Countries', subs: [['economies', '30-economy dashboard'], ['forecasts', 'Forecasts & regimes'], ['allocation', 'Macro allocation'], ['history', 'Regime history']], also: ['country'] },
-  { key: 'calendar', label: 'Calendar & Surprises', subs: [['calendar', 'Economic calendar'], ['earnings', 'Earnings']] },
-  { key: 'markets', label: 'Cross-Asset', subs: [['crossasset', 'Cross-asset intelligence'], ['markets', 'Market dashboard'], ['equity', 'Expected returns']] },
-  { key: 'sectors', label: 'Sectors', subs: [['sectors', 'Sector rankings'], ['industry', 'Industry fundamentals']], also: ['sector'] },
-  { key: 'stocks', label: 'Equities', subs: [['screener', 'Screener'], ['stock', 'Company profiles'], ['recs', 'Recommendations']] },
-  { key: 'portfolio', label: 'Portfolio', subs: [['portfolio', 'My portfolios']] },
-  { key: 'lab', label: 'Scenario Lab', subs: [['lab', 'Macro transmission'], ['scenarios', 'Named scenarios']] },
-  { key: 'opportunities', label: 'Opportunities', subs: [['scanner', 'Investment opportunities']] },
-  { key: 'news', label: 'News', subs: [['news', 'News intelligence']] },
-  { key: 'validation', label: 'Validation', subs: [['validation', 'Model performance'], ['accuracy', 'Forecast accuracy'], ['paper', 'Paper trading'], ['backtest', 'Backtest'], ['coverage', 'Coverage'], ['quality', 'Data quality']] },
-  { key: 'research', label: 'Research Memory', subs: [['memory', 'Research memory'], ['stockresearch', 'Stock research'], ['model', 'Model portfolio']] },
+  { key: 'home', label: 'Dashboard', subs: [['home', 'Investment dashboard']] },
+  { key: 'portfolio', label: 'Portfolio', subs: [['autopilot', 'Paper portfolio'], ['portfolio', 'My portfolios']] },
+  { key: 'journal', label: 'Journal', subs: [['journal', 'Investment journal']] },
+  { key: 'performance', label: 'Performance', subs: [['performance', 'Performance vs benchmarks'], ['accuracy', 'Forecast accuracy']] },
+  { key: 'overview', label: 'Global Macro', subs: [['overview', 'Global overview'], ['macro', 'Macro dashboard'], ['economies', '30 economies'], ['forecasts', 'Forecasts & regimes'], ['calendar', 'Economic calendar'], ['regimes', 'Regime history']], also: ['country'] },
+  { key: 'markets', label: 'Research', subs: [['crossasset', 'Cross-asset'], ['markets', 'Market dashboard'], ['equity', 'Expected returns'], ['sectors', 'Sectors'], ['screener', 'Equities'], ['universe', 'Global universe'], ['scanner', 'Opportunities'], ['earnings', 'Earnings'], ['news', 'News'], ['allocation', 'Macro allocation'], ['recs', 'Recommendations'], ['history', 'Point-in-time view']], also: ['sector', 'stock', 'industry'] },
+  { key: 'lab', label: 'Scenarios & Risk', subs: [['lab', 'Macro transmission'], ['scenarios', 'Named scenarios']] },
+  { key: 'validation', label: 'Governance', subs: [['validation', 'Model validation'], ['freshness', 'Data freshness'], ['memory', 'Research memory'], ['paper', 'Strategy research'], ['backtest', 'Backtest'], ['coverage', 'Coverage'], ['quality', 'Data quality'], ['stockresearch', 'Stock research'], ['model', 'Model portfolio']] },
 ];
 const tabOf = sec => TABS.find(t => t.subs.some(([k]) => k === sec) || (t.also || []).includes(sec)) || TABS[0];
 function renderNav(sec) {
@@ -1331,7 +1452,7 @@ let routing = Promise.resolve();
 function route() { routing = routing.then(doRoute, doRoute); return routing; }
 async function doRoute() {
   S.obs.forEach(o => o.disconnect()); S.obs = [];
-  const h = location.hash.replace(/^#\/?/, '') || 'overview';
+  const h = location.hash.replace(/^#\/?/, '') || 'home';
   const [path, qs] = h.split('?'); const [sec, arg] = path.split('/'); const params = new URLSearchParams(qs || '');
   renderNav(sec);
   try {
