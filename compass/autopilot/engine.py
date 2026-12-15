@@ -260,8 +260,30 @@ class Autopilot:
     # ------------------------------------------------------------------ steps
     def _settle(self, pb: PriceBook, ts: str) -> list[dict]:
         out, keep = [], []
-        done = {r["data"]["order_id"] for r in self.ledger.records("fill")} | {r["data"]["order_id"] for r in self.ledger.records("cancel")}
-        cash = ledger_state(self.ledger.records(), self.state["capital"])["cash"]
+        records = self.ledger.records()
+        fill_records = [r for r in records if r["kind"] == "fill"]
+        done = {r["data"]["order_id"] for r in records if r["kind"] in ("fill", "cancel")}
+        cash = ledger_state(records, self.state["capital"])["cash"]
+
+        # Count executions from the immutable ledger, not cached state. This
+        # survives retries/recovery runs and resets naturally on each execution date.
+        daily_fill_counts: dict[str, int] = {}
+        for r in fill_records:
+            execution_date = r["data"].get("execution_date")
+            if not isinstance(execution_date, str) or len(execution_date) != 10:
+                raise RuntimeError("cannot enforce daily trade limit: ledger fill has no valid execution_date")
+            try:
+                datetime.strptime(execution_date, "%Y-%m-%d")
+            except ValueError as exc:
+                raise RuntimeError(
+                    f"cannot enforce daily trade limit: invalid fill execution_date {execution_date!r}"
+                ) from exc
+            daily_fill_counts[execution_date] = daily_fill_counts.get(execution_date, 0) + 1
+
+        max_daily_trades = self.cfg["limits"].get("max_daily_trades")
+        if isinstance(max_daily_trades, bool) or not isinstance(max_daily_trades, int) or max_daily_trades < 0:
+            raise RuntimeError("invalid limits.max_daily_trades; expected a non-negative integer")
+
         for o in sorted(self.state.get("pending", []), key=lambda x: x["side"] != "SELL"):
             if o["id"] in done:
                 continue
@@ -279,6 +301,21 @@ class Autopilot:
                 # trading was halted past the order's life: filling now at an old open would use hindsight
                 self.ledger.append("cancel", {"order_id": o["id"], "symbol": o["symbol"], "reason": f"expired: first executable open {day} is {late} sessions after the decision"}, ts)
                 continue
+            # The first executable open is the only valid execution price for this
+            # decision. If the daily cap is already reached, cancel and re-decide
+            # next cycle rather than carrying a stale order forward.
+            if daily_fill_counts.get(day, 0) >= max_daily_trades:
+                self.ledger.append(
+                    "cancel",
+                    {
+                        "order_id": o["id"],
+                        "symbol": o["symbol"],
+                        "reason": f"daily execution limit of {max_daily_trades} reached for {day}; re-decide next cycle",
+                    },
+                    ts,
+                )
+                continue
+
             qty = o["quantity"]
             if o["side"] == "SELL" and not self.cfg["limits"]["allow_short"]:
                 qty = min(qty, ledger_state(self.ledger.records(), self.state["capital"])["positions"].get(o["symbol"], 0.0))
@@ -303,6 +340,7 @@ class Autopilot:
                    "cash_impact": round(-(qty * price + com) if o["side"] == "BUY" else qty * price - com, 4),
                    "thesis_id": o.get("thesis_id"), "model_version": C.VERSION, "config_hash": self.cfg["hash"], "partial": partial, "time": day}
             self.ledger.append("fill", rec, ts)
+            daily_fill_counts[day] = daily_fill_counts.get(day, 0) + 1
             cash += rec["cash_impact"]
             if partial and qty < o["quantity"]:
                 self.ledger.append("cancel", {"order_id": o["id"] + "-rem", "symbol": o["symbol"], "reason": f"partial fill: {o['quantity'] - qty:.0f} shares not executed (liquidity / cash); re-decided next cycle"}, ts)

@@ -1,3 +1,4 @@
+
 """Scheduled paper portfolio: second price source, fail-closed rules, missed / duplicate / interrupted runs, recovery,
 automatic pause, kill switch, splits and the consecutive-day evidence counter. Synthetic prices only (deterministic);
 the 'schedule' here is simulated by setting the clock, it is NOT evidence of real scheduled operation."""
@@ -150,7 +151,8 @@ def test_interrupted_cycle_never_decides_twice(docs, tmp_path):
     assert r["run"]["status"] == "recovered_interrupted"
     assert len([x for x in ledger(docs) if x["kind"] == "order"]) == n_orders
     r = sched(docs, tmp_path, DS[301])                                    # pending orders rebuilt from the ledger and filled
-    assert r["run"]["fills"] == n_orders and r["run"]["accounting"]["replay_matches_state"]
+    assert r["run"]["fills"] == min(n_orders, 10)
+    assert r["run"]["accounting"]["replay_matches_state"]
 
 
 def test_accounting_mismatch_rebuilds_from_ledger_then_recovers(docs, tmp_path):
@@ -189,18 +191,44 @@ def test_late_run_fills_at_the_first_open_after_the_decision_never_a_later_one(d
     n = len(open_orders(ledger(docs)))
     r = Autopilot(docs, tmp_path, now=close_utc(DS[306]).replace(minute=40), out=docs / "autopilot").run()
     fills = [x["data"] for x in ledger(docs) if x["kind"] == "fill"]
-    assert r["fills"] == n and {f["execution_date"] for f in fills} == {DS[301]}   # the open the order was sent for
+    assert r["fills"] == min(n, 10)
+    assert {f["execution_date"] for f in fills} == {DS[301]}
+    assert len(fills) <= 10
 
 
 def test_split_applied_only_when_second_source_confirms(docs, tmp_path):
-    sched(docs, tmp_path, DS[300]); sched(docs, tmp_path, DS[301])
-    q0 = ledger_state(ledger(docs), 1_000_000)["positions"]["SPY"]
-    p = docs / "market/prices/SPY.json"; d = json.loads(p.read_text()); d["splits"] = [[DS[302], 2.0]]; p.write_text(json.dumps(d))
-    r = sched(docs, tmp_path, DS[302])                                    # not confirmed -> halt
-    assert r["run"]["status"] == "halted" and "not confirmed" in " ".join(r["run"]["halts"])
-    r = sched(docs, tmp_path, DS[303], fetch=fake_fetch(docs, split={"SPY": (DS[302], 2.0)}))
-    assert ledger_state(ledger(docs), 1_000_000)["positions"]["SPY"] == pytest.approx(2 * q0)
-    assert [x for x in ledger(docs) if x["kind"] == "split"][0]["data"]["confirmed_by"] == "tiingo split factor"
+    sched(docs, tmp_path, DS[300])
+    sched(docs, tmp_path, DS[301])
+
+    positions = ledger_state(ledger(docs), 1_000_000)["positions"]
+    assert positions, "Expected at least one filled position"
+
+    # Select an actually held security because the daily cap may exclude SPY.
+    symbol = next(iter(positions))
+    q0 = positions[symbol]
+
+    p = docs / f"market/prices/{symbol}.json"
+    d = json.loads(p.read_text())
+    d["splits"] = [[DS[302], 2.0]]
+    p.write_text(json.dumps(d))
+
+    r = sched(docs, tmp_path, DS[302])
+    assert r["run"]["status"] == "halted"
+    assert "not confirmed" in " ".join(r["run"]["halts"])
+
+    r = sched(
+        docs,
+        tmp_path,
+        DS[303],
+        fetch=fake_fetch(docs, split={symbol: (DS[302], 2.0)}),
+    )
+
+    updated_positions = ledger_state(ledger(docs), 1_000_000)["positions"]
+    assert updated_positions[symbol] == pytest.approx(2 * q0)
+
+    split_records = [x for x in ledger(docs) if x["kind"] == "split"]
+    assert split_records[0]["data"]["symbol"] == symbol
+    assert split_records[0]["data"]["confirmed_by"] == "tiingo split factor"
 
 
 def test_pricebook_reads_splits(docs):

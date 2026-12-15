@@ -6,10 +6,14 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Macro Compass</title>
 <meta name="claude:search" content="A private macro and investment research terminal: a global overview, all 30 economies in one sortable dashboard with heatmaps and a growth-inflation quadrant, a market dashboard (indices, benchmarks, FX, commodities, rates), an economic calendar with post-release analysis and an earnings calendar, sector and industry rankings, a stock screener with company profiles (SEC-verified statements plus Yahoo Finance analysts, earnings, ownership, options and news), a personal portfolio manager with transaction accounting, performance, risk, correlation, concentration, portfolio earnings and macro events, and research tools (stock research, model portfolio, backtests, coverage, data quality).">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+
 <link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/terminal.css">
 </head>
+
 <body>
 <header class="top">
   <div class="topin">
@@ -28,7 +32,11 @@
   </div>
   <nav class="subnav" id="subnav" aria-label="Sub-sections" hidden></nav>
 </header>
-<main id="view"><p id="loading">Loading Macro Compass…</p></main>
+
+<main id="view">
+  <p id="loading">Loading Macro Compass…</p>
+</main>
+
 <script src="js/vendor/d3.min.js"></script>
 <script src="js/vendor/topojson-client.min.js"></script>
 <script src="js/analysis.js"></script>
@@ -39,5 +47,6 @@
 <script src="js/universe.js"></script>
 <script src="js/regimes.js"></script>
 <script type="module" src="js/portfolio-ui.mjs"></script>
+
 </body>
 </html>
