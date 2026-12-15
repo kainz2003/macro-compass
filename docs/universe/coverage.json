@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13T19:41:46Z",
+ "generated": "2026-12-15T23:14:22Z",
  "total_securities": 1024,
  "rejected_unidentifiable": 0,
  "by_country_of_listing": {
@@ -115,15 +115,13 @@
   "discovered": 1024,
   "identifier_validated": 857,
   "price": 979,
-  "fundamentals": 346,
-  "research_ready": 125,
-  "backtest_ready": 312
+  "fundamentals": 0,
+  "research_ready": 124,
+  "backtest_ready": 0
  },
  "by_highest_tier": {
-  "3": 541,
-  "4": 210,
+  "3": 853,
   "1": 167,
-  "6": 102,
   "2": 4
  },
  "reconciliation": {
