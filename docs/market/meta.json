@@ -1,1 +1,1 @@
-{"generated":"2026-12-15T19:58:50Z","scope":"quotes","requests":{"requests":5,"cache_hits":0,"retries":0,"failures":0},"prices":{"written":0,"kept":117,"unchanged":0},"quotes":117}
+{"generated":"2026-12-15T22:49:53Z","scope":"daily","requests":{"requests":507,"cache_hits":2,"retries":0,"failures":0},"prices":{"written":27,"kept":1061,"unchanged":0},"quotes":1062,"profiles":{"written":60,"failed":0,"queued":166},"news":400,"earnings_calendar":4}
