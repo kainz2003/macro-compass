@@ -1,6 +1,6 @@
 name: universe
 
-# Weekly, repeatable universe ingestion: iShares holdings files (ITOT, IEFA, IEMG) and SEC's ticker/exchange list are
+# Weekly, repeatable universe ingestion: iShares holdings files (ITOT, IEFA, IEMG, XCS_CA) and SEC's ticker/exchange list are
 # downloaded to data/universe/sources (git-ignored raw inputs), then the security master and coverage tiers are rebuilt.
 # Commits docs/universe only: identifiers, names, sectors and coverage flags (no prices, no holdings weights).
 on:
