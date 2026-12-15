@@ -1,0 +1,245 @@
+
+/* Macro Compass — Institutional Terminal Design */
+:root {
+  color-scheme: dark;
+  --bg: #0b1220;
+  --ink: #e6edf7;
+  --mute: #8b9bb0;
+  --rule: #263449;
+  --panel: #111c2e;
+  --red: #e05b64;
+  --slate: #5da9d6;
+  --pos: #35bd86;
+  --neg: #ed6872;
+  --mid: #1b2a3e;
+  --lo: #a94c59;
+  --hi: #397da5;
+  --none: #101a29;
+  --warn: #e6b65c;
+  --warnbg: #30291b;
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+body {
+  font-size: 13px;
+  letter-spacing: .01em;
+}
+
+.top {
+  background: #0d1727;
+  border-bottom: 1px solid #293950;
+  box-shadow: 0 3px 16px #0005;
+}
+
+.topin {
+  max-width: 1600px;
+  min-height: 58px;
+  padding: 8px 22px;
+}
+
+.tab {
+  background: transparent;
+  color: #e8f1fc;
+  font-size: 15px;
+  letter-spacing: .02em;
+  padding: 8px 12px;
+  border-left: 3px solid var(--slate);
+}
+
+nav.sec {
+  gap: 5px;
+}
+
+nav.sec a {
+  border-bottom: 2px solid transparent;
+  border-radius: 3px 3px 0 0;
+  padding: 10px 11px;
+  font-size: 12px;
+  color: #9aabc0;
+}
+
+nav.sec a[aria-current=page] {
+  background: #18283d;
+  color: #fff;
+  border-bottom-color: var(--slate);
+}
+
+nav.sec a:hover {
+  background: #17263a;
+  color: #fff;
+}
+
+.subnav {
+  max-width: 1600px;
+  padding-left: 22px;
+  padding-right: 22px;
+  background: #0d1727;
+  border-color: #263449;
+}
+
+.subnav a {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .045em;
+}
+
+.subnav a[aria-current=page] {
+  color: #8bc9ed;
+  border-bottom-color: #5da9d6;
+}
+
+main {
+  max-width: 1600px;
+  padding: 22px 24px 55px;
+}
+
+h1 {
+  font: 600 clamp(23px, 2.4vw, 31px)/1.2 Inter, sans-serif;
+  letter-spacing: -.035em;
+}
+
+h2 {
+  font: 600 17px/1.3 Inter, sans-serif;
+  letter-spacing: -.015em;
+}
+
+h3 {
+  font-size: 13px;
+  letter-spacing: .01em;
+}
+
+.panel {
+  background: #111c2e;
+  border: 1px solid #26374e;
+  border-radius: 5px;
+  padding: 15px;
+}
+
+.sect {
+  border-top-color: #34465c;
+  margin-top: 22px;
+}
+
+.kpis {
+  border-color: #293b52;
+  background: #293b52;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.kpi {
+  background: #111c2e;
+  padding: 12px 14px;
+}
+
+.kpi b {
+  font: 600 23px/1.2 Inter, sans-serif;
+  letter-spacing: -.025em;
+}
+
+.kpi > span {
+  color: #91a3ba;
+  font-size: 11px;
+  letter-spacing: .055em;
+}
+
+.big {
+  font: 600 40px/1.1 Inter, sans-serif;
+}
+
+table {
+  font-size: 12px;
+}
+
+th {
+  background: #142238;
+  color: #9aadc4;
+  font-size: 10.5px;
+  letter-spacing: .055em;
+  padding: 9px 8px;
+  border-bottom: 1px solid #354963;
+}
+
+td {
+  padding: 8px;
+  border-bottom-color: #26374b;
+}
+
+tbody tr:nth-child(even) td {
+  background: #111c2e;
+}
+
+tbody tr:hover td {
+  background: #1b2b41;
+}
+
+.btn {
+  background: #28658a;
+  border-color: #397fa8;
+  color: white;
+  border-radius: 3px;
+}
+
+.btn.ghost {
+  background: #15243a;
+  border-color: #354a64;
+  color: #dce8f6;
+}
+
+.seg button, .chip {
+  background: #142238;
+  border-color: #344963;
+  color: #c4d2e3;
+  border-radius: 3px;
+}
+
+.seg button[aria-pressed=true] {
+  background: #28658a;
+  border-color: #397fa8;
+  color: white;
+}
+
+.filters input, .filters select,
+.hform input, .hform select,
+.form input, .form select {
+  background: #0d1727;
+  border-color: #35465d;
+  border-radius: 3px;
+}
+
+.overview {
+  background: #14243a;
+  border-left: 3px solid #5da9d6;
+  border-radius: 3px;
+}
+
+.note {
+  border-left-color: #5da9d6;
+  background: #14243a;
+}
+
+.warnbox {
+  border-radius: 3px;
+}
+
+.badge, .pill {
+  border-radius: 3px;
+}
+
+@media(max-width:720px) {
+  main {
+    padding: 15px 12px 35px;
+  }
+  .topin {
+    padding: 8px 12px;
+  }
+}
+
+/* Preserve original navigation label casing for frontend compatibility */
+.subnav a {
+  text-transform: none !important;
+}
