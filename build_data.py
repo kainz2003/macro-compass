@@ -141,6 +141,14 @@ def main(argv=None):
                     history.write_json_atomic(cdir / f"{k}.json", history.clean(_compact(ctx[k])))
         except Exception:  # noqa: BLE001
             log.exception("company files not written")
+    # The private paper desk consumes this derived input. Keep it generated from
+    # the same validated production output as the public dashboard; never recompute
+    # scores here and never block the dashboard build if the desk artifact fails.
+    try:
+        from compass.selection import write_artifact
+        write_artifact(a.out.parent)
+    except Exception:  # noqa: BLE001
+        log.exception("desk ranking artifact not written")
     m = data["meta"]
     log.info("wrote %s (%.0f KB) coverage=%s", a.out, a.out.stat().st_size / 1024, m["coverage"])
     for k, v in m["sources"].items():

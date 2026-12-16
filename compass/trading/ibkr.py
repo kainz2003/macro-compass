@@ -108,6 +108,8 @@ class IBKRBroker(Broker):
             "cash": g("TotalCashValue"),
             "equity": g("NetLiquidation"),
             "market_value": g("GrossPositionValue"),
+            "buying_power": g("BuyingPower"),
+            "available_funds": g("AvailableFunds"),
             "currency": getattr(vals.get("NetLiquidation"), "currency", "USD"),
         }
 

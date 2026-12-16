@@ -274,13 +274,15 @@ def test_nyse_calendar_holidays_early_closes_and_dst():
     assert S.last_completed_session(datetime(2026, 12, 26, 12, tzinfo=timezone.utc)) == "2026-12-24"
 
 
-def test_provider_error_messages_never_contain_the_key(monkeypatch):
+def test_provider_error_messages_never_contain_the_key(monkeypatch, tmp_path):
     from compass.autopilot import crosscheck as X
     from compass.providers import REGISTRY
+    import compass.tiingo_budget as TB
 
     class R:
         status_code, headers = 401, {}
     monkeypatch.setenv("TIINGO_API_KEY", "sekret-123")
+    monkeypatch.setattr(TB, "BUDGET", TB.Budget(tmp_path))
     import requests
     monkeypatch.setattr(requests, "get", lambda *a, **k: R())
     rows, errs = X.fetch(["SPY", "IEF"], "2026-12-11")

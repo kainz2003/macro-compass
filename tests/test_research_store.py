@@ -35,7 +35,7 @@ def test_osap_checksums_never_overwrite_and_changed_upstream(tmp_path):
             {"type": "file", "path": "Firm/signals.parquet"}]
     s = Sess({"/tree/": Resp(js=tree), "/resolve/": Resp(body)})
     r = R.fetch_osap(tmp_path, s, releases=["2021.04"])
-    assert [x["event"] for x in r] == ["downloaded"] and not any("Firm/" in c for c in s.calls)   # no firm-level data
+    assert [x["event"] for x in r] == ["downloaded"] and not any("Firm/" in c for c in s.calls), r  # no firm-level data
     assert R.fetch_osap(tmp_path, s, releases=["2021.04"])[0]["event"] == "unchanged"
     new = body + b"Accruals,LS,2025-01,0.1\n"
     tree[0]["lfs"]["sha256"] = hashlib.sha256(new).hexdigest()

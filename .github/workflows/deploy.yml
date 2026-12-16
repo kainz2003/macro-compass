@@ -73,6 +73,10 @@ jobs:
           D1_ID: ${{ secrets.CF_D1_DATABASE_ID }}
         run: |
           set -euo pipefail
-          sed -i "s/__D1_DATABASE_ID__/${D1_ID}/" wrangler.toml
+          CONFIGURED_D1_ID="$(awk -F '"' '/^[[:space:]]*database_id[[:space:]]*=/ { print $2; exit }' wrangler.toml)"
+          if [ -z "$CONFIGURED_D1_ID" ] || [ "$CONFIGURED_D1_ID" != "$D1_ID" ]; then
+            echo "::error::CF_D1_DATABASE_ID does not match wrangler.toml; refusing remote migration and deployment"
+            exit 1
+          fi
           npx --yes wrangler@4 d1 migrations apply macro-compass-db --remote
           npx --yes wrangler@4 pages deploy docs --project-name macro-compass --branch main --commit-dirty=true

@@ -78,7 +78,16 @@ def server(site):
 @pytest.fixture(scope="module")
 def browser():
     with pw.sync_playwright() as p:
-        b = p.chromium.launch()
+        bundled = Path(p.chromium.executable_path)
+        if bundled.exists():
+            b = p.chromium.launch()
+        else:
+            candidates = [Path(r"C:\Program Files\Google\Chrome\Application\chrome.exe"),
+                          Path(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe")]
+            installed = next((x for x in candidates if x.exists()), None)
+            if installed is None:
+                pytest.skip("Playwright Chromium and system Chrome/Edge are unavailable")
+            b = p.chromium.launch(executable_path=str(installed))
         yield b
         b.close()
 
@@ -96,7 +105,7 @@ def test_navigation_and_every_section_renders(server, browser):
     page, errs = _page(browser)
     page.goto(server + "/#/overview")
     page.wait_for_selector("nav.sec a[aria-current=page]")
-    assert page.locator("nav.sec a").all_inner_texts() == ["Dashboard", "Portfolio", "Journal", "Performance", "Global Macro", "Research", "Scenarios & Risk", "Governance"]
+    assert page.locator("nav.sec a").all_inner_texts() == ["Dashboard", "Portfolio", "Journal", "Command centre", "Performance", "Global Macro", "Research", "Scenarios & Risk", "Governance"]
     page.wait_for_selector(".strip .ticker a")                                      # market strip on the overview
     page.wait_for_selector("#intelov")
     assert "Early warning" in page.inner_text("#intelov") and "Global regime" in page.inner_text("#intelov")
@@ -219,7 +228,7 @@ def test_portfolio_workflow(server, browser):
     page.wait_for_selector("nav.subnav.inner a[aria-current=page]:has-text('Holdings')")
     page.wait_for_selector("#hh tbody tr")
     assert "AAPL" in page.inner_text("#hh") and "MSFT" in page.inner_text("#hh")
-    assert "delayed Yahoo quotes" in page.inner_text("#view") and "not real-time" in page.inner_text("#view")
+    assert "delayed (Yahoo" in page.inner_text("#view") and "not real-time" in page.inner_text("#view")
     page.click("nav.subnav.inner a:has-text('Risk')")
     page.wait_for_selector("text=Sharpe ratio")
     page.click("nav.subnav.inner a:has-text('Transactions')")

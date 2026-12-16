@@ -9,8 +9,9 @@ export async function onRequest(context) {
   } catch (e) {
     return new Response('Forbidden: ' + e.message, { status: 403, headers: { 'content-type': 'text/plain', 'cache-control': 'no-store' } });
   }
-  if (context.data.user.service && !new URL(context.request.url).pathname.startsWith('/api/symbols'))
-    return new Response('Forbidden: service tokens may only read /api/symbols', { status: 403 });
+  const sp = new URL(context.request.url).pathname;
+  if (context.data.user.service && !(sp.startsWith('/api/symbols') || sp === '/api/desk/state' || sp === '/api/desk/decisions'))
+    return new Response('Forbidden: service tokens may only use /api/symbols and the desk agent endpoints', { status: 403 });
   const res = await context.next();
   const h = new Headers(res.headers);
   h.set('x-content-type-options', 'nosniff'); h.set('referrer-policy', 'no-referrer'); h.set('x-frame-options', 'DENY');

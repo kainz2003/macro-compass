@@ -15,7 +15,9 @@
    DELETE /api/transactions/:id
    GET    /api/instruments                      instrument metadata (name, exchange, type, notes, manual price)
    PUT    /api/instruments/:symbol              upsert;  DELETE /api/instruments/:symbol
-   GET    /api/quotes?symbols=A,B               delayed quotes (Yahoo chart endpoint), cached 5 minutes per symbol in D1
+   GET    /api/quotes?symbols=A,B               quotes: real-time Tiingo for US listings when TIINGO_API_KEY is set (60 s cache,
+                                                 budgeted), else / otherwise delayed Yahoo (5 min cache); every quote labelled
+   GET    /api/tiingo/usage                     Tiingo request / symbol / bandwidth counters (website budget)
    GET    /api/symbols                          held symbols only (Access service token used by the market-data workflow)
    POST   /api/refresh                          dispatches the market-data workflow (at most every 10 minutes)        */
 import { validateTxn, ledger, parseCSV, toCSV } from '../../docs/js/pf-core.mjs';
@@ -97,11 +99,88 @@ export function parseChart(sym, j, nowMs = Date.now()) {
            market_time: Number.isFinite(m.regularMarketTime) ? new Date(m.regularMarketTime * 1000).toISOString() : null, session,
            delay: 'delayed (exchange-dependent, typically 15-20 minutes); not real-time', source: 'Yahoo Finance chart endpoint (unofficial)' };
 }
-async function quotes(DB, list, fetcher) {
+/* Real-time quotes (owner only, behind Access): Tiingo's 24x5 consolidated top-of-book when TIINGO_API_KEY is set in the
+   Cloudflare environment. Tiingo's licence is personal use without redistribution: values go only to the signed-in owner
+   and the owner-only D1 cache, never to the repository or a public file. One batched request per refresh (all symbols),
+   60-second cache, D1 budget counters shared with nothing else (the GitHub workflows keep their own budget; keep both
+   under the plan's 50/hour and 1,000/day). Over budget, failed or non-US symbols fall back to delayed Yahoo, labelled. */
+export const RT_TTL_MS = 60e3;
+const NON_US = new Set(['TO', 'V', 'CN', 'NE', 'L', 'DE', 'PA', 'AS', 'MI', 'MC', 'SW', 'ST', 'CO', 'OL', 'HE', 'T', 'HK', 'KS', 'NS', 'AX', 'SS', 'SZ', 'BR', 'VI', 'IR', 'LS', 'SA', 'MX', 'JO', 'TW', 'SI', 'BK', 'JK', 'TA', 'WA', 'IS']);
+export function tiingoSym(s) {
+  s = String(s || '').trim().toUpperCase();
+  if (!s || /[\^=\/ ]/.test(s)) return null;
+  if (s.includes('.') && NON_US.has(s.split('.').pop())) return null;
+  return s.replace(/\./g, '-').toLowerCase();
+}
+const num = v => (typeof v === 'number' && Number.isFinite(v) ? v : null);
+function isoUTC(x) { if (x == null || x === '') return null; const d = typeof x === 'number' ? new Date(x > 1e11 ? x : x * 1000) : new Date(String(x).replace(/(\.\d{3})\d+/, '$1')); return isNaN(d) ? null : d.toISOString(); }
+export function parseTiingo(sym, r) {
+  const bid = num(r.bidPrice ?? r.bid), ask = num(r.askPrice ?? r.ask);
+  const price = num(r.tngoLast) ?? num(r.referencePrice) ?? num(r.last) ?? num(r.lastPrice) ?? num(r.mid);
+  if (price == null) return null;
+  return { symbol: sym, price, last: num(r.last ?? r.lastPrice), bid, ask, bid_size: num(r.bidSize), ask_size: num(r.askSize),
+           spread: bid != null && ask != null ? ask - bid : null, spread_bps: bid && ask ? (ask - bid) / ((ask + bid) / 2) * 1e4 : null,
+           open: num(r.open), high: num(r.high), low: num(r.low), previous_close: num(r.prevClose ?? r.previousClose), volume: num(r.volume),
+           currency: 'USD', market_time: isoUTC(r.timestamp ?? r.quoteTimestamp ?? r.lastSaleTimestamp), data_type: 'real-time',
+           delay: 'real-time (Tiingo 24x5 consolidated top-of-book)', source: 'Tiingo (personal use; not redistributed)' };
+}
+const hourKey = t => new Date(t).toISOString().slice(0, 13), dayKey = t => new Date(t).toISOString().slice(0, 10), monKey = t => new Date(t).toISOString().slice(0, 7);
+async function usage(DB, now) {
+  const ks = ['tiingo:h:' + hourKey(now), 'tiingo:d:' + dayKey(now), 'tiingo:b:' + monKey(now), 'tiingo:429:' + hourKey(now)];
+  const rows = Object.fromEntries(((await DB.prepare(`SELECT k, n FROM api_usage WHERE k IN (?, ?, ?, ?)`).bind(...ks).all()).results || []).map(r => [r.k, r.n]));
+  const syms = ((await DB.prepare('SELECT symbol FROM api_symbols WHERE provider = ? AND month = ?').bind('tiingo', monKey(now)).all()).results || []).map(r => r.symbol);
+  return { hour: rows[ks[0]] || 0, day: rows[ks[1]] || 0, bytes: rows[ks[2]] || 0, blocked: !!rows[ks[3]], symbols: syms };
+}
+const bump = (DB, k, n = 1) => DB.prepare('INSERT INTO api_usage (k, n) VALUES (?, ?) ON CONFLICT(k) DO UPDATE SET n = n + excluded.n').bind(k, n).run();
+export function caps(env) {
+  const c = (k, d) => { const v = Number(env[k]); return Number.isFinite(v) && v > 0 ? v : d; };
+  return { hour: c('TIINGO_MAX_HOUR', 30), day: c('TIINGO_MAX_DAY', 400), symbols: c('TIINGO_MAX_SYMBOLS', 400), bytes: c('TIINGO_MAX_BYTES', 300 * 2 ** 20) };
+}
+async function tiingoBatch(env, DB, syms, fetcher, now) {
+  const C = caps(env), u = await usage(DB, now);
+  const fresh = syms.filter(s => !u.symbols.includes(s));
+  const why = u.blocked ? 'HTTP 429 this hour: paused until the next hour' : u.hour + 1 > C.hour ? `hourly cap ${C.hour} reached` : u.day + 1 > C.day ? `daily cap ${C.day} reached`
+    : u.symbols.length + fresh.length > C.symbols ? `monthly unique-symbol cap ${C.symbols} would be exceeded` : u.bytes > C.bytes ? 'monthly bandwidth cap reached' : null;
+  if (why) return { error: 'tiingo budget: ' + why };
+  const r = await fetcher(`https://api.tiingo.com/tiingo/equity/intraday?tickers=${syms.join(',')}`, { headers: { Authorization: `Token ${env.TIINGO_API_KEY}`, 'Content-Type': 'application/json' } });
+  const body = await r.text();
+  await bump(DB, 'tiingo:h:' + hourKey(now)); await bump(DB, 'tiingo:d:' + dayKey(now)); await bump(DB, 'tiingo:b:' + monKey(now), body.length);
+  if (r.status === 429) { await bump(DB, 'tiingo:429:' + hourKey(now)); return { error: 'tiingo: HTTP 429 (rate limit)' }; }
+  if (!r.ok) return { error: `tiingo: HTTP ${r.status}` };
+  for (const s of fresh) await DB.prepare('INSERT OR IGNORE INTO api_symbols (provider, month, symbol) VALUES (?, ?, ?)').bind('tiingo', monKey(now), s).run();
+  let j; try { j = JSON.parse(body); } catch { return { error: 'tiingo: unreadable response' }; }
+  return { rows: Object.fromEntries((Array.isArray(j) ? j : [j]).map(x => [String(x.ticker || '').toLowerCase(), x])) };
+}
+export async function tiingoUsage(env, DB, now = Date.now()) {
+  const u = await usage(DB, now), C = caps(env);
+  return { configured: !!env.TIINGO_API_KEY, hour: `${u.hour}/${C.hour}`, day: `${u.day}/${C.day}`, unique_symbols_month: `${u.symbols.length}/${C.symbols}`,
+           mb_month: Math.round(u.bytes / 2 ** 20 * 100) / 100, paused_429: u.blocked,
+           note: 'Counters for the website only; the GitHub workflows use their own budget. Plan: 50/hour, 1,000/day, 500 symbols/month, 1 GB/month.' };
+}
+
+async function quotes(DB, list, fetcher, env = {}) {
   const out = {}, now = Date.now();
   const cached = Object.fromEntries(((await DB.prepare(`SELECT * FROM quote_cache WHERE symbol IN (${list.map(() => '?').join(',')})`).bind(...list).all()).results || []).map(r => [r.symbol, r]));
-  const todo = list.filter(s => !(cached[s] && now - Date.parse(cached[s].fetched_at) < QUOTE_TTL_MS));
+  const ttl = s => (cached[s] && JSON.parse(cached[s].json).data_type === 'real-time' ? RT_TTL_MS : QUOTE_TTL_MS);
+  const rtWanted = s => !!env.TIINGO_API_KEY && tiingoSym(s) && !(cached[s] && JSON.parse(cached[s].json).data_type === 'real-time' && now - Date.parse(cached[s].fetched_at) < RT_TTL_MS);
+  let todo = list.filter(s => !(cached[s] && now - Date.parse(cached[s].fetched_at) < ttl(s)) || rtWanted(s));
   list.filter(s => !todo.includes(s)).forEach(s => { out[s] = { ...JSON.parse(cached[s].json), fetched_at: cached[s].fetched_at, status: 'cached' }; });
+  const rt = todo.filter(s => env.TIINGO_API_KEY && tiingoSym(s));
+  const fallback = {};
+  if (rt.length) {
+    let res;
+    try { res = await tiingoBatch(env, DB, [...new Set(rt.map(tiingoSym))], fetcher, now); } catch (e) { res = { error: 'tiingo: ' + String(e.message || e).slice(0, 80) }; }
+    const at = new Date(now).toISOString();
+    for (const s of rt) {
+      const q = res.rows && res.rows[tiingoSym(s)] ? parseTiingo(s, res.rows[tiingoSym(s)]) : null;
+      if (q) {
+        await DB.prepare('INSERT INTO quote_cache (symbol, json, fetched_at) VALUES (?, ?, ?) ON CONFLICT(symbol) DO UPDATE SET json = excluded.json, fetched_at = excluded.fetched_at').bind(s, JSON.stringify(q), at).run();
+        out[s] = { ...q, fetched_at: at, status: 'fresh' };
+      } else fallback[s] = res.error || 'no Tiingo quote for this symbol';
+    }
+    todo = todo.filter(s => !out[s]);
+    todo = todo.filter(s => { if (cached[s] && now - Date.parse(cached[s].fetched_at) < QUOTE_TTL_MS) { out[s] = { ...JSON.parse(cached[s].json), fetched_at: cached[s].fetched_at, status: 'cached', fallback_reason: fallback[s] }; return false; } return true; });
+  }
   for (let i = 0; i < todo.length; i += 6) {
     await Promise.all(todo.slice(i, i + 6).map(async s => {
       try {
@@ -111,14 +190,16 @@ async function quotes(DB, list, fetcher) {
         if (!q) throw new Error('no quote in response');
         const at = new Date(now).toISOString();
         await DB.prepare('INSERT INTO quote_cache (symbol, json, fetched_at) VALUES (?, ?, ?) ON CONFLICT(symbol) DO UPDATE SET json = excluded.json, fetched_at = excluded.fetched_at').bind(s, JSON.stringify(q), at).run();
-        out[s] = { ...q, fetched_at: at, status: 'fresh' };
+        out[s] = { ...q, data_type: 'delayed', fetched_at: at, status: 'fresh', ...(fallback[s] ? { fallback_reason: fallback[s] } : {}) };
       } catch (e) {
-        out[s] = cached[s] ? { ...JSON.parse(cached[s].json), fetched_at: cached[s].fetched_at, status: 'stale', error: String(e.message || e).slice(0, 120) }
-                           : { symbol: s, status: 'unavailable', error: String(e.message || e).slice(0, 120) };
+        out[s] = cached[s] ? { ...JSON.parse(cached[s].json), fetched_at: cached[s].fetched_at, status: 'stale', data_type: 'stale', error: String(e.message || e).slice(0, 120) }
+                           : { symbol: s, status: 'unavailable', data_type: 'unavailable', error: String(e.message || e).slice(0, 120) };
       }
     }));
   }
-  return { quotes: out, ttl_seconds: QUOTE_TTL_MS / 1000, note: 'Delayed quotes; a stale quote is the last successful fetch and is labelled as such.' };
+  return { quotes: out, ttl_seconds: QUOTE_TTL_MS / 1000, realtime_ttl_seconds: RT_TTL_MS / 1000, realtime: !!env.TIINGO_API_KEY,
+           note: env.TIINGO_API_KEY ? 'US listings: real-time Tiingo quotes (personal use, not redistributed); other listings and fallbacks: delayed Yahoo quotes. Each quote carries data_type and source.'
+                                     : 'Delayed quotes; a stale quote is the last successful fetch and is labelled as such.' };
 }
 
 export async function handle(request, env, user) {
@@ -126,6 +207,23 @@ export async function handle(request, env, user) {
   const url = new URL(request.url);
   const seg = url.pathname.replace(/^\/api\/?/, '').split('/').filter(Boolean);
   const m = request.method;
+  if (seg[0] === 'desk' && (seg[1] === 'state' && m === 'POST' || seg[1] === 'decisions' && m === 'GET')) {
+    // desk agent only: a service token whose client id is DESK_SERVICE_CLIENT_ID AND the shared DESK_TOKEN bearer
+    const tok = (request.headers.get('authorization') || '').replace(/^Bearer /, '');
+    const agentOK = user.service && env.DESK_SERVICE_CLIENT_ID && user.client === env.DESK_SERVICE_CLIENT_ID && env.DESK_TOKEN && tok === env.DESK_TOKEN;
+    if (!agentOK) return bad('forbidden: desk agent credentials required', 403);
+    const now = new Date().toISOString();
+    if (seg[1] === 'state') {
+      const txt = await request.text();
+      if (txt.length > 2e6) return bad('state too large', 413);
+      try { JSON.parse(txt); } catch { return bad('invalid JSON'); }
+      await DB.prepare('INSERT INTO desk_state (k, json, updated_at) VALUES (?, ?, ?) ON CONFLICT(k) DO UPDATE SET json = excluded.json, updated_at = excluded.updated_at').bind('desk', txt, now).run();
+      return J({ ok: true, stored_at: now });
+    }
+    const rows = (await DB.prepare('SELECT proposal_id AS id, decision, note, by_email AS by, at FROM desk_decisions WHERE collected_at IS NULL ORDER BY id').all()).results || [];
+    for (const r of rows) await DB.prepare('UPDATE desk_decisions SET collected_at = ? WHERE proposal_id = ?').bind(now, r.id).run();
+    return J({ decisions: rows });
+  }
   if (user.service) {
     if (seg[0] === 'symbols' && m === 'GET' && env.MARKET_SERVICE_CLIENT_ID && user.client === env.MARKET_SERVICE_CLIENT_ID) {
       const r = (await DB.prepare("SELECT DISTINCT symbol FROM transactions WHERE symbol IS NOT NULL ORDER BY symbol").all()).results || [];
@@ -154,7 +252,28 @@ export async function handle(request, env, user) {
   if (seg[0] === 'quotes' && m === 'GET') {
     const list = [...new Set((url.searchParams.get('symbols') || '').split(',').map(x => x.trim().toUpperCase()).filter(Boolean))];
     if (!list.length || list.length > 60 || !list.every(x => SYM.test(x))) return bad('symbols: 1-60 Yahoo symbols, comma-separated');
-    return J(await quotes(DB, list, env.fetchImpl || fetch));
+    return J(await quotes(DB, list, env.fetchImpl || fetch, env));
+  }
+  if (seg[0] === 'tiingo' && seg[1] === 'usage' && m === 'GET') return J(await tiingoUsage(env, DB));
+  if (seg[0] === 'desk' && seg[1] === 'state' && m === 'GET') {
+    const r = await DB.prepare('SELECT json, updated_at FROM desk_state WHERE k = ?').bind('desk').first();
+    const dec = (await DB.prepare('SELECT proposal_id AS id, decision, note, at, collected_at FROM desk_decisions ORDER BY id DESC LIMIT 100').all()).results || [];
+    return J({ state: r ? JSON.parse(r.json) : null, received_at: r ? r.updated_at : null, decisions: dec,
+               note: r ? 'Published by the local desk agent (IB Gateway machine). IBKR is authoritative; this is its last report.' : 'No desk agent has published yet.' });
+  }
+  if (seg[0] === 'desk' && seg[1] === 'proposals' && seg[3] === 'decision' && m === 'POST') {
+    const b = await body();
+    if (!b || !['approve', 'reject'].includes(b.decision)) return bad('decision must be approve or reject');
+    const r = await DB.prepare('SELECT json FROM desk_state WHERE k = ?').bind('desk').first();
+    const p = r && (JSON.parse(r.json).proposals || []).find(x => x.id === seg[2]);
+    if (!p) return bad('unknown proposal', 404);
+    if (p.status !== 'proposed') return bad(`proposal is ${p.status}`, 409);
+    if (b.decision === 'approve' && !p.eligible_for_approval) return bad('proposal failed risk checks and cannot be approved', 409);
+    if (Date.parse(p.expires) < Date.now()) return bad('proposal has expired', 409);
+    try {
+      await DB.prepare('INSERT INTO desk_decisions (proposal_id, decision, note, by_email, at) VALUES (?, ?, ?, ?, ?)').bind(seg[2], b.decision, String(b.note || '').slice(0, 500), owner, new Date().toISOString()).run();
+    } catch { return bad('a decision for this proposal is already recorded', 409); }
+    return J({ ok: true, id: seg[2], decision: b.decision, note: 'Queued for the desk agent; it re-checks price, buying power and limits before sending to IBKR PAPER.' });
   }
 
   if (seg[0] === 'instruments') {
