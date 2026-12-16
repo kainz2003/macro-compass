@@ -5,6 +5,8 @@ research/cache/
 node_modules/
 .wrangler/
 paper/
+.dev.vars
+.dev.vars.*
 
 # research datasets: raw and processed data stay local (licences, size); manifests and DATASET.md are committed
 data/research/*/raw/

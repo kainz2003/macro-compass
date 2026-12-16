@@ -49,7 +49,13 @@ LOCATION_ISO3 = {"United States": "USA", "Canada": "CAN", "Mexico": "MEX", "Braz
                  "Korea (South)": "KOR", "Korea": "KOR", "Taiwan": "TWN", "Australia": "AUS", "Indonesia": "IDN", "Singapore": "SGP",
                  "Thailand": "THA"}
 # exchange name fragment (as printed in iShares files) -> (MIC, Yahoo suffix)
-EXCHANGES = [("copenhagen", "XCSE", ".CO"), ("stockholm", "XSTO", ".ST"), ("oslo", "XOSL", ".OL"), ("helsinki", None, None),
+EXCHANGES = [("nasdaq omx helsinki", "XHEL", None), ("wiener boerse", "XWBO", None), ("new zealand exchange", "XNZE", None),
+             ("irish stock exchange", "XDUB", None), ("bursa malaysia", "XKLS", None), ("philippine stock exchange", "XPHS", None),
+             ("kuwait stock exchange", "XKUW", None), ("athens exchange", "XATH", None), ("abu dhabi securities exchange", "XADS", None),
+             ("qatar exchange", "DSMD", None), ("dubai financial market", "XDFM", None), ("egyptian exchange", "XCAI", None),
+             ("bse ltd", "XBOM", None), ("bolsa de valores de colombia", "XBOG", None), ("prague stock exchange", "XPRA", None),
+             ("budapest stock exchange", "XBUD", None),
+             ("copenhagen", "XCSE", ".CO"), ("stockholm", "XSTO", ".ST"), ("oslo", "XOSL", ".OL"), ("helsinki", None, None),
              ("omx", None, None),            # a Nordic venue without a city name is ambiguous: left unresolved, never guessed
              ("nasdaq", "XNAS", ""), ("nyse euronext - euronext paris", "XPAR", ".PA"), ("euronext paris", "XPAR", ".PA"),
              ("euronext brussels", "XBRU", ".BR"), ("euronext amsterdam", "XAMS", ".AS"), ("nyse", "XNYS", ""), ("cboe", "BATS", ""),
@@ -268,8 +274,13 @@ def parse_holdings(text: str) -> tuple[dict, list[dict]]:
     return meta, out
 
 
-def exchange_info(name: str) -> tuple[str | None, str | None]:
+def exchange_info(name: str, location: str | None = None) -> tuple[str | None, str | None]:
     n = (name or "").lower()
+    if "nasdaq omx nordic" in n:
+        # The issuer marks the regional venue and gives its country on the same row.
+        # Use that combination only where it identifies the operating MIC unambiguously.
+        nordic_mics = {"sweden": "XSTO", "denmark": "XCSE", "finland": "XHEL"}
+        return nordic_mics.get((location or "").strip().lower()), None
     for frag, mic, suf in EXCHANGES:
         if frag in n:
             return mic, suf     # (None, None) for venues deliberately left unresolved

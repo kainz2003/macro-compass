@@ -54,7 +54,7 @@ async function assemble(portfolio, txns) {
   const base = portfolio.base_currency;
   const L = P.ledger(txns, { splits, base, fx, ccyOf });
   const today = new Date().toISOString().slice(0, 10);
-  // delayed quotes (server-cached 5 minutes) override the last daily close only when they are newer; FX pairs too
+  // quotes (real-time Tiingo for US listings when configured, else delayed Yahoo; server-cached) override the last daily close only when they are newer; FX pairs too
   const live = Object.values(L.positions).filter(p => p.qty > 0).map(p => p.symbol);
   const fxPairs = [...ccys].filter(c => c !== 'USD').map(c => `${c}USD=X`);
   const Q = live.length ? ((await api(`/quotes?symbols=${encodeURIComponent([...live, ...fxPairs].slice(0, 60).join(','))}`).catch(() => null))?.quotes || {}) : {};
@@ -67,7 +67,8 @@ async function assemble(portfolio, txns) {
       if (q.market_time.slice(0, 10) > (asof || '')) prev = px ? px[0] : q.previous_close;      // the last daily close becomes the previous close
       else prev = q.previous_close ?? prev;
       px = [q.price, Math.round((Date.parse(today) - Date.parse(q.market_time.slice(0, 10))) / 864e5)];
-      src = q.status === 'stale' ? `stale quote (last fetched ${q.fetched_at.slice(0, 16).replace('T', ' ')} UTC)` : `delayed quote · ${q.session}`;
+      src = q.status === 'stale' ? `stale quote (last fetched ${q.fetched_at.slice(0, 16).replace('T', ' ')} UTC)`
+        : q.data_type === 'real-time' ? `real-time (Tiingo) · bid ${q.bid ?? '–'} / ask ${q.ask ?? '–'}` : `delayed quote · ${q.session || 'Yahoo'}`;
       asof = q.market_time;
     }
     const r = P.fxToBase(fx, p.currency, base, today);
@@ -139,7 +140,8 @@ async function render(arg, params) {
 const quoteNote = A => { const qs = Object.values(A.quotes || {}).filter(q => q.market_time);
   if (!qs.length) return 'Prices: end-of-day closes from the market-data files (no delayed quote available).';
   const t = qs.map(q => q.market_time).sort().at(-1), stale = qs.filter(q => q.status === 'stale').length;
-  return `Prices: delayed Yahoo quotes (exchange-dependent delay, typically 15–20 min; not real-time), latest ${esc(t.slice(0, 16).replace('T', ' '))} UTC; refreshed every 5 minutes while open.${stale ? ` ${stale} quote(s) are stale (last successful fetch shown).` : ''}`; };
+  const rt = qs.filter(q => q.data_type === 'real-time').length, dl = qs.length - rt - stale;
+  return `Prices: ${rt ? `${rt} real-time (Tiingo consolidated, refreshed every minute; personal use)` : ''}${rt && dl ? ', ' : ''}${dl ? `${dl} delayed (Yahoo, typically 15–20 min; not real-time)` : ''}, latest ${esc(t.slice(0, 16).replace('T', ' '))} UTC.${stale ? ` ${stale} quote(s) are stale (last successful fetch shown).` : ''}${qs.some(q => q.fallback_reason) ? ' Some US quotes fell back to delayed Yahoo (Tiingo budget or availability).' : ''}`; };
 function flash(msg, cls) { const f = $('#pfform'); f.innerHTML = `<div class="${cls}">${esc(msg)}</div>`; setTimeout(() => { if (f.firstChild?.textContent === msg) f.innerHTML = ''; }, 6000); }
 
 function settingsForm(p) {

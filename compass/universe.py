@@ -8,7 +8,7 @@ controlled ETF subset (compass/autopilot/config.py UNIVERSE, unchanged).
 Sources (each record keeps its provenance):
   production   config.UNIVERSE + docs/data.json: the scored research names (verification, scores, confidence)
   acwi         docs/research/global/universe.json: iShares MSCI ACWI holdings selection + OpenFIGI / GLEIF / SEC CIK
-  ishares:<F>  data/universe/sources/ishares_<F>.csv: further iShares holdings files (ITOT, IEFA, IEMG, country funds)
+  ishares:<F>  data/universe/sources/ishares_<F>.csv: further iShares holdings files (ITOT, IEFA, IEMG, XCS_CA)
   sec          data/universe/sources/sec_company_tickers_exchange.json: every SEC-registered ticker with its CIK
 
 Identity: tickers are NOT unique (the same code trades on several venues). A listing is keyed by its share-class FIGI,
@@ -44,7 +44,10 @@ EXCHANGE_NAMES = {"XNYS": "New York Stock Exchange", "XNAS": "Nasdaq", "BATS": "
                   "XKRX": "Korea Exchange", "XSHG": "Shanghai", "XSHE": "Shenzhen", "XHKG": "Hong Kong", "XNSE": "NSE India", "XBOM": "BSE India",
                   "XASX": "ASX", "XTAI": "Taiwan Stock Exchange", "XSES": "Singapore", "XJSE": "Johannesburg", "BVMF": "B3", "XMEX": "Bolsa Mexicana",
                   "XSAU": "Saudi Exchange", "XTAE": "Tel Aviv", "XWAR": "Warsaw", "XIST": "Borsa Istanbul", "XSGO": "Santiago", "XBKK": "Thailand",
-                  "XIDX": "Indonesia", "XKLS": "Bursa Malaysia", "XWBO": "Vienna", "XDUB": "Euronext Dublin"}
+                  "XIDX": "Indonesia", "XKLS": "Bursa Malaysia", "XWBO": "Vienna", "XDUB": "Euronext Dublin",
+                  "XNZE": "NZX", "XPHS": "Philippine Stock Exchange", "XKUW": "Kuwait Stock Exchange", "XATH": "Euronext Athens",
+                  "XADS": "Abu Dhabi Securities Exchange", "DSMD": "Qatar Stock Exchange", "XDFM": "Dubai Financial Market",
+                  "XCAI": "Egyptian Exchange", "XBOG": "Bolsa de Valores de Colombia", "XPRA": "Prague Stock Exchange", "XBUD": "Budapest Stock Exchange"}
 COUNTRY_NAME_ISO3 = {"United States": "USA", "Canada": "CAN", "United Kingdom": "GBR", "Ireland": "IRL", "China": "CHN", "France": "FRA",
                      "Netherlands": "NLD", "Germany": "DEU", "Switzerland": "CHE", "Japan": "JPN", "Taiwan": "TWN", "Denmark": "DNK",
                      "Brazil": "BRA", "Argentina": "ARG", "Uruguay": "URY", "Singapore": "SGP", "Italy": "ITA", "Spain": "ESP", "Australia": "AUS",
@@ -137,9 +140,17 @@ def from_production(stocks: list[dict], acwi_by_us_ticker: dict) -> list[dict]:
 
 
 def parse_ishares(text: str, fund: str) -> list[dict]:
-    """iShares holdings CSV (preamble, then a header row starting with 'Ticker'); equities only"""
+    """iShares / BlackRock holdings CSV (optional preamble, then the CSV header); equities only."""
     lines = text.splitlines()
-    start = next((i for i, l in enumerate(lines) if l.startswith("Ticker")), None)
+    start = None
+    for i, line in enumerate(lines):
+        try:
+            first = next(csv.reader([line]))[0].strip().lstrip("\ufeff")
+        except (csv.Error, IndexError):
+            continue
+        if first == "Ticker":
+            start = i
+            break
     if start is None:
         return []
     out = []
@@ -147,7 +158,7 @@ def parse_ishares(text: str, fund: str) -> list[dict]:
         if (r.get("Asset Class") or "").strip() != "Equity" or not r.get("Ticker"):
             continue
         from .globalcollect import exchange_info
-        mic, _ = exchange_info(r.get("Exchange") or "")
+        mic, _ = exchange_info(r.get("Exchange") or "", r.get("Location") or "")
         out.append({"ticker": r["Ticker"].strip(), "name": (r.get("Name") or "").strip(), "mic": mic, "isin": (r.get("ISIN") or "").strip() or None,
                     "country_listing": MIC_COUNTRY.get(mic or ""), "index_country": None, "country_incorporation": None,
                     "trading_currency": (r.get("Market Currency") or r.get("Currency") or "").strip() or None, "sector": (r.get("Sector") or "").strip() or None,
@@ -299,10 +310,10 @@ def report(secs: list[dict], u: dict, d: dict, rejected: list) -> dict:
 
 # ------------------------------------------------------------------ ingestion (network)
 ISHARES_FUNDS = {  # broad, free, daily holdings files: the repeatable way to discover listings by market
-    "ITOT": "https://www.ishares.com/us/products/239724/ishares-core-sp-total-us-stock-market-etf/1467271812596.ajax?fileType=csv&fileName=ITOT_holdings&dataType=fund",
-    "IEFA": "https://www.ishares.com/us/products/244049/ishares-core-msci-eafe-etf/1467271812596.ajax?fileType=csv&fileName=IEFA_holdings&dataType=fund",
-    "IEMG": "https://www.ishares.com/us/products/244050/ishares-core-msci-emerging-markets-etf/1467271812596.ajax?fileType=csv&fileName=IEMG_holdings&dataType=fund",
-    "XCS_CA": None,                                   # Canada small caps: add a verified URL before enabling
+    "ITOT": "https://www.ishares.com/us/products/239724/ishares-core-s-p-total-u-s-stock-market-etf/latest-holdings.csv",
+    "IEFA": "https://www.ishares.com/us/products/244049/ishares-core-msci-eafe-etf/latest-holdings.csv",
+    "IEMG": "https://www.ishares.com/us/products/244050/ishares-core-msci-emerging-markets-etf/latest-holdings.csv",
+    "XCS_CA": "https://www.blackrock.com/ca/investors/en/products/239852/ishares-sptsx-small-cap-index-etf/1464253357814.ajax?fileType=csv&fileName=XCS_holdings&dataType=fund",
 }
 SEC_EXCHANGE_URL = "https://www.sec.gov/files/company_tickers_exchange.json"
 

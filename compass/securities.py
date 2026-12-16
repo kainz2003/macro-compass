@@ -22,7 +22,9 @@ MIC_COUNTRY = {"XNYS": "USA", "XNAS": "USA", "ARCX": "USA", "BATS": "USA", "XTSE
                "XSWX": "CHE", "XTKS": "JPN", "XSHG": "CHN", "XSHE": "CHN", "XHKG": "HKG", "XNSE": "IND", "XBOM": "IND",
                "XKRX": "KOR", "XASX": "AUS", "XIDX": "IDN", "XSAU": "SAU", "XIST": "TUR", "XJSE": "ZAF", "XSTO": "SWE",
                "XCSE": "DNK", "XOSL": "NOR", "XBRU": "BEL", "XTAI": "TWN", "XSES": "SGP", "XTAE": "ISR", "XWAR": "POL",
-               "XSGO": "CHL", "XBKK": "THA", "XKLS": "MYS", "XHEL": "FIN", "XWBO": "AUT", "XDUB": "IRL"}
+               "XSGO": "CHL", "XBKK": "THA", "XKLS": "MYS", "XHEL": "FIN", "XWBO": "AUT", "XDUB": "IRL",
+               "XNZE": "NZL", "XPHS": "PHL", "XKUW": "KWT", "XATH": "GRC", "XADS": "ARE", "DSMD": "QAT", "XDFM": "ARE",
+               "XCAI": "EGY", "XBOG": "COL", "XPRA": "CZE", "XBUD": "HUN"}
 
 
 # ------------------------------------------------------------------ identifier validation

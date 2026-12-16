@@ -10,7 +10,9 @@ receives derived outputs only, and whether even those may be shown publicly is a
 """
 from __future__ import annotations
 
+import json
 import os
+import re
 from dataclasses import dataclass, field
 
 import pandas as pd
@@ -139,28 +141,167 @@ class CRSPProvider(Provider):
 
 
 class TiingoProvider(Provider):
-    """Tiingo end-of-day prices: the SECOND, cross-checking source for the paper portfolio (never the primary).
+    """Tiingo: the cross-checking EOD source for the paper portfolio, and (when the key is set) real-time consolidated
+    top-of-book quotes, intraday bars and corporate actions for the owner's private views.
 
-    Free plan: 1,000 requests/day, 50/hour, 1 GB/month; "data is for internal and personal use only. You may not
-    redistribute the data in any form" (api.tiingo.com/documentation, checked 2026-12-13). Therefore raw Tiingo values are
-    held in memory only and never written to the repository or the site: only derived verdicts (ok / disagree / stale and
-    the relative difference) are recorded. The key is read from TIINGO_API_KEY and sent in a header, never logged."""
+    Licence (Starter / free and Power plans): internal and personal use only, no redistribution in any form. Raw Tiingo
+    values are therefore never written to the repository or to files the public site serves: callers keep them in
+    memory, in the local cache below (outside the repository) or in the owner-only Cloudflare D1 cache behind Access.
+    The key is read from TIINGO_API_KEY, sent in the Authorization header and never logged or stored.
+
+    Every request goes through TiingoBudget (hourly / daily request caps, unique symbols per month, bytes per month)
+    and identical requests inside their TTL are answered from the cache (deduplication)."""
+
+    RT_PATH = "/tiingo/equity/intraday"       # 24x5 consolidated top-of-book snapshot (Tiingo 'Equity Realtime')
+    RT_TTL, BARS_TTL, EOD_TTL = 60, 900, 6 * 3600
+
+    def _get(self, path: str, params: dict | None = None, symbols: list[str] | tuple = (), ttl: int = 0, session=None):
+        """budgeted, cached GET; returns parsed JSON, None on 404; raises ProviderUnavailable otherwise"""
+        import requests
+        from .tiingo_budget import BUDGET
+        key = self._key()
+        ck = json.dumps([path, sorted((params or {}).items())], default=str)
+        if ttl:
+            hit = BUDGET.cache_get(ck, ttl)
+            if hit is not None:
+                return hit["data"]
+        why = BUDGET.allow([s.upper() for s in symbols])
+        if why:
+            raise ProviderUnavailable(f"tiingo {path}", [f"tiingo budget: {why}"])
+        r = (session or requests).get(self.base_url + path, params=params, timeout=30,
+                                      headers={"Authorization": f"Token {key}", "Content-Type": "application/json"})
+        BUDGET.record([s.upper() for s in symbols], len(getattr(r, "content", b"") or b""), r.status_code)
+        if r.status_code == 404:
+            return None
+        if r.status_code in (401, 403):
+            raise ProviderUnavailable(f"tiingo {path}", [f"tiingo: HTTP {r.status_code} (key invalid or endpoint not in the plan)"])
+        if r.status_code == 429:
+            BUDGET.backoff()
+            raise ProviderUnavailable(f"tiingo {path}", ["tiingo: HTTP 429 (rate limit): requests paused for this hour"])
+        if r.status_code != 200:
+            raise ProviderUnavailable(f"tiingo {path}", [f"tiingo: HTTP {r.status_code}"])
+        data = r.json()
+        if ttl:
+            BUDGET.cache_put(ck, data)
+        return data
+
+    NON_US = {"TO", "V", "CN", "NE", "L", "DE", "PA", "AS", "MI", "MC", "SW", "ST", "CO", "OL", "HE", "T", "HK", "KS", "NS", "AX", "SS", "SZ", "BR", "VI", "IR", "LS", "SA", "MX", "JO", "TW", "SI", "BK", "JK", "TA", "WA", "IS"}
+
+    @classmethod
+    def symbol(cls, s: str) -> str | None:
+        """Tiingo ticker for a US listing (share classes use '-': BRK.B -> brk-b); None for non-US listings (Yahoo
+        exchange suffixes), indices (^), futures (=F) and FX pairs - Tiingo's equity feeds cover US listings only"""
+        s = s.strip().upper()
+        if not s or any(c in s for c in "^=/ "):
+            return None
+        if "." in s and s.rsplit(".", 1)[1] in cls.NON_US:
+            return None
+        return s.replace(".", "-").lower()
 
     def daily(self, symbol: str, start: str, end: str | None = None, session=None) -> list[dict]:
-        import requests
-        key = self._key()
         params = {"startDate": start, **({"endDate": end} if end else {}), "format": "json"}
-        r = (session or requests).get(f"{self.base_url}/tiingo/daily/{symbol.lower()}/prices", params=params, timeout=30,
-                                      headers={"Authorization": f"Token {key}", "Content-Type": "application/json"})
-        if r.status_code == 404:
+        rows = self._get(f"/tiingo/daily/{symbol.lower()}/prices", params, [symbol], ttl=self.EOD_TTL, session=session)
+        if rows is None:
             return []
-        if r.status_code != 200:
-            raise ProviderUnavailable(f"tiingo prices {symbol}", [f"tiingo: HTTP {r.status_code}"])
-        return [{"date": x["date"][:10], "close": x.get("close"), "adj_close": x.get("adjClose"), "split_factor": x.get("splitFactor", 1.0),
-                 "dividend": x.get("divCash", 0.0)} for x in r.json()]
+        return [{"date": x["date"][:10], "open": x.get("open"), "high": x.get("high"), "low": x.get("low"), "close": x.get("close"),
+                 "volume": x.get("volume"), "adj_close": x.get("adjClose"), "split_factor": x.get("splitFactor", 1.0),
+                 "dividend": x.get("divCash", 0.0)} for x in rows]
+
+    def corporate_actions(self, symbol: str, start: str, end: str | None = None) -> list[dict]:
+        """splits and cash dividends from the EOD series (Tiingo reports them on the ex-date)"""
+        out = []
+        for r in self.daily(symbol, start, end):
+            if r["split_factor"] not in (None, 1, 1.0):
+                out.append({"date": r["date"], "type": "split", "ratio": r["split_factor"]})
+            if r["dividend"]:
+                out.append({"date": r["date"], "type": "dividend", "amount": r["dividend"]})
+        return out
+
+    def realtime(self, symbols: list[str], session=None) -> dict:
+        """{SYMBOL: normalised quote} - one request for all symbols (deduplicated, cached RT_TTL seconds)"""
+        want = {s.upper(): self.symbol(s) for s in symbols}
+        out = {s: unavailable(s, "not a US listing covered by Tiingo") for s, t in want.items() if t is None}
+        ts = sorted({t for t in want.values() if t})
+        if not ts:
+            return out
+        try:
+            data = self._get(self.RT_PATH, {"tickers": ",".join(ts)}, ts, ttl=self.RT_TTL, session=session)
+        except ProviderUnavailable as e:
+            out.update({s: unavailable(s, "; ".join(e.tried)) for s, t in want.items() if t})
+            return out
+        rows = data if isinstance(data, list) else [data] if isinstance(data, dict) else []
+        by = {str(r.get("ticker", "")).lower(): r for r in rows}
+        for s, t in want.items():
+            if t:
+                out[s] = normalise_quote(s, by[t]) if t in by else unavailable(s, "no quote returned (ticker not covered or market data not entitled)")
+        return out
+
+    def intraday(self, symbol: str, start: str, freq: str = "5min", end: str | None = None, session=None) -> list[dict]:
+        """historical intraday bars: consolidated feed first, IEX bars as the fallback (labelled by 'feed')"""
+        t = self.symbol(symbol)
+        if t is None:
+            return []
+        params = {"startDate": start, "resampleFreq": freq, "columns": "open,high,low,close,volume", **({"endDate": end} if end else {})}
+        for path, feed in ((f"{self.RT_PATH}/{t}/prices", "consolidated"), (f"/iex/{t}/prices", "IEX")):
+            try:
+                rows = self._get(path, params, [t], ttl=self.BARS_TTL, session=session)
+            except ProviderUnavailable:
+                rows = None
+            if rows:
+                return [{"time_utc": norm_ts(r.get("date")), "open": r.get("open"), "high": r.get("high"), "low": r.get("low"),
+                         "close": r.get("close"), "volume": r.get("volume"), "feed": feed} for r in rows]
+        return []
 
     def prices(self, symbol, start, end=None):
         return _frame(self.daily(symbol, start, end), close="close", adj="adj_close")
+
+
+def norm_ts(x) -> str | None:
+    """ISO-8601 UTC ('...Z') from Tiingo timestamps (offsets, fractional seconds) or epoch seconds / milliseconds"""
+    from datetime import datetime, timezone
+    if x in (None, ""):
+        return None
+    try:
+        if isinstance(x, (int, float)):
+            d = datetime.fromtimestamp(x / 1000 if x > 1e11 else x, timezone.utc)
+        else:
+            s = str(x).replace("Z", "+00:00")
+            s = re.sub(r"(\.\d{6})\d+", r"\1", s)            # nanoseconds -> microseconds
+            d = datetime.fromisoformat(s)
+            d = d.replace(tzinfo=timezone.utc) if d.tzinfo is None else d.astimezone(timezone.utc)
+        return d.strftime("%Y-%m-%dT%H:%M:%S.%fZ").replace(".000000Z", "Z")
+    except (ValueError, OSError, OverflowError):
+        return None
+
+
+def _num(r: dict, *keys):
+    for k in keys:
+        v = r.get(k)
+        if isinstance(v, (int, float)) and v == v:
+            return float(v)
+    return None
+
+
+def normalise_quote(sym: str, r: dict) -> dict:
+    """one shape for every consumer; field names cover Tiingo's consolidated and IEX payloads"""
+    bid, ask = _num(r, "bidPrice", "bid"), _num(r, "askPrice", "ask")
+    ref = _num(r, "tngoLast", "referencePrice", "reference_price", "last", "lastPrice", "mid")
+    ts = norm_ts(r.get("timestamp") or r.get("quoteTimestamp") or r.get("lastSaleTimestamp"))
+    q = {"symbol": sym, "price": ref, "last": _num(r, "last", "lastPrice"), "bid": bid, "ask": ask, "bid_size": _num(r, "bidSize"),
+         "ask_size": _num(r, "askSize"), "mid": _num(r, "mid") or ((bid + ask) / 2 if bid and ask else None),
+         "spread": (ask - bid) if bid is not None and ask is not None else None,
+         "spread_bps": ((ask - bid) / ((ask + bid) / 2) * 1e4) if bid and ask else None,
+         "open": _num(r, "open"), "high": _num(r, "high"), "low": _num(r, "low"), "previous_close": _num(r, "prevClose", "previousClose"),
+         "volume": _num(r, "volume"), "time_utc": ts, "data_type": "real-time" if ref is not None else "unavailable",
+         "source": "Tiingo consolidated (24x5)", "licence": "Tiingo: personal use only; not redistributed",
+         "fields_returned": sorted(r.keys())}
+    if ref is None:
+        q["reason"] = "no price field in the response"
+    return q
+
+
+def unavailable(sym: str, reason: str) -> dict:
+    return {"symbol": sym, "price": None, "data_type": "unavailable", "source": "Tiingo", "reason": reason}
 
 
 class GLEIFProvider(Provider):
@@ -196,7 +337,7 @@ REGISTRY: dict[str, Provider] = {p.name: p for p in [
                  "Institutional licence through WRDS; no redistribution.", "institutional (university / firm)",
                  "US from 1925 including delisting returns (DLRET).", ["Gold standard for US survivorship-free backtests; US only.",
                                                                       "Compustat point-in-time fundamentals are a separate licence."]),
-    TiingoProvider("tiingo", frozenset({"prices_eod_check", "corporate_actions_check"}), "TIINGO_API_KEY",
+    TiingoProvider("tiingo", frozenset({"prices_eod_check", "corporate_actions_check", "quotes_realtime", "prices_intraday"}), "TIINGO_API_KEY",
                    "Free/Power plans: internal and personal use only, no redistribution in any form. Raw values are not stored.",
                    "free (1,000 requests/day, 50/hour, 1 GB/month)", "US equities and ETFs, decades of EOD history, split factors.",
                    ["Cross-check only: both Tiingo and Yahoo derive from the consolidated US tape, so agreement catches feed, "

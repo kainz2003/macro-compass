@@ -95,7 +95,15 @@ reg('markets', async () => {
     <div class="grid g2"><div><h2>Equity indices</h2><div id="mi"></div></div><div><h2>Benchmarks</h2><p class="sub small">ETF proxies where an index is not directly investable; each is labelled.</p><div id="mb"></div></div></div>
     <div class="grid g2 sect"><div><h2>Rates and volatility</h2><div id="mr"></div><h2 class="sect">Commodities</h2><div id="mc"></div></div><div><h2>Currencies vs USD</h2><div id="mf"></div></div></div>
     <div class="grid g2 sect"><div><h2>Sectors (US SPDR ETFs)</h2><div id="ms"></div></div><div><h2>Countries (30 country ETFs, USD)</h2><div id="mco"></div></div></div>
-    <p class="small">Source: ${esc(d.meta.source)}.</p>`;
+    <p class="small">Source: ${esc(d.meta.source)}. <button class="btn ghost" id="mkrt">Load latest quotes (real-time where available)</button> <span id="mkrtn" class="small"></span></p><div id="mkrtv"></div>`;
+  $('#mkrt').onclick = async () => {
+    const syms = [...new Set([...(d.benchmarks || []), ...(d.sectors || [])].map(r => r.symbol || r.etf).filter(s => s && !/[\^=]/.test(s)))];
+    $('#mkrtn').textContent = 'Loading…';
+    const q = await window.MCViews._liveQuotes?.(syms);
+    if (!q) { $('#mkrtn').textContent = 'Quote service unavailable (owner API on the signed-in site only).'; return; }
+    $('#mkrtn').textContent = q.note || '';
+    $('#mkrtv').innerHTML = `<table class="tbl"><thead><tr><th>Symbol</th><th>Quote</th></tr></thead><tbody>${syms.map(s => `<tr><td>${esc(s)}</td><td>${window.MCViews._fmtQuote(q.quotes[s])}</td></tr>`).join('')}</tbody></table>`;
+  };
   table($('#mi'), cols({ key: 'name', label: 'Index', fmt: r => `${esc(r.name)} <span class="small">${esc(r.symbol)}</span>` }), d.indices, { sort: 'chg' });
   table($('#mb'), cols({ key: 'name', label: 'Benchmark', fmt: r => `${esc(r.name)} <span class="small" title="${esc(r.proxy)}">${esc(r.symbol)} proxy</span>` }), d.benchmarks);
   table($('#mr'), cols({ key: 'name', label: 'Series', fmt: r => esc(r.name) }), d.rates);
