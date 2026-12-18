@@ -10,6 +10,10 @@ from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
 
 
+class ApprovalRequired(PermissionError):
+    """an order to a real (paper) broker without a desk approval record"""
+
+
 class LiveAccountRefused(RuntimeError):
     """Raised when an adapter detects a live (non-paper) account or session. Live trading needs explicit human approval
     and a separate, reviewed implementation; it is not part of this system."""
@@ -62,7 +66,7 @@ class Broker:
     def account(self) -> dict: raise NotImplementedError
     def positions(self) -> dict[str, Position]: raise NotImplementedError
     def price(self, symbol: str) -> tuple[float, str] | None: raise NotImplementedError
-    def place(self, order: Order) -> Order: raise NotImplementedError
+    def place(self, order: Order, approval: dict | None = None) -> Order: raise NotImplementedError
     def cancel(self, order_id: str) -> bool: raise NotImplementedError
     def cancel_all(self) -> int: raise NotImplementedError
     def open_orders(self) -> list[Order]: raise NotImplementedError
@@ -109,7 +113,7 @@ class SimBroker(Broker):
         mv = sum(p.quantity * (self._prices.get(s, (p.avg_cost,))[0]) for s, p in self.positions().items())
         return {"account": "SIM", "mode": self.mode, "cash": self.cash, "market_value": mv, "equity": self.cash + mv, "currency": "USD"}
 
-    def place(self, order: Order) -> Order:
+    def place(self, order: Order, approval: dict | None = None) -> Order:      # simulator: approval optional (simulation)
         if not self._connected:
             raise ConnectionError("broker not connected")
         self._n += 1

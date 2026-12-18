@@ -62,13 +62,17 @@ def desk(tmp_path, monkeypatch):
     from compass import selection as SEL
     R = SEL.rank(docs)
     b = SimBroker(cash=1_000_000)
-    quote_at = datetime.now(timezone.utc).isoformat()
+    # A deterministic clock one hour after the production data build, quotes five minutes old: the data- and
+    # quote-freshness checks then pass for the right reason, on any day the suite runs.
+    now = datetime.fromisoformat(str(R["generated"]).replace("Z", "+00:00"))
+    now = (now if now.tzinfo else now.replace(tzinfo=timezone.utc)) + timedelta(hours=1)
+    quote_at = (now - timedelta(minutes=5)).isoformat()
     for r in R["rows"]:
         if r.get("price"):
             b.set_price(r["ticker"], r["price"], quote_at)
     # Safety-flow tests deliberately use a permissive return hurdle; production
     # desks retain the 4% expected-return-after-costs default.
-    return Desk(b, docs, tmp_path / "desk", RiskLimits(min_expected_return_after_costs=-1.0)), b, R
+    return Desk(b, docs, tmp_path / "desk", RiskLimits(min_expected_return_after_costs=-1.0), clock=lambda: now), b, R
 
 
 def test_propose_needs_approval_then_executes_and_reconciles(desk):
@@ -167,3 +171,37 @@ def test_edgar_atom_parse_and_run_state(tmp_path):
     assert r1["health"]["sec_items"] >= 1
     r2 = IP.run(docs, tmp_path / "st2", held={"C03": 1}, sec_get=lambda u: Rsp(), today=ds[-1])
     assert r2["health"]["new_items"] == 0 and not r2["thesis_reviews"]            # unchanged information is not re-processed
+
+
+def test_failed_candidates_are_never_approvable_or_submittable(desk):
+    """eligibility is enforced at proposal, at approval and again at submission; an earlier pass is never trusted"""
+    d, b, R = desk
+    ps = d.propose(reason="test")["proposals"]
+    good = [p for p in ps if p["eligible_for_approval"]]
+    assert good
+    for p in (p for p in ps if not p["eligible_for_approval"]):
+        assert p["risk_checks"] and p["risk_checks"] != ["passed"]
+        with pytest.raises(ValueError):
+            d.decide(p["id"], True)
+    p0 = good[0]
+    real = d.clock
+    d.clock = lambda: real() + timedelta(minutes=45)                     # quotes now 50 min old (limit 30)
+    with pytest.raises(ValueError, match="no longer passes"):
+        d.decide(p0["id"], True)
+    assert any(r["data"]["id"] == p0["id"] for r in d.j.records("approve_refused"))
+    assert d.proposals()[p0["id"]]["status"] == "proposed"
+    d.clock = real
+    d.decide(p0["id"], True)                                              # valid now: approved
+    d.risk.L.max_position = 1e-6                                          # a limit breached after approval
+    out = d.submit()
+    assert any(x.get("id") == p0["id"] and any("position" in w for w in x["refused"]) for x in out)
+    assert not b.fills()
+
+
+def test_data_freshness_blocks_proposals(desk):
+    d, b, R = desk
+    real = d.clock
+    d.clock = lambda: real() + timedelta(days=5)                          # data.json build 5 days old (limit 3)
+    ps = d.propose(reason="test")["proposals"]
+    assert ps and not any(p["eligible_for_approval"] for p in ps)
+    assert all(any("intelligence snapshot stale" in c for c in p["risk_checks"]) for p in ps)

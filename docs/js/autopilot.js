@@ -1,6 +1,7 @@
 /* Autonomous paper portfolio views: investment dashboard, paper portfolio, journal, performance, data freshness.
    Reads docs/autopilot/*.json (written by python -m compass.autopilot). Simulated only: no broker, no real orders. */
 (() => {
+const fmtET = (t, o) => window.MCTime.fmtET(t, o);   // display in America/Toronto; data stays UTC
   const M = window.MC;
   const { $, esc, isNum, pct, pctu, badge, table, lineChart, getJSON } = M;
   const J = {};
@@ -27,7 +28,7 @@
     return `<div class="kpis">${kpi(money(L.nav), `Portfolio value (USD), ${L.market_date}`)}${kpi(money(L.capital), 'Starting capital')}${kpi(money(L.cash), 'Cash')}${kpi(money(L.invested), 'Invested')}
       ${kpi(isNum(dpl) ? (dpl >= 0 ? '+' : '') + money(dpl) : '–', 'Daily P&L')}${kpi(pct(p.total_return, 2), 'Total return')}${kpi(isNum(bret) ? pct(p.total_return - bret, 2) : '–', 'vs ACWI (total return)')}
       ${kpi(pct(L.drawdown, 1), 'Drawdown from peak')}</div>
-      <p class="small">${stat(L)} Last completed cycle ${esc(day.ts || '–')} · market data ${esc(L.market_date)} (end-of-day; never real-time) · ledger ${L.ledger?.ok ? badge(`verified, ${L.ledger.records} records`, 'b-ok') : badge('BROKEN', 'b-bad')}${L.intraday?.nav_estimate ? ` · intraday estimate ${money(L.intraday.nav_estimate)} (${esc(L.intraday.price_type)}, ${esc(L.intraday.as_of || '')})` : ''}</p>
+      <p class="small">${stat(L)} Last completed cycle ${esc(fmtET(day.ts))} · market data ${esc(L.market_date)} (end-of-day; never real-time) · ledger ${L.ledger?.ok ? badge(`verified, ${L.ledger.records} records`, 'b-ok') : badge('BROKEN', 'b-bad')}${L.intraday?.nav_estimate ? ` · intraday estimate ${money(L.intraday.nav_estimate)} (${esc(L.intraday.price_type)}, ${esc(fmtET(L.intraday.as_of))})` : ''}</p>
       ${(L.halts || []).length ? `<div class="warnbox"><b>Trading halted.</b> ${L.halts.map(esc).join(' · ')}</div>` : ''}`;
   }
 
@@ -43,7 +44,7 @@
         ${(d.fills || []).length ? `<h3>Executed at today's open</h3><p class="small">${d.fills.map(f => `${esc(f.side)} ${f.quantity} ${esc(f.symbol)} @ ${f2(f.price)}`).join(' · ')}</p>` : ''}<p class="small"><a href="#/journal">Investment journal →</a></p></div>
       <div><h2>Current convictions</h2><table><thead><tr><th>Asset</th><th>View</th><th class="r">Conviction</th><th>Confidence</th><th class="r">Weight</th></tr></thead><tbody>${top.map(c => `<tr><td>${esc(c.asset)}</td><td>${esc(c.direction)}</td><td class="r">${f2(c.directional_conviction, 0)}</td><td class="small">${esc(c.forecast_confidence)}</td><td class="r">${pctu(c.current_weight, 1)}</td></tr>`).join('')}</tbody></table>
         <p class="small">Conviction (0–100) is how strongly validated evidence points one way; confidence is how reliable that evidence has proved; they are reported separately. <a href="#/autopilot">Portfolio and convictions →</a></p></div></div>
-      <div class="sect"><h2>Important developments</h2><ul class="small">${(Mo?.news || []).slice(0, 6).map(n => `<li><a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.title)}</a> <span class="mute">${esc(n.publisher || '')} · ${esc((n.published || '').slice(0, 16).replace('T', ' '))}</span>${n.implication ? ` — ${esc(n.implication)}` : ''}</li>`).join('') || '<li>No high-importance stories.</li>'}</ul><p class="small">News is context only: it never creates a trade by itself.</p></div>`;
+      <div class="sect"><h2>Important developments</h2><ul class="small">${(Mo?.news || []).slice(0, 6).map(n => `<li><a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.title)}</a> <span class="mute">${esc(n.publisher || '')} · ${esc(fmtET(n.published || ''))}</span>${n.implication ? ` — ${esc(n.implication)}` : ''}</li>`).join('') || '<li>No high-importance stories.</li>'}</ul><p class="small">News is context only: it never creates a trade by itself.</p></div>`;
     if (Pf?.curves?.dates?.length > 1) curve($('#hc'), Pf.curves);
   };
 
@@ -118,7 +119,7 @@
     const F = L?.freshness || [];
     v.innerHTML = `<h1>Data freshness</h1><p class="sub clamp">Every input to the investment cycle, when it last updated and whether it is fresh. Prices are end-of-day bars or ~15-minute delayed quotes from Yahoo Finance; nothing is real-time. Stale critical data halts trading.</p><div id="fr"></div>
       <h2 class="sect">Instrument prices</h2><div id="fi"></div>`;
-    table($('#fr'), [{ key: 'input', label: 'Input' }, { key: 'last_update', label: 'Last update' }, { key: 'age_days', label: 'Age (days)', num: true }, { key: 'source', label: 'Source' },
+    table($('#fr'), [{ key: 'input', label: 'Input' }, { key: 'last_update', label: 'Last update', fmt: r => esc(fmtET(r.last_update)) }, { key: 'age_days', label: 'Age (days)', num: true }, { key: 'source', label: 'Source' },
       { key: 'status', label: 'Status', fmt: r => badge(r.status, r.status === 'fresh' ? 'b-ok' : r.status === 'stale' ? 'b-warn' : 'b-bad') }], F);
     table($('#fi'), [{ key: 'symbol', label: 'Symbol' }, { key: 'date', label: 'Bar date' }, { key: 'close', label: 'Close', num: true, fmt: r => f2(r.close) }, { key: 'change_1d', label: '1d', num: true, fmt: r => pct(r.change_1d, 1) },
       { key: 'z_1d', label: 'Move (σ)', num: true, fmt: r => f2(r.z_1d, 1) }, { key: 'change_1w', label: '1w', num: true, fmt: r => pct(r.change_1w, 1) }, { key: 'change_1m', label: '1m', num: true, fmt: r => pct(r.change_1m, 1) },

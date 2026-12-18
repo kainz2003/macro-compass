@@ -15,12 +15,14 @@ const COUNTRY = { 'United States': 'USA', Canada: 'CAN', Mexico: 'MEX', Brazil: 
   Indonesia: 'IDN', Singapore: 'SGP', Thailand: 'THA', Ireland: 'IRL', 'Hong Kong': 'CHN' };
 const safe = s => s.replace(/[^A-Za-z0-9._-]/g, '_');
 const ST = { pid: null, sub: 'overview', period: 'all', editing: null, confirm: null, timer: null };
+const fmtET = (t, o) => window.MCTime.fmtET(t, o);   // display in America/Toronto; data stays UTC
 const QUOTE_REFRESH_MS = 300e3;      // delayed quotes refresh every 5 minutes while the portfolio is open (server caches 5 minutes)
 const fmt = (v, dp = 2) => isNum(v) ? v.toLocaleString(undefined, { minimumFractionDigits: dp, maximumFractionDigits: dp }) : '–';
 const signed = (v, dp = 2) => isNum(v) ? `<span class="${v > 0 ? 'up' : v < 0 ? 'dn' : 'flat'}">${v > 0 ? '+' : ''}${fmt(v, dp)}</span>` : '–';
 const sp = (v, dp = 1) => isNum(v) ? `<span class="${v > 0 ? 'up' : v < 0 ? 'dn' : 'flat'}">${pct(v, dp)}</span>` : '–';
 
 async function api(path, opt = {}) {
+  if (opt.method && opt.method !== 'GET' && /\/portfolios\/-1(\/|$)/.test(path)) throw new Error('The IBKR account is read-only here: changes go through the Decision Centre approval desk.');
   const r = await fetch('/api' + path, { credentials: 'same-origin', ...opt, headers: { 'content-type': 'application/json', ...(opt.headers || {}) } });
   const ct = r.headers.get('content-type') || '';
   const body = ct.includes('json') ? await r.json() : await r.text();
@@ -31,14 +33,14 @@ const jcache = {};
 const getJ = u => (jcache[u] ||= M.getJSON(u, true).catch(() => null));
 
 /* ------------------------------------------------------------ data assembly */
-async function assemble(portfolio, txns) {
-  const syms = [...new Set(txns.map(t => t.symbol).filter(Boolean))];
+async function assemble(portfolio, txns, snap = null) {
+  const syms = snap ? Object.keys(snap.positions || {}) : [...new Set(txns.map(t => t.symbol).filter(Boolean))];
   const bench = portfolio.benchmark || 'SPY';
   const [quotes, data] = [await getJ('market/quotes.json'), M.data()];
   const q = quotes?.quotes || {};
   const profiles = Object.fromEntries(await Promise.all(syms.map(async s => [s, await getJ(`market/profiles/${safe(s)}.json`)])));
   const prod = Object.fromEntries((data?.stocks || []).map(s => [s.ticker, s]));
-  const ccyOf = s => profiles[s]?.info?.currency || q[s]?.currency || 'USD';
+  const ccyOf = s => (snap && snap.positions[s]?.currency) || profiles[s]?.info?.currency || q[s]?.currency || 'USD';
   const pxFiles = Object.fromEntries(await Promise.all([...syms, bench].map(async s => [s, await getJ(`market/prices/${safe(s)}.json`)])));
   const ccys = new Set([portfolio.base_currency, ...syms.map(ccyOf), ...txns.filter(t => t.currency).map(t => t.currency), ...txns.filter(t => t.to_currency).map(t => t.to_currency)].map(c => P.unitOf(c)[0]));
   const fx = {};
@@ -52,6 +54,16 @@ async function assemble(portfolio, txns) {
              industry: p.industry || d.industry || null, country: COUNTRY[p.country] || d.country || (p.quoteType === 'ETF' ? 'fund' : 'unknown'),
              assetClass: p.quoteType === 'ETF' ? 'ETF' : p.quoteType === 'MUTUALFUND' ? 'Fund' : 'Equity', currency: ccyOf(s) }; };
   const base = portfolio.base_currency;
+  if (snap) {                                    // broker account: read-only, one adapter for holdings, FX, cost and hypothetical history
+    const history = Object.fromEntries(syms.filter(x => pxFiles[x]).map(x => [x, pxFiles[x].bars.map(b => [b[0], b[5] ?? b[4]])]));
+    const X = P.accountFromSnapshot(snap, { prices, history, fx, base });
+    const holdings = X.holdings.map(h => ({ ...h, ...meta(h.symbol), currency: h.currency }));
+    const bpx0 = pxFiles[bench] ? pxFiles[bench].bars.map(b => [b[0], b[5] ?? b[4]]) : null, bfx0 = P.unitOf(ccyOf(bench) || 'USD')[0];
+    const bb = bpx0 ? bpx0.map(([d, v]) => { const r = P.fxToBase(fx, bfx0, base, d); return [d, r == null ? null : v * r]; }).filter(x => x[1] != null) : null;
+    return { portfolio, txns: [], syms, profiles, prices, splits, dividends, capgains, fx, L: { positions: {}, cash: {}, flows: [], errors: [] }, holdings, open: holdings,
+             cash: {}, cashBase: X.cashBase ?? 0, total: X.total, vs: X.vs, dr: X.dr, br: bb ? P.returnsFromPrices(bb) : null, bench, base, meta, today: new Date().toISOString().slice(0, 10),
+             inst: {}, quotes: {}, limits: P.limitsFromDesk(portfolio.desk_limits), missingPrices: holdings.filter(h => h.price == null).map(h => h.symbol), account: X, hypothetical: true };
+  }
   const L = P.ledger(txns, { splits, base, fx, ccyOf });
   const today = new Date().toISOString().slice(0, 10);
   // quotes (real-time Tiingo for US listings when configured, else delayed Yahoo; server-cached) override the last daily close only when they are newer; FX pairs too
@@ -67,7 +79,7 @@ async function assemble(portfolio, txns) {
       if (q.market_time.slice(0, 10) > (asof || '')) prev = px ? px[0] : q.previous_close;      // the last daily close becomes the previous close
       else prev = q.previous_close ?? prev;
       px = [q.price, Math.round((Date.parse(today) - Date.parse(q.market_time.slice(0, 10))) / 864e5)];
-      src = q.status === 'stale' ? `stale quote (last fetched ${q.fetched_at.slice(0, 16).replace('T', ' ')} UTC)`
+      src = q.status === 'stale' ? `stale quote (last fetched ${fmtET(q.fetched_at)})`
         : q.data_type === 'real-time' ? `real-time (Tiingo) · bid ${q.bid ?? '–'} / ask ${q.ask ?? '–'}` : `delayed quote · ${q.session || 'Yahoo'}`;
       asof = q.market_time;
     }
@@ -96,10 +108,24 @@ async function assemble(portfolio, txns) {
 }
 
 /* ------------------------------------------------------------ rendering */
+/* The IBKR paper account appears as a read-only portfolio so every analytic here (risk, exposures, correlation, stress,
+   concentration, protection) runs on the actual account with the same code as manual portfolios. Source: the desk's last
+   broker snapshot (/api/desk/state). History is HYPOTHETICAL: today's holdings applied to past prices (constant holdings),
+   used for ex-ante risk only; realised account performance lives in Performance & Learning. */
+const IBKR_ID = -1, IBKR_SUBS = ['overview', 'holdings', 'risk', 'monitor', 'exposures', 'optimise', 'correlation', 'concentration', 'earnings', 'events', 'news'];
+async function ibkrPortfolio() {                // shared, cached desk-state accessor (contract {state: {broker, limits, ...}})
+  const R = await M.deskState(), D = R.state, snap = D?.broker;
+  if (!snap) return { unavailable: R.ok ? 'no broker snapshot yet (the desk agent has not synced)' : `the desk state is not reachable here (${R.error})` };
+  const a = snap.account || {};
+  return { id: IBKR_ID, name: `IBKR Paper account ${snap.account_id_masked || ''} (read-only, synced ${fmtET(String(snap.at || ''))})`.replace('  ', ' '),
+           base_currency: a.currency || 'USD', benchmark: 'SPY', risk_free: 0.03, virtual: true, snap, desk_limits: D.limits || null };
+}
+
 async function render(arg, params) {
   const view = $('#view');
   let list;
-  try { list = (await api('/portfolios')).portfolios; }
+  let ibNote = '';
+  try { list = (await api('/portfolios')).portfolios; const ib = await ibkrPortfolio(); if (ib.unavailable) ibNote = `IBKR Paper account not shown: ${ib.unavailable}.`; else list = [ib, ...list]; }
   catch (e) {
     view.innerHTML = `<h1>Portfolio</h1><div class="warnbox">${e.status === 403 ? 'Not authorised.' : 'The portfolio manager needs the private deployment (Cloudflare Pages with Cloudflare Access and the D1 database).'} <span class="small">${esc(e.message)}</span></div>
       <p class="small">Portfolio data are stored only in the private database behind Cloudflare Access; they are never written to the repository or to public files. See ARCHITECTURE.md, Setup.</p>`;
@@ -110,21 +136,32 @@ async function render(arg, params) {
   ST.scn = params?.get('scn') || null;                                   // factor shocks from the scenario lab
   if (!list.find(p => p.id === ST.pid)) ST.pid = list[0]?.id ?? null;
   const p = list.find(x => x.id === ST.pid);
+  const subs = p?.virtual ? SUBS.filter(([k]) => IBKR_SUBS.includes(k)) : SUBS;
+  if (p?.virtual && !IBKR_SUBS.includes(ST.sub)) ST.sub = 'overview';
   view.innerHTML = `<div class="pfbar"><h1>Portfolio</h1>
       <select id="pfsel" aria-label="Portfolio">${list.map(x => `<option value="${x.id}" ${x.id === ST.pid ? 'selected' : ''}>${esc(x.name)} (${esc(x.base_currency)})</option>`).join('')}</select>
-      <button class="btn ghost" id="pfnew">New portfolio</button>${p ? '<button class="btn ghost" id="pfset">Settings</button><button class="btn ghost" id="pfref" title="Request a market-data refresh">Refresh prices</button>' : ''}</div>
+      <button class="btn ghost" id="pfnew">New portfolio</button>${p && !p.virtual ? '<button class="btn ghost" id="pfset">Settings</button>' : ''}${p ? '<button class="btn ghost" id="pfref" title="Request a market-data refresh">Refresh prices</button>' : ''}</div>
     <div id="pfform"></div>
-    ${p ? `<nav class="subnav inner" aria-label="Portfolio sections">${SUBS.map(([k, l]) => `<a href="#/portfolio?p=${p.id}&s=${k}" ${k === ST.sub ? 'aria-current="page"' : ''}>${l}</a>`).join('')}</nav><div id="pfbody"><p id="loading">Calculating…</p></div>`
+    ${ibNote ? `<p class="small">${esc(ibNote)}</p>` : ''}
+    ${p ? `<nav class="subnav inner" aria-label="Portfolio sections">${subs.map(([k, l]) => `<a href="#/portfolio?p=${p.id}&s=${k}" ${k === ST.sub ? 'aria-current="page"' : ''}>${l}</a>`).join('')}</nav><div id="pfbody"><p id="loading">Calculating…</p></div>`
         : '<div class="note">Create your first portfolio to start. You can import existing holdings from a CSV (opening positions) in Transactions.</div>'}`;
   $('#pfsel') && ($('#pfsel').onchange = e => { location.hash = `#/portfolio?p=${e.target.value}&s=${ST.sub}`; });
   $('#pfnew').onclick = () => settingsForm(null);
   if (!p) return;
-  $('#pfset').onclick = () => settingsForm(p);
+  if (!p.virtual) $('#pfset').onclick = () => settingsForm(p);
   $('#pfref').onclick = async () => { try { const r = await api('/refresh', { method: 'POST' }); flash(r.note, 'note'); } catch (e) { flash(e.message, 'warnbox'); } };
-  const txns = (await api(`/portfolios/${p.id}/transactions`)).transactions;
-  const A = await assemble(p, txns);
+  const txns = p.virtual ? [] : (await api(`/portfolios/${p.id}/transactions`)).transactions;
+  const A = await assemble(p, txns, p.virtual ? p.snap : null);
   const body = $('#pfbody');
   body.innerHTML = '';
+  if (A.account) {
+    const X = A.account, sy = X.sync;
+    body.insertAdjacentHTML('beforeend', `<div class="${sy.stale ? 'warnbox' : 'note'}"><b>IBKR Paper account, read-only cached snapshot</b> (not live): last successful sync ${esc(sy.at ? fmtET(sy.at) : 'unknown')}${isNum(sy.age_hours) ? `, ${sy.age_hours < 48 ? sy.age_hours.toFixed(1) + ' hours' : (sy.age_hours / 24).toFixed(1) + ' days'} ago` : ''}${sy.stale ? ' · <b>stale</b>: the desk agent has not synced recently, so positions may have changed' : ''}.
+      Changes go through the Decision Centre approval desk only. Values in ${esc(A.base)}; ${X.holdings.length} positions (${X.holdings.filter(h => h.side === 'short').length} short), gross exposure ${pctu(X.gross_exposure, 0)}, net ${pct(X.net_exposure, 0)} of value.
+      ${X.reconciliation ? `Computed value ${fmt(X.total, 0)} vs IBKR net liquidation ${fmt(X.reconciliation.broker_net_liquidation, 0)} (${pct(X.reconciliation.difference_pct, 2)}).` : ''}
+      <br><span class="small">Risk figures use today's quantities on past prices and FX (hypothetical history covering ${pctu(X.coverage, 0)} of gross exposure); they are not the account's realised performance, which is under Performance &amp; Learning. Cost basis uses IBKR average cost at today's FX.</span></div>
+      ${X.issues.length ? `<div class="warnbox"><b>Data issues (${X.issues.length}):</b> ${X.issues.map(i => `${esc(i.symbol)}: ${esc(i.issue)}`).join(' · ')}</div>` : ''}`);
+  }
   if (A.missingPrices.length) body.insertAdjacentHTML('beforeend', `<div class="warnbox">No price history yet for ${A.missingPrices.map(esc).join(', ')}: these holdings are excluded from values and performance until the next market-data run (or use Refresh prices).</div>`);
   if (A.L.errors.length) body.insertAdjacentHTML('beforeend', `<div class="warnbox">${A.L.errors.map(e => esc(e.error)).join('<br>')}</div>`);
   body.insertAdjacentHTML('beforeend', '<p id="loading" class="small">Calculating…</p>');
@@ -141,7 +178,7 @@ const quoteNote = A => { const qs = Object.values(A.quotes || {}).filter(q => q.
   if (!qs.length) return 'Prices: end-of-day closes from the market-data files (no delayed quote available).';
   const t = qs.map(q => q.market_time).sort().at(-1), stale = qs.filter(q => q.status === 'stale').length;
   const rt = qs.filter(q => q.data_type === 'real-time').length, dl = qs.length - rt - stale;
-  return `Prices: ${rt ? `${rt} real-time (Tiingo consolidated, refreshed every minute; personal use)` : ''}${rt && dl ? ', ' : ''}${dl ? `${dl} delayed (Yahoo, typically 15–20 min; not real-time)` : ''}, latest ${esc(t.slice(0, 16).replace('T', ' '))} UTC.${stale ? ` ${stale} quote(s) are stale (last successful fetch shown).` : ''}${qs.some(q => q.fallback_reason) ? ' Some US quotes fell back to delayed Yahoo (Tiingo budget or availability).' : ''}`; };
+  return `Prices: ${rt ? `${rt} real-time (Tiingo consolidated, refreshed every minute; personal use)` : ''}${rt && dl ? ', ' : ''}${dl ? `${dl} delayed (Yahoo, typically 15–20 min; not real-time)` : ''}, latest ${esc(fmtET(t))}.${stale ? ` ${stale} quote(s) are stale (last successful fetch shown).` : ''}${qs.some(q => q.fallback_reason) ? ' Some US quotes fell back to delayed Yahoo (Tiingo budget or availability).' : ''}`; };
 function flash(msg, cls) { const f = $('#pfform'); f.innerHTML = `<div class="${cls}">${esc(msg)}</div>`; setTimeout(() => { if (f.firstChild?.textContent === msg) f.innerHTML = ''; }, 6000); }
 
 function settingsForm(p) {
@@ -183,18 +220,18 @@ async function overview(el, A) {
   const bpr = A.br ? P.periodReturns({ dates: A.br.dates.filter(d => d >= (A.dr.dates[0] || '9999')), returns: A.br.returns.filter((_, i) => A.br.dates[i] >= (A.dr.dates[0] || '9999')) }) : {};
   const daily = A.open.reduce((s, h) => s + (h.daily || 0), 0);
   const ins = R.insufficient ? `<span title="${esc(R.insufficient)}">n/a</span>` : null;
-  el.insertAdjacentHTML('beforeend', `<div class="kpis">${kpi('Total value', money(A, A.total))}${kpi('Daily P&L', signed(daily, 0))}${kpi('Total return (TWR)', sp(pr.inception))}
-    ${kpi('Annualised', pr.annualised == null ? '<span title="shown after one year of history">n/a</span>' : sp(pr.annualised))}${kpi('vs ' + A.bench, isNum(pr.inception) && isNum(bpr.inception) ? sp(pr.inception - bpr.inception) : '–', 'since inception')}
-    ${kpi('Volatility', ins || pctu(R.volatility, 1))}${kpi('Sharpe', ins || fmt(R.sharpe))}${kpi('Sortino', ins || fmt(R.sortino))}${kpi('Information ratio', ins || fmt(R.information_ratio))}
+  el.insertAdjacentHTML('beforeend', `<div class="kpis">${kpi('Total value', money(A, A.total))}${kpi('Daily P&L', signed(daily, 0))}${A.hypothetical ? kpi('Unrealised P&L', signed(A.open.reduce((s, h) => s + (h.unrealised || 0), 0), 0), 'vs IBKR average cost') : kpi('Total return (TWR)', sp(pr.inception))}
+    ${A.account ? kpi('Gross exposure', pctu(A.account.gross_exposure, 0), 'Σ|positions| / value') + kpi('Net exposure', pct(A.account.net_exposure, 0), 'longs − shorts') + kpi('IBKR net liquidation', A.account.reconciliation ? money(A, A.account.reconciliation.broker_net_liquidation) : 'n/a', A.account.reconciliation ? 'computed ' + pct(A.account.reconciliation.difference_pct, 2) + ' vs IBKR' : 'not in snapshot') : ''}${A.hypothetical ? '' : kpi('Annualised', pr.annualised == null ? '<span title="shown after one year of history">n/a</span>' : sp(pr.annualised))}${A.hypothetical ? '' : kpi('vs ' + A.bench, isNum(pr.inception) && isNum(bpr.inception) ? sp(pr.inception - bpr.inception) : '–', 'since inception')}
+    ${kpi(A.hypothetical ? 'Volatility (hypothetical)' : 'Volatility', ins || pctu(R.volatility, 1))}${kpi('Sharpe', ins || fmt(R.sharpe))}${kpi('Sortino', ins || fmt(R.sortino))}${kpi('Information ratio', ins || fmt(R.information_ratio))}
     ${kpi('Max drawdown', ins || pct(R.max_drawdown, 1))}${kpi('Cash', money(A, A.cashBase), A.total ? pctu(A.cashBase / A.total, 1) : '')}</div>
-    <div class="grid g21"><div><h2>Value and benchmark</h2><div class="fig" id="ovc" style="height:260px"></div></div><div><h2>Largest holdings</h2><div id="ovh"></div></div></div>
+    <div class="grid g21"><div><h2>${A.hypothetical ? 'Today\'s holdings on past prices (hypothetical)' : 'Value and benchmark'}</h2><div class="fig" id="ovc" style="height:260px"></div></div><div><h2>Largest holdings</h2><div id="ovh"></div></div></div>
     <div class="grid g3 sect"><div><h2>Sectors</h2><div id="ovs"></div></div><div><h2>Countries</h2><div id="ovg"></div></div><div><h2>Correlation</h2><div id="ovr"></div></div></div>
     <div class="grid g3 sect"><div><h2>Upcoming earnings</h2><div id="ove"></div></div><div><h2>Macro events</h2><div id="ovm"></div></div><div><h2>News</h2><div id="ovn"></div></div></div>`);
   const warn = warningsFor(A, R);
   if (warn.length) $('#ovc').closest('.grid').insertAdjacentHTML('beforebegin', `<div class="warnbox"><b>Risk monitor:</b> ${warn.slice(0, 3).map(w => esc(w.message)).join(' · ')}${warn.length > 3 ? ` · <a href="#/portfolio?p=${A.portfolio.id}&s=monitor">${warn.length - 3} more</a>` : ''}</div>`);
   growth($('#ovc'), A);
   table($('#ovh'), [{ key: 'symbol', label: 'Holding', fmt: h => `<a href="#/stock/${esc(h.symbol)}">${esc(h.symbol)}</a>` }, { key: 'weight', label: 'Weight', num: true, fmt: h => pctu(h.weight, 1) }, { key: 'unrealised', label: 'Unrealised', num: true, fmt: h => signed(h.unrealised, 0) }], A.open, { sort: 'weight', limit: 8 });
-  const C = P.concentration(A.open.map(h => ({ ...h, value: h.value || 0 })));
+  const C = P.concentration(A.open.map(h => ({ ...h, value: h.value ?? null })));
   const bars = (o) => Object.entries(o || {}).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([k, v]) => `<div class="hbar"><span>${esc(k)}</span><i style="width:${v * 100}%"></i><b>${pctu(v, 1)}</b></div>`).join('');
   if (C) { $('#ovs').innerHTML = bars(C.by_sector); $('#ovg').innerHTML = bars(C.by_country); }
   miniCorr($('#ovr'), A);
@@ -228,16 +265,16 @@ function holdings(el, A) {
     { key: 'symbol', label: 'Ticker', fmt: h => `<a href="#/stock/${esc(h.symbol)}">${esc(h.symbol)}</a>` }, { key: 'name', label: 'Name' },
     { key: 'qty', label: 'Quantity', num: true, fmt: h => fmt(h.qty, h.qty % 1 ? 4 : 0) }, { key: 'avg_display', label: 'Avg cost', num: true, fmt: h => fmt(h.avg_display) },
     { key: 'price_display', label: 'Price', num: true, fmt: h => `<span title="${esc(h.price_source)}${h.price_asof ? ' · ' + esc(h.price_asof) : ''}">${fmt(h.price_display)}</span>${h.price_age > 5 ? ' ' + badge(h.price_age + 'd old', 'b-warn') : /stale|manual/.test(h.price_source) ? ' ' + badge(/manual/.test(h.price_source) ? 'manual' : 'stale', 'b-warn') : ''}` },
-    { key: 'value', label: 'Market value', num: true, fmt: h => fmt(h.value, 0) }, { key: 'costBase', label: 'Cost basis', num: true, fmt: h => fmt(h.costBase, 0) },
+    { key: 'value', label: 'Market value', num: true, fmt: h => h.valuation_status && h.valuation_status !== 'valued' ? badge('unavailable', 'b-warn') + `<br><span class="small">${esc(h.valuation_status.replace('valuation unavailable: ', ''))}</span>` : fmt(h.value, 0) + (h.side === 'short' ? ' ' + badge('short', 'b-slate') : '') + (h.fx_age_days > 5 ? ' ' + badge(`FX ${h.fx_age_days}d old`, 'b-warn') : '') }, { key: 'costBase', label: 'Cost basis', num: true, fmt: h => fmt(h.costBase, 0) },
     { key: 'unrealised', label: 'Unrealised', num: true, fmt: h => signed(h.unrealised, 0) },
     { key: 'ccy_pnl', label: 'of which FX', num: true, fmt: h => signed(h.ccy_pnl, 0), title: 'currency P&L on the cost (cost × today\'s rate − cost at historical rates); the rest is local price P&L' },
-    { key: 'pct', label: 'Unrealised %', num: true, val: h => h.costBase ? h.unrealised / h.costBase : null, fmt: h => h.costBase && isNum(h.unrealised) ? sp(h.unrealised / h.costBase) : '–' },
+    { key: 'pct', label: 'Unrealised %', num: true, val: h => h.costBase ? h.unrealised / Math.abs(h.costBase) : null, fmt: h => h.costBase && isNum(h.unrealised) ? sp(h.unrealised / Math.abs(h.costBase)) : '–' },
     { key: 'realisedBase', label: 'Realised', num: true, fmt: h => signed(h.realisedBase, 0) },
     { key: 'daily', label: 'Daily P&L', num: true, fmt: h => signed(h.daily, 0) },
-    { key: 'tr', label: 'Total return', num: true, val: h => h.costBase ? ((h.value || 0) + h.realisedBase + h.dividendsBase - h.costBase) / h.costBase : null,
-      fmt: h => h.costBase ? sp(((h.value || 0) + h.realisedBase + h.dividendsBase - h.costBase) / h.costBase) : '–', title: 'on remaining cost; includes realised P&L and dividends' },
+    { key: 'tr', label: 'Total return', num: true, val: h => h.costBase && isNum(h.value) ? (h.value + h.realisedBase + h.dividendsBase - h.costBase) / Math.abs(h.costBase) : null,
+      fmt: h => h.costBase && isNum(h.value) ? sp((h.value + h.realisedBase + h.dividendsBase - h.costBase) / Math.abs(h.costBase)) : '–', title: 'on remaining cost; includes realised P&L and dividends' },
     { key: 'weight', label: 'Weight', num: true, fmt: h => pctu(h.weight, 1) }, { key: 'dividendsBase', label: 'Dividends', num: true, fmt: h => fmt(h.dividendsBase, 0) },
-    { key: 'currency', label: 'Ccy' }], A.holdings.filter(h => h.qty > 0 || h.realised || h.dividends), { sort: 'value' });
+    { key: 'currency', label: 'Ccy' }], A.holdings.filter(h => h.qty !== 0 || h.realised || h.dividends), { sort: 'value' });
   const ph = () => { const s = $('#phsel')?.value, ser = A.vs.positions?.[s]; if (!ser) { $('#phc').innerHTML = '<p class="small">No priced history for this holding.</p>'; return; }
     const d = Object.keys(ser).sort(); lineChart($('#phc'), [{ label: s + ' value (' + A.base + ')', dates: d, values: d.map(x => ser[x].value), width: 2 }], { endLabels: true, yfmt: v => fmt(v, 0) }); };
   if ($('#phsel')) { $('#phsel').onchange = ph; ph(); }
@@ -297,10 +334,36 @@ function performance(el, A) {
   $$('#pp button').forEach(x => x.onclick = () => { ST.period = x.dataset.p; window.MCViews.portfolio(); });
 }
 
+const SECTOR_ETF = { TECH: 'XLK', COMM: 'XLC', DISC: 'XLY', STAP: 'XLP', HLTH: 'XLV', FINL: 'XLF', INDU: 'XLI', MATL: 'XLB', ENRG: 'XLE', UTIL: 'XLU', REIT: 'XLRE' };
+async function protection(el, A, R) {
+  el.insertAdjacentHTML('beforeend', `<h2>Protection <span class="small">(shadow advice · estimates)</span></h2><div id="prot"><p class="small">Calculating…</p></div>`);
+  const box = $('#prot');
+  if (A.bench !== 'SPY') { box.innerHTML = '<p class="small">Protection is compared against SPY: set the benchmark to SPY in Settings to use it.</p>'; return; }
+  const [spy, vix, ...div] = await Promise.all(['SPY', '_VIX', 'IEF', 'TLT', 'GLD'].map(s => getJ(`market/prices/${s}.json`)));
+  const close = f => f?.bars?.map(b => [b[0], b[5] ?? b[4]]) || [];
+  const mk = P.returnsFromPrices(close(spy)), dB = {};
+  ['IEF', 'TLT', 'GLD'].forEach((b, i) => { const r = P.returnsFromPrices(close(div[i])); const { x, y } = P.align(mk, r); if (x.length > 250) dB[b] = P.downMarketBeta(x.slice(-504), y.slice(-504)); });
+  const bySec = {}; A.open.forEach(h => { if (SECTOR_ETF[h.sector]) bySec[h.sector] = (bySec[h.sector] || 0) + (h.weight || 0); });
+  const top = Object.entries(bySec).sort((a, b) => b[1] - a[1])[0];
+  let sector = null;
+  if (top && top[1] > 0.25) { const f = await getJ(`market/prices/${SECTOR_ETF[top[0]]}.json`); sector = { name: top[0], etf: SECTOR_ETF[top[0]], weight: top[1], price: f?.bars?.at(-1)?.[4] }; }
+  const spyW = A.open.filter(h => h.symbol === 'SPY').reduce((s, h) => s + (h.weight || 0), 0);
+  const X = P.hedgeCandidates({ beta: R.beta, cashWeight: A.total ? (A.cashBase || 0) / A.total : 0, spot: spy?.bars?.at(-1)?.[4], vix: vix?.bars?.at(-1)?.[4], heldSpyWeight: spyW, nav: A.total, sector, downBetas: dB, maxLoss: A.limits.max_stress_loss ?? 0.15 });
+  if (X.insufficient) { box.innerHTML = `<p class="small">${esc(X.insufficient)}.</p>`; return; }
+  const SN = P.hedgeSensitivity({ beta: R.beta, cashWeight: A.total ? (A.cashBase || 0) / A.total : 0, spot: spy?.bars?.at(-1)?.[4], vix: vix?.bars?.at(-1)?.[4], heldSpyWeight: spyW, nav: A.total, sector, downBetas: dB, maxLoss: A.limits.max_stress_loss ?? 0.15 });
+  const sens = SN.rows ? `<h3>Sensitivity to execution and volatility (${SN.scenarios} scenarios: half-spread ${SN.grid.half_spread.map(x => x * 100 + '%').join('/')}, volatility ${SN.grid.vol_shift.map(x => (x > 0 ? '+' : '') + x * 100).join('/')} pts, commission $${SN.grid.commission.join('/$')})</h3>
+    <div class="scroll"><table><thead><tr><th>Candidate</th><th class="r">Net loss if −20% (range)</th><th class="r">Expected cost (range)</th><th>Meets limit</th></tr></thead><tbody>${SN.rows.map(r => `<tr><td>${esc(r.name)}</td><td class="r">${pctu(r.loss_min, 1)} – ${pctu(r.loss_max, 1)}</td><td class="r">${pct(r.cost_min, 2)} – ${pct(r.cost_max, 2)}</td><td>${r.robust ? badge('in all scenarios', 'b-ok') : r.meets_in ? badge(`${r.meets_in} of ${SN.scenarios}`, 'b-warn') : 'no'}</td></tr>`).join('')}</tbody></table></div>` : '';
+  box.innerHTML = `<p><b>${esc(X.recommendation)}</b></p>
+    <p class="small">Market falls through beta ${fmt(R.beta)} (linear approximation): ${Object.entries(X.shock_loss).map(([k, v]) => `${Math.round(k * 100)}% → ${pct(v, 1)}`).join(' · ')}.</p>
+    <div class="scroll"><table><thead><tr><th>Candidate</th><th>Price basis</th><th class="r">Paid now (% value)</th><th class="r">Expected cost incl. forgone return</th><th class="r">Net loss if market −20%</th><th>Meets limit</th><th>Maximum loss</th><th>Assignment risk</th></tr></thead><tbody>
+    ${X.hedges.map(h => `<tr><td>${esc(h.name)}${h.note ? `<br><span class="small">${esc(h.note)}</span>` : ''}</td><td class="small">${badge(h.kind === 'option' ? 'estimate' : 'assumption', 'b-mute')} ${esc(h.price_basis)}</td><td class="r">${h.paid < 0 ? 'credit ' + pctu(-h.paid, 2) : pctu(h.paid, 2)}</td><td class="r">${pct(h.expected_cost, 2)}</td><td class="r">${pct(h.residual[-0.2], 1)}</td><td>${h.meets_limit ? badge('yes', 'b-ok') : 'no'}</td><td class="small">${esc(h.max_loss)}</td><td class="small">${esc(h.assignment)}</td></tr>`).join('')}</tbody></table></div>
+    <p class="small">Net losses include everything paid: premium, an estimated half bid-ask spread (${X.assumptions.option_half_spread_pct * 100}% of premium, at least $${X.assumptions.option_half_spread_min}/share) and $${X.assumptions.option_commission} per contract, or ${X.assumptions.cost_bp} bp per ETF trade. Option prices are Black-Scholes estimates from VIX ${fmt(vix?.bars?.at(-1)?.[4], 1)} plus a skew assumption (${esc(JSON.stringify(X.assumptions.skew))}); cash and diversifier costs are forgone expected return (${X.assumptions.erp * 100}% equity premium a year, assumption). Price any option from live IBKR quotes. No option orders are placed by the platform; any trade goes through the Decision Centre with your approval.</p>${sens}`;
+}
+
 function riskView(el, A) {
   const from = fromOf(A, ST.period), pr = cut(A.dr, from), R = P.risk(pr, A.br, { rf: A.portfolio.risk_free });
   const row = (l, v, m) => `<tr><td>${esc(l)}</td><td class="r">${v}</td><td class="small">${esc(m)}</td></tr>`;
-  el.insertAdjacentHTML('beforeend', `<h2>Risk</h2>${periodSeg('rp')}
+  el.insertAdjacentHTML('beforeend', `<h2>Risk${A.hypothetical ? ' <span class="small">(ex-ante: today\'s holdings on past prices, hypothetical)</span>' : ''}</h2>${periodSeg('rp')}
     ${R.insufficient ? `<div class="warnbox">Ratios are not shown: ${esc(R.insufficient)}. Short histories produce misleading ratios.</div>` : ''}
     <p class="small">Observation period ${esc(R.period ? R.period.join(' to ') : '–')} · ${R.observations} daily returns · risk-free ${pctu(R.risk_free_annual, 2)} a year (portfolio setting) · benchmark ${esc(A.bench)} (${R.benchmark_observations || 0} overlapping days). ${esc(R.method)}.</p>
     ${R.insufficient ? '' : `<div class="scroll"><table><thead><tr><th>Metric</th><th class="r">Value</th><th>Definition</th></tr></thead><tbody>
@@ -322,6 +385,7 @@ function riskView(el, A) {
   if (R.insufficient) return;
   let g = 1, peak = 1; const dd = pr.returns.map(x => { g *= 1 + x; peak = Math.max(peak, g); return g / peak - 1; });
   lineChart($('#rdd'), [{ label: 'Drawdown', dates: pr.dates, values: dd, color: M.colours().neg }], { yfmt: v => (v * 100).toFixed(0) + '%', ref: 0 });
+  protection(el, A, R);
   const ro = P.rolling(pr, A.br, 63, { rf: A.portfolio.risk_free }), C = M.colours();
   lineChart($('#rro'), [{ label: 'Sharpe', dates: ro.map(r => r.date), values: ro.map(r => r.sharpe) }, { label: 'Sortino', dates: ro.map(r => r.date), values: ro.map(r => r.sortino), color: C.red },
     { label: 'Beta', dates: ro.map(r => r.date), values: ro.map(r => r.beta), color: C.ink, dash: true }], { endLabels: true, ref: 0 });
@@ -339,7 +403,7 @@ function holdingReturns(A, from) {
 function volOver(dr, n) { const r = dr.returns.slice(-n); if (r.length < Math.min(n, 15)) return null; const m = r.reduce((a, b) => a + b, 0) / r.length;
   return Math.sqrt(r.reduce((s, x) => s + (x - m) ** 2, 0) / (r.length - 1) * 252); }
 function warningsFor(A, R) {
-  const conc = P.concentration(A.open.map(h => ({ ...h, value: h.value || 0 })));
+  const conc = P.concentration(A.open.map(h => ({ ...h, value: h.value ?? null })));
   const total = A.open.reduce((s, h) => s + Math.max(0, h.value || 0), 0) || 1;
   const w = Object.fromEntries(A.open.map(h => [h.symbol, Math.max(0, h.value || 0) / total]));
   const cm = P.correlationMatrix(holdingReturns(A, fromOf(A, '1y')), { minObs: 60 });
@@ -415,6 +479,7 @@ async function exposures(el, A) {
 
 
 async function optimise(el, A) {
+  if (A.open.some(h => h.qty < 0)) el.insertAdjacentHTML('beforeend', `<div class="warnbox">This account holds short positions (${A.open.filter(h => h.qty < 0).map(h => esc(h.symbol)).join(', ')}). The optimisers here are long-only: their alternatives exclude the shorts and are not comparable to the current mix. Use them for the long book only.</div>`);
   const from = fromOf(A, '1y'), R = holdingReturns(A, from);
   const syms = A.open.map(h => h.symbol).filter(s => R[s]?.returns?.length > 60);
   const total = A.open.reduce((s, h) => s + Math.max(0, h.value || 0), 0) + (isNum(A.cashBase) ? A.cashBase : 0);
@@ -526,7 +591,8 @@ function concView(el, A) {
   const lt = {};
   for (const h of A.open) { const f = A.profiles[h.symbol]?.fund; const th = Array.isArray(f?.top_holdings) ? f.top_holdings : null;
     if (th) lt[h.symbol] = { holdings: th.map(r => ({ symbol: r.Symbol || r.symbol || r.index, weight: r['Holding Percent'] ?? r.holdingPercent ?? r.weight })).filter(r => r.symbol && isNum(r.weight)) }; }
-  const C = P.concentration(A.open.map(h => ({ ...h, value: h.value || 0, region: regionOf(h.country) })), lt);
+  const C = P.concentration(A.open.map(h => ({ ...h, value: h.value ?? null, region: regionOf(h.country) })), lt);
+  if (C && (C.short_share || C.unvalued.length)) el.insertAdjacentHTML('beforeend', `<p class="small">Weights are signed shares of gross exposure (${fmt(C.gross, 0)} ${esc(A.base)}): long ${pctu(C.long_share, 1)}, short ${pctu(C.short_share, 1)}; sector, country and currency buckets are net. ${C.unvalued.length ? `Not included (no valuation): ${C.unvalued.map(esc).join(', ')}.` : ''}</p>`);
   if (!C) { el.insertAdjacentHTML('beforeend', '<p class="small">Concentration needs priced holdings.</p>'); return; }
   const bars = o => Object.entries(o).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<div class="hbar"><span>${esc(k)}</span><i style="width:${Math.min(100, v * 100)}%"></i><b>${pctu(v, 1)}</b></div>`).join('');
   el.insertAdjacentHTML('beforeend', `<h2>Concentration</h2>${C.flags.length ? `<div class="warnbox">${C.flags.map(esc).join('<br>')}</div>` : ''}
@@ -602,7 +668,7 @@ async function rankedNews(A) {
 async function news(el, A) {
   const n = await rankedNews(A);
   el.insertAdjacentHTML('beforeend', `<h2>Portfolio news</h2><p class="small">Ranked by the portfolio weight of the companies a story mentions, decaying with age (3-day half-life scale). Source: Yahoo Finance news; links open the original article.</p>
-    ${n.slice(0, 60).map(x => `<article class="newsitem"><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer"><b>${esc(x.title)}</b></a><div class="small">${esc(x.publisher || '')} · ${esc((x.published || '').slice(0, 16).replace('T', ' '))} · ${esc((x.related || []).filter(s => A.syms.includes(s)).join(', '))} · ${esc([...new Set((x.related || []).map(s => A.syms.includes(s) ? A.meta(s).sector : null).filter(Boolean))].join(', '))}</div></article>`).join('') || '<p class="small">No news for your holdings yet.</p>'}`);
+    ${n.slice(0, 60).map(x => `<article class="newsitem"><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer"><b>${esc(x.title)}</b></a><div class="small">${esc(x.publisher || '')} · ${esc(fmtET(x.published || ''))} · ${esc((x.related || []).filter(s => A.syms.includes(s)).join(', '))} · ${esc([...new Set((x.related || []).map(s => A.syms.includes(s) ? A.meta(s).sector : null).filter(Boolean))].join(', '))}</div></article>`).join('') || '<p class="small">No news for your holdings yet.</p>'}`);
 }
 
 function transactions(el, A) {

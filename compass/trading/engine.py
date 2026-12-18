@@ -11,7 +11,7 @@ import math
 from datetime import datetime, timezone
 from pathlib import Path
 
-from .broker import Broker, LiveAccountRefused, Order
+from .broker import Broker, LiveAccountRefused, Order, SimBroker
 from .decision import DecisionEngine, as_dict, load_snapshot, price_stats
 from .journal import Journal
 from .risk import RiskManager
@@ -29,9 +29,11 @@ def _age_days(ts: str | None, now: datetime) -> float | None:
 
 
 class Engine:
-    def __init__(self, broker: Broker, docs: Path, state_dir: Path, risk: RiskManager | None = None, decider: DecisionEngine | None = None, clock=None):
+    def __init__(self, broker: Broker, docs: Path, state_dir: Path, risk: RiskManager | None = None, decider: DecisionEngine | None = None, clock=None, desk=None):
         if broker.mode not in ("paper", "simulated"):
             raise LiveAccountRefused(f"broker mode {broker.mode!r}: only paper or simulated brokers are accepted")
+        # orders go directly only to the simulator; for IBKR paper the engine is a proposal source for the approval desk
+        self.simulated, self.desk = isinstance(broker, SimBroker), desk
         self.b, self.docs, self.dir = broker, Path(docs), Path(state_dir)
         self.dir.mkdir(parents=True, exist_ok=True)
         self.risk = risk or RiskManager(state_dir=self.dir)
@@ -90,7 +92,7 @@ class Engine:
         mv = {s: p.quantity * (prices.get(s) or (p.avg_cost,))[0] for s, p in pos.items()}
         decisions = self.dec.decide(snap, stats, mv, eq)
         trades = sum(1 for k in self.state["keys"])
-        sent, rejected = [], []
+        sent, rejected, routed = [], [], []
         for d in decisions:
             rec = as_dict(d) | {"snapshot": snap["hash"], "ts": ts}
             self.j.append("decision", rec, ts)
@@ -116,6 +118,11 @@ class Engine:
                 rejected.append({"symbol": d.symbol, "side": side, "reasons": reasons})
                 self.j.append("risk_rejection", {"symbol": d.symbol, "side": side, "quantity": o.quantity, "reasons": reasons}, ts)
                 continue
+            if not self.simulated:                            # one controlled path: real (paper) brokers only via the approval desk
+                routed.append({"symbol": d.symbol, "target_weight": 0.0 if d.action == "SELL" else d.target_weight, "action": d.action, "reason": d.reason,
+                               "expected_return": d.expected_return, "price": px[0], "adv_value": st.get("adv_value"), "data_date": snap["generated"], "decision": {k: v for k, v in rec.items() if k in ("action", "reason", "score", "snapshot")}})
+                self.j.append("proposal_routed", {"symbol": d.symbol, "side": side, "quantity": o.quantity, "to": "approval desk"}, ts)
+                continue
             o = self.b.place(o)
             self.state["keys"][o.key] = o.id
             trades += 1
@@ -127,4 +134,9 @@ class Engine:
             if f.order_id not in known:
                 self.j.append("fill", {"order_id": f.order_id, "symbol": f.symbol, "side": f.side, "quantity": f.quantity, "price": f.price, "commission": f.commission, "time": f.time}, ts)
         self._save()
-        return {"status": "ok", "equity": eq, "decisions": len(decisions), "orders": sent, "rejected": rejected, "snapshot": snap["hash"][:12]}
+        out = {"status": "ok", "equity": eq, "decisions": len(decisions), "orders": sent, "rejected": rejected, "snapshot": snap["hash"][:12]}
+        if not self.simulated:
+            out["routed_to_desk"] = routed
+            if routed and self.desk is not None:
+                out["desk"] = self.desk.propose_from("rules engine", routed, "rules-engine cycle")["summary"]
+        return out

@@ -1,6 +1,7 @@
 /* Regime history: point-in-time regime reconstruction and macro-strategy backtests by economy.
    Reads docs/research/regime_backtest/<version>/ (python -m compass.regime_backtest). Historical simulation only. */
 (() => {
+const fmtET = (t, o) => window.MCTime.fmtET(t, o);   // display in America/Toronto; data stays UTC
   const { $, $$, esc, isNum, pct, pctu, badge, table, lineChart, getJSON } = window.MC;
   const f2 = (v, d = 2) => isNum(v) ? v.toFixed(d) : '–';
   const J = {}; const load = u => (J[u] ||= getJSON(u, true).catch(() => null));
@@ -117,8 +118,8 @@
     const w = i >= 0 ? V.w[i] : null, est = R.estimates_at_time || {};
     const acc = E.accuracy?.by_phase?.[R.phase];
     el.innerHTML = `<h2>${esc(R.month)}: what did Macro Compass know and do?</h2><div class="grid g2"><div>
-      <h3>1. Known at the time</h3><ul class="small">${R.evidence.map(e => `<li>${esc(e.indicator)} ${f2(e.value)}${isNum(e.change_3m) ? ` (3-month change ${f2(e.change_3m)})` : ''}${isNum(e.change_6m) ? ` (6-month change ${f2(e.change_6m)}pp)` : ''} — data for ${esc(e.as_of)} · ${esc(e.quality)}</li>`).join('')}
-        ${(R.us_first_release?.evidence || []).map(e => `<li>${esc(e.indicator)} ${f2(e.value)}%${isNum(e.trend) ? ` (10-year median ${f2(e.trend)}%)` : ''} — ${esc(e.as_of)} · ${esc(e.quality)}</li>`).join('')}</ul>
+      <h3>1. Known at the time</h3><ul class="small">${R.evidence.map(e => `<li>${esc(e.indicator)} ${f2(e.value)}${isNum(e.change_3m) ? ` (3-month change ${f2(e.change_3m)})` : ''}${isNum(e.change_6m) ? ` (6-month change ${f2(e.change_6m)}pp)` : ''} — data for ${esc(fmtET(e.as_of))} · ${esc(e.quality)}</li>`).join('')}
+        ${(R.us_first_release?.evidence || []).map(e => `<li>${esc(e.indicator)} ${f2(e.value)}%${isNum(e.trend) ? ` (10-year median ${f2(e.trend)}%)` : ''} — ${esc(fmtET(e.as_of))} · ${esc(e.quality)}</li>`).join('')}</ul>
       <h3>2–3. Regime and why</h3><p><b style="color:${PH[R.phase]}">${esc(R.phase)}</b> (confidence ${pctu(R.confidence, 0)}). ${esc(R.rationale || '')}<br><span class="small">${esc(R.invalidation || '')}.${R.us_first_release ? ` First-release US data said: ${esc(R.us_first_release.phase)}.` : ''}</span></p></div>
       <div><h3>4–5. Recommendation and portfolio</h3><p>${w == null ? 'Outside the simulated period.' : `Hold <b>${pctu(w, 0)}</b> in ${esc(E.instrument.split(':')[1])} (local equity) and <b>${pctu(1 - w, 0)}</b> in US T-bills — ${w >= 0.95 ? 'fully invested' : w <= 0.4 ? 'defensive: avoid equities' : 'reduced equity risk'}.`}
         Expected equity return in this phase at the time: ${pct(est.equity_return_in_phase_annualised, 1)} a year (${est.months_of_evidence} months of earlier evidence; ${esc(est.basis || '')}).</p>

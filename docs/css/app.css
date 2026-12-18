@@ -116,6 +116,7 @@ table.tight td,table.tight th{padding:3px 6px;font-size:13px}
 @media(max-width:640px){.ov-cols{grid-template-columns:minmax(0,1fr)}details.fac summary{grid-template-columns:minmax(0,1fr) 3em 5.5em}details.fac summary>.small{display:none}.g2,.g4{grid-template-columns:minmax(0,1fr)}.hform{grid-template-columns:minmax(0,1fr)}.big{font-size:42px}table{font-size:13px}th,td{padding:5px 4px}.asof{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .seg button:disabled{opacity:.38;cursor:not-allowed}
+.explain-button{display:inline-grid;place-items:center;width:1.35rem;height:1.35rem;margin-left:.35rem;border:1px solid var(--slate);border-radius:50%;background:var(--bg);color:var(--slate);font:700 11px/1 Inter,sans-serif;cursor:pointer;vertical-align:middle}.explain-button:hover,.explain-button:focus-visible{background:var(--slate);color:#fff}.explain-panel{position:fixed;z-index:30;top:0;right:0;width:min(25rem,94vw);height:100vh;overflow:auto;padding:1.35rem;background:var(--bg);border-left:1px solid var(--rule);box-shadow:-12px 0 32px rgba(16,42,67,.14)}.explain-panel[hidden]{display:none}.explain-head{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--rule);padding-bottom:.8rem}.explain-head h2{margin:.15rem 0 0}.eyebrow{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--slate)}.explain-close{border:0;background:none;color:var(--mute);font-size:1.6rem;line-height:1;cursor:pointer}.explain-panel dl{margin:1.2rem 0}.explain-panel dt{margin-top:1rem;font-size:.78rem;font-weight:700;color:var(--slate)}.explain-panel dd{margin:.25rem 0 0;line-height:1.55}.explain-governance{display:inline-block;margin-top:.8rem;color:var(--slate);font-weight:600;text-decoration:none}
 /* ---- Phase 7: horizontal sections + sub-views, terminal density ---- */
 nav.sec{flex:1 1 30em;scroll-behavior:smooth;scroll-snap-type:x proximity}
 nav.sec a{scroll-snap-align:start;font-size:13.5px;padding:9px 12px}
@@ -168,3 +169,11 @@ main,#view,section,.tabp,.grid>*,.kpis>*{min-width:0}
 /* ---- regime timeline ---- */
 .rgtl{display:flex;height:22px;gap:0;overflow:hidden;border:1px solid var(--rule)}
 .rgtl span{flex:1 1 0;min-width:1px;cursor:pointer}.rgtl span.on{outline:2px solid var(--ink);outline-offset:-2px;flex-basis:6px}
+
+.gsearch{position:relative;flex:0 1 18em}
+.gsearch input{width:100%;font:inherit;font-size:13px;padding:5px 8px;border:1px solid var(--line, #ccc);border-radius:4px;background:var(--bg, #fff);color:var(--ink)}
+.gres{position:absolute;right:0;top:100%;z-index:50;width:min(34em,92vw);max-height:60vh;overflow:auto;background:var(--bg, #fff);border:1px solid var(--line, #ccc);box-shadow:0 4px 16px rgba(0,0,0,.15)}
+.gres a{display:block;padding:6px 10px;text-decoration:none;color:var(--ink);font-size:13px}
+.gres a[aria-selected=true],.gres a:hover{background:var(--hover, rgba(0,0,0,.06))}
+.gres .k{color:var(--mute);font-size:11px;margin-left:6px}
+@media (min-width:900px){nav.sec{flex:1 0 auto}.gsearch{margin-left:auto}}   /* every section tab visible; search and update time wrap to the next line when space runs out */

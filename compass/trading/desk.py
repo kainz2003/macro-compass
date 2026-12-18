@@ -204,8 +204,9 @@ class Desk:
         R = SEL.rank(self.docs)
         con = SEL.construct(R, held=cur)
         rows = con["rows"]
+        fresh = self._freshness(R)
         tgt = con["target"]
-        open_ids = {p["id"] for p in self.proposals().values() if p["status"] in ("proposed", "approved", "submitted", "partially filled")}
+        open_ids = {p["id"] for p in self.proposals().values() if p["status"] in ("proposed", "approved", "submitted", "partially filled") and p.get("origin", "selection") == "selection"}
         for pid in list(open_ids):                 # older open proposals are superseded (never executed twice)
             self.j.append("expire", {"id": pid, "reason": "superseded by a new proposal set"})
         made, trades_today = [], self._trades_today()
@@ -242,7 +243,7 @@ class Desk:
             qage = quote_age_minutes(quote_time, self.clock())
             ctx = self._ctx(snap, rows, s, px, qty, trades_today + len(made), qage)
             o.key = pid = "P" + hashlib.sha256(f"{s}{side}{qty}{snap['at']}".encode()).hexdigest()[:10]
-            checks = self.risk.check(o, ctx)
+            checks = self.risk.check(o, ctx) + fresh
             if side == "BUY" and qty * px > (snap["account"].get("buying_power") or snap["account"].get("cash") or 0):
                 checks.append("insufficient buying power")
             ev = [e for e in mats if s in e.get("tickers", [])]
@@ -259,7 +260,7 @@ class Desk:
                     "risks": [f"worst macro stress {r['worst_stress']:+.1%}" if r.get("worst_stress") is not None else None, r.get("implied")],
                     "portfolio_impact": {"weight": [cur.get(s, 0.0), tgt.get(s, 0.0)], "cash_after": (snap["account"].get("cash") or 0) - (1 if side == "BUY" else -1) * qty * px,
                                           "portfolio_risk": con.get("risk")},
-                    "risk_checks": checks or ["passed"], "eligible_for_approval": not checks, "model": {"selection": SEL.SCORE_VERSION, "desk": VERSION},
+                    "risk_checks": checks or ["passed"], "eligible_for_approval": not checks, "model": {"selection": SEL.SCORE_VERSION, "desk": VERSION}, "origin": "selection",
                     "uncertainty": "valuation model conservative vs market (ranking uses percentiles); expected return is the convergence case, not a forecast"}
             prop["risks"] = [x for x in prop["risks"] if x]
             self.j.append("proposal", prop)
@@ -281,9 +282,116 @@ class Desk:
         self.j.append("proposal_run", summary)
         return {"summary": summary, "proposals": made}
 
+    def propose_from(self, origin: str, targets: list[dict], reason: str) -> dict:
+        """standardized proposals from another decision source (e.g. the rules engine). targets: [{symbol, target_weight,
+        action, reason, expected_return, decision}]. The same path as the desk's own proposals: actual broker portfolio,
+        the same RiskManager checks, buying power, idempotency key, expiry, journal and human approval. Supersedes only
+        this origin's open proposals. Nothing is sent here."""
+        if origin == "selection":
+            raise ValueError("origin 'selection' is reserved for the desk's own proposals")
+        snap = self.sync()
+        eq = snap["account"]["equity"] or 0.0
+        cur = {s: p["weight"] or 0.0 for s, p in snap["positions"].items()}
+        try:
+            from .. import selection as SEL
+            Rk = SEL.rank(self.docs)
+            rows = SEL.construct(Rk, held=cur)["rows"]
+        except Exception:  # noqa: BLE001 - context only
+            Rk, rows = None, {}
+        for p in self.proposals().values():
+            if p.get("origin") == origin and p["status"] in ("proposed", "approved"):
+                self.j.append("expire", {"id": p["id"], "reason": f"superseded by a new {origin} proposal set"})
+        made, trades_today = [], self._trades_today()
+        for t in targets:
+            s, tw = t["symbol"], float(t["target_weight"])
+            d = tw - cur.get(s, 0.0)
+            r = rows.get(s) or {}
+            q = self.b.price(s) if abs(d) >= MIN_TRADE_W else None
+            px = (snap["positions"].get(s) or {}).get("price") or (q[0] if q else None) or r.get("price") or t.get("price")
+            if abs(d) < MIN_TRADE_W or not px:
+                continue
+            qty = math.floor(abs(d) * eq / px)
+            side = "BUY" if d > 0 else "SELL"
+            if side == "SELL":
+                qty = min(qty, int(snap["positions"].get(s, {}).get("quantity", 0)))
+            if qty < 1:
+                continue
+            o = Order(s, side, float(qty), "LMT", round(px * (1.005 if side == "BUY" else 0.995), 2))
+            o.key = pid = "P" + hashlib.sha256(f"{origin}{s}{side}{qty}{snap['at']}".encode()).hexdigest()[:10]
+            q2 = self.b.price(s)
+            ctx = self._ctx(snap, rows, s, px, float(qty), trades_today + len(made), quote_age_minutes(q2[1], self.clock()) if q2 else None)
+            ctx["expected_return"] = t.get("expected_return", ctx["expected_return"])
+            if ctx.get("adv_value") is None:
+                ctx["adv_value"] = t.get("adv_value")               # the source's liquidity estimate when the ranking has none
+            checks = self.risk.check(o, ctx) + self._freshness(Rk, t.get("data_date"))
+            if side == "BUY" and qty * px > (snap["account"].get("buying_power") or snap["account"].get("cash") or 0):
+                checks.append("insufficient buying power")
+            action = "INITIATE" if s not in cur else "CLOSE" if tw == 0 else "INCREASE" if d > 0 else "REDUCE"
+            prop = {"id": pid, "key": pid, "created": snap["at"], "expires": utc(self.clock() + timedelta(minutes=PROPOSAL_TTL_MIN)), "action": action,
+                    "symbol": s, "side": side, "quantity": qty, "order_type": "LMT", "limit_price": o.limit_price, "reference_price": px,
+                    "weight_now": cur.get(s, 0.0), "weight_target": tw, "value": qty * px, "trigger": reason, "origin": origin,
+                    "rationale": t.get("reason", ""), "evidence": {"source_decision": t.get("decision"), "adv_value": t.get("adv_value"), "data_date": t.get("data_date")}, "expected_return": t.get("expected_return"),
+                    "downside": None, "confidence": None, "risks": [], "portfolio_impact": {"weight": [cur.get(s, 0.0), tw],
+                    "cash_after": (snap["account"].get("cash") or 0) - (1 if side == "BUY" else -1) * qty * px},
+                    "risk_checks": checks or ["passed"], "eligible_for_approval": not checks, "model": {"origin": origin, "desk": VERSION},
+                    "uncertainty": "rules-engine decision; expected return is the engine's base case, not a calibrated forecast"}
+            self.j.append("proposal", prop)
+            made.append(prop)
+        summary = {"at": snap["at"], "origin": origin, "reason": reason, "proposals": len(made), "approvable": sum(p["eligible_for_approval"] for p in made)}
+        self.j.append("proposal_run", summary)
+        return {"summary": summary, "proposals": made}
+
     def _trades_today(self) -> int:
         d = utc(self.clock())[:10]
         return sum(1 for r in self.j.records("submit") if r["ts"][:10] == d)
+
+    def _data_age_days(self, R: dict | None = None, date: str | None = None) -> float | None:
+        """age in days of the data the proposal rests on: the production adapter's `generated` timestamp (the data.json
+        build the desk proposes from), or a proposal source's own data date; unknown age fails the check"""
+        try:
+            if date is None and R is None:
+                from .. import selection as SEL
+                R = SEL.rank(self.docs)
+            raw = str(date or R.get("market_date") or R.get("generated")).replace("Z", "+00:00")
+            t = datetime.fromisoformat(raw)
+            if t.tzinfo is None:
+                t = t.replace(tzinfo=timezone.utc)
+            return max(0.0, (self.clock() - t).total_seconds() / 86400)
+        except Exception:  # noqa: BLE001
+            return None
+
+    def _freshness(self, R: dict | None = None, date: str | None = None) -> list[str]:
+        """the source's data date when it has one (rules engine: its intelligence snapshot), else the ranking's market date"""
+        a = self._data_age_days(R, date)
+        if a is None or a > self.risk.L.max_data_age_days:
+            return [f"intelligence snapshot stale ({'unknown age' if a is None else f'{a:.1f} days'}; limit {self.risk.L.max_data_age_days:g} days)"]
+        return []
+
+    def recheck(self, p: dict, snap: dict | None = None) -> list[str]:
+        """re-run EVERY eligibility check for a proposal against the current account, quote and data: risk limits
+        (position, sector, currency, gross / net exposure, liquidity, expected return after costs, quote age), data
+        freshness, buying power. Used at approval and again at submission: an earlier pass is never trusted."""
+        snap = snap or self.sync()
+        try:
+            from .. import selection as SEL
+            Rk = SEL.rank(self.docs)
+            rows = SEL.construct(Rk, held={s: v["weight"] or 0.0 for s, v in snap["positions"].items()})["rows"]
+        except Exception:  # noqa: BLE001
+            Rk, rows = None, {}
+        q = self.b.price(p["symbol"])
+        px = q[0] if q else p["reference_price"]
+        o = Order(p["symbol"], p["side"], float(p["quantity"]), p["order_type"], p["limit_price"], key=p["key"])
+        qage = quote_age_minutes(q[1], self.clock()) if q else None            # the release's quote-age rule
+        # the daily ceiling and duplicates are checked separately at submission (trades_today = 0 here)
+        ctx = self._ctx(snap, rows, p["symbol"], px, float(p["quantity"]), 0, qage)
+        if p.get("expected_return") is not None and p.get("origin", "selection") != "selection":
+            ctx["expected_return"] = p["expected_return"]
+        if ctx.get("adv_value") is None:
+            ctx["adv_value"] = (p.get("evidence") or {}).get("adv_value") or p.get("adv_value")
+        why = self.risk.check(o, ctx) + self._freshness(Rk, (p.get("evidence") or {}).get("data_date") if p.get("origin", "selection") != "selection" else None)
+        if p["side"] == "BUY" and p["quantity"] * px > (snap["account"].get("buying_power") or snap["account"].get("cash") or 0):
+            why.append("insufficient buying power")
+        return why
 
     def _ctx(self, snap, rows, s, px, quantity, trades_today, quote_age_min):
         eq = snap["account"]["equity"] or 1.0
@@ -314,6 +422,13 @@ class Desk:
             raise ValueError(f"{pid} is {p['status']}; only 'proposed' can be decided")
         if approve and not p["eligible_for_approval"]:
             raise ValueError(f"{pid} failed risk checks: {p['risk_checks']}")
+        if approve and utc(self.clock()) > p["expires"]:
+            raise ValueError(f"{pid} has expired")
+        if approve:
+            why = self.recheck(p)
+            if why:                                               # eligible when proposed, not now: refused and journalled
+                self.j.append("approve_refused", {"id": pid, "reasons": why, "by": by})
+                raise ValueError(f"{pid} no longer passes risk checks: {why}")
         self.j.append("approve" if approve else "reject", {"id": pid, "note": note, "by": by})
         self.learning.decision(pid, "approve" if approve else "reject", note, by)
         return self.proposals()[pid]
@@ -344,6 +459,7 @@ class Desk:
                 why.append(f"price moved {px[0] / p['reference_price'] - 1:+.1%} since the proposal (> {MAX_DRIFT:.0%}): re-propose")
             if self._trades_today() >= self.risk.L.max_trades_per_day:
                 why.append(f"daily ceiling of {self.risk.L.max_trades_per_day} orders reached")
+            why += [w for w in self.recheck(p, snap) if w not in why and not w.startswith("insufficient buying power")]
             if p["side"] == "BUY" and p["quantity"] * (px[0] if px else p["reference_price"]) > (snap["account"].get("buying_power") or snap["account"].get("cash") or 0):
                 why.append("insufficient buying power now")
             if why:
@@ -351,8 +467,9 @@ class Desk:
                 out.append({"id": p["id"], "refused": why})
                 continue
             o = Order(p["symbol"], p["side"], float(p["quantity"]), p["order_type"], p["limit_price"], key=p["key"], reason=p["action"])
+            appr = [r for r in self.j.records("approve") if r["data"].get("id") == p["id"]][-1]
             try:
-                o = self.b.place(o)
+                o = self.b.place(o, approval={"kind": "approve", "id": p["id"], "hash": appr["hash"], "by": appr["data"].get("by")})
             except Exception as e:  # noqa: BLE001 - recorded; not retried automatically
                 self.j.append("submit_refused", {"id": p["id"], "reasons": [f"broker error: {type(e).__name__}: {e}"[:200]]})
                 out.append({"id": p["id"], "refused": [str(e)[:200]]})

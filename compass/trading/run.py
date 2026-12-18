@@ -1,7 +1,8 @@
 """Local paper-trading runner.
 
   python -m compass.trading.run --broker sim --once                  simulated paper account (state in paper/)
-  python -m compass.trading.run --broker ibkr --port 4002 --loop     IB Gateway (paper), cycle every 5 minutes in market hours
+  python -m compass.trading.run --broker ibkr --port 4002 --loop     IB Gateway (paper): decisions become APPROVAL-DESK PROPOSALS
+                                                                     (origin 'rules engine'); nothing is sent until approved in the desk
   python -m compass.trading.run --kill | --pause | --resume | --cancel-all | --status | --verify
   python -m compass.trading.run --publish                            write docs/paper/summary.json (no account ids)
 
@@ -65,6 +66,7 @@ def main(argv=None) -> int:
     ap.add_argument("--broker", choices=["sim", "ibkr"], default="sim")
     ap.add_argument("--docs", type=Path, default=Path("docs"))
     ap.add_argument("--state", type=Path, default=Path("paper"))
+    ap.add_argument("--desk-state", type=Path, default=Path("paper/desk"), help="approval desk state (ibkr: where rules-engine proposals go)")
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=4002)
     ap.add_argument("--client-id", type=int, default=17)
@@ -103,7 +105,11 @@ def main(argv=None) -> int:
         j.append("control", {"action": "cancel_all", "cancelled": n})
         print(f"cancelled {n}")
         return 0
-    eng = Engine(b, a.docs, a.state, rm)
+    desk = None
+    if a.broker == "ibkr":                     # the single controlled order path: proposals to the approval desk, never direct orders
+        from .desk import Desk
+        desk = Desk(b, a.docs, a.desk_state)
+    eng = Engine(b, a.docs, a.state, rm, desk=desk)
     if a.status:
         b.connect()
         print(json.dumps({"account": b.account(), "positions": {s: p.quantity for s, p in b.positions().items()}, "kill": rm.kill_switch(), "paused": rm.paused()}, default=str))
