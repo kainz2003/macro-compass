@@ -1,0 +1,20 @@
+# Research ledger (Phase D, from 2026-12-18)
+
+One line per hypothesis family: data, test, result, open issues. Details are in the linked reports. In-sample means examined before any freeze.
+
+| Date | Hypothesis / test | Data | Result | Status / open issues |
+|---|---|---|---|---|
+| 12-18 | Bank FDIC fragility (SELL_FRAGILITY) inside S&P banks | FDIC Call Reports 1997+, long S&P panel | 6m L/S +4.5% (t 1.9); FM vs v4 2016+ t 2.9; not Holm-significant (INDUSTRY_ALPHA §3) | **Frozen** `bank-fragility-v1`; forward from 2026-12 |
+| 12-18 | Bank fragility as credit-stress overlay | BAA10Y PIT states | no state dependence (Welch t −0.1); loses in recoveries (2009-12 −39%); overlay Sharpe 0.36→0.40 | in baseline.json |
+| 12-18 | Biopharma goodwill/assets | XBRL 2010+, JB panel | 6m L/S +12.8% corrected (t 3.2); best of 116, Holm 0.25; concentrated (2022-23, 2026/MRNA) | **Frozen** `biopharma-goodwill-v1`; forward from 2026-12 |
+| 12-18 | Goodwill growth / acquisition jumps / impairments | XBRL, sec_extra impairment tags | growth and jumps null; high goodwill → more impairments (21% vs 6%, t 3.3) | descriptive |
+| 12-18 | Semis capex/R&D SELL | XBRL | exploratory (INDUSTRY_ALPHA) | watchlist; not frozen |
+| 12-18 | Identity audit of ticker→CIK map | cmap | AGN mapped to Allergan Inc (fixed in the biopharma candidate only); shared CIKs CB-201601, JCI-201609, IR/TT, FOX-201903, MRK/SGP-200911; 229 stale (> 550 days) member-months | v4 features unchanged; to fix in any future version |
+| 12-18 | Macro × bank-signal interactions (10 hypotheses × level/change) | FDIC + PIT FRED/ALFRED | 0 of 20 \|t\| ≥ 2 | null (MACRO_INDUSTRY_FACTOR B) |
+| 12-18 | Macro × specialist signals (insurers, REITs, energy, semis, biopharma) | XBRL 2010+ | 0 of 24 run | null |
+| 12-18 | Factor × macro (12) + industry random-effects pooling | F["R"] 2010+ | 1 nominal; τ² ≈ 0 | null; no industry heterogeneity |
+| 12-18 | v4 IC × macro (2016+) | v4 blend4 | curve t −2.6, but timing lowers IC OOS | null after Holm |
+| 12-18 | Macro → industry (French 49, 7 pairs) | 1975+ first-release panel | Oil × CPI change t 2.3, not Holm | null (as E4) |
+| 12-18 | PIT growth/inflation/credit regimes | IP, CPI, unemployment, BAA10Y | 11-21 v4 months per regime 2016+; mean spell 3 months | per-regime models not supportable |
+| 12-18 | SMB × credit-spread level | French F-F 1975+ | t 3.8, both halves, OOS R² +2%; survives Holm (106 tests); S&P size halves t 1.8 | **watchlist** allocation hypothesis; not frozen |
+| 12-18 | Neglected small-cap mispricing (security level) | — | not testable: S&P-only universe, no coverage/ownership/borrow history | gap: CRSP + I/B/E/S (WRDS), SEC 13F |

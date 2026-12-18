@@ -242,6 +242,18 @@ The report is `claude/INDUSTRY_ALPHA.md`; results in `claude/industry_alpha_resu
 - **Analyst estimates:** I/B/E/S (WRDS) needs the user's own access; current estimates were never substituted.
 - **Not frozen:** nothing. The research-v5 question from §2h is still open.
 
+## 2j. Industry candidates forward test and macro × industry × factor screen (2026-12-18)
+The report is `claude/MACRO_INDUSTRY_FACTOR.md`; the ledger is `claude/RESEARCH_LEDGER.md`; results are in `claude/macro_industry_factor_results.json`.
+- **Frozen, research only:**
+  - `claude/forward_test_industry/bank-fragility-v1` and `biopharma-goodwill-v1`, each with spec, baseline (in-sample) and a snapshot at 2026-11;
+  - module `python -m compass.hist.fwd_industry record|track`;
+  - its own scheduled task `trig_01Wj9nbxMpJpMn6yQZwJC1L1` (cron `17 19 5 * *` UTC, first run 2027-01-05), which commits only that folder.
+  - The v3/v4 task and its folder are untouched: `candidate.record` scans every spec in `claude/forward_test/`, which is why the candidates live elsewhere.
+- **Pass rule (pre-registered):** at least 24 forward lists; 6m L/S t ≥ 2; candidate t ≥ 2 given v4; SELL below the industry.
+- **Macro screen (`macro_ixf.py`):** 90 pre-specified IC × PIT-macro tests; none survive Holm/BH; walk-forward OOS R² is negative. Industry pooling shows no heterogeneity.
+- **Only robust new result:** SMB after wide credit spreads (t 3.8, 1975+). It is a portfolio-level allocation effect and weak inside the S&P 500 (t 1.8). Watchlist only.
+- **New caches:** `HIST_DIR/macro/{INDPRO,DRTSCILM,BUSLOANS,M2SL,UMCSENT,NEWORDER}.first.json.gz` (ALFRED first releases).
+
 ## 3. Known data limits (must be stated in every result)
 
 - **Delisted-company prices: partly solved, not yet solved.** Tiingo has validated history for most removed members
@@ -254,8 +266,10 @@ The report is `claude/INDUSTRY_ALPHA.md`; results in `claude/industry_alpha_resu
   fundamentals (absent, not zero). Lehman (2008) and other pre-XBRL exits have no Company Facts.
 - The Wikipedia changes table lists 11–19 changes a year for 2009–2014 (S&P makes ~20–25+). Paired add/remove
   omissions don't move the member count, so early-period membership is incomplete. A cross-check source is needed.
-- One CIK per ticker: a ticker reused by a different issuer inside the window (e.g. AGN: Allergan Inc to 2015, then
-  Allergan plc) maps to one issuer. Interval-level resolution is still to do.
+- One CIK per ticker: a ticker reused by a different issuer inside the window maps to one issuer. Interval-level
+  resolution is still to do. Audited cases are AGN (Watson/Actavis/Allergan plc mapped to Allergan Inc, CIK 850693;
+  fixed only in `biopharma-goodwill-v1`), CB-201601/CB, JCI-201609/JCI, IR/TT, FOX-201903/FOX and MRK/SGP-200911.
+  These affect v4's features, which stay frozen as they are.
 - Bank "revenue" (`Revenues` tag) isn't comparable to industrial revenue; factor definitions must be sector-aware.
 
 ## 4. Next steps (handover)
