@@ -60,7 +60,9 @@ def site(tmp_path_factory):
     from compass.autopilot.data import close_utc
     from compass.autopilot.engine import Autopilot
     bars = json.loads((docs / "market/prices/ACWI.json").read_text())["bars"]
-    for b in bars[-30:]:                                                              # a short autonomous paper record
+    # A short representative paper record is sufficient for the UI routes. Replaying 30 cycles here made every
+    # browser test rebuild a large historical ledger and could stall before Chromium launched.
+    for b in bars[-5:]:
         Autopilot(docs, ROOT, now=close_utc(b[0]).replace(minute=45), replay=True).run()
     return docs
 

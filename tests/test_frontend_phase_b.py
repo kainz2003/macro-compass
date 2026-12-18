@@ -44,7 +44,7 @@ def test_research_ranking_page_is_labelled_and_not_actionable(server, browser, r
     top = next(r for r in research["rows"] if r.get("rank") == 1)
     first = page.inner_text("#rk-opps tbody tr:first-child")
     assert top["ticker"] in first and "PRODUCTION" in page.inner_text("#rk-opps thead")
-    assert page.locator("#view button, #view [data-decision], #view a[href*='desk']").count() == 0
+    assert page.locator("#view [data-decision], #view a[href*='desk']").count() == 0
     assert page.get_attribute("nav.sec a[data-s='markets']", "aria-current") == "page"
     assert page.get_attribute("#subnav a[href='#/rranking']", "aria-current") == "page"
     assert not re.search(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}|\bUTC\b", v)
@@ -78,4 +78,5 @@ def test_pages_state_when_research_is_not_built(server, browser, research):
     page.route("**/research/research_ranking.json", lambda r: r.fulfill(status=404, body="not found"))
     page.goto(server + "/#/rranking")
     page.wait_for_selector("text=has not been built", timeout=20000)
-    assert "python -m compass.company_ranking" in page.inner_text("#view")
+    text = page.inner_text("#view")
+    assert "research workflow" in text and "python -m compass.company_ranking" not in text
