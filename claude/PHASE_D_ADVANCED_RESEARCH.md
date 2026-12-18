@@ -152,6 +152,27 @@ earlier smoke run (11/328 removed members priced) does not survive, consistent w
   - Momentum crash control demonstrated (E1).
   - Macro drawdown overlay: consistent but not significant (E3).
 
+## 2e. Session 2026-12-18 (deep dive)
+
+Report: `claude/PHASE_D_DEEP_DIVE.md`. Command: `python -m compass.hist deepdive`.
+
+New modules:
+- `rankbt` (production-ranking buy/sell backtest; momentum sizing on a 1996+ panel cached in
+  `HIST_DIR/study/long_panel_1995.pkl`)
+- `insider` (Form 3/4/5 slim extracts in `HIST_DIR/insider/`)
+- `interact` (FF12 industries from SEC SIC in `HIST_DIR/sec/sic.json.gz`; extra items in
+  `HIST_DIR/study/pit_extra.pkl.gz`)
+- `macro_lab.e5_international` (`HIST_DIR/macro/intl.pkl`)
+
+Requires `lightgbm` (pip install).
+
+Results:
+- The production v1 BUY list does not beat the SELL list at 1–36 months; its regime tilt hurts.
+- Credit-stress risk-off replicates in 10/12 foreign markets.
+- Insider cluster buys do not work in large caps.
+- Improving accruals is the best fundamental signal (q 0.09).
+- GBM IR 0.5, not significant.
+
 ## 3. Known data limits (must be stated in every result)
 
 - **Delisted-company prices: partly solved, not yet solved.** Tiingo has validated history for most removed members

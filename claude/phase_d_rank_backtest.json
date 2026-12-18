@@ -1,0 +1,3960 @@
+{
+ "research_only": true,
+ "model": "production stock-v1, partial point-in-time reconstruction (stockresearch.v1_partial)",
+ "phases": {
+  "None": 29,
+  "Expansion": 46,
+  "Slowdown": 23,
+  "Contraction": 55,
+  "Recovery": 32
+ },
+ "sector_counts": {
+  "INDU": 153,
+  "TECH": 117,
+  "FINL": 99,
+  "DISC": 83,
+  "HLTH": 73,
+  "STAP": 55,
+  "UTIL": 47,
+  "COMM": 44,
+  "MATL": 44,
+  "ENRG": 44,
+  "REIT": 37
+ },
+ "evaluation": {
+  "last_price": {
+   "raw": {
+    "v1": {
+     "1m": {
+      "formation_months": 184,
+      "independent_periods": 184.0,
+      "top_mean": 0.010045862274494628,
+      "bottom_mean": 0.011291619892494937,
+      "universe_mean": 0.010915343908653593,
+      "spread_q": {
+       "mean": -0.0012457576180003077,
+       "nw_t": -0.5268447703744504
+      },
+      "spread_q_annualised": -0.014847089358752563,
+      "top_minus_universe": {
+       "mean": -0.0008694816341589666,
+       "nw_t": -0.6937936941545081
+      },
+      "universe_minus_bottom": {
+       "mean": -0.000376275983841341,
+       "nw_t": -0.2954148918747188
+      },
+      "share_months_spread_pos": 0.5054347826086957,
+      "p_buy_beats_sell": {
+       "mean": 0.0006960271021441033,
+       "nw_t": 0.08359701849603117,
+       "level": 0.5006960271021441
+      },
+      "spread_top10_bottom10": {
+       "mean": -0.0014042082848461513,
+       "nw_t": -0.26551164847279407
+      },
+      "rank_ic": {
+       "mean": -0.0015331520838537454,
+       "nw_t": -0.14457707457010244
+      },
+      "first_half_spread": 0.00020836913920377508,
+      "second_half_spread": -0.00269988437520439
+     },
+     "3m": {
+      "formation_months": 182,
+      "independent_periods": 60.7,
+      "top_mean": 0.03250502722730528,
+      "bottom_mean": 0.03254475241371319,
+      "universe_mean": 0.03325187040564227,
+      "spread_q": {
+       "mean": -3.9725186407914356e-05,
+       "nw_t": -0.007652360379721699
+      },
+      "spread_q_annualised": -0.00015889127733992314,
+      "top_minus_universe": {
+       "mean": -0.0007468431783369902,
+       "nw_t": -0.2639574749403907
+      },
+      "universe_minus_bottom": {
+       "mean": 0.0007071179919290778,
+       "nw_t": 0.2565895796001059
+      },
+      "share_months_spread_pos": 0.5054945054945055,
+      "p_buy_beats_sell": {
+       "mean": 0.0019329334658979912,
+       "nw_t": 0.17960381911917658,
+       "level": 0.501932933465898
+      },
+      "spread_top10_bottom10": {
+       "mean": 0.003461678359868432,
+       "nw_t": 0.29835563230465656
+      },
+      "rank_ic": {
+       "mean": 0.002286986513864008,
+       "nw_t": 0.16205798192982152
+      },
+      "first_half_spread": -0.009295761440553142,
+      "second_half_spread": 0.009216311067737317
+     },
+     "6m": {
+      "formation_months": 179,
+      "independent_periods": 29.8,
+      "top_mean": 0.07261438640024089,
+      "bottom_mean": 0.0674889156267259,
+      "universe_mean": 0.06748660221166966,
+      "spread_q": {
+       "mean": 0.005125470773514976,
+       "nw_t": 0.4328981409869765
+      },
+      "spread_q_annualised": 0.010277211997679947,
+      "top_minus_universe": {
+       "mean": 0.005127784188571231,
+       "nw_t": 0.8335677221654844
+      },
+      "universe_minus_bottom": {
+       "mean": -2.3134150562571174e-06,
+       "nw_t": -0.000370058784977172
+      },
+      "share_months_spread_pos": 0.5810055865921788,
+      "p_buy_beats_sell": {
+       "mean": 0.011579203158520197,
+       "nw_t": 0.7166278158775977,
+       "level": 0.5115792031585202
+      },
+      "spread_top10_bottom10": {
+       "mean": 0.021525398812146955,
+       "nw_t": 0.933550674730575
+      },
+      "rank_ic": {
+       "mean": 0.017390609262685385,
+       "nw_t": 0.8374759172830518
+      },
+      "first_half_spread": -0.016906241489920204,
+      "second_half_spread": 0.026912386234023093
+     },
+     "12m": {
+      "formation_months": 173,
+      "independent_periods": 14.4,
+      "top_mean": 0.13630190765323577,
+      "bottom_mean": 0.15006604651585098,
+      "universe_mean": 0.1383185750430633,
+      "spread_q": {
+       "mean": -0.013764138862615218,
+       "nw_t": -0.621101814321397
+      },
+      "spread_q_annualised": -0.013764138862615183,
+      "top_minus_universe": {
+       "mean": -0.002016667389827522,
+       "nw_t": -0.18789676194994
+      },
+      "universe_minus_bottom": {
+       "mean": -0.011747471472787699,
+       "nw_t": -0.9362970367193486
+      },
+      "share_months_spread_pos": 0.5144508670520231,
+      "p_buy_beats_sell": {
+       "mean": -0.00017164970694243437,
+       "nw_t": -0.009685066877072495,
+       "level": 0.4998283502930576
+      },
+      "spread_top10_bottom10": {
+       "mean": -0.0070751511240753386,
+       "nw_t": -0.1496759601834378
+      },
+      "rank_ic": {
+       "mean": -0.00012699241205697443,
+       "nw_t": -0.005544970740638091
+      },
+      "first_half_spread": -0.03098822814999216,
+      "second_half_spread": 0.0032619723869757866
+     },
+     "24m": {
+      "formation_months": 161,
+      "independent_periods": 6.7,
+      "top_mean": 0.25964109183240064,
+      "bottom_mean": 0.3071773880800668,
+      "universe_mean": 0.2803789411226015,
+      "spread_q": {
+       "mean": -0.04753629624766613,
+       "nw_t": -1.2715726257341304
+      },
+      "spread_q_annualised": -0.024057530510976366,
+      "top_minus_universe": {
+       "mean": -0.020737849290200866,
+       "nw_t": -1.2318670313684301
+      },
+      "universe_minus_bottom": {
+       "mean": -0.02679844695746526,
+       "nw_t": -1.2176769696422516
+      },
+      "share_months_spread_pos": 0.4720496894409938,
+      "p_buy_beats_sell": {
+       "mean": -0.01687129809956996,
+       "nw_t": -0.9729675354407424,
+       "level": 0.48312870190043006
+      },
+      "spread_top10_bottom10": {
+       "mean": -0.009783750816095905,
+       "nw_t": -0.13639462790016157
+      },
+      "rank_ic": {
+       "mean": -0.01802946655027243,
+       "nw_t": -0.8103866001858365
+      },
+      "first_half_spread": -0.05221300618567961,
+      "second_half_spread": -0.04291732346938121
+     },
+     "36m": {
+      "formation_months": 149,
+      "independent_periods": 4.1,
+      "top_mean": 0.4164795658750744,
+      "bottom_mean": 0.4240662508803505,
+      "universe_mean": 0.4204272387873175,
+      "spread_q": {
+       "mean": -0.007586685005276119,
+       "nw_t": -0.21935774992489399
+      },
+      "spread_q_annualised": -0.0025353174038971193,
+      "top_minus_universe": {
+       "mean": -0.003947672912243134,
+       "nw_t": -0.24654648646091232
+      },
+      "universe_minus_bottom": {
+       "mean": -0.003639012093032985,
+       "nw_t": -0.18373136939277743
+      },
+      "share_months_spread_pos": 0.4563758389261745,
+      "p_buy_beats_sell": {
+       "mean": 0.009672497268799795,
+       "nw_t": 0.7014652803880411,
+       "level": 0.5096724972687998
+      },
+      "spread_top10_bottom10": {
+       "mean": 0.08779423430645172,
+       "nw_t": 0.9850573408570974
+      },
+      "rank_ic": {
+       "mean": 0.016747458378382752,
+       "nw_t": 0.9370869676217228
+      },
+      "first_half_spread": -0.004452786849230257,
+      "second_half_spread": -0.010678797852574702
+     }
+    },
+    "regime": {
+     "1m": {
+      "formation_months": 155,
+      "independent_periods": 155.0,
+      "top_mean": 0.007725174996651659,
+      "bottom_mean": 0.011391637863980337,
+      "universe_mean": 0.009929326329409868,
+      "spread_q": {
+       "mean": -0.0036664628673286764,
+       "nw_t": -1.349149090056589
+      },
+      "spread_q_annualised": -0.04312107415729105,
+      "top_minus_universe": {
+       "mean": -0.0022041513327582104,
+       "nw_t": -1.3705743556589747
+      },
+      "universe_minus_bottom": {
+       "mean": -0.0014623115345704664,
+       "nw_t": -0.9845199055322489
+      },
+      "share_months_spread_pos": 0.4774193548387097,
+      "p_buy_beats_sell": {
+       "mean": -0.009674579839576503,
+       "nw_t": -0.9503656951786055,
+       "level": 0.49032542016042346
+      },
+      "spread_top10_bottom10": {
+       "mean": 0.0002802693623239567,
+       "nw_t": 0.06919598780257862
+      },
+      "rank_ic": {
+       "mean": -0.010199929375719608,
+       "nw_t": -0.7597301264350528
+      },
+      "first_half_spread": -0.004558240744549134,
+      "second_half_spread": -0.0027861180398161727
+     },
+     "3m": {
+      "formation_months": 153,
+      "independent_periods": 51.0,
+      "top_mean": 0.025754336585701344,
+      "bottom_mean": 0.028354717219744113,
+      "universe_mean": 0.02908936268842977,
+      "spread_q": {
+       "mean": -0.0026003806340427643,
+       "nw_t": -0.45896707965379335
+      },
+      "spread_q_annualised": -0.010361020948676858,
+      "top_minus_universe": {
+       "mean": -0.0033350261027284196,
+       "nw_t": -1.037111036276222
+      },
+      "universe_minus_bottom": {
+       "mean": 0.0007346454686856567,
+       "nw_t": 0.2129907107304262
+      },
+      "share_months_spread_pos": 0.4444444444444444,
+      "p_buy_beats_sell": {
+       "mean": -0.005804705860409083,
+       "nw_t": -0.460954903774296,
+       "level": 0.49419529413959096
+      },
+      "spread_top10_bottom10": {
+       "mean": 0.005084089119611963,
+       "nw_t": 0.5963550317590249
+      },
+      "rank_ic": {
+       "mean": -0.0051122517274590105,
+       "nw_t": -0.3079913338389692
+      },
+      "first_half_spread": -0.01461901639492135,
+      "second_half_spread": 0.009262168948123112
+     },
+     "6m": {
+      "formation_months": 150,
+      "independent_periods": 25.0,
+      "top_mean": 0.059867186643342965,
+      "bottom_mean": 0.05488239523335635,
+      "universe_mean": 0.05873053000020211,
+      "spread_q": {
+       "mean": 0.00498479140998661,
+       "nw_t": 0.45443887635700675
+      },
+      "spread_q_annualised": 0.009994430965374113,
+      "top_minus_universe": {
+       "mean": 0.0011366566431408466,
+       "nw_t": 0.18844290833733765
+      },
+      "universe_minus_bottom": {
+       "mean": 0.0038481347668457683,
+       "nw_t": 0.5998479553449356
+      },
+      "share_months_spread_pos": 0.5133333333333333,
+      "p_buy_beats_sell": {
+       "mean": 0.0007293938784886104,
+       "nw_t": 0.04339961248805422,
+       "level": 0.5007293938784886
+      },
+      "spread_top10_bottom10": {
+       "mean": 0.01187043098320851,
+       "nw_t": 0.6702069471937194
+      },
+      "rank_ic": {
+       "mean": -7.115554553170848e-05,
+       "nw_t": -0.003245756138171641
+      },
+      "first_half_spread": -0.016385287189543168,
+      "second_half_spread": 0.026354870009516387
+     },
+     "12m": {
+      "formation_months": 144,
+      "independent_periods": 12.0,
+      "top_mean": 0.1109301331889378,
+      "bottom_mean": 0.12105068403322868,
+      "universe_mean": 0.1196124437044589,
+      "spread_q": {
+       "mean": -0.010120550844290869,
+       "nw_t": -0.6309808644510565
+      },
+      "spread_q_annualised": -0.010120550844290865,
+      "top_minus_universe": {
+       "mean": -0.00868231051552107,
+       "nw_t": -0.7890532752476555
+      },
+      "universe_minus_bottom": {
+       "mean": -0.0014382403287697934,
+       "nw_t": -0.17798817068788714
+      },
+      "share_months_spread_pos": 0.4375,
+      "p_buy_beats_sell": {
+       "mean": -0.016748613154293247,
+       "nw_t": -1.071319772466682,
+       "level": 0.4832513868457067
+      },
+      "spread_top10_bottom10": {
+       "mean": 0.02394590005268525,
+       "nw_t": 0.645582974717677
+      },
+      "rank_ic": {
+       "mean": -0.022839534419159722,
+       "nw_t": -1.0826877401200392
+      },
+      "first_half_spread": -0.0263490969019397,
+      "second_half_spread": 0.006107995213357965
+     },
+     "24m": {
+      "formation_months": 132,
+      "independent_periods": 5.5,
+      "top_mean": 0.19964036021583034,
+      "bottom_mean": 0.254473667115629,
+      "universe_mean": 0.24193424602956895,
+      "spread_q": {
+       "mean": -0.054833306899798644,
+       "nw_t": -2.465303395148135
+      },
+      "spread_q_annualised": -0.027803161340152593,
+      "top_minus_universe": {
+       "mean": -0.042293885813738594,
+       "nw_t": -3.0721043998990116
+      },
+      "universe_minus_bottom": {
+       "mean": -0.01253942108606006,
+       "nw_t": -0.8453624349543181
+      },
+      "share_months_spread_pos": 0.3787878787878788,
+      "p_buy_beats_sell": {
+       "mean": -0.044118717603382644,
+       "nw_t": -3.4141375656394546,
+       "level": 0.45588128239661735
+      },
+      "spread_top10_bottom10": {
+       "mean": -0.05794440277309487,
+       "nw_t": -1.5251758112968692
+      },
+      "rank_ic": {
+       "mean": -0.05926742414586837,
+       "nw_t": -3.240685957184884
+      },
+      "first_half_spread": -0.0735356103443165,
+      "second_half_spread": -0.0361310034552808
+     },
+     "36m": {
+      "formation_months": 120,
+      "independent_periods": 3.3,
+      "top_mean": 0.34787392464559824,
+      "bottom_mean": 0.3874791098166984,
+      "universe_mean": 0.3831809671261202,
+      "spread_q": {
+       "mean": -0.039605185171100205,
+       "nw_t": -2.565630545490989
+      },
+      "spread_q_annualised": -0.013379953094757813,
+      "top_minus_universe": {
+       "mean": -0.035307042480522015,
+       "nw_t": -2.1487812617135935
+      },
+      "universe_minus_bottom": {
+       "mean": -0.004298142690578186,
+       "nw_t": -0.22617479424656356
+      },
+      "share_months_spread_pos": 0.39166666666666666,
+      "p_buy_beats_sell": {
+       "mean": -0.03001719567601433,
+       "nw_t": -3.19266162891854,
+       "level": 0.46998280432398565
+      },
+      "spread_top10_bottom10": {
+       "mean": -0.036457877244684085,
+       "nw_t": -0.6206891063985306
+      },
+      "rank_ic": {
+       "mean": -0.044030043187625344,
+       "nw_t": -2.906252441428699
+      },
+      "first_half_spread": -0.037788298882162716,
+      "second_half_spread": -0.04142207146003771
+     }
+    },
+    "momentum": {
+     "1m": {
+      "formation_months": 184,
+      "independent_periods": 184.0,
+      "top_mean": 0.011032323073505773,
+      "bottom_mean": 0.009973965046787237,
+      "universe_mean": 0.010907097313212613,
+      "spread_q": {
+       "mean": 0.0010583580267185364,
+       "nw_t": 0.3219909579839952
+      },
+      "spread_q_annualised": 0.012774485783534573,
+      "top_minus_universe": {
+       "mean": 0.00012522576029315715,
+       "nw_t": 0.076268818580053
+      },
+      "universe_minus_bottom": {
+       "mean": 0.0009331322664253791,
+       "nw_t": 0.49313854045112854
+      },
+      "share_months_spread_pos": 0.5163043478260869,
+      "p_buy_beats_sell": {
+       "mean": 0.005970987695188716,
+       "nw_t": 0.5677167369019082,
+       "level": 0.5059709876951888
+      },
+      "spread_top10_bottom10": {
+       "mean": 0.00542868749133661,
+       "nw_t": 0.679318210116579
+      },
+      "rank_ic": {
+       "mean": 0.003865484157365204,
+       "nw_t": 0.27196007871044625
+      },
+      "first_half_spread": 0.0021811911346866254,
+      "second_half_spread": -6.447508124955236e-05
+     },
+     "3m": {
+      "formation_months": 182,
+      "independent_periods": 60.7,
+      "top_mean": 0.03515268108509229,
+      "bottom_mean": 0.03012178435043971,
+      "universe_mean": 0.033203350235620356,
+      "spread_q": {
+       "mean": 0.005030896734652578,
+       "nw_t": 0.6745314917294473
+      },
+      "spread_q_annualised": 0.020275956437346032,
+      "top_minus_universe": {
+       "mean": 0.0019493308494719253,
+       "nw_t": 0.5682856323987537
+      },
+      "universe_minus_bottom": {
+       "mean": 0.0030815658851806515,
+       "nw_t": 0.673908472156953
+      },
+      "share_months_spread_pos": 0.554945054945055,
+      "p_buy_beats_sell": {
+       "mean": 0.007862806570129428,
+       "nw_t": 0.5588655476159591,
+       "level": 0.5078628065701294
+      },
+      "spread_top10_bottom10": {
+       "mean": 0.018083028271324415,
+       "nw_t": 0.9065250455324175
+      },
+      "rank_ic": {
+       "mean": 0.007000754911352392,
+       "nw_t": 0.375399721513714
+      },
+      "first_half_spread": 0.0034461896295232444,
+      "second_half_spread": 0.006615603839781911
+     },
+     "6m": {
+      "formation_months": 179,
+      "independent_periods": 29.8,
+      "top_mean": 0.07449474840144134,
+      "bottom_mean": 0.06263617324532475,
+      "universe_mean": 0.06737280484965778,
+      "spread_q": {
+       "mean": 0.01185857515611659,
+       "nw_t": 0.7273072520124205
+      },
+      "spread_q_annualised": 0.02385777611696649,
+      "top_minus_universe": {
+       "mean": 0.0071219435517835454,
+       "nw_t": 0.9698133407613863
+      },
+      "universe_minus_bottom": {
+       "mean": 0.004736631604333046,
+       "nw_t": 0.47756231473613214
+      },
+      "share_months_spread_pos": 0.5865921787709497,
+      "p_buy_beats_sell": {
+       "mean": 0.019346720771658752,
+       "nw_t": 0.980710391556587,
+       "level": 0.5193467207716588
+      },
+      "spread_top10_bottom10": {
+       "mean": 0.05084651435871739,
+       "nw_t": 1.1860691148422458
+      },
+      "rank_ic": {
+       "mean": 0.01889970091042988,
+       "nw_t": 0.7622469457275143
+      },
+      "first_half_spread": 0.008051594329627291,
+      "second_half_spread": 0.015623256195644898
+     },
+     "12m": {
+      "formation_months": 173,
+      "independent_periods": 14.4,
+      "top_mean": 0.1420746721177706,
+      "bottom_mean": 0.1421816680173875,
+      "universe_mean": 0.13819505629037673,
+      "spread_q": {
+       "mean": -0.00010699589961686645,
+       "nw_t": -0.0037203744169992036
+      },
+      "spread_q_annualised": -0.0001069958996168241,
+      "top_minus_universe": {
+       "mean": 0.0038796158273939237,
+       "nw_t": 0.3197735188017494
+      },
+      "universe_minus_bottom": {
+       "mean": -0.003986611727010791,
+       "nw_t": -0.2165523263437242
+      },
+      "share_months_spread_pos": 0.5317919075144508,
+      "p_buy_beats_sell": {
+       "mean": 0.010699373414165077,
+       "nw_t": 0.4489457777023315,
+       "level": 0.510699373414165
+      },
+      "spread_top10_bottom10": {
+       "mean": 0.04247525412943562,
+       "nw_t": 0.6574313744740735
+      },
+      "rank_ic": {
+       "mean": 0.007552176180633132,
+       "nw_t": 0.24900572243283223
+      },
+      "first_half_spread": 0.008267173857000938,
+      "second_half_spread": -0.008384910831445963
+     },
+     "24m": {
+      "formation_months": 161,
+      "independent_periods": 6.7,
+      "top_mean": 0.27952867998175945,
+      "bottom_mean": 0.2867770725720581,
+      "universe_mean": 0.2800834402626767,
+      "spread_q": {
+       "mean": -0.007248392590298598,
+       "nw_t": -0.12097163890173539
+      },
+      "spread_q_annualised": -0.00363078760446367,
+      "top_minus_universe": {
+       "mean": -0.0005547602809172287,
+       "nw_t": -0.018826906358227778
+      },
+      "universe_minus_bottom": {
+       "mean": -0.006693632309381363,
+       "nw_t": -0.19060682674861262
+      },
+      "share_months_spread_pos": 0.546583850931677,
+      "p_buy_beats_sell": {
+       "mean": 0.0031771364524033866,
+       "nw_t": 0.11824530340752294,
+       "level": 0.5031771364524035
+      },
+      "spread_top10_bottom10": {
+       "mean": 0.05370697174545765,
+       "nw_t": 0.39475245738126874
+      },
+      "rank_ic": {
+       "mean": -0.007288348904281334,
+       "nw_t": -0.2135464826833303
+      },
+      "first_half_spread": 0.0018717095672873406,
+      "second_half_spread": -0.01625590089408718
+     },
+     "36m": {
+      "formation_months": 149,
+      "independent_periods": 4.1,
+      "top_mean": 0.43401658282504296,
+      "bottom_mean": 0.3838805037158113,
+      "universe_mean": 0.4202867979266492,
+      "spread_q": {
+       "mean": 0.05013607910923161,
+       "nw_t": 0.7721394732926878
+      },
+      "spread_q_annualised": 0.016440262953369533,
+      "top_minus_universe": {
+       "mean": 0.013729784898393785,
+       "nw_t": 0.5593243374206304
+      },
+      "universe_minus_bottom": {
+       "mean": 0.03640629421083782,
+       "nw_t": 0.8246496001859006
+      },
+      "share_months_spread_pos": 0.6912751677852349,
+      "p_buy_beats_sell": {
+       "mean": 0.03260277426188126,
+       "nw_t": 1.254095486870577,
+       "level": 0.5326027742618813
+      },
+      "spread_top10_bottom10": {
+       "mean": 0.1198718941375438,
+       "nw_t": 0.7537446193853362
+      },
+      "rank_ic": {
+       "mean": 0.03906416827834987,
+       "nw_t": 1.2312802992875855
+      },
+      "first_half_spread": 0.09751604666061171,
+      "second_half_spread": 0.0033878444585365573
+     }
+    },
+    "quality": {
+     "1m": {
+      "formation_months": 184,
+      "independent_periods": 184.0,
+      "top_mean": 0.011209028912165946,
+      "bottom_mean": 0.012168433419566643,
+      "universe_mean": 0.010908055153713044,
+      "spread_q": {
+       "mean": -0.0009594045074006946,
+       "nw_t": -0.5749201580694234
+      },
+      "spread_q_annualised": -0.011452297787417964,
+      "top_minus_universe": {
+       "mean": 0.00030097375845290476,
+       "nw_t": 0.4504313475633894
+      },
+      "universe_minus_bottom": {
+       "mean": -0.0012603782658535993,
+       "nw_t": -1.094472021606436
+      },
+      "share_months_spread_pos": 0.5,
+      "p_buy_beats_sell": {
+       "mean": 0.0035216966871531074,
+       "nw_t": 0.6355149341078701,
+       "level": 0.5035216966871531
+      },
+      "spread_top10_bottom10": {
+       "mean": 0.0003005519798976979,
+       "nw_t": 0.06942281661075084
+      },
+      "rank_ic": {
+       "mean": 0.004578994045417172,
+       "nw_t": 0.6818802986854114
+      },
+      "first_half_spread": -0.000438402785246183,
+      "second_half_spread": -0.0014804062295552063
+     },
+     "3m": {
+      "formation_months": 182,
+      "independent_periods": 60.7,
+      "top_mean": 0.033360630619986203,
+      "bottom_mean": 0.0377496510625346,
+      "universe_mean": 0.03330394746721807,
+      "spread_q": {
+       "mean": -0.00438902044254839,
+       "nw_t": -0.9976757379955
+      },
+      "spread_q_annualised": -0.017440838588029584,
+      "top_minus_universe": {
+       "mean": 5.668315276813074e-05,
+       "nw_t": 0.03058589858189288
+      },
+      "universe_minus_bottom": {
+       "mean": -0.00444570359531652,
+       "nw_t": -1.5274890221974777
+      },
+      "share_months_spread_pos": 0.4945054945054945,
+      "p_buy_beats_sell": {
+       "mean": 0.0013729508097843621,
+       "nw_t": 0.15944860474068653,
+       "level": 0.5013729508097844
+      },
+      "spread_top10_bottom10": {
+       "mean": -0.007515509599405983,
+       "nw_t": -0.6666178748767546
+      },
+      "rank_ic": {
+       "mean": 0.00420462079344922,
+       "nw_t": 0.4105550195887185
+      },
+      "first_half_spread": -0.003975337133510852,
+      "second_half_spread": -0.004802703751585927
+     },
+     "6m": {
+      "formation_months": 179,
+      "independent_periods": 29.8,
+      "top_mean": 0.06766536372041931,
+      "bottom_mean": 0.07733806257185048,
+      "universe_mean": 0.06760213721509234,
+      "spread_q": {
+       "mean": -0.009672698851431178,
+       "nw_t": -0.9713736307173199
+      },
+      "spread_q_annualised": -0.019251836599791905,
+      "top_minus_universe": {
+       "mean": 6.322650532697458e-05,
+       "nw_t": 0.015228531646037262
+      },
+      "universe_minus_bottom": {
+       "mean": -0.009735925356758154,
+       "nw_t": -1.505678610096181
+      },
+      "share_months_spread_pos": 0.5195530726256983,
+      "p_buy_beats_sell": {
+       "mean": 0.004010730949040506,
+       "nw_t": 0.32809056752304144,
+       "level": 0.5040107309490405
+      },
+      "spread_top10_bottom10": {
+       "mean": -0.027453495405035482,
+       "nw_t": -0.9936507689521756
+      },
+      "rank_ic": {
+       "mean": 0.005789457343871133,
+       "nw_t": 0.3878917713695852
+      },
+      "first_half_spread": -0.010076948357198898,
+      "second_half_spread": -0.009272941006838654
+     },
+     "12m": {
+      "formation_months": 173,
+      "independent_periods": 14.4,
+      "top_mean": 0.14117896034992566,
+      "bottom_mean": 0.15309944341174192,
+      "universe_mean": 0.13850913097096515,
+      "spread_q": {
+       "mean": -0.011920483061816287,
+       "nw_t": -0.6200290689374123
+      },
+      "spread_q_annualised": -0.011920483061816256,
+      "top_minus_universe": {
+       "mean": 0.0026698293789605056,
+       "nw_t": 0.3082573577607274
+      },
+      "universe_minus_bottom": {
+       "mean": -0.014590312440776793,
+       "nw_t": -1.2545872746293452
+      },
+      "share_months_spread_pos": 0.5664739884393064,
+      "p_buy_beats_sell": {
+       "mean": 0.010624628097814375,
+       "nw_t": 0.6972875145198465,
+       "level": 0.5106246280978144
+      },
+      "spread_top10_bottom10": {
+       "mean": -0.0408221492497917,
+       "nw_t": -0.8475538016942478
+      },
+      "rank_ic": {
+       "mean": 0.012521142205051424,
+       "nw_t": 0.6688842023217426
+      },
+      "first_half_spread": -0.014420058171278333,
+      "second_half_spread": -0.00944963870073886
+     },
+     "24m": {
+      "formation_months": 161,
+      "independent_periods": 6.7,
+      "top_mean": 0.3005889816792461,
+      "bottom_mean": 0.3016107485860983,
+      "universe_mean": 0.28091596129959334,
+      "spread_q": {
+       "mean": -0.0010217669068522592,
+       "nw_t": -0.027397934387627824
+      },
+      "spread_q_annualised": -0.0005110140210909941,
+      "top_minus_universe": {
+       "mean": 0.01967302037965269,
+       "nw_t": 1.3262039259145895
+      },
+      "universe_minus_bottom": {
+       "mean": -0.020694787286504947,
+       "nw_t": -0.7674588668552247
+      },
+      "share_months_spread_pos": 0.639751552795031,
+      "p_buy_beats_sell": {
+       "mean": 0.027175286530845853,
+       "nw_t": 1.4644537126116612,
+       "level": 0.5271752865308458
+      },
+      "spread_top10_bottom10": {
+       "mean": 0.0193679502082303,
+       "nw_t": 0.2939224137940717
+      },
+      "rank_ic": {
+       "mean": 0.031362866511709844,
+       "nw_t": 1.4570014380774952
+      },
+      "first_half_spread": -0.01429666568065791,
+      "second_half_spread": 0.012089244227770607
+     },
+     "36m": {
+      "formation_months": 149,
+      "independent_periods": 4.1,
+      "top_mean": 0.45003461121829996,
+      "bottom_mean": 0.42410478341165786,
+      "universe_mean": 0.4219880331506137,
+      "spread_q": {
+       "mean": 0.025929827806642214,
+       "nw_t": 0.5488216699556726
+      },
+      "spread_q_annualised": 0.00856962763745206,
+      "top_minus_universe": {
+       "mean": 0.028046578067686363,
+       "nw_t": 1.0646440271840985
+      },
+      "universe_minus_bottom": {
+       "mean": -0.002116750261044145,
+       "nw_t": -0.07868769860844037
+      },
+      "share_months_spread_pos": 0.6375838926174496,
+      "p_buy_beats_sell": {
+       "mean": 0.040281793101622144,
+       "nw_t": 1.994851705291423,
+       "level": 0.5402817931016222
+      },
+      "spread_top10_bottom10": {
+       "mean": 0.09612083987598563,
+       "nw_t": 1.1894877559050052
+      },
+      "rank_ic": {
+       "mean": 0.051383282043779746,
+       "nw_t": 2.072132415664566
+      },
+      "first_half_spread": -0.006639708333972713,
+      "second_half_spread": 0.058065103465382274
+     }
+    },
+    "value": {
+     "1m": {
+      "formation_months": 184,
+      "independent_periods": 184.0,
+      "top_mean": 0.011301701654046321,
+      "bottom_mean": 0.011415497748941263,
+      "universe_mean": 0.011004852097479579,
+      "spread_q": {
+       "mean": -0.0001137960948949416,
+       "nw_t": -0.07640562505540785
+      },
+      "spread_q_annualised": -0.0013646987924698095,
+      "top_minus_universe": {
+       "mean": 0.0002968495565667389,
+       "nw_t": 0.3512817201778512
+      },
+      "universe_minus_bottom": {
+       "mean": -0.00041064565146168067,
+       "nw_t": -0.42310038664933486
+      },
+      "share_months_spread_pos": 0.45108695652173914,
+      "p_buy_beats_sell": {
+       "mean": 0.0034610650926974328,
+       "nw_t": 0.6461906441806982,
+       "level": 0.5034610650926974
+      },
+      "spread_top10_bottom10": {
+       "mean": -0.00459787983341282,
+       "nw_t": -1.2727356343918235
+      },
+      "rank_ic": {
+       "mean": 0.004309000304895811,
+       "nw_t": 0.6677580993311948
+      },
+      "first_half_spread": -0.00043209337572083334,
+      "second_half_spread": 0.0002045011859309501
+     },
+     "3m": {
+      "formation_months": 182,
+      "independent_periods": 60.7,
+      "top_mean": 0.033185846447047064,
+      "bottom_mean": 0.03644165080108024,
+      "universe_mean": 0.03354886551255671,
+      "spread_q": {
+       "mean": -0.0032558043540331797,
+       "nw_t": -0.9434319692698916
+      },
+      "spread_q_annualised": -0.012959753781333294,
+      "top_minus_universe": {
+       "mean": -0.00036301906550963967,
+       "nw_t": -0.1737004314041589
+      },
+      "universe_minus_bottom": {
+       "mean": -0.00289278528852354,
+       "nw_t": -1.3324498787121062
+      },
+      "share_months_spread_pos": 0.43956043956043955,
+      "p_buy_beats_sell": {
+       "mean": -0.0005290317851270864,
+       "nw_t": -0.07019648321467138,
+       "level": 0.4994709682148729
+      },
+      "spread_top10_bottom10": {
+       "mean": -0.022724774980832044,
+       "nw_t": -2.4921508661454785
+      },
+      "rank_ic": {
+       "mean": -0.0012212134430426398,
+       "nw_t": -0.13147745569229796
+      },
+      "first_half_spread": -0.0042917486090458855,
+      "second_half_spread": -0.002219860099020473
+     },
+     "6m": {
+      "formation_months": 179,
+      "independent_periods": 29.8,
+      "top_mean": 0.06740801686174061,
+      "bottom_mean": 0.07404515808752728,
+      "universe_mean": 0.06804241110229527,
+      "spread_q": {
+       "mean": -0.006637141225786674,
+       "nw_t": -1.0155504835444022
+      },
+      "spread_q_annualised": -0.013230230807922183,
+      "top_minus_universe": {
+       "mean": -0.0006343942405546512,
+       "nw_t": -0.14286480093824275
+      },
+      "universe_minus_bottom": {
+       "mean": -0.006002746985232022,
+       "nw_t": -1.5292044496453003
+      },
+      "share_months_spread_pos": 0.4134078212290503,
+      "p_buy_beats_sell": {
+       "mean": 0.0007727402992672608,
+       "nw_t": 0.08417379261798844,
+       "level": 0.5007727402992673
+      },
+      "spread_top10_bottom10": {
+       "mean": -0.05530177073912321,
+       "nw_t": -2.478503591256809
+      },
+      "rank_ic": {
+       "mean": 0.0007494928703575922,
+       "nw_t": 0.07147353318981706
+      },
+      "first_half_spread": -0.010216842767649404,
+      "second_half_spread": -0.003097214145500197
+     },
+     "12m": {
+      "formation_months": 173,
+      "independent_periods": 14.4,
+      "top_mean": 0.1435384894983594,
+      "bottom_mean": 0.14815004532155915,
+      "universe_mean": 0.13931636383636217,
+      "spread_q": {
+       "mean": -0.004611555823199749,
+       "nw_t": -0.32669011338756204
+      },
+      "spread_q_annualised": -0.00461155582319972,
+      "top_minus_universe": {
+       "mean": 0.004222125661997229,
+       "nw_t": 0.3830838263773174
+      },
+      "universe_minus_bottom": {
+       "mean": -0.00883368148519698,
+       "nw_t": -1.1287592699976592
+      },
+      "share_months_spread_pos": 0.4046242774566474,
+      "p_buy_beats_sell": {
+       "mean": 0.002546578672158002,
+       "nw_t": 0.2049551660302125,
+       "level": 0.5025465786721581
+      },
+      "spread_top10_bottom10": {
+       "mean": -0.08554890044242955,
+       "nw_t": -2.055070295841009
+      },
+      "rank_ic": {
+       "mean": 0.004504919639808995,
+       "nw_t": 0.32177312347611675
+      },
+      "first_half_spread": -0.01710252357308287,
+      "second_half_spread": 0.007735837584730693
+     },
+     "24m": {
+      "formation_months": 161,
+      "independent_periods": 6.7,
+      "top_mean": 0.27412805866323586,
+      "bottom_mean": 0.30920124320923786,
+      "universe_mean": 0.2821733614592482,
+      "spread_q": {
+       "mean": -0.035073184546002036,
+       "nw_t": -1.3827001151154987
+      },
+      "spread_q_annualised": -0.017693115439987417,
+      "top_minus_universe": {
+       "mean": -0.00804530279601233,
+       "nw_t": -0.5235984888166269
+      },
+      "universe_minus_bottom": {
+       "mean": -0.02702788174998971,
+       "nw_t": -1.5822928056966858
+      },
+      "share_months_spread_pos": 0.33540372670807456,
+      "p_buy_beats_sell": {
+       "mean": 0.005107227263285986,
+       "nw_t": 0.27019142555388637,
+       "level": 0.505107227263286
+      },
+      "spread_top10_bottom10": {
+       "mean": -0.08780468355350307,
+       "nw_t": -2.214720848120344
+      },
+      "rank_ic": {
+       "mean": 0.007050822650283338,
+       "nw_t": 0.3214454603126031
+      },
+      "first_half_spread": -0.029726034692723745,
+      "second_half_spread": -0.04035432020356084
+     },
+     "36m": {
+      "formation_months": 149,
+      "independent_periods": 4.1,
+      "top_mean": 0.3972093692900733,
+      "bottom_mean": 0.46241087980792317,
+      "universe_mean": 0.42411135248434123,
+      "spread_q": {
+       "mean": -0.0652015105178499,
+       "nw_t": -1.699054989317063
+      },
+      "spread_q_annualised": -0.022224088027508415,
+      "top_minus_universe": {
+       "mean": -0.02690198319426796,
+       "nw_t": -1.1114944516401362
+      },
+      "universe_minus_bottom": {
+       "mean": -0.03829952732358195,
+       "nw_t": -1.6148626171194624
+      },
+      "share_months_spread_pos": 0.37583892617449666,
+      "p_buy_beats_sell": {
+       "mean": -0.0017728469782140922,
+       "nw_t": -0.07716534866481459,
+       "level": 0.4982271530217859
+      },
+      "spread_top10_bottom10": {
+       "mean": -0.11153584163750399,
+       "nw_t": -2.767999400503026
+      },
+      "rank_ic": {
+       "mean": 0.004804446363737154,
+       "nw_t": 0.1645433418856851
+      },
+      "first_half_spread": -0.0672063678596012,
+      "second_half_spread": -0.06322338460732195
+     }
+    },
+    "v1_no_regime": {
+     "1m": {
+      "formation_months": 184,
+      "independent_periods": 184.0,
+      "top_mean": 0.011550769786737991,
+      "bottom_mean": 0.010820447486055436,
+      "universe_mean": 0.010905992716662236,
+      "spread_q": {
+       "mean": 0.0007303223006825558,
+       "nw_t": 0.2903079535945116
+      },
+      "spread_q_annualised": 0.008799155910071521,
+      "top_minus_universe": {
+       "mean": 0.000644777070075755,
+       "nw_t": 0.5823276839588969
+      },
+      "universe_minus_bottom": {
+       "mean": 8.554523060680081e-05,
+       "nw_t": 0.053805880761557144
+      },
+      "share_months_spread_pos": 0.5163043478260869,
+      "p_buy_beats_sell": {
+       "mean": 0.00650923358007633,
+       "nw_t": 0.7981127489323929,
+       "level": 0.5065092335800764
+      },
+      "spread_top10_bottom10": {
+       "mean": 0.000730477588692244,
+       "nw_t": 0.12468349677566395
+      },
+      "rank_ic": {
+       "mean": 0.007913006263800211,
+       "nw_t": 0.73713329164836
+      },
+      "first_half_spread": 0.00048321857791631755,
+      "second_half_spread": 0.0009774260234487941
+     },
+     "3m": {
+      "formation_months": 182,
+      "independent_periods": 60.7,
+      "top_mean": 0.034831337587620165,
+      "bottom_mean": 0.033361026415857184,
+      "universe_mean": 0.03320510359533686,
+      "spread_q": {
+       "mean": 0.0014703111717629769,
+       "nw_t": 0.2451139757006687
+      },
+      "spread_q_annualised": 0.0058942282955385394,
+      "top_minus_universe": {
+       "mean": 0.001626233992283297,
+       "nw_t": 0.6224444467068455
+      },
+      "universe_minus_bottom": {
+       "mean": -0.0001559228205203187,
+       "nw_t": -0.04114200930326759
+      },
+      "share_months_spread_pos": 0.5274725274725275,
+      "p_buy_beats_sell": {
+       "mean": 0.007052897509158025,
+       "nw_t": 0.6211265733454554,
+       "level": 0.5070528975091579
+      },
+      "spread_top10_bottom10": {
+       "mean": -0.0006887692961412092,
+       "nw_t": -0.0472584191613691
+      },
+      "rank_ic": {
+       "mean": 0.009919672573193919,
+       "nw_t": 0.6643091576833798
+      },
+      "first_half_spread": -0.001024950373542316,
+      "second_half_spread": 0.00396557271706827
+     },
+     "6m": {
+      "formation_months": 179,
+      "independent_periods": 29.8,
+      "top_mean": 0.0737778048116686,
+      "bottom_mean": 0.06924409855377896,
+      "universe_mean": 0.0673562165961993,
+      "spread_q": {
+       "mean": 0.004533706257889639,
+       "nw_t": 0.33605316391159135
+      },
+      "spread_q_annualised": 0.009087967008212017,
+      "top_minus_universe": {
+       "mean": 0.0064215882154692976,
+       "nw_t": 1.1145528077523554
+      },
+      "universe_minus_bottom": {
+       "mean": -0.001887881957579659,
+       "nw_t": -0.2250586398773354
+      },
+      "share_months_spread_pos": 0.5754189944134078,
+      "p_buy_beats_sell": {
+       "mean": 0.016196602788314838,
+       "nw_t": 0.9939468183780549,
+       "level": 0.5161966027883148
+      },
+      "spread_top10_bottom10": {
+       "mean": 0.012299658586141059,
+       "nw_t": 0.40149264154497294
+      },
+      "rank_ic": {
+       "mean": 0.020831262754588062,
+       "nw_t": 0.9651801643175272
+      },
+      "first_half_spread": -0.0008379449322347706,
+      "second_half_spread": 0.009845672434790445
+     },
+     "12m": {
+      "formation_months": 173,
+      "independent_periods": 14.4,
+      "top_mean": 0.14480263401258386,
+      "bottom_mean": 0.14511737737652644,
+      "universe_mean": 0.13816942523519876,
+      "spread_q": {
+       "mean": -0.0003147433639425766,
+       "nw_t": -0.012939678315723955
+      },
+      "spread_q_annualised": -0.000314743363942549,
+      "top_minus_universe": {
+       "mean": 0.0066332087773850875,
+       "nw_t": 0.6694544205776948
+      },
+      "universe_minus_bottom": {
+       "mean": -0.006947952141327663,
+       "nw_t": -0.4374837620298948
+      },
+      "share_months_spread_pos": 0.6011560693641619,
+      "p_buy_beats_sell": {
+       "mean": 0.01745345695491664,
+       "nw_t": 0.9079855767473627,
+       "level": 0.5174534569549167
+      },
+      "spread_top10_bottom10": {
+       "mean": -0.02070003333877966,
+       "nw_t": -0.3519885133780803
+      },
+      "rank_ic": {
+       "mean": 0.017484215749291907,
+       "nw_t": 0.6623718206869965
+      },
+      "first_half_spread": -0.000499058374356119,
+      "second_half_spread": -0.00013254691686712182
+     },
+     "24m": {
+      "formation_months": 161,
+      "independent_periods": 6.7,
+      "top_mean": 0.2792115723546337,
+      "bottom_mean": 0.291657738796199,
+      "universe_mean": 0.2800757625440145,
+      "spread_q": {
+       "mean": -0.012446166441565341,
+       "nw_t": -0.3280660603030261
+      },
+      "spread_q_annualised": -0.006242568048704045,
+      "top_minus_universe": {
+       "mean": -0.0008641901893808226,
+       "nw_t": -0.05198349017734757
+      },
+      "universe_minus_bottom": {
+       "mean": -0.011581976252184519,
+       "nw_t": -0.4772013008962358
+      },
+      "share_months_spread_pos": 0.5962732919254659,
+      "p_buy_beats_sell": {
+       "mean": 0.017927492650194832,
+       "nw_t": 0.9380731058010834,
+       "level": 0.5179274926501949
+      },
+      "spread_top10_bottom10": {
+       "mean": -0.00307733854749528,
+       "nw_t": -0.03651845474815897
+      },
+      "rank_ic": {
+       "mean": 0.018086886522774112,
+       "nw_t": 0.7051290338183442
+      },
+      "first_half_spread": -0.006122144706760171,
+      "second_half_spread": -0.01869211383396551
+     },
+     "36m": {
+      "formation_months": 149,
+      "independent_periods": 4.1,
+      "top_mean": 0.44448517467118553,
+      "bottom_mean": 0.4119811376007849,
+      "universe_mean": 0.4202748193908269,
+      "spread_q": {
+       "mean": 0.032504037070400615,
+       "nw_t": 0.731399245527562
+      },
+      "spread_q_annualised": 0.0107193636967724,
+      "top_minus_universe": {
+       "mean": 0.024210355280358573,
+       "nw_t": 1.2329101852099453
+      },
+      "universe_minus_bottom": {
+       "mean": 0.00829368179004205,
+       "nw_t": 0.2587563338899153
+      },
+      "share_months_spread_pos": 0.6375838926174496,
+      "p_buy_beats_sell": {
+       "mean": 0.042094990257033935,
+       "nw_t": 2.221229670462247,
+       "level": 0.542094990257034
+      },
+      "spread_top10_bottom10": {
+       "mean": 0.07211718776449454,
+       "nw_t": 0.6254521632510339
+      },
+      "rank_ic": {
+       "mean": 0.05413604968918109,
+       "nw_t": 2.2726975423737175
+      },
+      "first_half_spread": 0.04632436070206908,
+      "second_half_spread": 0.018867984420487732
+     }
+    }
+   },
+   "industry_relative": {
+    "v1": {
+     "1m": {
+      "formation_months": 184,
+      "independent_periods": 184.0,
+      "top_mean": 0.00036667302806484426,
+      "bottom_mean": -4.906598486703206e-05,
+      "universe_mean": -5.451398770522483e-06,
+      "spread_q": {
+       "mean": 0.00041573901293187626,
+       "nw_t": 0.26556006920870573
+      },
+      "spread_q_annualised": 0.00500029134744695,
+      "top_minus_universe": {
+       "mean": 0.0003721244268353665,
+       "nw_t": 0.5088023425714703
+      },
+      "universe_minus_bottom": {
+       "mean": 4.361458609650958e-05,
+       "nw_t": 0.04451945655264868
+      },
+      "share_months_spread_pos": 0.5489130434782609,
+      "p_buy_beats_sell": {
+       "mean": 0.005152574912509479,
+       "nw_t": 0.8391759064856684,
+       "level": 0.5051525749125095
+      },
+      "spread_top10_bottom10": {
+       "mean": -0.0003102503103221081,
+       "nw_t": -0.07163787401230061
+      },
+      "rank_ic": {
+       "mean": 0.005137101428350236,
+       "nw_t": 0.6947061660419288
+      },
+      "first_half_spread": 0.0012396989103992406,
+      "second_half_spread": -0.0004082208845354883
+     },
+     "3m": {
+      "formation_months": 182,
+      "independent_periods": 60.7,
+      "top_mean": 0.0011363999845030019,
+      "bottom_mean": 0.0006022256781960534,
+      "universe_mean": -1.6355131314148498e-05,
+      "spread_q": {
+       "mean": 0.0005341743063069496,
+       "nw_t": 0.14424550263699884
+      },
+      "spread_q_annualised": 0.0021384098881362945,
+      "top_minus_universe": {
+       "mean": 0.0011527551158171505,
+       "nw_t": 0.6492309458037664
+      },
+      "universe_minus_bottom": {
+       "mean": -0.0006185808095102018,
+       "nw_t": -0.26935322491993724
+      },
+      "share_months_spread_pos": 0.5604395604395604,
+      "p_buy_beats_sell": {
+       "mean": 0.004093130335587462,
+       "nw_t": 0.49588713102435383,
+       "level": 0.5040931303355874
+      },
+      "spread_top10_bottom10": {
+       "mean": 0.0012465581451015422,
+       "nw_t": 0.1186789487124809
+      },
+      "rank_ic": {
+       "mean": 0.0053885273027522995,
+       "nw_t": 0.530598580588781
+      },
+      "first_half_spread": -0.0017252838215135599,
+      "second_half_spread": 0.002793632434127457
+     },
+     "6m": {
+      "formation_months": 179,
+      "independent_periods": 29.8,
+      "top_mean": 0.004349269260299502,
+      "bottom_mean": 0.004310424115724953,
+      "universe_mean": -2.3938797915373453e-05,
+      "spread_q": {
+       "mean": 3.8845144574548125e-05,
+       "nw_t": 0.004375894076769034
+      },
+      "spread_q_annualised": 7.76917980942482e-05,
+      "top_minus_universe": {
+       "mean": 0.004373208058214875,
+       "nw_t": 1.0917884530538255
+      },
+      "universe_minus_bottom": {
+       "mean": -0.004334362913640327,
+       "nw_t": -0.8127698081362116
+      },
+      "share_months_spread_pos": 0.5754189944134078,
+      "p_buy_beats_sell": {
+       "mean": 0.006624823980317576,
+       "nw_t": 0.520824895813281,
+       "level": 0.5066248239803176
+      },
+      "spread_top10_bottom10": {
+       "mean": 0.00973342369899055,
+       "nw_t": 0.4878179394578965
+      },
+      "rank_ic": {
+       "mean": 0.011414456585974909,
+       "nw_t": 0.7550672541119012
+      },
+      "first_half_spread": -0.005269173949348281,
+      "second_half_spread": 0.005287886248564902
+     },
+     "12m": {
+      "formation_months": 173,
+      "independent_periods": 14.4,
+      "top_mean": 0.0005436696514614393,
+      "bottom_mean": 0.013935594160716137,
+      "universe_mean": -2.782047315010126e-06,
+      "spread_q": {
+       "mean": -0.013391924509254695,
+       "nw_t": -0.7609347948628792
+      },
+      "spread_q_annualised": -0.013391924509254749,
+      "top_minus_universe": {
+       "mean": 0.0005464516987764501,
+       "nw_t": 0.07218983422727718
+      },
+      "universe_minus_bottom": {
+       "mean": -0.013938376208031147,
+       "nw_t": -1.2866454201256166
+      },
+      "share_months_spread_pos": 0.49710982658959535,
+      "p_buy_beats_sell": {
+       "mean": 0.0014914301351221814,
+       "nw_t": 0.10541443073125975,
+       "level": 0.5014914301351223
+      },
+      "spread_top10_bottom10": {
+       "mean": -0.020445043271269045,
+       "nw_t": -0.46529654222922573
+      },
+      "rank_ic": {
+       "mean": 0.004456190392547732,
+       "nw_t": 0.25964990482355277
+      },
+      "first_half_spread": -0.013330039107368264,
+      "second_half_spread": -0.013453098584682662
+     },
+     "24m": {
+      "formation_months": 161,
+      "independent_periods": 6.7,
+      "top_mean": -0.0016383108113802631,
+      "bottom_mean": 0.01892941224943445,
+      "universe_mean": -4.7650631813558306e-05,
+      "spread_q": {
+       "mean": -0.02056772306081471,
+       "nw_t": -0.9007407367056829
+      },
+      "spread_q_annualised": -0.010337291326390718,
+      "top_minus_universe": {
+       "mean": -0.0015906601795667057,
+       "nw_t": -0.15606363697165407
+      },
+      "universe_minus_bottom": {
+       "mean": -0.018977062881248005,
+       "nw_t": -1.3184855891596778
+      },
+      "share_months_spread_pos": 0.4782608695652174,
+      "p_buy_beats_sell": {
+       "mean": -0.0017940802140675226,
+       "nw_t": -0.17010841919758118,
+       "level": 0.4982059197859325
+      },
+      "spread_top10_bottom10": {
+       "mean": 0.02211587072829355,
+       "nw_t": 0.4519194830628443
+      },
+      "rank_ic": {
+       "mean": 0.0011263158419724138,
+       "nw_t": 0.09487471144829247
+      },
+      "first_half_spread": -0.029351225829660425,
+      "second_half_spread": -0.01189265859775721
+     },
+     "36m": {
+      "formation_months": 149,
+      "independent_periods": 4.1,
+      "top_mean": 0.008180389359513358,
+      "bottom_mean": 0.008274064828751716,
+      "universe_mean": -5.893206023112518e-05,
+      "spread_q": {
+       "mean": -9.36754692383592e-05,
+       "nw_t": -0.004226719072755416
+      },
+      "spread_q_annualised": -3.1226131473882646e-05,
+      "top_minus_universe": {
+       "mean": 0.008239321419744485,
+       "nw_t": 1.0109375801494955
+      },
+      "universe_minus_bottom": {
+       "mean": -0.008332996888982841,
+       "nw_t": -0.49683228782549316
+      },
+      "share_months_spread_pos": 0.5838926174496645,
+      "p_buy_beats_sell": {
+       "mean": 0.012205536638070827,
+       "nw_t": 1.43026646499759,
+       "level": 0.5122055366380709
+      },
+      "spread_top10_bottom10": {
+       "mean": 0.11094918346022496,
+       "nw_t": 2.0934631951766094
+      },
+      "rank_ic": {
+       "mean": 0.022229853319297718,
+       "nw_t": 2.2335495633799294
+      },
+      "first_half_spread": -0.010509704647586975,
+      "second_half_spread": 0.010183473320065613
+     }
+    },
+    "regime": {
+     "1m": {
+      "formation_months": 155,
+      "independent_periods": 155.0,
+      "top_mean": -3.219563829399813e-05,
+      "bottom_mean": 0.0002687751142307728,
+      "universe_mean": 1.9028276377667075e-19,
+      "spread_q": {
+       "mean": -0.00030097075252477113,
+       "nw_t": -0.3133203502037675
+      },
+      "spread_q_annualised": -0.003605676520091361,
+      "top_minus_universe": {
+       "mean": -3.219563829399844e-05,
+       "nw_t": -0.06067335352734019
+      },
+      "universe_minus_bottom": {
+       "mean": -0.00026877511423077253,
+       "nw_t": -0.4841100108166103
+      },
+      "share_months_spread_pos": 0.4838709677419355,
+      "p_buy_beats_sell": {
+       "mean": 0.0021645744495170085,
+       "nw_t": 0.5271226931175298,
+       "level": 0.502164574449517
+      },
+      "spread_top10_bottom10": {
+       "mean": 0.0015557032727000612,
+       "nw_t": 0.6978926506807109
+      },
+      "rank_ic": {
+       "mean": 0.0024002904576600637,
+       "nw_t": 0.44574192497512266
+      },
+      "first_half_spread": -0.0010435026020990498,
+      "second_half_spread": 0.0004320414579524015
+     },
+     "3m": {
+      "formation_months": 153,
+      "independent_periods": 51.0,
+      "top_mean": 0.0013841298484973893,
+      "bottom_mean": 0.00035520353270664595,
+      "universe_mean": 1.2532606576855296e-19,
+      "spread_q": {
+       "mean": 0.0010289263157907433,
+       "nw_t": 0.5604415669146339
+      },
+      "spread_q_annualised": 0.0041220617577173435,
+      "top_minus_universe": {
+       "mean": 0.0013841298484973893,
+       "nw_t": 1.2569040573201136
+      },
+      "universe_minus_bottom": {
+       "mean": -0.0003552035327066459,
+       "nw_t": -0.2974995680961991
+      },
+      "share_months_spread_pos": 0.49673202614379086,
+      "p_buy_beats_sell": {
+       "mean": 0.002822210848279413,
+       "nw_t": 0.6555105092648399,
+       "level": 0.5028222108482794
+      },
+      "spread_top10_bottom10": {
+       "mean": 0.00520539304487982,
+       "nw_t": 1.507248767432427
+      },
+      "rank_ic": {
+       "mean": 0.0009882032078491387,
+       "nw_t": 0.17278323997724476
+      },
+      "first_half_spread": -0.0011171848690885863,
+      "second_half_spread": 0.00314716592684047
+     },
+     "6m": {
+      "formation_months": 150,
+      "independent_periods": 25.0,
+      "top_mean": 0.005108180091744552,
+      "bottom_mean": 0.0002850998059813281,
+      "universe_mean": 5.724072813309216e-20,
+      "spread_q": {
+       "mean": 0.004823080285763225,
+       "nw_t": 1.5202985284072137
+      },
+      "spread_q_annualised": 0.009669422674969175,
+      "top_minus_universe": {
+       "mean": 0.005108180091744552,
+       "nw_t": 2.4344936404753836
+      },
+      "universe_minus_bottom": {
+       "mean": -0.0002850998059813274,
+       "nw_t": -0.15297147292787025
+      },
+      "share_months_spread_pos": 0.5733333333333334,
+      "p_buy_beats_sell": {
+       "mean": 0.00608092021637053,
+       "nw_t": 1.2170418270639287,
+       "level": 0.5060809202163705
+      },
+      "spread_top10_bottom10": {
+       "mean": 0.008768109299501281,
+       "nw_t": 1.3024210577457387
+      },
+      "rank_ic": {
+       "mean": 0.0019559015773202384,
+       "nw_t": 0.27778435154126807
+      },
+      "first_half_spread": 0.001858338193406377,
+      "second_half_spread": 0.007787822378120072
+     },
+     "12m": {
+      "formation_months": 144,
+      "independent_periods": 12.0,
+      "top_mean": 0.0032695519942198895,
+      "bottom_mean": 0.0028750973282994515,
+      "universe_mean": 2.176117266337244e-19,
+      "spread_q": {
+       "mean": 0.00039445466592043867,
+       "nw_t": 0.0986451866652853
+      },
+      "spread_q_annualised": 0.00039445466592047396,
+      "top_minus_universe": {
+       "mean": 0.0032695519942198895,
+       "nw_t": 0.8649182219981604
+      },
+      "universe_minus_bottom": {
+       "mean": -0.002875097328299451,
+       "nw_t": -1.173546272893734
+      },
+      "share_months_spread_pos": 0.5,
+      "p_buy_beats_sell": {
+       "mean": -0.0023288166079108085,
+       "nw_t": -0.4531927857482148,
+       "level": 0.4976711833920892
+      },
+      "spread_top10_bottom10": {
+       "mean": 0.017395585828688182,
+       "nw_t": 1.8268227068181466
+      },
+      "rank_ic": {
+       "mean": -0.009628122851895092,
+       "nw_t": -1.2865207923632795
+      },
+      "first_half_spread": 0.00252622434388497,
+      "second_half_spread": -0.0017373150120440926
+     },
+     "24m": {
+      "formation_months": 132,
+      "independent_periods": 5.5,
+      "top_mean": -0.0016311673835576073,
+      "bottom_mean": 0.007971037361569797,
+      "universe_mean": -1.5256488423749896e-18,
+      "spread_q": {
+       "mean": -0.009602204745127402,
+       "nw_t": -1.632128659985306
+      },
+      "spread_q_annualised": -0.00481268333299556,
+      "top_minus_universe": {
+       "mean": -0.0016311673835576045,
+       "nw_t": -0.36546081549395804
+      },
+      "universe_minus_bottom": {
+       "mean": -0.007971037361569799,
+       "nw_t": -3.0024638396141414
+      },
+      "share_months_spread_pos": 0.4393939393939394,
+      "p_buy_beats_sell": {
+       "mean": -0.01275028912018066,
+       "nw_t": -2.993592439350536,
+       "level": 0.4872497108798194
+      },
+      "spread_top10_bottom10": {
+       "mean": -0.006636787838063184,
+       "nw_t": -0.4427606320152585
+      },
+      "rank_ic": {
+       "mean": -0.021576796857413563,
+       "nw_t": -4.021433034541173
+      },
+      "first_half_spread": -0.00984972853245991,
+      "second_half_spread": -0.009354680957794896
+     },
+     "36m": {
+      "formation_months": 120,
+      "independent_periods": 3.3,
+      "top_mean": 0.0027769405657775874,
+      "bottom_mean": 0.007669523676684573,
+      "universe_mean": -7.605116259895025e-19,
+      "spread_q": {
+       "mean": -0.004892583110906986,
+       "nw_t": -1.5293864140266105
+      },
+      "spread_q_annualised": -0.001633527997712103,
+      "top_minus_universe": {
+       "mean": 0.0027769405657775883,
+       "nw_t": 1.0246279351407224
+      },
+      "universe_minus_bottom": {
+       "mean": -0.007669523676684575,
+       "nw_t": -1.9482402077224594
+      },
+      "share_months_spread_pos": 0.44166666666666665,
+      "p_buy_beats_sell": {
+       "mean": -0.009915538800325426,
+       "nw_t": -2.0193230487516147,
+       "level": 0.4900844611996746
+      },
+      "spread_top10_bottom10": {
+       "mean": -0.007869216412536437,
+       "nw_t": -0.26906200072716724
+      },
+      "rank_ic": {
+       "mean": -0.021561463209827988,
+       "nw_t": -3.095582083531766
+      },
+      "first_half_spread": -0.005258026617269594,
+      "second_half_spread": -0.0045271396045443784
+     }
+    },
+    "momentum": {
+     "1m": {
+      "formation_months": 184,
+      "independent_periods": 184.0,
+      "top_mean": 0.0002711292502196286,
+      "bottom_mean": -0.0008392062584796309,
+      "universe_mean": -1.2993484833757459e-05,
+      "spread_q": {
+       "mean": 0.0011103355086992594,
+       "nw_t": 0.4262945409817491
+      },
+      "spread_q_annualised": 0.013405695775980053,
+      "top_minus_universe": {
+       "mean": 0.00028412273505338604,
+       "nw_t": 0.2135700886876283
+      },
+      "universe_minus_bottom": {
+       "mean": 0.0008262127736458739,
+       "nw_t": 0.5672845988853135
+      },
+      "share_months_spread_pos": 0.5163043478260869,
+      "p_buy_beats_sell": {
+       "mean": 0.004267428845321519,
+       "nw_t": 0.4790958293024005,
+       "level": 0.5042674288453215
+      },
+      "spread_top10_bottom10": {
+       "mean": 0.004565365488206597,
+       "nw_t": 0.6887175547138492
+      },
+      "rank_ic": {
+       "mean": 0.0018067597156125215,
+       "nw_t": 0.15148499336700505
+      },
+      "first_half_spread": 0.001893948300390863,
+      "second_half_spread": 0.00032672271700765615
+     },
+     "3m": {
+      "formation_months": 182,
+      "independent_periods": 60.7,
+      "top_mean": 0.0014349516494023197,
+      "bottom_mean": -0.0027442964194464266,
+      "universe_mean": -6.15347119923267e-05,
+      "spread_q": {
+       "mean": 0.004179248068848746,
+       "nw_t": 0.7039014397432348
+      },
+      "spread_q_annualised": 0.016822081247885867,
+      "top_minus_universe": {
+       "mean": 0.0014964863613946464,
+       "nw_t": 0.5273170788104364
+      },
+      "universe_minus_bottom": {
+       "mean": 0.0026827617074541,
+       "nw_t": 0.7673650666437044
+      },
+      "share_months_spread_pos": 0.5659340659340659,
+      "p_buy_beats_sell": {
+       "mean": 0.0074272021858367,
+       "nw_t": 0.624622193940258,
+       "level": 0.5074272021858366
+      },
+      "spread_top10_bottom10": {
+       "mean": 0.015751591331652718,
+       "nw_t": 0.9260513605105561
+      },
+      "rank_ic": {
+       "mean": 0.006207982968753445,
+       "nw_t": 0.394991470235646
+      },
+      "first_half_spread": 0.0032339635080386986,
+      "second_half_spread": 0.005124532629658793
+     },
+     "6m": {
+      "formation_months": 179,
+      "independent_periods": 29.8,
+      "top_mean": 0.005189495497957543,
+      "bottom_mean": -0.0034653906212959752,
+      "universe_mean": -0.00012570545246624973,
+      "spread_q": {
+       "mean": 0.008654886119253519,
+       "nw_t": 0.6750276160561557
+      },
+      "spread_q_annualised": 0.017384679292244076,
+      "top_minus_universe": {
+       "mean": 0.005315200950423794,
+       "nw_t": 0.8669904546430802
+      },
+      "universe_minus_bottom": {
+       "mean": 0.003339685168829727,
+       "nw_t": 0.4462976006654236
+      },
+      "share_months_spread_pos": 0.5810055865921788,
+      "p_buy_beats_sell": {
+       "mean": 0.014900063756192903,
+       "nw_t": 0.9020716751390601,
+       "level": 0.5149000637561929
+      },
+      "spread_top10_bottom10": {
+       "mean": 0.04054178014071581,
+       "nw_t": 1.1194726046020498
+      },
+      "rank_ic": {
+       "mean": 0.012909684079070338,
+       "nw_t": 0.6087685295967072
+      },
+      "first_half_spread": 0.006277175869647299,
+      "second_half_spread": 0.011006177366086337
+     },
+     "12m": {
+      "formation_months": 173,
+      "independent_periods": 14.4,
+      "top_mean": 0.001949826976684594,
+      "bottom_mean": 0.003464934678237292,
+      "universe_mean": -0.00013347229342403733,
+      "spread_q": {
+       "mean": -0.0015151077015526989,
+       "nw_t": -0.0675142004124079
+      },
+      "spread_q_annualised": -0.0015151077015527203,
+      "top_minus_universe": {
+       "mean": 0.0020832992701086315,
+       "nw_t": 0.19499524799662205
+      },
+      "universe_minus_bottom": {
+       "mean": -0.0035984069716613293,
+       "nw_t": -0.26731871156440357
+      },
+      "share_months_spread_pos": 0.5838150289017341,
+      "p_buy_beats_sell": {
+       "mean": 0.010424269441075447,
+       "nw_t": 0.5270758817794904,
+       "level": 0.5104242694410754
+      },
+      "spread_top10_bottom10": {
+       "mean": 0.027815338839776105,
+       "nw_t": 0.520102316225921
+      },
+      "rank_ic": {
+       "mean": 0.00916261814850382,
+       "nw_t": 0.3553182719546466
+      },
+      "first_half_spread": 0.0033861012239695715,
+      "second_half_spread": -0.006359980892298849
+     },
+     "24m": {
+      "formation_months": 161,
+      "independent_periods": 6.7,
+      "top_mean": 0.0035361573099312264,
+      "bottom_mean": 0.00025265404583276255,
+      "universe_mean": -0.0003905855921258799,
+      "spread_q": {
+       "mean": 0.003283503264098462,
+       "nw_t": 0.07917557029588768
+      },
+      "spread_q_annualised": 0.001640406165854813,
+      "top_minus_universe": {
+       "mean": 0.003926742902057104,
+       "nw_t": 0.15397618629188398
+      },
+      "universe_minus_bottom": {
+       "mean": -0.000643239637958644,
+       "nw_t": -0.03271740153895139
+      },
+      "share_months_spread_pos": 0.5031055900621118,
+      "p_buy_beats_sell": {
+       "mean": 0.003593173155160944,
+       "nw_t": 0.1825427369137583,
+       "level": 0.5035931731551608
+      },
+      "spread_top10_bottom10": {
+       "mean": 0.06330428400832602,
+       "nw_t": 0.6723395214947762
+      },
+      "rank_ic": {
+       "mean": -0.0030097582811314232,
+       "nw_t": -0.11991280925763505
+      },
+      "first_half_spread": -0.012460752444524529,
+      "second_half_spread": 0.0188333854454545
+     },
+     "36m": {
+      "formation_months": 149,
+      "independent_periods": 4.1,
+      "top_mean": 0.00962995660866033,
+      "bottom_mean": -0.03315794131852694,
+      "universe_mean": -0.00022992432324506546,
+      "spread_q": {
+       "mean": 0.04278789792718726,
+       "nw_t": 1.22359314070386
+      },
+      "spread_q_annualised": 0.014063911777268956,
+      "top_minus_universe": {
+       "mean": 0.009859880931905396,
+       "nw_t": 0.5604719715239601
+      },
+      "universe_minus_bottom": {
+       "mean": 0.03292801699528186,
+       "nw_t": 1.5758874719502984
+      },
+      "share_months_spread_pos": 0.6711409395973155,
+      "p_buy_beats_sell": {
+       "mean": 0.025114524780131802,
+       "nw_t": 1.6223189727027933,
+       "level": 0.5251145247801318
+      },
+      "spread_top10_bottom10": {
+       "mean": 0.12875578092983989,
+       "nw_t": 1.3800535981758293
+      },
+      "rank_ic": {
+       "mean": 0.02926819928425362,
+       "nw_t": 1.5473117656814166
+      },
+      "first_half_spread": 0.05087410606440732,
+      "second_half_spread": 0.03480950589846347
+     }
+    },
+    "quality": {
+     "1m": {
+      "formation_months": 184,
+      "independent_periods": 184.0,
+      "top_mean": 0.00033613097178424424,
+      "bottom_mean": 0.0011383699487686094,
+      "universe_mean": -2.991427697709644e-05,
+      "spread_q": {
+       "mean": -0.0008022389769843649,
+       "nw_t": -0.4890235856400437
+      },
+      "spread_q_annualised": -0.009584504340608757,
+      "top_minus_universe": {
+       "mean": 0.00036604524876134064,
+       "nw_t": 0.5437739037316419
+      },
+      "universe_minus_bottom": {
+       "mean": -0.0011682842257457057,
+       "nw_t": -1.0659754166027946
+      },
+      "share_months_spread_pos": 0.483695652173913,
+      "p_buy_beats_sell": {
+       "mean": 0.0030815047878375713,
+       "nw_t": 0.5212593064299831,
+       "level": 0.5030815047878375
+      },
+      "spread_top10_bottom10": {
+       "mean": -0.0008926757026352854,
+       "nw_t": -0.22175935931953084
+      },
+      "rank_ic": {
+       "mean": 0.0036635764966344215,
+       "nw_t": 0.5245201135544018
+      },
+      "first_half_spread": -0.00014249187056426089,
+      "second_half_spread": -0.0014619860834044693
+     },
+     "3m": {
+      "formation_months": 182,
+      "independent_periods": 60.7,
+      "top_mean": 0.0002452860264811358,
+      "bottom_mean": 0.004345747702064479,
+      "universe_mean": -3.546553776848713e-05,
+      "spread_q": {
+       "mean": -0.004100461675583344,
+       "nw_t": -0.9366118310374764
+      },
+      "spread_q_annualised": -0.016301239481052,
+      "top_minus_universe": {
+       "mean": 0.00028075156424962286,
+       "nw_t": 0.1489310397403786
+      },
+      "universe_minus_bottom": {
+       "mean": -0.004381213239832967,
+       "nw_t": -1.5412109844887363
+      },
+      "share_months_spread_pos": 0.4945054945054945,
+      "p_buy_beats_sell": {
+       "mean": 0.0012509606221042533,
+       "nw_t": 0.13677567906274296,
+       "level": 0.5012509606221043
+      },
+      "spread_top10_bottom10": {
+       "mean": -0.010830162491785266,
+       "nw_t": -1.0324238396054286
+      },
+      "rank_ic": {
+       "mean": 0.0036580827208095453,
+       "nw_t": 0.34009287715369735
+      },
+      "first_half_spread": -0.0028915795171481355,
+      "second_half_spread": -0.0053093438340185515
+     },
+     "6m": {
+      "formation_months": 179,
+      "independent_periods": 29.8,
+      "top_mean": 0.00020281894154328608,
+      "bottom_mean": 0.009766979220609694,
+      "universe_mean": -5.0442446390106624e-05,
+      "spread_q": {
+       "mean": -0.00956416027906641,
+       "nw_t": -0.9629962074882847
+      },
+      "spread_q_annualised": -0.01903684739628908,
+      "top_minus_universe": {
+       "mean": 0.00025326138793339283,
+       "nw_t": 0.05969883700762727
+      },
+      "universe_minus_bottom": {
+       "mean": -0.0098174216669998,
+       "nw_t": -1.5438941911269104
+      },
+      "share_months_spread_pos": 0.5307262569832403,
+      "p_buy_beats_sell": {
+       "mean": 0.004068632974847813,
+       "nw_t": 0.31861717977817666,
+       "level": 0.5040686329748478
+      },
+      "spread_top10_bottom10": {
+       "mean": -0.0342049176291103,
+       "nw_t": -1.334304862368579
+      },
+      "rank_ic": {
+       "mean": 0.005223119137465051,
+       "nw_t": 0.34159540748304457
+      },
+      "first_half_spread": -0.008378563658998835,
+      "second_half_spread": -0.010736583603355455
+     },
+     "12m": {
+      "formation_months": 173,
+      "independent_periods": 14.4,
+      "top_mean": 0.0027638346874712828,
+      "bottom_mean": 0.014937398921053687,
+      "universe_mean": -0.00013025006578147393,
+      "spread_q": {
+       "mean": -0.012173564233582403,
+       "nw_t": -0.6393212595163936
+      },
+      "spread_q_annualised": -0.012173564233582401,
+      "top_minus_universe": {
+       "mean": 0.0028940847532527574,
+       "nw_t": 0.3394950763828574
+      },
+      "universe_minus_bottom": {
+       "mean": -0.015067648986835165,
+       "nw_t": -1.2963098576108416
+      },
+      "share_months_spread_pos": 0.5780346820809249,
+      "p_buy_beats_sell": {
+       "mean": 0.011617723072858634,
+       "nw_t": 0.765840203699775,
+       "level": 0.5116177230728587
+      },
+      "spread_top10_bottom10": {
+       "mean": -0.05542911480496239,
+       "nw_t": -1.2910347064350332
+      },
+      "rank_ic": {
+       "mean": 0.012765531992942945,
+       "nw_t": 0.7268262524168072
+      },
+      "first_half_spread": -0.012799807937587193,
+      "second_half_spread": -0.011554518733071922
+     },
+     "24m": {
+      "formation_months": 161,
+      "independent_periods": 6.7,
+      "top_mean": 0.018288369672448738,
+      "bottom_mean": 0.0203192568748507,
+      "universe_mean": -0.0001504820342511757,
+      "spread_q": {
+       "mean": -0.0020308872024019597,
+       "nw_t": -0.05866569350261782
+      },
+      "spread_q_annualised": -0.0010159596882450828,
+      "top_minus_universe": {
+       "mean": 0.018438851706699913,
+       "nw_t": 1.3353485196144297
+      },
+      "universe_minus_bottom": {
+       "mean": -0.02046973890910187,
+       "nw_t": -0.7984099332972387
+      },
+      "share_months_spread_pos": 0.639751552795031,
+      "p_buy_beats_sell": {
+       "mean": 0.02739399793699528,
+       "nw_t": 1.611997158665714,
+       "level": 0.5273939979369953
+      },
+      "spread_top10_bottom10": {
+       "mean": -0.03268122767877046,
+       "nw_t": -0.5913261805224275
+      },
+      "rank_ic": {
+       "mean": 0.03309229898316912,
+       "nw_t": 1.7286614120545105
+      },
+      "first_half_spread": -0.012466736953920612,
+      "second_half_spread": 0.008276124897863377
+     },
+     "36m": {
+      "formation_months": 149,
+      "independent_periods": 4.1,
+      "top_mean": 0.028677962068787973,
+      "bottom_mean": 0.004989173007987255,
+      "universe_mean": 0.00026995619869324433,
+      "spread_q": {
+       "mean": 0.02368878906080071,
+       "nw_t": 0.5650674243563691
+      },
+      "spread_q_annualised": 0.007834719878911711,
+      "top_minus_universe": {
+       "mean": 0.028408005870094722,
+       "nw_t": 1.264942454596953
+      },
+      "universe_minus_bottom": {
+       "mean": -0.004719216809294013,
+       "nw_t": -0.19293272615507118
+      },
+      "share_months_spread_pos": 0.6375838926174496,
+      "p_buy_beats_sell": {
+       "mean": 0.03943999365020882,
+       "nw_t": 2.216080533754866,
+       "level": 0.5394399936502089
+      },
+      "spread_top10_bottom10": {
+       "mean": 0.010935330215065037,
+       "nw_t": 0.1813719926953912
+      },
+      "rank_ic": {
+       "mean": 0.05220428211367224,
+       "nw_t": 2.381790094083882
+      },
+      "first_half_spread": -0.0027320795790757445,
+      "second_half_spread": 0.04975737945214549
+     }
+    },
+    "value": {
+     "1m": {
+      "formation_months": 184,
+      "independent_periods": 184.0,
+      "top_mean": 0.0003891498904767084,
+      "bottom_mean": 0.00038487086451221154,
+      "universe_mean": 1.6171589562273484e-05,
+      "spread_q": {
+       "mean": 4.2790259644961e-06,
+       "nw_t": 0.003106360852025419
+      },
+      "spread_q_annualised": 5.134952005469984e-05,
+      "top_minus_universe": {
+       "mean": 0.0003729783009144347,
+       "nw_t": 0.5171555488142162
+      },
+      "universe_minus_bottom": {
+       "mean": -0.00036869927494993836,
+       "nw_t": -0.45926282423983505
+      },
+      "share_months_spread_pos": 0.45108695652173914,
+      "p_buy_beats_sell": {
+       "mean": 0.0036778816235006075,
+       "nw_t": 0.6854714188464346,
+       "level": 0.5036778816235007
+      },
+      "spread_top10_bottom10": {
+       "mean": -0.004570621892371041,
+       "nw_t": -1.3999531560619198
+      },
+      "rank_ic": {
+       "mean": 0.006406348332051201,
+       "nw_t": 0.9941485870969836
+      },
+      "first_half_spread": -3.096283645314378e-05,
+      "second_half_spread": 3.952088838213629e-05
+     },
+     "3m": {
+      "formation_months": 182,
+      "independent_periods": 60.7,
+      "top_mean": 0.00035643702042162324,
+      "bottom_mean": 0.002678923542752882,
+      "universe_mean": 5.474733311031526e-05,
+      "spread_q": {
+       "mean": -0.0023224865223312584,
+       "nw_t": -0.7116625352080782
+      },
+      "spread_q_annualised": -0.009257632507797542,
+      "top_minus_universe": {
+       "mean": 0.0003016896873113078,
+       "nw_t": 0.17171858558819433
+      },
+      "universe_minus_bottom": {
+       "mean": -0.0026241762096425665,
+       "nw_t": -1.3721331059733382
+      },
+      "share_months_spread_pos": 0.43956043956043955,
+      "p_buy_beats_sell": {
+       "mean": 0.00026595817563039933,
+       "nw_t": 0.03458965125930679,
+       "level": 0.5002659581756305
+      },
+      "spread_top10_bottom10": {
+       "mean": -0.022871848446348,
+       "nw_t": -2.760008592831544
+      },
+      "rank_ic": {
+       "mean": 0.0024452029490820352,
+       "nw_t": 0.2584476031825288
+      },
+      "first_half_spread": -0.0020702196329059684,
+      "second_half_spread": -0.002574753411756548
+     },
+     "6m": {
+      "formation_months": 179,
+      "independent_periods": 29.8,
+      "top_mean": 6.113687007733618e-05,
+      "bottom_mean": 0.006032045287851091,
+      "universe_mean": 0.00011744852969197265,
+      "spread_q": {
+       "mean": -0.005970908417773754,
+       "nw_t": -0.9665879893135968
+      },
+      "spread_q_annualised": -0.01190616508821396,
+      "top_minus_universe": {
+       "mean": -5.631165961463673e-05,
+       "nw_t": -0.015172063912605017
+      },
+      "universe_minus_bottom": {
+       "mean": -0.005914596758159117,
+       "nw_t": -1.6388113728431624
+      },
+      "share_months_spread_pos": 0.40782122905027934,
+      "p_buy_beats_sell": {
+       "mean": 0.0002145503398965546,
+       "nw_t": 0.02285774005584938,
+       "level": 0.5002145503398966
+      },
+      "spread_top10_bottom10": {
+       "mean": -0.05245972961958413,
+       "nw_t": -2.510448141293763
+      },
+      "rank_ic": {
+       "mean": 0.0024817595053385306,
+       "nw_t": 0.21062974090388753
+      },
+      "first_half_spread": -0.005811997983814205,
+      "second_half_spread": -0.006128053180244865
+     },
+     "12m": {
+      "formation_months": 173,
+      "independent_periods": 14.4,
+      "top_mean": 0.005348128215637047,
+      "bottom_mean": 0.01035700825377166,
+      "universe_mean": 0.00014340632225101366,
+      "spread_q": {
+       "mean": -0.0050088800381346155,
+       "nw_t": -0.3823493810034338
+      },
+      "spread_q_annualised": -0.0050088800381346,
+      "top_minus_universe": {
+       "mean": 0.0052047218933860325,
+       "nw_t": 0.5581309066684558
+      },
+      "universe_minus_bottom": {
+       "mean": -0.010213601931520648,
+       "nw_t": -1.4593290298569546
+      },
+      "share_months_spread_pos": 0.3988439306358382,
+      "p_buy_beats_sell": {
+       "mean": 0.002735944187096445,
+       "nw_t": 0.235832320151318,
+       "level": 0.5027359441870963
+      },
+      "spread_top10_bottom10": {
+       "mean": -0.07758733600609129,
+       "nw_t": -2.032655216434081
+      },
+      "rank_ic": {
+       "mean": 0.0044883556346863316,
+       "nw_t": 0.2783822002052218
+      },
+      "first_half_spread": -0.00869461662554946,
+      "second_half_spread": -0.0013655082390808583
+     },
+     "24m": {
+      "formation_months": 161,
+      "independent_periods": 6.7,
+      "top_mean": -0.0006264926708465452,
+      "bottom_mean": 0.025617891316282244,
+      "universe_mean": 2.9124110918430864e-05,
+      "spread_q": {
+       "mean": -0.0262443839871288,
+       "nw_t": -1.2653919509017435
+      },
+      "spread_q_annualised": -0.01320943660122531,
+      "top_minus_universe": {
+       "mean": -0.0006556167817649754,
+       "nw_t": -0.05881416629688913
+      },
+      "universe_minus_bottom": {
+       "mean": -0.02558876720536382,
+       "nw_t": -1.5396131997703013
+      },
+      "share_months_spread_pos": 0.391304347826087,
+      "p_buy_beats_sell": {
+       "mean": 0.01128619115392782,
+       "nw_t": 0.7347859624710998,
+       "level": 0.5112861911539277
+      },
+      "spread_top10_bottom10": {
+       "mean": -0.08314917484188354,
+       "nw_t": -2.3800643283675122
+      },
+      "rank_ic": {
+       "mean": 0.012931986110701158,
+       "nw_t": 0.6200733447634342
+      },
+      "first_half_spread": -0.005181494097197,
+      "second_half_spread": -0.047047238199407114
+     },
+     "36m": {
+      "formation_months": 149,
+      "independent_periods": 4.1,
+      "top_mean": -0.008775145709274951,
+      "bottom_mean": 0.036459606698418474,
+      "universe_mean": 0.0008050989192573093,
+      "spread_q": {
+       "mean": -0.04523475240769342,
+       "nw_t": -1.592708302709595
+      },
+      "spread_q_annualised": -0.015311496165222205,
+      "top_minus_universe": {
+       "mean": -0.009580244628532261,
+       "nw_t": -0.4801827040066808
+      },
+      "universe_minus_bottom": {
+       "mean": -0.03565450777916116,
+       "nw_t": -1.5355175649064192
+      },
+      "share_months_spread_pos": 0.3691275167785235,
+      "p_buy_beats_sell": {
+       "mean": 0.00704534534165793,
+       "nw_t": 0.41028018083455564,
+       "level": 0.507045345341658
+      },
+      "spread_top10_bottom10": {
+       "mean": -0.09353118850948021,
+       "nw_t": -3.7694924414417286
+      },
+      "rank_ic": {
+       "mean": 0.009362189886351204,
+       "nw_t": 0.4198716067328439
+      },
+      "first_half_spread": -0.023547731567026952,
+      "second_half_spread": -0.06663261297048434
+     }
+    },
+    "v1_no_regime": {
+     "1m": {
+      "formation_months": 184,
+      "independent_periods": 184.0,
+      "top_mean": 0.0005901780685006763,
+      "bottom_mean": 7.616536429320416e-05,
+      "universe_mean": -1.239782184259016e-05,
+      "spread_q": {
+       "mean": 0.0005140127042074716,
+       "nw_t": 0.2582251703151946
+      },
+      "spread_q_annualised": 0.006185620160535699,
+      "top_minus_universe": {
+       "mean": 0.0006025758903432661,
+       "nw_t": 0.6915412446028691
+      },
+      "universe_minus_bottom": {
+       "mean": -8.856318613579415e-05,
+       "nw_t": -0.06856542676141449
+      },
+      "share_months_spread_pos": 0.5,
+      "p_buy_beats_sell": {
+       "mean": 0.004492023918858876,
+       "nw_t": 0.628506171577861,
+       "level": 0.504492023918859
+      },
+      "spread_top10_bottom10": {
+       "mean": -0.00141156919384804,
+       "nw_t": -0.2889090097556122
+      },
+      "rank_ic": {
+       "mean": 0.005537246974254663,
+       "nw_t": 0.6010696403273026
+      },
+      "first_half_spread": 0.00038943026762556734,
+      "second_half_spread": 0.0006385951407893764
+     },
+     "3m": {
+      "formation_months": 182,
+      "independent_periods": 60.7,
+      "top_mean": 0.0011479780077857805,
+      "bottom_mean": 0.0006862980907146567,
+      "universe_mean": -6.181885374040263e-05,
+      "spread_q": {
+       "mean": 0.00046167991707112444,
+       "nw_t": 0.09446701658540273
+      },
+      "spread_q_annualised": 0.0018479989520301388,
+      "top_minus_universe": {
+       "mean": 0.0012097968615261837,
+       "nw_t": 0.5546743803601493
+      },
+      "universe_minus_bottom": {
+       "mean": -0.0007481169444550595,
+       "nw_t": -0.23981707978570518
+      },
+      "share_months_spread_pos": 0.5439560439560439,
+      "p_buy_beats_sell": {
+       "mean": 0.005852550753484015,
+       "nw_t": 0.5779699098367617,
+       "level": 0.505852550753484
+      },
+      "spread_top10_bottom10": {
+       "mean": -0.0060915302680763185,
+       "nw_t": -0.49745225546035116
+      },
+      "rank_ic": {
+       "mean": 0.008836729096883692,
+       "nw_t": 0.6687509091822893
+      },
+      "first_half_spread": -0.0008668494038841183,
+      "second_half_spread": 0.0017902092380263667
+     },
+     "6m": {
+      "formation_months": 179,
+      "independent_periods": 29.8,
+      "top_mean": 0.004616568990111449,
+      "bottom_mean": 0.0034454815544896246,
+      "universe_mean": -0.0001418907929760407,
+      "spread_q": {
+       "mean": 0.0011710874356218248,
+       "nw_t": 0.10424648401233044
+      },
+      "spread_q_annualised": 0.002343546317025602,
+      "top_minus_universe": {
+       "mean": 0.004758459783087489,
+       "nw_t": 0.9663379986605004
+      },
+      "universe_minus_bottom": {
+       "mean": -0.0035873723474656653,
+       "nw_t": -0.5128379315512723
+      },
+      "share_months_spread_pos": 0.553072625698324,
+      "p_buy_beats_sell": {
+       "mean": 0.012077183662054706,
+       "nw_t": 0.8246845382507376,
+       "level": 0.5120771836620547
+      },
+      "spread_top10_bottom10": {
+       "mean": -0.003207415827319233,
+       "nw_t": -0.12822161633910853
+      },
+      "rank_ic": {
+       "mean": 0.015396858104093162,
+       "nw_t": 0.7845917240989886
+      },
+      "first_half_spread": -0.0018003469583602334,
+      "second_half_spread": 0.004109505891892972
+     },
+     "12m": {
+      "formation_months": 173,
+      "independent_periods": 14.4,
+      "top_mean": 0.004492892423280579,
+      "bottom_mean": 0.008277321647233429,
+      "universe_mean": -0.00015114856571893126,
+      "spread_q": {
+       "mean": -0.00378442922395285,
+       "nw_t": -0.18330015946368738
+      },
+      "spread_q_annualised": -0.0037844292239528343,
+      "top_minus_universe": {
+       "mean": 0.004644040988999511,
+       "nw_t": 0.5062232129968001
+      },
+      "universe_minus_bottom": {
+       "mean": -0.00842847021295236,
+       "nw_t": -0.6468567335254584
+      },
+      "share_months_spread_pos": 0.5606936416184971,
+      "p_buy_beats_sell": {
+       "mean": 0.015781586888000024,
+       "nw_t": 0.9520848170647672,
+       "level": 0.515781586888
+      },
+      "spread_top10_bottom10": {
+       "mean": -0.042260188426334,
+       "nw_t": -0.8228987691168231
+      },
+      "rank_ic": {
+       "mean": 0.01823911516523711,
+       "nw_t": 0.7855159338505894
+      },
+      "first_half_spread": -0.004365848741256115,
+      "second_half_spread": -0.0032096926896070925
+     },
+     "24m": {
+      "formation_months": 161,
+      "independent_periods": 6.7,
+      "top_mean": 0.0036039551349428462,
+      "bottom_mean": 0.010270779471694781,
+      "universe_mean": -0.0004033035925339554,
+      "spread_q": {
+       "mean": -0.006666824336751933,
+       "nw_t": -0.2616064300822544
+      },
+      "spread_q_annualised": -0.0033389865840802724,
+      "top_minus_universe": {
+       "mean": 0.004007258727476802,
+       "nw_t": 0.30789626051272184
+      },
+      "universe_minus_bottom": {
+       "mean": -0.010674083064228734,
+       "nw_t": -0.6543332625868116
+      },
+      "share_months_spread_pos": 0.5590062111801242,
+      "p_buy_beats_sell": {
+       "mean": 0.01710671688245404,
+       "nw_t": 1.1866877506176066,
+       "level": 0.517106716882454
+      },
+      "spread_top10_bottom10": {
+       "mean": -0.013892304016096296,
+       "nw_t": -0.23261560613527027
+      },
+      "rank_ic": {
+       "mean": 0.021325724442978283,
+       "nw_t": 1.1254510661131099
+      },
+      "first_half_spread": -0.015835011045980216,
+      "second_half_spread": 0.002388174882238963
+     },
+     "36m": {
+      "formation_months": 149,
+      "independent_periods": 4.1,
+      "top_mean": 0.025503039821008124,
+      "bottom_mean": -0.0031028864506288914,
+      "universe_mean": -0.00025761235972798975,
+      "spread_q": {
+       "mean": 0.028605926271637015,
+       "nw_t": 0.9429818014817767
+      },
+      "spread_q_annualised": 0.009445804604209407,
+      "top_minus_universe": {
+       "mean": 0.02576065218073612,
+       "nw_t": 1.6458594583807094
+      },
+      "universe_minus_bottom": {
+       "mean": 0.0028452740909009028,
+       "nw_t": 0.11818037547401236
+      },
+      "share_months_spread_pos": 0.6375838926174496,
+      "p_buy_beats_sell": {
+       "mean": 0.036965764365558,
+       "nw_t": 2.6697990259206277,
+       "level": 0.5369657643655581
+      },
+      "spread_top10_bottom10": {
+       "mean": 0.0537707754601642,
+       "nw_t": 0.9409795795131626
+      },
+      "rank_ic": {
+       "mean": 0.04866768666121055,
+       "nw_t": 3.141030868817511
+      },
+      "first_half_spread": 0.014597219756001877,
+      "second_half_spread": 0.04242785003373036
+     }
+    }
+   }
+  },
+  "minus_100": {
+   "raw": {
+    "v1": {
+     "1m": {
+      "formation_months": 184,
+      "independent_periods": 184.0,
+      "top_mean": 0.009931601713151111,
+      "bottom_mean": 0.011180860492770728,
+      "universe_mean": 0.010770246643526752,
+      "spread_q": {
+       "mean": -0.001249258779619618,
+       "nw_t": -0.5303101432991476
+      },
+      "spread_q_annualised": -0.014888530340880446,
+      "top_minus_universe": {
+       "mean": -0.0008386449303756417,
+       "nw_t": -0.6708170097513412
+      },
+      "universe_minus_bottom": {
+       "mean": -0.0004106138492439762,
+       "nw_t": -0.32246554274362355
+      },
+      "share_months_spread_pos": 0.5054347826086957,
+      "p_buy_beats_sell": {
+       "mean": 0.0006487137877746671,
+       "nw_t": 0.07798860851598036,
+       "level": 0.5006487137877746
+      },
+      "spread_top10_bottom10": {
+       "mean": -0.0019496509249718717,
+       "nw_t": -0.37122239446631133
+      },
+      "rank_ic": {
+       "mean": -0.0015321807231918677,
+       "nw_t": -0.14461288785538615
+      },
+      "first_half_spread": 9.376057532488732e-05,
+      "second_half_spread": -0.002592278134564123
+     },
+     "3m": {
+      "formation_months": 182,
+      "independent_periods": 60.7,
+      "top_mean": 0.032153984083169315,
+      "bottom_mean": 0.03202447313080609,
+      "universe_mean": 0.03281800967075383,
+      "spread_q": {
+       "mean": 0.0001295109523632279,
+       "nw_t": 0.024976506896536032
+      },
+      "spread_q_annualised": 0.0005181444566626503,
+      "top_minus_universe": {
+       "mean": -0.0006640255875845128,
+       "nw_t": -0.2364556627256255
+      },
+      "universe_minus_bottom": {
+       "mean": 0.0007935365399477408,
+       "nw_t": 0.2858772165946
+      },
+      "share_months_spread_pos": 0.5,
+      "p_buy_beats_sell": {
+       "mean": 0.0019670649105597545,
+       "nw_t": 0.18300732944994255,
+       "level": 0.5019670649105598
+      },
+      "spread_top10_bottom10": {
+       "mean": 0.0023547900148528215,
+       "nw_t": 0.20330661973477895
+      },
+      "rank_ic": {
+       "mean": 0.0023864806289742076,
+       "nw_t": 0.169551450069745
+      },
+      "first_half_spread": -0.009289275732101887,
+      "second_half_spread": 0.009548297636828343
+     },
+     "6m": {
+      "formation_months": 179,
+      "independent_periods": 29.8,
+      "top_mean": 0.07182304836505374,
+      "bottom_mean": 0.06641632722548602,
+      "universe_mean": 0.06661602512195477,
+      "spread_q": {
+       "mean": 0.005406721139567727,
+       "nw_t": 0.459652014881466
+      },
+      "spread_q_annualised": 0.010842674912616257,
+      "top_minus_universe": {
+       "mean": 0.0052070232430989636,
+       "nw_t": 0.8500896882480219
+      },
+      "universe_minus_bottom": {
+       "mean": 0.0001996978964687626,
+       "nw_t": 0.03223232663742458
+      },
+      "share_months_spread_pos": 0.5810055865921788,
+      "p_buy_beats_sell": {
+       "mean": 0.011745713665431807,
+       "nw_t": 0.7318690012379961,
+       "level": 0.5117457136654319
+      },
+      "spread_top10_bottom10": {
+       "mean": 0.021785192673069782,
+       "nw_t": 0.9466069115074718
+      },
+      "rank_ic": {
+       "mean": 0.017730337376246554,
+       "nw_t": 0.8597083848471369
+      },
+      "first_half_spread": -0.016812856007761334,
+      "second_half_spread": 0.027379414096370906
+     },
+     "12m": {
+      "formation_months": 173,
+      "independent_periods": 14.4,
+      "top_mean": 0.13457521426243807,
+      "bottom_mean": 0.146786052253165,
+      "universe_mean": 0.13638206632927818,
+      "spread_q": {
+       "mean": -0.012210837990726904,
+       "nw_t": -0.5569897982215833
+      },
+      "spread_q_annualised": -0.012210837990726864,
+      "top_minus_universe": {
+       "mean": -0.0018068520668401006,
+       "nw_t": -0.1694408799505559
+      },
+      "universe_minus_bottom": {
+       "mean": -0.010403985923886807,
+       "nw_t": -0.8389442441014389
+      },
+      "share_months_spread_pos": 0.5144508670520231,
+      "p_buy_beats_sell": {
+       "mean": 0.0006704942556424468,
+       "nw_t": 0.03843281883169406,
+       "level": 0.5006704942556425
+      },
+      "spread_top10_bottom10": {
+       "mean": -0.005813420030038417,
+       "nw_t": -0.12360214600839961
+      },
+      "rank_ic": {
+       "mean": 0.0008742652156943455,
+       "nw_t": 0.0386577500197699
+      },
+      "first_half_spread": -0.028931376833071287,
+      "second_half_spread": 0.004317510749981343
+     },
+     "24m": {
+      "formation_months": 161,
+      "independent_periods": 6.7,
+      "top_mean": 0.25492016446463733,
+      "bottom_mean": 0.30173686887113854,
+      "universe_mean": 0.27566270789660563,
+      "spread_q": {
+       "mean": -0.04681670440650126,
+       "nw_t": -1.2591953302906351
+      },
+      "spread_q_annualised": -0.023688935024549274,
+      "top_minus_universe": {
+       "mean": -0.020742543431968366,
+       "nw_t": -1.2311625306288785
+      },
+      "universe_minus_bottom": {
+       "mean": -0.026074160974532887,
+       "nw_t": -1.187952663443804
+      },
+      "share_months_spread_pos": 0.484472049689441,
+      "p_buy_beats_sell": {
+       "mean": -0.01649815055242226,
+       "nw_t": -0.9540571651552064,
+       "level": 0.48350184944757774
+      },
+      "spread_top10_bottom10": {
+       "mean": -0.014020142139263274,
+       "nw_t": -0.19475366796864624
+      },
+      "rank_ic": {
+       "mean": -0.017508088099766124,
+       "nw_t": -0.788869560187729
+      },
+      "first_half_spread": -0.05126733955554334,
+      "second_half_spread": -0.042421015370410306
+     },
+     "36m": {
+      "formation_months": 149,
+      "independent_periods": 4.1,
+      "top_mean": 0.4081939829292599,
+      "bottom_mean": 0.41651785981361356,
+      "universe_mean": 0.4120261889012922,
+      "spread_q": {
+       "mean": -0.008323876884353664,
+       "nw_t": -0.24476110496544273
+      },
+      "spread_q_annualised": -0.002782359975244786,
+      "top_minus_universe": {
+       "mean": -0.0038322059720323435,
+       "nw_t": -0.241097096935624
+      },
+      "universe_minus_bottom": {
+       "mean": -0.004491670912321325,
+       "nw_t": -0.2299268280216697
+      },
+      "share_months_spread_pos": 0.4697986577181208,
+      "p_buy_beats_sell": {
+       "mean": 0.009209781051878923,
+       "nw_t": 0.6805476104597732,
+       "level": 0.509209781051879
+      },
+      "spread_top10_bottom10": {
+       "mean": 0.08434288803742623,
+       "nw_t": 0.9594683835633391
+      },
+      "rank_ic": {
+       "mean": 0.016488799813506802,
+       "nw_t": 0.9340141382723873
+      },
+      "first_half_spread": -0.00683862049008381,
+      "second_half_spread": -0.009789329860033252
+     }
+    },
+    "regime": {
+     "1m": {
+      "formation_months": 155,
+      "independent_periods": 155.0,
+      "top_mean": 0.007667064289791809,
+      "bottom_mean": 0.011080960509858889,
+      "universe_mean": 0.009770684632323421,
+      "spread_q": {
+       "mean": -0.0034138962200670813,
+       "nw_t": -1.2546859574508693
+      },
+      "spread_q_annualised": -0.040206231737925036,
+      "top_minus_universe": {
+       "mean": -0.0021036203425316134,
+       "nw_t": -1.3103042103347606
+      },
+      "universe_minus_bottom": {
+       "mean": -0.0013102758775354673,
+       "nw_t": -0.8792856617950991
+      },
+      "share_months_spread_pos": 0.4838709677419355,
+      "p_buy_beats_sell": {
+       "mean": -0.009561905705946751,
+       "nw_t": -0.9396024186724055,
+       "level": 0.4904380942940533
+      },
+      "spread_top10_bottom10": {
+       "mean": 0.0002802693623239567,
+       "nw_t": 0.06919598780257862
+      },
+      "rank_ic": {
+       "mean": -0.010100512251677487,
+       "nw_t": -0.7523815335594778
+      },
+      "first_half_spread": -0.004126941241740062,
+      "second_half_spread": -0.002709992801236061
+     },
+     "3m": {
+      "formation_months": 153,
+      "independent_periods": 51.0,
+      "top_mean": 0.025564983617936243,
+      "bottom_mean": 0.02744146619824969,
+      "universe_mean": 0.02860092848184814,
+      "spread_q": {
+       "mean": -0.001876482580313446,
+       "nw_t": -0.3299747160818254
+      },
+      "spread_q_annualised": -0.007484829617393163,
+      "top_minus_universe": {
+       "mean": -0.0030359448639118956,
+       "nw_t": -0.9458884441262727
+      },
+      "universe_minus_bottom": {
+       "mean": 0.00115946228359845,
+       "nw_t": 0.3339769948109604
+      },
+      "share_months_spread_pos": 0.46405228758169936,
+      "p_buy_beats_sell": {
+       "mean": -0.005511062806524044,
+       "nw_t": -0.43757918751810204,
+       "level": 0.494488937193476
+      },
+      "spread_top10_bottom10": {
+       "mean": 0.005084089119611963,
+       "nw_t": 0.5963550317590249
+      },
+      "rank_ic": {
+       "mean": -0.004822538928910754,
+       "nw_t": -0.29055178300262213
+      },
+      "first_half_spread": -0.013397029757994929,
+      "second_half_spread": 0.00949444710155399
+     },
+     "6m": {
+      "formation_months": 150,
+      "independent_periods": 25.0,
+      "top_mean": 0.05929400616344657,
+      "bottom_mean": 0.05316596141220061,
+      "universe_mean": 0.0577198561407604,
+      "spread_q": {
+       "mean": 0.006128044751245958,
+       "nw_t": 0.5601638367494148
+      },
+      "spread_q_annualised": 0.012293642434965113,
+      "top_minus_universe": {
+       "mean": 0.0015741500226861677,
+       "nw_t": 0.26102131963706793
+      },
+      "universe_minus_bottom": {
+       "mean": 0.004553894728559795,
+       "nw_t": 0.7143474771246722
+      },
+      "share_months_spread_pos": 0.5133333333333333,
+      "p_buy_beats_sell": {
+       "mean": 0.001292477502702809,
+       "nw_t": 0.07711266544402762,
+       "level": 0.5012924775027028
+      },
+      "spread_top10_bottom10": {
+       "mean": 0.01187043098320851,
+       "nw_t": 0.6702069471937194
+      },
+      "rank_ic": {
+       "mean": 0.0004438414862575346,
+       "nw_t": 0.020307292560579844
+      },
+      "first_half_spread": -0.014298233937133021,
+      "second_half_spread": 0.02655432343962494
+     },
+     "12m": {
+      "formation_months": 144,
+      "independent_periods": 12.0,
+      "top_mean": 0.10945210492077406,
+      "bottom_mean": 0.11770072452821106,
+      "universe_mean": 0.11750800620523777,
+      "spread_q": {
+       "mean": -0.008248619607437018,
+       "nw_t": -0.5203820339794736
+      },
+      "spread_q_annualised": -0.008248619607437058,
+      "top_minus_universe": {
+       "mean": -0.00805590128446371,
+       "nw_t": -0.734753856427027
+      },
+      "universe_minus_bottom": {
+       "mean": -0.00019271832297330926,
+       "nw_t": -0.02459236275577162
+      },
+      "share_months_spread_pos": 0.4375,
+      "p_buy_beats_sell": {
+       "mean": -0.015821575634473235,
+       "nw_t": -1.0242916393425063,
+       "level": 0.4841784243655267
+      },
+      "spread_top10_bottom10": {
+       "mean": 0.02394590005268525,
+       "nw_t": 0.645582974717677
+      },
+      "rank_ic": {
+       "mean": -0.021927604506703575,
+       "nw_t": -1.0487102713861087
+      },
+      "first_half_spread": -0.02307894532166038,
+      "second_half_spread": 0.006581706106786345
+     },
+     "24m": {
+      "formation_months": 132,
+      "independent_periods": 5.5,
+      "top_mean": 0.19625724041487277,
+      "bottom_mean": 0.24928802066236302,
+      "universe_mean": 0.237213311404711,
+      "spread_q": {
+       "mean": -0.05303078024749022,
+       "nw_t": -2.4385726905295764
+      },
+      "spread_q_annualised": -0.026876564996757613,
+      "top_minus_universe": {
+       "mean": -0.040956070989838216,
+       "nw_t": -3.0411757065022313
+      },
+      "universe_minus_bottom": {
+       "mean": -0.012074709257652012,
+       "nw_t": -0.8241694717390302
+      },
+      "share_months_spread_pos": 0.3712121212121212,
+      "p_buy_beats_sell": {
+       "mean": -0.04302420633827019,
+       "nw_t": -3.4044773139784628,
+       "level": 0.45697579366172975
+      },
+      "spread_top10_bottom10": {
+       "mean": -0.05794440277309487,
+       "nw_t": -1.5251758112968692
+      },
+      "rank_ic": {
+       "mean": -0.05830153596069117,
+       "nw_t": -3.2246903485950695
+      },
+      "first_half_spread": -0.07157445067780974,
+      "second_half_spread": -0.03448710981717071
+     },
+     "36m": {
+      "formation_months": 120,
+      "independent_periods": 3.3,
+      "top_mean": 0.3412869704621022,
+      "bottom_mean": 0.3796037842705557,
+      "universe_mean": 0.37518833362970516,
+      "spread_q": {
+       "mean": -0.03831681380845347,
+       "nw_t": -2.449080523124229
+      },
+      "spread_q_annualised": -0.012938966044848232,
+      "top_minus_universe": {
+       "mean": -0.033901363167602935,
+       "nw_t": -2.0254142564359867
+      },
+      "universe_minus_bottom": {
+       "mean": -0.004415450640850538,
+       "nw_t": -0.23120001156786776
+      },
+      "share_months_spread_pos": 0.4,
+      "p_buy_beats_sell": {
+       "mean": -0.029106909716167903,
+       "nw_t": -3.0873784858052864,
+       "level": 0.4708930902838321
+      },
+      "spread_top10_bottom10": {
+       "mean": -0.0363893115551678,
+       "nw_t": -0.6204089554817531
+      },
+      "rank_ic": {
+       "mean": -0.04319599415923648,
+       "nw_t": -2.8504376172746486
+      },
+      "first_half_spread": -0.03765938288417803,
+      "second_half_spread": -0.03897424473272891
+     }
+    },
+    "momentum": {
+     "1m": {
+      "formation_months": 184,
+      "independent_periods": 184.0,
+      "top_mean": 0.010805276553227234,
+      "bottom_mean": 0.009919278534621634,
+      "universe_mean": 0.010761773523583977,
+      "spread_q": {
+       "mean": 0.0008859980186056018,
+       "nw_t": 0.26969271287614727
+      },
+      "spread_q_annualised": 0.010683939043391044,
+      "top_minus_universe": {
+       "mean": 4.350302964325598e-05,
+       "nw_t": 0.02638921924796157
+      },
+      "universe_minus_bottom": {
+       "mean": 0.0008424949889623457,
+       "nw_t": 0.44565846830151684
+      },
+      "share_months_spread_pos": 0.5054347826086957,
+      "p_buy_beats_sell": {
+       "mean": 0.005853707949254555,
+       "nw_t": 0.557155619394182,
+       "level": 0.5058537079492545
+      },
+      "spread_top10_bottom10": {
+       "mean": 0.004315568676637279,
+       "nw_t": 0.537022829366142
+      },
+      "rank_ic": {
+       "mean": 0.0036874386936213517,
+       "nw_t": 0.2596054259211745
+      },
+      "first_half_spread": 0.0018368177314743623,
+      "second_half_spread": -6.482169426315851e-05
+     },
+     "3m": {
+      "formation_months": 182,
+      "independent_periods": 60.7,
+      "top_mean": 0.03457221138412475,
+      "bottom_mean": 0.029887736230188033,
+      "universe_mean": 0.03276881917093716,
+      "spread_q": {
+       "mean": 0.004684475153936732,
+       "nw_t": 0.6308095953482009
+      },
+      "spread_q_annualised": 0.018869978132359355,
+      "top_minus_universe": {
+       "mean": 0.0018033922131876045,
+       "nw_t": 0.5284860199206868
+      },
+      "universe_minus_bottom": {
+       "mean": 0.0028810829407491263,
+       "nw_t": 0.6296871483625311
+      },
+      "share_months_spread_pos": 0.554945054945055,
+      "p_buy_beats_sell": {
+       "mean": 0.007636232513946277,
+       "nw_t": 0.5441764184248963,
+       "level": 0.5076362325139463
+      },
+      "spread_top10_bottom10": {
+       "mean": 0.014647079751139143,
+       "nw_t": 0.732689829279759
+      },
+      "rank_ic": {
+       "mean": 0.006689148604263639,
+       "nw_t": 0.3596419118368773
+      },
+      "first_half_spread": 0.0025194899222850545,
+      "second_half_spread": 0.006849460385588409
+     },
+     "6m": {
+      "formation_months": 179,
+      "independent_periods": 29.8,
+      "top_mean": 0.07349005895005158,
+      "bottom_mean": 0.06186755801170708,
+      "universe_mean": 0.06650046426381226,
+      "spread_q": {
+       "mean": 0.011622500938344495,
+       "nw_t": 0.7149602073703843
+      },
+      "spread_q_annualised": 0.023380084404750923,
+      "top_minus_universe": {
+       "mean": 0.006989594686239313,
+       "nw_t": 0.9491195325812942
+      },
+      "universe_minus_bottom": {
+       "mean": 0.004632906252105181,
+       "nw_t": 0.46941224215854876
+      },
+      "share_months_spread_pos": 0.5865921787709497,
+      "p_buy_beats_sell": {
+       "mean": 0.01930383293365542,
+       "nw_t": 0.9828564583435992,
+       "level": 0.5193038329336555
+      },
+      "spread_top10_bottom10": {
+       "mean": 0.047352980109143544,
+       "nw_t": 1.103529211272322
+      },
+      "rank_ic": {
+       "mean": 0.018617159133122407,
+       "nw_t": 0.7536748360684113
+      },
+      "first_half_spread": 0.007207444947393515,
+      "second_half_spread": 0.01598850075161824
+     },
+     "12m": {
+      "formation_months": 173,
+      "independent_periods": 14.4,
+      "top_mean": 0.14084729264409768,
+      "bottom_mean": 0.14054722977866857,
+      "universe_mean": 0.13625389986122588,
+      "spread_q": {
+       "mean": 0.000300062865429101,
+       "nw_t": 0.010465027205737998
+      },
+      "spread_q_annualised": 0.0003000628654290516,
+      "top_minus_universe": {
+       "mean": 0.004593392782871803,
+       "nw_t": 0.3763910995225135
+      },
+      "universe_minus_bottom": {
+       "mean": -0.004293329917442704,
+       "nw_t": -0.23501582970069113
+      },
+      "share_months_spread_pos": 0.5375722543352601,
+      "p_buy_beats_sell": {
+       "mean": 0.010933523206015964,
+       "nw_t": 0.4604229133161122,
+       "level": 0.510933523206016
+      },
+      "spread_top10_bottom10": {
+       "mean": 0.04053212654642872,
+       "nw_t": 0.6267477409573214
+      },
+      "rank_ic": {
+       "mean": 0.007677505155799366,
+       "nw_t": 0.25352467458381067
+      },
+      "first_half_spread": 0.008689370151407801,
+      "second_half_spread": -0.007992815601170534
+     },
+     "24m": {
+      "formation_months": 161,
+      "independent_periods": 6.7,
+      "top_mean": 0.2758381464845063,
+      "bottom_mean": 0.2827333228195344,
+      "universe_mean": 0.27535577572890585,
+      "spread_q": {
+       "mean": -0.006895176335028124,
+       "nw_t": -0.11432718393097968
+      },
+      "spread_q_annualised": -0.0034535516771072583,
+      "top_minus_universe": {
+       "mean": 0.00048237075560045084,
+       "nw_t": 0.016222907981437124
+      },
+      "universe_minus_bottom": {
+       "mean": -0.007377547090628568,
+       "nw_t": -0.21041184767867382
+      },
+      "share_months_spread_pos": 0.546583850931677,
+      "p_buy_beats_sell": {
+       "mean": 0.0031801293145607896,
+       "nw_t": 0.11759634895866318,
+       "level": 0.5031801293145608
+      },
+      "spread_top10_bottom10": {
+       "mean": 0.057104840698335026,
+       "nw_t": 0.42915470571293896
+      },
+      "rank_ic": {
+       "mean": -0.0073029702523942025,
+       "nw_t": -0.21252699651850018
+      },
+      "first_half_spread": 0.0024023548262505807,
+      "second_half_spread": -0.0160779231609824
+     },
+     "36m": {
+      "formation_months": 149,
+      "independent_periods": 4.1,
+      "top_mean": 0.42686887509304106,
+      "bottom_mean": 0.37531274659082003,
+      "universe_mean": 0.41195402710673373,
+      "spread_q": {
+       "mean": 0.05155612850222092,
+       "nw_t": 0.7933149102490937
+      },
+      "spread_q_annualised": 0.01689821796944302,
+      "top_minus_universe": {
+       "mean": 0.014914847986307298,
+       "nw_t": 0.5931539300386997
+      },
+      "universe_minus_bottom": {
+       "mean": 0.036641280515913616,
+       "nw_t": 0.8401216935964244
+      },
+      "share_months_spread_pos": 0.6845637583892618,
+      "p_buy_beats_sell": {
+       "mean": 0.03225831190423995,
+       "nw_t": 1.2525560172255252,
+       "level": 0.5322583119042399
+      },
+      "spread_top10_bottom10": {
+       "mean": 0.12732696639213664,
+       "nw_t": 0.826958362475219
+      },
+      "rank_ic": {
+       "mean": 0.038763257658644516,
+       "nw_t": 1.2355297680875659
+      },
+      "first_half_spread": 0.09640914983006806,
+      "second_half_spread": 0.007301147458745068
+     }
+    },
+    "quality": {
+     "1m": {
+      "formation_months": 184,
+      "independent_periods": 184.0,
+      "top_mean": 0.011036966054184558,
+      "bottom_mean": 0.011996242218897946,
+      "universe_mean": 0.010781704528484847,
+      "spread_q": {
+       "mean": -0.0009592761647133847,
+       "nw_t": -0.5781270381343167
+      },
+      "spread_q_annualised": -0.011450773849845386,
+      "top_minus_universe": {
+       "mean": 0.0002552615256997104,
+       "nw_t": 0.38664946043445775
+      },
+      "universe_minus_bottom": {
+       "mean": -0.0012145376904130949,
+       "nw_t": -1.052823024858452
+      },
+      "share_months_spread_pos": 0.5054347826086957,
+      "p_buy_beats_sell": {
+       "mean": 0.003503499339858509,
+       "nw_t": 0.633984544465016,
+       "level": 0.5035034993398585
+      },
+      "spread_top10_bottom10": {
+       "mean": 0.0003005519798976979,
+       "nw_t": 0.06942281661075084
+      },
+      "rank_ic": {
+       "mean": 0.004614514489637447,
+       "nw_t": 0.6885173212809176
+      },
+      "first_half_spread": -0.0004400972973614692,
+      "second_half_spread": -0.0014784550320652997
+     },
+     "3m": {
+      "formation_months": 182,
+      "independent_periods": 60.7,
+      "top_mean": 0.032900100952796336,
+      "bottom_mean": 0.03717300326362713,
+      "universe_mean": 0.03293030689115757,
+      "spread_q": {
+       "mean": -0.0042729023108307946,
+       "nw_t": -0.9804005628407777
+      },
+      "spread_q_annualised": -0.016982374798406474,
+      "top_minus_universe": {
+       "mean": -3.0205938361235163e-05,
+       "nw_t": -0.016449811673953957
+      },
+      "universe_minus_bottom": {
+       "mean": -0.0042426963724695585,
+       "nw_t": -1.4671386167066702
+      },
+      "share_months_spread_pos": 0.5,
+      "p_buy_beats_sell": {
+       "mean": 0.0014228486621942558,
+       "nw_t": 0.16618016580083259,
+       "level": 0.5014228486621943
+      },
+      "spread_top10_bottom10": {
+       "mean": -0.007515509599405983,
+       "nw_t": -0.6666178748767546
+      },
+      "rank_ic": {
+       "mean": 0.004376682450635334,
+       "nw_t": 0.42913897259784717
+      },
+      "first_half_spread": -0.0036299678117491566,
+      "second_half_spread": -0.004915836809912432
+     },
+     "6m": {
+      "formation_months": 179,
+      "independent_periods": 29.8,
+      "top_mean": 0.06686058078010147,
+      "bottom_mean": 0.07615231102840667,
+      "universe_mean": 0.06686334416187147,
+      "spread_q": {
+       "mean": -0.009291730248305196,
+       "nw_t": -0.9347686380120773
+      },
+      "spread_q_annualised": -0.018497124245603125,
+      "top_minus_universe": {
+       "mean": -2.7633817700002895e-06,
+       "nw_t": -0.0006670601410941002
+      },
+      "universe_minus_bottom": {
+       "mean": -0.009288966866535195,
+       "nw_t": -1.444763153936677
+      },
+      "share_months_spread_pos": 0.5418994413407822,
+      "p_buy_beats_sell": {
+       "mean": 0.004147120236193583,
+       "nw_t": 0.3413350505953328,
+       "level": 0.5041471202361936
+      },
+      "spread_top10_bottom10": {
+       "mean": -0.027453495405035482,
+       "nw_t": -0.9936507689521756
+      },
+      "rank_ic": {
+       "mean": 0.006199204947865983,
+       "nw_t": 0.4173854212416316
+      },
+      "first_half_spread": -0.009057362020522024,
+      "second_half_spread": -0.009523494384668553
+     },
+     "12m": {
+      "formation_months": 173,
+      "independent_periods": 14.4,
+      "top_mean": 0.13940682383440686,
+      "bottom_mean": 0.15050569175414738,
+      "universe_mean": 0.13686162622344228,
+      "spread_q": {
+       "mean": -0.011098867919740563,
+       "nw_t": -0.5794772527527958
+      },
+      "spread_q_annualised": -0.011098867919740574,
+      "top_minus_universe": {
+       "mean": 0.0025451976109645675,
+       "nw_t": 0.29225129321386084
+      },
+      "universe_minus_bottom": {
+       "mean": -0.013644065530705128,
+       "nw_t": -1.1857442760274937
+      },
+      "share_months_spread_pos": 0.5838150289017341,
+      "p_buy_beats_sell": {
+       "mean": 0.010811668607805126,
+       "nw_t": 0.7170716213177617,
+       "level": 0.5108116686078051
+      },
+      "spread_top10_bottom10": {
+       "mean": -0.0408221492497917,
+       "nw_t": -0.8475538016942478
+      },
+      "rank_ic": {
+       "mean": 0.012748695423966129,
+       "nw_t": 0.6858323872531688
+      },
+      "first_half_spread": -0.012520016677509356,
+      "second_half_spread": -0.009694054205164513
+     },
+     "24m": {
+      "formation_months": 161,
+      "independent_periods": 6.7,
+      "top_mean": 0.29679882933012697,
+      "bottom_mean": 0.29777518711121403,
+      "universe_mean": 0.2768029323475569,
+      "spread_q": {
+       "mean": -0.0009763577810870782,
+       "nw_t": -0.026417324157507065
+      },
+      "spread_q_annualised": -0.000488298108064722,
+      "top_minus_universe": {
+       "mean": 0.019995896982570083,
+       "nw_t": 1.35029727748152
+      },
+      "universe_minus_bottom": {
+       "mean": -0.020972254763657164,
+       "nw_t": -0.7837771984134038
+      },
+      "share_months_spread_pos": 0.639751552795031,
+      "p_buy_beats_sell": {
+       "mean": 0.02675463551862402,
+       "nw_t": 1.4641172133693519,
+       "level": 0.526754635518624
+      },
+      "spread_top10_bottom10": {
+       "mean": 0.0193679502082303,
+       "nw_t": 0.2939224137940717
+      },
+      "rank_ic": {
+       "mean": 0.030465849046063462,
+       "nw_t": 1.4363335255765952
+      },
+      "first_half_spread": -0.013501445601177896,
+      "second_half_spread": 0.011394099325175459
+     },
+     "36m": {
+      "formation_months": 149,
+      "independent_periods": 4.1,
+      "top_mean": 0.4421983680963294,
+      "bottom_mean": 0.41829867077769,
+      "universe_mean": 0.4144784906073692,
+      "spread_q": {
+       "mean": 0.023899697318639477,
+       "nw_t": 0.5203724583420386
+      },
+      "spread_q_annualised": 0.007903929086210404,
+      "top_minus_universe": {
+       "mean": 0.02771987748896022,
+       "nw_t": 1.0725571169287438
+      },
+      "universe_minus_bottom": {
+       "mean": -0.0038201801703207517,
+       "nw_t": -0.14339526262078234
+      },
+      "share_months_spread_pos": 0.6308724832214765,
+      "p_buy_beats_sell": {
+       "mean": 0.03883990922190733,
+       "nw_t": 1.985662597306766,
+       "level": 0.5388399092219074
+      },
+      "spread_top10_bottom10": {
+       "mean": 0.09670444784395665,
+       "nw_t": 1.1948625175049536
+      },
+      "rank_ic": {
+       "mean": 0.048979405831873025,
+       "nw_t": 2.0163492963534635
+      },
+      "first_half_spread": -0.0062813572192360265,
+      "second_half_spread": 0.05367833779600997
+     }
+    },
+    "value": {
+     "1m": {
+      "formation_months": 184,
+      "independent_periods": 184.0,
+      "top_mean": 0.011301701654046321,
+      "bottom_mean": 0.011173259535542013,
+      "universe_mean": 0.010886225182775945,
+      "spread_q": {
+       "mean": 0.00012844211850430816,
+       "nw_t": 0.08634596955842316
+      },
+      "spread_q_annualised": 0.0015423947152932715,
+      "top_minus_universe": {
+       "mean": 0.0004154764712703753,
+       "nw_t": 0.4879581230686011
+      },
+      "universe_minus_bottom": {
+       "mean": -0.0002870343527660672,
+       "nw_t": -0.2971462112875146
+      },
+      "share_months_spread_pos": 0.46195652173913043,
+      "p_buy_beats_sell": {
+       "mean": 0.0036080201889921375,
+       "nw_t": 0.6740476942091266,
+       "level": 0.5036080201889921
+      },
+      "spread_top10_bottom10": {
+       "mean": -0.00459787983341282,
+       "nw_t": -1.2727356343918235
+      },
+      "rank_ic": {
+       "mean": 0.004500791422616889,
+       "nw_t": 0.69731414809215
+      },
+      "first_half_spread": 5.238305107766626e-05,
+      "second_half_spread": 0.0002045011859309501
+     },
+     "3m": {
+      "formation_months": 182,
+      "independent_periods": 60.7,
+      "top_mean": 0.0331261241140438,
+      "bottom_mean": 0.03571180287467684,
+      "universe_mean": 0.03320042405326937,
+      "spread_q": {
+       "mean": -0.002585678760633037,
+       "nw_t": -0.7424240029102293
+      },
+      "spread_q_annualised": -0.010302669738562531,
+      "top_minus_universe": {
+       "mean": -7.429993922556077e-05,
+       "nw_t": -0.03505217902985095
+      },
+      "universe_minus_bottom": {
+       "mean": -0.0025113788214074766,
+       "nw_t": -1.1488679712680356
+      },
+      "share_months_spread_pos": 0.45054945054945056,
+      "p_buy_beats_sell": {
+       "mean": -0.0001645567961826861,
+       "nw_t": -0.02182319308161558,
+       "level": 0.49983544320381734
+      },
+      "spread_top10_bottom10": {
+       "mean": -0.022724774980832044,
+       "nw_t": -2.4921508661454785
+      },
+      "rank_ic": {
+       "mean": -0.0007561423686469938,
+       "nw_t": -0.08136056783258429
+      },
+      "first_half_spread": -0.0029514974222456013,
+      "second_half_spread": -0.002219860099020473
+     },
+     "6m": {
+      "formation_months": 179,
+      "independent_periods": 29.8,
+      "top_mean": 0.0670719326981285,
+      "bottom_mean": 0.0726237039661893,
+      "universe_mean": 0.0673494165155709,
+      "spread_q": {
+       "mean": -0.005551771268060812,
+       "nw_t": -0.8321046489196847
+      },
+      "spread_q_annualised": -0.011072720371908762,
+      "top_minus_universe": {
+       "mean": -0.0002774838174424032,
+       "nw_t": -0.06164831281093339
+      },
+      "universe_minus_bottom": {
+       "mean": -0.005274287450618409,
+       "nw_t": -1.3049231235295498
+      },
+      "share_months_spread_pos": 0.4245810055865922,
+      "p_buy_beats_sell": {
+       "mean": 0.0012235118182606127,
+       "nw_t": 0.13240987182528605,
+       "level": 0.5012235118182606
+      },
+      "spread_top10_bottom10": {
+       "mean": -0.05530177073912321,
+       "nw_t": -2.478503591256809
+      },
+      "rank_ic": {
+       "mean": 0.0013963715563909754,
+       "nw_t": 0.13228258479945756
+      },
+      "first_half_spread": -0.008033907684133344,
+      "second_half_spread": -0.003097214145500197
+     },
+     "12m": {
+      "formation_months": 173,
+      "independent_periods": 14.4,
+      "top_mean": 0.14218482739215746,
+      "bottom_mean": 0.14532778070666075,
+      "universe_mean": 0.13775374575198818,
+      "spread_q": {
+       "mean": -0.0031429533145033014,
+       "nw_t": -0.22057873776526002
+      },
+      "spread_q_annualised": -0.003142953314503316,
+      "top_minus_universe": {
+       "mean": 0.004431081640169283,
+       "nw_t": 0.39847593937294784
+      },
+      "universe_minus_bottom": {
+       "mean": -0.007574034954672586,
+       "nw_t": -0.9444936995984989
+      },
+      "share_months_spread_pos": 0.42196531791907516,
+      "p_buy_beats_sell": {
+       "mean": 0.003082425624674323,
+       "nw_t": 0.2462676142487436,
+       "level": 0.5030824256246744
+      },
+      "spread_top10_bottom10": {
+       "mean": -0.08607025933916684,
+       "nw_t": -2.073566540158429
+      },
+      "rank_ic": {
+       "mean": 0.0048788753823626515,
+       "nw_t": 0.3470135595636434
+      },
+      "first_half_spread": -0.01414824178233304,
+      "second_half_spread": 0.007735837584730693
+     },
+     "24m": {
+      "formation_months": 161,
+      "independent_periods": 6.7,
+      "top_mean": 0.26841128154671645,
+      "bottom_mean": 0.30491090291014217,
+      "universe_mean": 0.2782095597299012,
+      "spread_q": {
+       "mean": -0.036499621363425785,
+       "nw_t": -1.4332418465939847
+      },
+      "spread_q_annualised": -0.01841944872742396,
+      "top_minus_universe": {
+       "mean": -0.009798278183184754,
+       "nw_t": -0.617131870204127
+      },
+      "universe_minus_bottom": {
+       "mean": -0.026701343180241036,
+       "nw_t": -1.535209996060636
+      },
+      "share_months_spread_pos": 0.33540372670807456,
+      "p_buy_beats_sell": {
+       "mean": 0.00429612339915797,
+       "nw_t": 0.22621560306568259,
+       "level": 0.5042961233991579
+      },
+      "spread_top10_bottom10": {
+       "mean": -0.08963258710691425,
+       "nw_t": -2.283848910368514
+      },
+      "rank_ic": {
+       "mean": 0.005667402998236393,
+       "nw_t": 0.2587265376892878
+      },
+      "first_half_spread": -0.03166732861254458,
+      "second_half_spread": -0.04127225617911093
+     },
+     "36m": {
+      "formation_months": 149,
+      "independent_periods": 4.1,
+      "top_mean": 0.3870359902914909,
+      "bottom_mean": 0.4558783296581258,
+      "universe_mean": 0.4167994836733384,
+      "spread_q": {
+       "mean": -0.06884233936663497,
+       "nw_t": -1.8032182191547679
+      },
+      "spread_q_annualised": -0.023495145017201402,
+      "top_minus_universe": {
+       "mean": -0.02976349338184754,
+       "nw_t": -1.2075912890751916
+      },
+      "universe_minus_bottom": {
+       "mean": -0.039078845984787454,
+       "nw_t": -1.593071611404448
+      },
+      "share_months_spread_pos": 0.37583892617449666,
+      "p_buy_beats_sell": {
+       "mean": -0.0031673615376321806,
+       "nw_t": -0.13874110975735,
+       "level": 0.4968326384623678
+      },
+      "spread_top10_bottom10": {
+       "mean": -0.1228473770929629,
+       "nw_t": -3.0862740437438276
+      },
+      "rank_ic": {
+       "mean": 0.002300787427335065,
+       "nw_t": 0.07906480874171395
+      },
+      "first_half_spread": -0.07127086464319163,
+      "second_half_spread": -0.0664461944270991
+     }
+    },
+    "v1_no_regime": {
+     "1m": {
+      "formation_months": 184,
+      "independent_periods": 184.0,
+      "top_mean": 0.011267991213768591,
+      "bottom_mean": 0.010765760973889833,
+      "universe_mean": 0.010760760598586654,
+      "spread_q": {
+       "mean": 0.0005022302398787591,
+       "nw_t": 0.2001328681208382
+      },
+      "spread_q_annualised": 0.0060434383038106,
+      "top_minus_universe": {
+       "mean": 0.0005072306151819372,
+       "nw_t": 0.4574051872017732
+      },
+      "universe_minus_bottom": {
+       "mean": -5.000375303178088e-06,
+       "nw_t": -0.003149685739231291
+      },
+      "share_months_spread_pos": 0.5108695652173914,
+      "p_buy_beats_sell": {
+       "mean": 0.0063594743297520845,
+       "nw_t": 0.7804833948192079,
+       "level": 0.5063594743297521
+      },
+      "spread_top10_bottom10": {
+       "mean": 0.00018503494856652393,
+       "nw_t": 0.03175109746206733
+      },
+      "rank_ic": {
+       "mean": 0.007797062416065925,
+       "nw_t": 0.7269847678156426
+      },
+      "first_half_spread": -8.233856802248397e-05,
+      "second_half_spread": 0.0010867990477800022
+     },
+     "3m": {
+      "formation_months": 182,
+      "independent_periods": 60.7,
+      "top_mean": 0.034077263584377716,
+      "bottom_mean": 0.033069619726812445,
+      "universe_mean": 0.03277080773544702,
+      "spread_q": {
+       "mean": 0.0010076438575652676,
+       "nw_t": 0.1693808480034057
+      },
+      "spread_q_annualised": 0.004036671600583297,
+      "top_minus_universe": {
+       "mean": 0.0013064558489306853,
+       "nw_t": 0.5042761893587918
+      },
+      "universe_minus_bottom": {
+       "mean": -0.0002988119913654165,
+       "nw_t": -0.07900489629576946
+      },
+      "share_months_spread_pos": 0.5274725274725275,
+      "p_buy_beats_sell": {
+       "mean": 0.006786499971707982,
+       "nw_t": 0.6000117491735092,
+       "level": 0.506786499971708
+      },
+      "spread_top10_bottom10": {
+       "mean": -0.00179565764115682,
+       "nw_t": -0.12337630385632922
+      },
+      "rank_ic": {
+       "mean": 0.009762087083003546,
+       "nw_t": 0.6557251098670334
+      },
+      "first_half_spread": -0.002295066895389539,
+      "second_half_spread": 0.004310354610520075
+     },
+     "6m": {
+      "formation_months": 179,
+      "independent_periods": 29.8,
+      "top_mean": 0.07257491554403679,
+      "bottom_mean": 0.06834427392625796,
+      "universe_mean": 0.06648447537667339,
+      "spread_q": {
+       "mean": 0.0042306416177788275,
+       "nw_t": 0.31620669235740995
+      },
+      "spread_q_annualised": 0.008479181564055915,
+      "top_minus_universe": {
+       "mean": 0.006090440167363402,
+       "nw_t": 1.0633709406364804
+      },
+      "universe_minus_bottom": {
+       "mean": -0.0018597985495845753,
+       "nw_t": -0.22294106720663304
+      },
+      "share_months_spread_pos": 0.5754189944134078,
+      "p_buy_beats_sell": {
+       "mean": 0.01613393324143371,
+       "nw_t": 0.9973309707159146,
+       "level": 0.5161339332414338
+      },
+      "spread_top10_bottom10": {
+       "mean": 0.010590015356049849,
+       "nw_t": 0.3460262659699964
+      },
+      "rank_ic": {
+       "mean": 0.020920398995043808,
+       "nw_t": 0.9744046489358267
+      },
+      "first_half_spread": -0.001683372824412411,
+      "second_half_spread": 0.010078944788390162
+     },
+     "12m": {
+      "formation_months": 173,
+      "independent_periods": 14.4,
+      "top_mean": 0.14265952263365342,
+      "bottom_mean": 0.14227065246502366,
+      "universe_mean": 0.13622957423343882,
+      "spread_q": {
+       "mean": 0.0003888701686297342,
+       "nw_t": 0.016148503524995788
+      },
+      "spread_q_annualised": 0.0003888701686296514,
+      "top_minus_universe": {
+       "mean": 0.006429948400214602,
+       "nw_t": 0.6558739385502917
+      },
+      "universe_minus_bottom": {
+       "mean": -0.0060410782315848685,
+       "nw_t": -0.38281267684549075
+      },
+      "share_months_spread_pos": 0.6069364161849711,
+      "p_buy_beats_sell": {
+       "mean": 0.017849929278250545,
+       "nw_t": 0.9392359976784957,
+       "level": 0.5178499292782506
+      },
+      "spread_top10_bottom10": {
+       "mean": -0.02318895720817619,
+       "nw_t": -0.39441443117971375
+      },
+      "rank_ic": {
+       "mean": 0.017941806899816948,
+       "nw_t": 0.6841167725757108
+      },
+      "first_half_spread": 0.000762785957837579,
+      "second_half_spread": 1.9252262056460758e-05
+     },
+     "24m": {
+      "formation_months": 161,
+      "independent_periods": 6.7,
+      "top_mean": 0.27351144608001343,
+      "bottom_mean": 0.28560059182087794,
+      "universe_mean": 0.275350610066995,
+      "spread_q": {
+       "mean": -0.012089145740864518,
+       "nw_t": -0.3176317836279991
+      },
+      "spread_q_annualised": -0.0060629525673492335,
+      "top_minus_universe": {
+       "mean": -0.0018391639869816102,
+       "nw_t": -0.1090657041528588
+      },
+      "universe_minus_bottom": {
+       "mean": -0.010249981753882908,
+       "nw_t": -0.4209023459281675
+      },
+      "share_months_spread_pos": 0.6086956521739131,
+      "p_buy_beats_sell": {
+       "mean": 0.01788104834586428,
+       "nw_t": 0.9389700967734969,
+       "level": 0.5178810483458643
+      },
+      "spread_top10_bottom10": {
+       "mean": -0.00827688956752009,
+       "nw_t": -0.09709149449735652
+      },
+      "rank_ic": {
+       "mean": 0.017668205429314465,
+       "nw_t": 0.6877295099320422
+      },
+      "first_half_spread": -0.0044242433281694825,
+      "second_half_spread": -0.019659419728711467
+     },
+     "36m": {
+      "formation_months": 149,
+      "independent_periods": 4.1,
+      "top_mean": 0.4348190354541109,
+      "bottom_mean": 0.4025904741192913,
+      "universe_mean": 0.4118598959104415,
+      "spread_q": {
+       "mean": 0.03222856133481953,
+       "nw_t": 0.7303893043887293
+      },
+      "spread_q_annualised": 0.010629467865611364,
+      "top_minus_universe": {
+       "mean": 0.02295913954366932,
+       "nw_t": 1.1645765602938942
+      },
+      "universe_minus_bottom": {
+       "mean": 0.009269421791150213,
+       "nw_t": 0.28385262181760385
+      },
+      "share_months_spread_pos": 0.6442953020134228,
+      "p_buy_beats_sell": {
+       "mean": 0.04129259793819376,
+       "nw_t": 2.2389772610687015,
+       "level": 0.5412925979381937
+      },
+      "spread_top10_bottom10": {
+       "mean": 0.06856415509939191,
+       "nw_t": 0.6009627693409882
+      },
+      "rank_ic": {
+       "mean": 0.052902089633007326,
+       "nw_t": 2.242793452252763
+      },
+      "first_half_spread": 0.04562303076809688,
+      "second_half_spread": 0.019012684827319208
+     }
+    }
+   }
+  }
+ }
+}

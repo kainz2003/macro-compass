@@ -299,8 +299,85 @@ def run_all(out: str | None = "claude/phase_d_macro_lab.json") -> dict:
     res = {"generated": pd.Timestamp.now(tz="UTC").isoformat(), "research_only": True,
            "data": "Kenneth French library (CRSP-based, before costs) + FRED market series + ALFRED first releases",
            "E1_momentum": e1_momentum(P), "E2_factor_timing": e2_factor_timing(P), "E3_exposure": e3_exposure(P),
-           "E4_industry": e4_industry(P)}
+           "E4_industry": e4_industry(P), "E5_international": e5_international(P)}
     if out:
         with open(out, "w") as f:
             json.dump(res, f, indent=1, default=lambda x: None if isinstance(x, float) and not math.isfinite(x) else str(x))
     return res
+
+
+# ---------------------------------------------------------------- E5 out-of-sample: non-US markets, unrevised inputs
+INTL = {"GBR": "^FTSE", "DEU": "^GDAXI", "JPN": "^N225", "CAN": "^GSPTSE", "AUS": "^AORD", "FRA": "^FCHI",
+        "CHE": "^SSMI", "NLD": "^AEX", "ESP": "^IBEX", "SWE": "^OMX", "KOR": "^KS11", "ITA": "FTSEMIB.MI"}
+ISO2 = {"GBR": "GB", "DEU": "DE", "JPN": "JP", "CAN": "CA", "AUS": "AU", "FRA": "FR", "CHE": "CH", "NLD": "NL", "ESP": "ES",
+        "SWE": "SE", "KOR": "KR", "ITA": "IT"}
+
+
+def intl_data(force: bool = False) -> dict:
+    """index month-end closes (Yahoo, price index; DAX is a total-return index) and OECD 10y / 3m rates (FRED;
+    market interest rates are not revised). Cached in HIST_DIR/macro/intl.pkl"""
+    import json as _j
+    p = store.path("macro", "intl.pkl")
+    if p.exists() and not force:
+        return pd.read_pickle(p)
+    import yfinance as yf
+    from .. import pit
+    from .macro import _key
+    out = {}
+    for cc, sym in INTL.items():
+        h = yf.Ticker(sym).history(period="max", interval="1d", auto_adjust=False)
+        if h.empty:
+            continue
+        c = h["Close"]
+        c.index = pd.to_datetime(c.index).tz_localize(None)
+        px = c.resample("ME").last()
+        rates = {}
+        c2 = ISO2[cc]
+        for k, sid in (("y10", f"IRLTLT01{c2}M156N"), ("r3", f"IR3TIB01{c2}M156N")):
+            obs = _j.loads(pit._http(pit.FRED_OBS, {"series_id": sid, "api_key": _key(), "file_type": "json"}) or "{}").get("observations", [])
+            s = pd.Series({pd.Timestamp(o["date"]) + MONTH: float(o["value"]) for o in obs if o.get("value") not in (".", "", None)})
+            rates[k] = s
+        out[cc] = {"symbol": sym, "px": px, **rates}
+    pd.to_pickle(out, p)
+    return out
+
+
+def e5_international(P: dict, D: dict | None = None, min_months: int = 180) -> dict:
+    """E3 rules that need no revised data, applied to each non-US market (monthly averages of rates are known at the
+    month end; the decision for month t+1 uses data to t):
+      curve_inverted (local 10y - 3m < 0) -> half equity; credit_stress (US Baa-10y z > 1, a global risk proxy);
+      trend_10m (local index below its 10-month average); each vs a constant mix with the same average exposure.
+    Cash earns the local 3-month rate. Unemployment rules are NOT tested: non-US unemployment is revised and has no
+    vintage archive here (that would repeat the look-ahead of the earlier OECD CLI study)."""
+    D = D or intl_data()
+    M = P["macro"]
+    cz = (M["credit"] - M["credit"].rolling(36).mean()) / M["credit"].rolling(36).std()
+    res, agg = {}, {}
+    for cc, d in D.items():
+        px = d["px"].dropna()
+        r = px.pct_change().dropna()
+        cash = (d.get("r3", pd.Series(dtype=float)).reindex(r.index).ffill() / 1200).shift(1)
+        if r.size < min_months or cash.notna().sum() < min_months:
+            res[cc] = {"months": int(r.size), "note": "too short or no local short rate"}
+            continue
+        ok = cash.notna()
+        r, cash = r[ok], cash[ok]
+        curve = (d["y10"] - d["r3"]).reindex(r.index).shift(1)
+        sig = {"curve_inverted": (curve < 0), "credit_stress": (cz.reindex(r.index).shift(1) > 1),
+               "trend_10m": (px.shift(1) < px.shift(1).rolling(10).mean()).reindex(r.index)}
+        sig["curve_or_credit"] = sig["curve_inverted"] | sig["credit_stress"]
+        rr = {"start": str(r.index[0].date()), "months": int(r.size), "buy_and_hold": stats(r, cash)}
+        for k, s in sig.items():
+            w = s.map({True: 0.5, False: 1.0}).astype(float).fillna(1.0)
+            strat = w * r + (1 - w) * cash
+            cm = w.mean() * r + (1 - w.mean()) * cash
+            a, b = stats(strat, cash), stats(cm, cash)
+            rr[k] = {"avg_exposure": float(w.mean()), "share_risk_off": float((w < 1).mean()), "strategy": a, "constant_mix": b,
+                     "d_sharpe": (a["sharpe"] or 0) - (b["sharpe"] or 0), "d_maxdd": a["max_dd"] - b["max_dd"],
+                     "d_cvar5": a["cvar_5"] - b["cvar_5"]}
+            agg.setdefault(k, []).append((rr[k]["d_sharpe"], rr[k]["d_maxdd"], rr[k]["d_cvar5"]))
+        res[cc] = rr
+    summary = {k: {"markets": len(v), "sharpe_better": int(sum(x[0] > 0 for x in v)), "maxdd_better": int(sum(x[1] > 0 for x in v)),
+                   "cvar_better": int(sum(x[2] > 0 for x in v)), "median_d_sharpe": float(np.median([x[0] for x in v])),
+                   "median_d_maxdd_pp": float(np.median([x[1] for x in v]) * 100)} for k, v in agg.items()}
+    return {"summary": summary, "markets": res}

@@ -1,0 +1,1481 @@
+{
+ "research_only": true,
+ "bear_share": 0.10863509749303621,
+ "period": [
+  "1997-01-31",
+  "2026-11-30"
+ ],
+ "last_price": {
+  "benchmark_ew": {
+   "metrics": {
+    "periods": 358,
+    "total_return": 19.449946282250878,
+    "cagr": 0.10645515318487608,
+    "vol": 0.17224676968507127,
+    "sharpe": 0.6766626195840485,
+    "var_95": -0.07142714121757283,
+    "expected_shortfall_95": -0.11295135500816308,
+    "worst_period": -0.20909100268894087,
+    "best_period": 0.18484224636028673,
+    "hit_rate": 0.6312849162011173,
+    "max_drawdown": -0.5582020880295798,
+    "longest_underwater_periods": 43,
+    "max_drawdown_episode": {
+     "peak": "2007-05-31",
+     "trough": "2009-02-27",
+     "recovered": "2011-01-31",
+     "periods_to_recover": 23
+    }
+   },
+   "avg_turnover": 0.07029424370108707,
+   "costs": {
+    "0bp": {
+     "periods": 358,
+     "total_return": 19.449946282250878,
+     "cagr": 0.10645515318487608,
+     "vol": 0.17224676968507127,
+     "sharpe": 0.6766626195840485,
+     "var_95": -0.07142714121757283,
+     "expected_shortfall_95": -0.11295135500816308,
+     "worst_period": -0.20909100268894087,
+     "best_period": 0.18484224636028673,
+     "hit_rate": 0.6312849162011173,
+     "max_drawdown": -0.5582020880295798,
+     "longest_underwater_periods": 43,
+     "max_drawdown_episode": {
+      "peak": "2007-05-31",
+      "trough": "2009-02-27",
+      "recovered": "2011-01-31",
+      "periods_to_recover": 23
+     },
+     "cost_drag_total": 0.0
+    },
+    "10bp": {
+     "periods": 358,
+     "total_return": 18.94540528693507,
+     "cagr": 0.10552903190323559,
+     "vol": 0.17224380526798305,
+     "sharpe": 0.6717769575837733,
+     "var_95": -0.07147512847774093,
+     "expected_shortfall_95": -0.11303569183371937,
+     "worst_period": -0.2092110714308171,
+     "best_period": 0.1847358583687676,
+     "hit_rate": 0.6312849162011173,
+     "max_drawdown": -0.5590491532328656,
+     "longest_underwater_periods": 44,
+     "max_drawdown_episode": {
+      "peak": "2007-05-31",
+      "trough": "2009-02-27",
+      "recovered": "2011-02-28",
+      "periods_to_recover": 24
+     },
+     "cost_drag_total": 0.025165339244989173
+    },
+    "25bp": {
+     "periods": 358,
+     "total_return": 18.211737391747665,
+     "cagr": 0.1041411102237444,
+     "vol": 0.1722397443410634,
+     "sharpe": 0.6644466613486115,
+     "var_95": -0.07154710936799308,
+     "expected_shortfall_95": -0.11316219707205383,
+     "worst_period": -0.20939117454363143,
+     "best_period": 0.1845762763814889,
+     "hit_rate": 0.6312849162011173,
+     "max_drawdown": -0.5603168743970353,
+     "longest_underwater_periods": 44,
+     "max_drawdown_episode": {
+      "peak": "2007-05-31",
+      "trough": "2009-02-27",
+      "recovered": "2011-02-28",
+      "periods_to_recover": 24
+     },
+     "cost_drag_total": 0.06291334811247293
+    },
+    "50bp": {
+     "periods": 358,
+     "total_return": 17.04818582173361,
+     "cagr": 0.1018312641312531,
+     "vol": 0.17223400473796321,
+     "sharpe": 0.6522248375913471,
+     "var_95": -0.0716670775184133,
+     "expected_shortfall_95": -0.11337303913594456,
+     "worst_period": -0.209691346398322,
+     "best_period": 0.18431030640269105,
+     "hit_rate": 0.6312849162011173,
+     "max_drawdown": -0.5624220937807222,
+     "longest_underwater_periods": 44,
+     "max_drawdown_episode": {
+      "peak": "2007-05-31",
+      "trough": "2009-02-27",
+      "recovered": "2011-02-28",
+      "periods_to_recover": 24
+     },
+     "cost_drag_total": 0.12582669622494586
+    },
+    "break_even_bps": 1199.9
+   },
+   "excess_ann": 0.0,
+   "excess_ci95": null,
+   "info_ratio": null,
+   "by_period": {
+    "1997-2002": 0.0,
+    "2003-2008": 0.0,
+    "2009-2015": 0.0,
+    "2016-2026": 0.0
+   },
+   "worst_12m_excess": 0.0
+  },
+  "momentum_top_quintile": {
+   "metrics": {
+    "periods": 358,
+    "total_return": 24.706990677986703,
+    "cagr": 0.11497283740545661,
+    "vol": 0.1683342685131293,
+    "sharpe": 0.7338846288284103,
+    "var_95": -0.07513043410041213,
+    "expected_shortfall_95": -0.10427496955539006,
+    "worst_period": -0.182033444333222,
+    "best_period": 0.15675200182715313,
+    "hit_rate": 0.6256983240223464,
+    "max_drawdown": -0.5173571696836868,
+    "longest_underwater_periods": 64,
+    "max_drawdown_episode": {
+     "peak": "2007-10-31",
+     "trough": "2009-02-27",
+     "recovered": "2013-03-28",
+     "periods_to_recover": 49
+    }
+   },
+   "avg_turnover": 0.5362049524237725,
+   "costs": {
+    "0bp": {
+     "periods": 358,
+     "total_return": 24.706990677986703,
+     "cagr": 0.11497283740545661,
+     "vol": 0.1683342685131293,
+     "sharpe": 0.7338846288284103,
+     "var_95": -0.07513043410041213,
+     "expected_shortfall_95": -0.10427496955539006,
+     "worst_period": -0.182033444333222,
+     "best_period": 0.15675200182715313,
+     "hit_rate": 0.6256983240223464,
+     "max_drawdown": -0.5173571696836868,
+     "longest_underwater_periods": 64,
+     "max_drawdown_episode": {
+      "peak": "2007-10-31",
+      "trough": "2009-02-27",
+      "recovered": "2013-03-28",
+      "periods_to_recover": 49
+     },
+     "cost_drag_total": 0.0
+    },
+    "10bp": {
+     "periods": 358,
+     "total_return": 20.246077770756912,
+     "cagr": 0.10787252238183642,
+     "vol": 0.168351041540087,
+     "sharpe": 0.6955910202069668,
+     "var_95": -0.07569790077283413,
+     "expected_shortfall_95": -0.10483782248055766,
+     "worst_period": -0.18257446121287932,
+     "best_period": 0.15634324259709728,
+     "hit_rate": 0.6201117318435754,
+     "max_drawdown": -0.5213645595378975,
+     "longest_underwater_periods": 65,
+     "max_drawdown_episode": {
+      "peak": "2007-10-31",
+      "trough": "2009-02-27",
+      "recovered": "2013-04-30",
+      "periods_to_recover": 50
+     },
+     "cost_drag_total": 0.19196137296771057
+    },
+    "25bp": {
+     "periods": 358,
+     "total_return": 14.960021590937112,
+     "cagr": 0.09729940674339388,
+     "vol": 0.16837790380836123,
+     "sharpe": 0.6381584588227361,
+     "var_95": -0.07654910078146712,
+     "expected_shortfall_95": -0.10568210186830904,
+     "worst_period": -0.18338598653236526,
+     "best_period": 0.15573010375201352,
+     "hit_rate": 0.6145251396648045,
+     "max_drawdown": -0.5284105527022764,
+     "longest_underwater_periods": 73,
+     "max_drawdown_episode": {
+      "peak": "2007-05-31",
+      "trough": "2009-02-27",
+      "recovered": "2013-07-31",
+      "periods_to_recover": 53
+     },
+     "cost_drag_total": 0.47990343241927635
+    },
+    "50bp": {
+     "periods": 358,
+     "total_return": 8.902084967864745,
+     "cagr": 0.07988202497134389,
+     "vol": 0.1684272124032269,
+     "sharpe": 0.5424636180684246,
+     "var_95": -0.0779677674625221,
+     "expected_shortfall_95": -0.10708923418122802,
+     "worst_period": -0.18473852873150856,
+     "best_period": 0.1547082056768739,
+     "hit_rate": 0.6061452513966481,
+     "max_drawdown": -0.5415944099786767,
+     "longest_underwater_periods": 77,
+     "max_drawdown_episode": {
+      "peak": "2007-05-31",
+      "trough": "2009-02-27",
+      "recovered": "2013-11-29",
+      "periods_to_recover": 57
+     },
+     "cost_drag_total": 0.9598068648385527
+    },
+    "break_even_bps": 169.6
+   },
+   "excess_ann": 0.006984981776869274,
+   "excess_ci95": [
+    -0.03003900909428007,
+    0.041789641759099806
+   ],
+   "info_ratio": 0.06710701466590992,
+   "by_period": {
+    "1997-2002": 0.05958497596051546,
+    "2003-2008": 0.00753457338376337,
+    "2009-2015": -0.026250903020253076,
+    "2016-2026": -0.0005139179160847398
+   },
+   "worst_12m_excess": -0.2991577388563438
+  },
+  "momentum_bear_off": {
+   "metrics": {
+    "periods": 358,
+    "total_return": 36.31862234543983,
+    "cagr": 0.1289903859999848,
+    "vol": 0.1764434883783867,
+    "sharpe": 0.7795187088992874,
+    "var_95": -0.07584142726075954,
+    "expected_shortfall_95": -0.1096674472934319,
+    "worst_period": -0.20909100268894087,
+    "best_period": 0.18484224636028673,
+    "hit_rate": 0.6256983240223464,
+    "max_drawdown": -0.5101284549750407,
+    "longest_underwater_periods": 35,
+    "max_drawdown_episode": {
+     "peak": "2007-10-31",
+     "trough": "2009-02-27",
+     "recovered": "2010-10-29",
+     "periods_to_recover": 20
+    }
+   },
+   "avg_turnover": 0.5366803393628304,
+   "costs": {
+    "0bp": {
+     "periods": 358,
+     "total_return": 36.31862234543983,
+     "cagr": 0.1289903859999848,
+     "vol": 0.1764434883783867,
+     "sharpe": 0.7795187088992874,
+     "var_95": -0.07584142726075954,
+     "expected_shortfall_95": -0.1096674472934319,
+     "worst_period": -0.20909100268894087,
+     "best_period": 0.18484224636028673,
+     "hit_rate": 0.6256983240223464,
+     "max_drawdown": -0.5101284549750407,
+     "longest_underwater_periods": 35,
+     "max_drawdown_episode": {
+      "peak": "2007-10-31",
+      "trough": "2009-02-27",
+      "recovered": "2010-10-29",
+      "periods_to_recover": 20
+     },
+     "cost_drag_total": 0.0
+    },
+    "10bp": {
+     "periods": 358,
+     "total_return": 29.83212497445939,
+     "cagr": 0.1217878462208144,
+     "vol": 0.17652083597834753,
+     "sharpe": 0.7426932659560574,
+     "var_95": -0.07642242939623319,
+     "expected_shortfall_95": -0.11017948159559175,
+     "worst_period": -0.2106942091017665,
+     "best_period": 0.1847358583687676,
+     "hit_rate": 0.6201117318435754,
+     "max_drawdown": -0.5149727226638248,
+     "longest_underwater_periods": 37,
+     "max_drawdown_episode": {
+      "peak": "2007-10-31",
+      "trough": "2009-02-27",
+      "recovered": "2010-11-30",
+      "periods_to_recover": 21
+     },
+     "cost_drag_total": 0.1921315614918933
+    },
+    "25bp": {
+     "periods": 358,
+     "total_return": 22.148015424918732,
+     "cagr": 0.11106096945967203,
+     "vol": 0.17664687071920107,
+     "sharpe": 0.6874765999481768,
+     "var_95": -0.07726192241909458,
+     "expected_shortfall_95": -0.11094753304883152,
+     "worst_period": -0.21309901872100495,
+     "best_period": 0.1845762763814889,
+     "hit_rate": 0.6145251396648045,
+     "max_drawdown": -0.5232647816736611,
+     "longest_underwater_periods": 42,
+     "max_drawdown_episode": {
+      "peak": "2007-05-31",
+      "trough": "2009-02-27",
+      "recovered": "2010-12-31",
+      "periods_to_recover": 22
+     },
+     "cost_drag_total": 0.4803289037297333
+    },
+    "50bp": {
+     "periods": 358,
+     "total_return": 13.346505812310301,
+     "cagr": 0.09338626388065308,
+     "vol": 0.17688356593101742,
+     "sharpe": 0.5955340132260679,
+     "var_95": -0.07832834726765235,
+     "expected_shortfall_95": -0.11224414198015784,
+     "worst_period": -0.21710703475306906,
+     "best_period": 0.18431030640269105,
+     "hit_rate": 0.6061452513966481,
+     "max_drawdown": -0.538468732021147,
+     "longest_underwater_periods": 44,
+     "max_drawdown_episode": {
+      "peak": "2007-05-31",
+      "trough": "2009-02-27",
+      "recovered": "2011-02-28",
+      "periods_to_recover": 24
+     },
+     "cost_drag_total": 0.9606578074594666
+    },
+    "break_even_bps": 188.4
+   },
+   "excess_ann": 0.020988049864415843,
+   "excess_ci95": [
+    -0.008497991576837607,
+    0.05122240739173535
+   ],
+   "info_ratio": 0.2298795949963814,
+   "by_period": {
+    "1997-2002": 0.06507676608145838,
+    "2003-2008": 0.02988971654077724,
+    "2009-2015": 0.009895699570472993,
+    "2016-2026": -0.0006872282074684414
+   },
+   "worst_12m_excess": -0.272236599826142
+  },
+  "momentum_vol_scaled": {
+   "metrics": {
+    "periods": 358,
+    "total_return": 30.640443459163187,
+    "cagr": 0.12276136584409514,
+    "vol": 0.16632719651259878,
+    "sharpe": 0.7829966214457968,
+    "var_95": -0.07492347586657545,
+    "expected_shortfall_95": -0.10350047409558208,
+    "worst_period": -0.1940473713708911,
+    "best_period": 0.15675200182715313,
+    "hit_rate": 0.6284916201117319,
+    "max_drawdown": -0.5186917686505147,
+    "longest_underwater_periods": 61,
+    "max_drawdown_episode": {
+     "peak": "2007-10-31",
+     "trough": "2009-02-27",
+     "recovered": "2012-12-31",
+     "periods_to_recover": 46
+    }
+   },
+   "avg_turnover": 0.5235349246681066,
+   "costs": {
+    "0bp": {
+     "periods": 358,
+     "total_return": 30.640443459163187,
+     "cagr": 0.12276136584409514,
+     "vol": 0.16632719651259878,
+     "sharpe": 0.7829966214457968,
+     "var_95": -0.07492347586657545,
+     "expected_shortfall_95": -0.10350047409558208,
+     "worst_period": -0.1940473713708911,
+     "best_period": 0.15675200182715313,
+     "hit_rate": 0.6284916201117319,
+     "max_drawdown": -0.5186917686505147,
+     "longest_underwater_periods": 61,
+     "max_drawdown_episode": {
+      "peak": "2007-10-31",
+      "trough": "2009-02-27",
+      "recovered": "2012-12-31",
+      "periods_to_recover": 46
+     },
+     "cost_drag_total": 0.0
+    },
+    "10bp": {
+     "periods": 358,
+     "total_return": 25.27232745594329,
+     "cagr": 0.11578612590932313,
+     "vol": 0.1663341559311783,
+     "sharpe": 0.7451939929835227,
+     "var_95": -0.07552425046274623,
+     "expected_shortfall_95": -0.10402600595443556,
+     "worst_period": -0.19439551031838234,
+     "best_period": 0.15634324259709728,
+     "hit_rate": 0.6229050279329609,
+     "max_drawdown": -0.5221834909091182,
+     "longest_underwater_periods": 62,
+     "max_drawdown_episode": {
+      "peak": "2007-10-31",
+      "trough": "2009-02-27",
+      "recovered": "2013-01-31",
+      "periods_to_recover": 47
+     },
+     "cost_drag_total": 0.18742550303118216
+    },
+    "25bp": {
+     "periods": 358,
+     "total_return": 18.874555800875452,
+     "cagr": 0.10539717320092179,
+     "vol": 0.16634751920518637,
+     "sharpe": 0.6884838783955972,
+     "var_95": -0.07642541235700238,
+     "expected_shortfall_95": -0.1048143037427158,
+     "worst_period": -0.19491771873961922,
+     "best_period": 0.15573010375201352,
+     "hit_rate": 0.6145251396648045,
+     "max_drawdown": -0.5284698086634695,
+     "longest_underwater_periods": 69,
+     "max_drawdown_episode": {
+      "peak": "2007-05-31",
+      "trough": "2009-02-27",
+      "recovered": "2013-03-28",
+      "periods_to_recover": 49
+     },
+     "cost_drag_total": 0.46856375757795543
+    },
+    "50bp": {
+     "periods": 358,
+     "total_return": 11.475793539527233,
+     "cagr": 0.08827766342576315,
+     "vol": 0.16637758682683867,
+     "sharpe": 0.5939594348527267,
+     "var_95": -0.07792734884742931,
+     "expected_shortfall_95": -0.10612813338984955,
+     "worst_period": -0.19578806610834737,
+     "best_period": 0.1547082056768739,
+     "hit_rate": 0.6005586592178771,
+     "max_drawdown": -0.5404359084852938,
+     "longest_underwater_periods": 73,
+     "max_drawdown_episode": {
+      "peak": "2007-05-31",
+      "trough": "2009-02-27",
+      "recovered": "2013-07-31",
+      "periods_to_recover": 53
+     },
+     "cost_drag_total": 0.9371275151559109
+    },
+    "break_even_bps": 184.9
+   },
+   "excess_ann": 0.01368068253392539,
+   "excess_ci95": [
+    -0.014756629168182002,
+    0.04250323578838448
+   ],
+   "info_ratio": 0.15893476175308047,
+   "by_period": {
+    "1997-2002": 0.057541841112080994,
+    "2003-2008": 0.012915603896438158,
+    "2009-2015": -0.01232579841316449,
+    "2016-2026": 0.007005016903433671
+   },
+   "worst_12m_excess": -0.21181877283107886
+  }
+ },
+ "minus_30": {
+  "benchmark_ew": {
+   "metrics": {
+    "periods": 358,
+    "total_return": 15.158615976599709,
+    "cagr": 0.09775435160119339,
+    "vol": 0.17239287451267118,
+    "sharpe": 0.6301125151978239,
+    "var_95": -0.07233233910560574,
+    "expected_shortfall_95": -0.113617209106384,
+    "worst_period": -0.2096965210304097,
+    "best_period": 0.18424148532527912,
+    "hit_rate": 0.6256983240223464,
+    "max_drawdown": -0.5678062958185854,
+    "longest_underwater_periods": 44,
+    "max_drawdown_episode": {
+     "peak": "2007-05-31",
+     "trough": "2009-02-27",
+     "recovered": "2011-02-28",
+     "periods_to_recover": 24
+    }
+   },
+   "avg_turnover": 0.06967674883168762,
+   "costs": {
+    "0bp": {
+     "periods": 358,
+     "total_return": 15.158615976599709,
+     "cagr": 0.09775435160119339,
+     "vol": 0.17239287451267118,
+     "sharpe": 0.6301125151978239,
+     "var_95": -0.07233233910560574,
+     "expected_shortfall_95": -0.113617209106384,
+     "worst_period": -0.2096965210304097,
+     "best_period": 0.18424148532527912,
+     "hit_rate": 0.6256983240223464,
+     "max_drawdown": -0.5678062958185854,
+     "longest_underwater_periods": 44,
+     "max_drawdown_episode": {
+      "peak": "2007-05-31",
+      "trough": "2009-02-27",
+      "recovered": "2011-02-28",
+      "periods_to_recover": 24
+     },
+     "cost_drag_total": 0.0
+    },
+    "10bp": {
+     "periods": 358,
+     "total_return": 14.763144898821606,
+     "cagr": 0.09684296393759961,
+     "vol": 0.1723900033902828,
+     "sharpe": 0.6252728386538086,
+     "var_95": -0.07238246367801791,
+     "expected_shortfall_95": -0.11370081893069894,
+     "worst_period": -0.20981567339587398,
+     "best_period": 0.18413509733376,
+     "hit_rate": 0.6256983240223464,
+     "max_drawdown": -0.5686266792746834,
+     "longest_underwater_periods": 44,
+     "max_drawdown_episode": {
+      "peak": "2007-05-31",
+      "trough": "2009-02-27",
+      "recovered": "2011-02-28",
+      "periods_to_recover": 24
+     },
+     "cost_drag_total": 0.024944276081744165
+    },
+    "25bp": {
+     "periods": 358,
+     "total_return": 14.187933607604112,
+     "cagr": 0.09547711161104466,
+     "vol": 0.17238608100674002,
+     "sharpe": 0.618011643830142,
+     "var_95": -0.07245765053663619,
+     "expected_shortfall_95": -0.11382623366717132,
+     "worst_period": -0.20999440194407037,
+     "best_period": 0.1839755153464813,
+     "hit_rate": 0.6229050279329609,
+     "max_drawdown": -0.5698544964099574,
+     "longest_underwater_periods": 45,
+     "max_drawdown_episode": {
+      "peak": "2007-05-31",
+      "trough": "2009-02-27",
+      "recovered": "2011-03-31",
+      "periods_to_recover": 25
+     },
+     "cost_drag_total": 0.06236069020436042
+    },
+    "50bp": {
+     "periods": 358,
+     "total_return": 13.275316517232737,
+     "cagr": 0.09320396503104122,
+     "vol": 0.1723805685763852,
+     "sharpe": 0.6059053157443245,
+     "var_95": -0.07258296196766664,
+     "expected_shortfall_95": -0.11403525822795865,
+     "worst_period": -0.21029228285773105,
+     "best_period": 0.18370954536768344,
+     "hit_rate": 0.6229050279329609,
+     "max_drawdown": -0.57189352421307,
+     "longest_underwater_periods": 46,
+     "max_drawdown_episode": {
+      "peak": "2007-05-31",
+      "trough": "2009-02-27",
+      "recovered": "2011-04-29",
+      "periods_to_recover": 26
+     },
+     "cost_drag_total": 0.12472138040872084
+    },
+    "break_even_bps": 1115.9
+   },
+   "excess_ann": 0.0,
+   "excess_ci95": null,
+   "info_ratio": null,
+   "by_period": {
+    "1997-2002": 0.0,
+    "2003-2008": 0.0,
+    "2009-2015": 0.0,
+    "2016-2026": 0.0
+   },
+   "worst_12m_excess": 0.0
+  },
+  "momentum_top_quintile": {
+   "metrics": {
+    "periods": 358,
+    "total_return": 14.975712828140075,
+    "cagr": 0.09733555112731929,
+    "vol": 0.16891319126556223,
+    "sharpe": 0.6368914024240208,
+    "var_95": -0.07584142726075954,
+    "expected_shortfall_95": -0.10614908156311761,
+    "worst_period": -0.18505498085715147,
+    "best_period": 0.15675200182715313,
+    "hit_rate": 0.611731843575419,
+    "max_drawdown": -0.5377522249578763,
+    "longest_underwater_periods": 75,
+    "max_drawdown_episode": {
+     "peak": "2007-05-31",
+     "trough": "2009-02-27",
+     "recovered": "2013-09-30",
+     "periods_to_recover": 55
+    }
+   },
+   "avg_turnover": 0.5352846252917379,
+   "costs": {
+    "0bp": {
+     "periods": 358,
+     "total_return": 14.975712828140075,
+     "cagr": 0.09733555112731929,
+     "vol": 0.16891319126556223,
+     "sharpe": 0.6368914024240208,
+     "var_95": -0.07584142726075954,
+     "expected_shortfall_95": -0.10614908156311761,
+     "worst_period": -0.18505498085715147,
+     "best_period": 0.15675200182715313,
+     "hit_rate": 0.611731843575419,
+     "max_drawdown": -0.5377522249578763,
+     "longest_underwater_periods": 75,
+     "max_drawdown_episode": {
+      "peak": "2007-05-31",
+      "trough": "2009-02-27",
+      "recovered": "2013-09-30",
+      "periods_to_recover": 55
+     },
+     "cost_drag_total": 0.0
+    },
+    "10bp": {
+     "periods": 358,
+     "total_return": 12.204379593762285,
+     "cagr": 0.0903500968915587,
+     "vol": 0.16893035635983514,
+     "sharpe": 0.5988026423982065,
+     "var_95": -0.07642213624987221,
+     "expected_shortfall_95": -0.10671031391538024,
+     "worst_period": -0.18559407427430807,
+     "best_period": 0.15634324259709728,
+     "hit_rate": 0.6033519553072626,
+     "max_drawdown": -0.5429542089890687,
+     "longest_underwater_periods": 76,
+     "max_drawdown_episode": {
+      "peak": "2007-05-31",
+      "trough": "2009-02-27",
+      "recovered": "2013-10-31",
+      "periods_to_recover": 56
+     },
+     "cost_drag_total": 0.1916318958544422
+    },
+    "25bp": {
+     "periods": 358,
+     "total_return": 8.920146672239133,
+     "cagr": 0.07994799157045551,
+     "vol": 0.16895780270597965,
+     "sharpe": 0.5416785673613024,
+     "var_95": -0.0772931997335412,
+     "expected_shortfall_95": -0.10755216244377416,
+     "worst_period": -0.18640271440004294,
+     "best_period": 0.15573010375201352,
+     "hit_rate": 0.5921787709497207,
+     "max_drawdown": -0.5506530139017205,
+     "longest_underwater_periods": 78,
+     "max_drawdown_episode": {
+      "peak": "2007-05-31",
+      "trough": "2009-02-27",
+      "recovered": "2013-12-31",
+      "periods_to_recover": 58
+     },
+     "cost_drag_total": 0.4790797396361055
+    },
+    "50bp": {
+     "periods": 358,
+     "total_return": 5.155835715216885,
+     "cagr": 0.06281224200873092,
+     "vol": 0.1690080739978603,
+     "sharpe": 0.44650104560384424,
+     "var_95": -0.07874497220632287,
+     "expected_shortfall_95": -0.1089552433244307,
+     "worst_period": -0.18775044794293444,
+     "best_period": 0.1547082056768739,
+     "hit_rate": 0.5837988826815642,
+     "max_drawdown": -0.5632112422969602,
+     "longest_underwater_periods": 92,
+     "max_drawdown_episode": {
+      "peak": "2007-05-31",
+      "trough": "2009-02-27",
+      "recovered": "2015-02-27",
+      "periods_to_recover": 72
+     },
+     "cost_drag_total": 0.958159479272211
+    },
+    "break_even_bps": 144.9
+   },
+   "excess_ann": -0.0010475484883212941,
+   "excess_ci95": [
+    -0.03870187694420625,
+    0.03428130677346136
+   ],
+   "info_ratio": -0.010087621335654445,
+   "by_period": {
+    "1997-2002": 0.049233724604721446,
+    "2003-2008": -0.0009734044438072636,
+    "2009-2015": -0.037542407240599165,
+    "2016-2026": -0.004938698302212143
+   },
+   "worst_12m_excess": -0.30885340311206233
+  },
+  "momentum_bear_off": {
+   "metrics": {
+    "periods": 358,
+    "total_return": 22.825458500905228,
+    "cagr": 0.11213576615515009,
+    "vol": 0.17689092833530926,
+    "sharpe": 0.692246646587445,
+    "var_95": -0.07677410619236312,
+    "expected_shortfall_95": -0.11114213615572033,
+    "worst_period": -0.2096965210304097,
+    "best_period": 0.18424148532527912,
+    "hit_rate": 0.611731843575419,
+    "max_drawdown": -0.5247647779496085,
+    "longest_underwater_periods": 42,
+    "max_drawdown_episode": {
+     "peak": "2007-05-31",
+     "trough": "2009-02-27",
+     "recovered": "2010-12-31",
+     "periods_to_recover": 22
+    }
+   },
+   "avg_turnover": 0.5358231659810738,
+   "costs": {
+    "0bp": {
+     "periods": 358,
+     "total_return": 22.825458500905228,
+     "cagr": 0.11213576615515009,
+     "vol": 0.17689092833530926,
+     "sharpe": 0.692246646587445,
+     "var_95": -0.07677410619236312,
+     "expected_shortfall_95": -0.11114213615572033,
+     "worst_period": -0.2096965210304097,
+     "best_period": 0.18424148532527912,
+     "hit_rate": 0.611731843575419,
+     "max_drawdown": -0.5247647779496085,
+     "longest_underwater_periods": 42,
+     "max_drawdown_episode": {
+      "peak": "2007-05-31",
+      "trough": "2009-02-27",
+      "recovered": "2010-12-31",
+      "periods_to_recover": 22
+     },
+     "cost_drag_total": 0.0
+    },
+    "10bp": {
+     "periods": 358,
+     "total_return": 18.68539237431251,
+     "cagr": 0.10504288089118408,
+     "vol": 0.1769692379071098,
+     "sharpe": 0.6556070158418404,
+     "var_95": -0.07735874514389829,
+     "expected_shortfall_95": -0.11165168380611962,
+     "worst_period": -0.21129972744323533,
+     "best_period": 0.18413509733376,
+     "hit_rate": 0.6033519553072626,
+     "max_drawdown": -0.5308647818822068,
+     "longest_underwater_periods": 43,
+     "max_drawdown_episode": {
+      "peak": "2007-05-31",
+      "trough": "2009-02-27",
+      "recovered": "2011-01-31",
+      "periods_to_recover": 23
+     },
+     "cost_drag_total": 0.19182469342122443
+    },
+    "25bp": {
+     "periods": 358,
+     "total_return": 13.780590773751127,
+     "cagr": 0.09447928489861179,
+     "vol": 0.17709669669939193,
+     "sharpe": 0.6006744278973946,
+     "var_95": -0.07823570357120106,
+     "expected_shortfall_95": -0.11241600528171856,
+     "worst_period": -0.21370453706247378,
+     "best_period": 0.1839755153464813,
+     "hit_rate": 0.5949720670391061,
+     "max_drawdown": -0.5398797388715857,
+     "longest_underwater_periods": 44,
+     "max_drawdown_episode": {
+      "peak": "2007-05-31",
+      "trough": "2009-02-27",
+      "recovered": "2011-02-28",
+      "periods_to_recover": 24
+     },
+     "cost_drag_total": 0.4795617335530611
+    },
+    "50bp": {
+     "periods": 358,
+     "total_return": 8.161919458889562,
+     "cagr": 0.07707353907596026,
+     "vol": 0.17733571449065358,
+     "sharpe": 0.5092192638824189,
+     "var_95": -0.07941887515074601,
+     "expected_shortfall_95": -0.11370650266622648,
+     "worst_period": -0.21771255309453788,
+     "best_period": 0.18370954536768344,
+     "hit_rate": 0.5865921787709497,
+     "max_drawdown": -0.5545510447034532,
+     "longest_underwater_periods": 69,
+     "max_drawdown_episode": {
+      "peak": "2007-05-31",
+      "trough": "2009-02-27",
+      "recovered": "2013-03-28",
+      "periods_to_recover": 49
+     },
+     "cost_drag_total": 0.9591234671061222
+    },
+    "break_even_bps": 165.2
+   },
+   "excess_ann": 0.013825244190495804,
+   "excess_ci95": [
+    -0.016384134372307554,
+    0.043316442086761435
+   ],
+   "info_ratio": 0.15189538048853907,
+   "by_period": {
+    "1997-2002": 0.05502651897029608,
+    "2003-2008": 0.023136503665085646,
+    "2009-2015": 0.0007139796402614806,
+    "2016-2026": -0.00521563343787523
+   },
+   "worst_12m_excess": -0.28083709161377535
+  },
+  "momentum_vol_scaled": {
+   "metrics": {
+    "periods": 358,
+    "total_return": 19.168178345229418,
+    "cagr": 0.10594070727371263,
+    "vol": 0.16676245682663138,
+    "sharpe": 0.6901556921922655,
+    "var_95": -0.07501067961428459,
+    "expected_shortfall_95": -0.10512062704395372,
+    "worst_period": -0.19599616268314374,
+    "best_period": 0.15675200182715313,
+    "hit_rate": 0.611731843575419,
+    "max_drawdown": -0.5360949350180042,
+    "longest_underwater_periods": 69,
+    "max_drawdown_episode": {
+     "peak": "2007-05-31",
+     "trough": "2009-02-27",
+     "recovered": "2013-03-28",
+     "periods_to_recover": 49
+    }
+   },
+   "avg_turnover": 0.5226485622513879,
+   "costs": {
+    "0bp": {
+     "periods": 358,
+     "total_return": 19.168178345229418,
+     "cagr": 0.10594070727371263,
+     "vol": 0.16676245682663138,
+     "sharpe": 0.6901556921922655,
+     "var_95": -0.07501067961428459,
+     "expected_shortfall_95": -0.10512062704395372,
+     "worst_period": -0.19599616268314374,
+     "best_period": 0.15675200182715313,
+     "hit_rate": 0.611731843575419,
+     "max_drawdown": -0.5360949350180042,
+     "longest_underwater_periods": 69,
+     "max_drawdown_episode": {
+      "peak": "2007-05-31",
+      "trough": "2009-02-27",
+      "recovered": "2013-03-28",
+      "periods_to_recover": 49
+     },
+     "cost_drag_total": 0.0
+    },
+    "10bp": {
+     "periods": 358,
+     "total_return": 15.747770926843057,
+     "cagr": 0.09907288098722633,
+     "vol": 0.16676964908333006,
+     "sharpe": 0.6525184688820416,
+     "var_95": -0.07561116106409438,
+     "expected_shortfall_95": -0.10564515136243684,
+     "worst_period": -0.1963426573351929,
+     "best_period": 0.15634324259709728,
+     "hit_rate": 0.6033519553072626,
+     "max_drawdown": -0.5408270795902516,
+     "longest_underwater_periods": 70,
+     "max_drawdown_episode": {
+      "peak": "2007-05-31",
+      "trough": "2009-02-27",
+      "recovered": "2013-04-30",
+      "periods_to_recover": 50
+     },
+     "cost_drag_total": 0.18710818528599688
+    },
+    "25bp": {
+     "periods": 358,
+     "total_return": 11.670900019289329,
+     "cagr": 0.08884387716435471,
+     "vol": 0.16678335680598586,
+     "sharpe": 0.5960582869846459,
+     "var_95": -0.07651188323880904,
+     "expected_shortfall_95": -0.1064319378401615,
+     "worst_period": -0.19686239931326668,
+     "best_period": 0.15573010375201352,
+     "hit_rate": 0.5921787709497207,
+     "max_drawdown": -0.547839493826825,
+     "longest_underwater_periods": 73,
+     "max_drawdown_episode": {
+      "peak": "2007-05-31",
+      "trough": "2009-02-27",
+      "recovered": "2013-07-31",
+      "periods_to_recover": 53
+     },
+     "cost_drag_total": 0.46777046321499216
+    },
+    "50bp": {
+     "periods": 358,
+     "total_return": 6.955441230495366,
+     "cagr": 0.0719878519866688,
+     "vol": 0.1668139856420795,
+     "sharpe": 0.5019551853850152,
+     "var_95": -0.07801308686333353,
+     "expected_shortfall_95": -0.10774324863636925,
+     "worst_period": -0.19772863594338963,
+     "best_period": 0.1547082056768739,
+     "hit_rate": 0.5810055865921788,
+     "max_drawdown": -0.5593015280657868,
+     "longest_underwater_periods": 77,
+     "max_drawdown_episode": {
+      "peak": "2007-05-31",
+      "trough": "2009-02-27",
+      "recovered": "2013-11-29",
+      "periods_to_recover": 57
+     },
+     "cost_drag_total": 0.9355409264299843
+    },
+    "break_even_bps": 161.0
+   },
+   "excess_ann": 0.006465151061504481,
+   "excess_ci95": [
+    -0.02190971741558947,
+    0.034909284042911284
+   ],
+   "info_ratio": 0.07532247521945583,
+   "by_period": {
+    "1997-2002": 0.04905132742243579,
+    "2003-2008": 0.00535753631396447,
+    "2009-2015": -0.022973533036278766,
+    "2016-2026": 0.0028695724692185997
+   },
+   "worst_12m_excess": -0.21982592679678659
+  }
+ },
+ "minus_100": {
+  "benchmark_ew": {
+   "metrics": {
+    "periods": 358,
+    "total_return": 8.313269294783023,
+    "cagr": 0.07766523097070221,
+    "vol": 0.1728981209242145,
+    "sharpe": 0.5213058870319915,
+    "var_95": -0.07374567919016456,
+    "expected_shortfall_95": -0.11524748134198254,
+    "worst_period": -0.21110939716050364,
+    "best_period": 0.18283970957692802,
+    "hit_rate": 0.6061452513966481,
+    "max_drawdown": -0.5894738632604778,
+    "longest_underwater_periods": 67,
+    "max_drawdown_episode": {
+     "peak": "2007-05-31",
+     "trough": "2009-02-27",
+     "recovered": "2013-01-31",
+     "periods_to_recover": 47
+    }
+   },
+   "avg_turnover": 0.06827637849039385,
+   "costs": {
+    "0bp": {
+     "periods": 358,
+     "total_return": 8.313269294783023,
+     "cagr": 0.07766523097070221,
+     "vol": 0.1728981209242145,
+     "sharpe": 0.5213058870319915,
+     "var_95": -0.07374567919016456,
+     "expected_shortfall_95": -0.11524748134198254,
+     "worst_period": -0.21110939716050364,
+     "best_period": 0.18283970957692802,
+     "hit_rate": 0.6061452513966481,
+     "max_drawdown": -0.5894738632604778,
+     "longest_underwater_periods": 67,
+     "max_drawdown_episode": {
+      "peak": "2007-05-31",
+      "trough": "2009-02-27",
+      "recovered": "2013-01-31",
+      "periods_to_recover": 47
+     },
+     "cost_drag_total": 0.0
+    },
+    "10bp": {
+     "periods": 358,
+     "total_return": 8.089511875102243,
+     "cagr": 0.07678711783285164,
+     "vol": 0.17289538516814695,
+     "sharpe": 0.516575336385161,
+     "var_95": -0.07380056484449118,
+     "expected_shortfall_95": -0.1153290371767082,
+     "worst_period": -0.21122643052992326,
+     "best_period": 0.1827333215854089,
+     "hit_rate": 0.6061452513966481,
+     "max_drawdown": -0.5902352594192133,
+     "longest_underwater_periods": 67,
+     "max_drawdown_episode": {
+      "peak": "2007-05-31",
+      "trough": "2009-02-27",
+      "recovered": "2013-01-31",
+      "periods_to_recover": 47
+     },
+     "cost_drag_total": 0.024442943499561
+    },
+    "25bp": {
+     "periods": 358,
+     "total_return": 7.763871029514741,
+     "cagr": 0.07547110821151803,
+     "vol": 0.17289166276512344,
+     "sharpe": 0.5094781062954713,
+     "var_95": -0.07388289332598114,
+     "expected_shortfall_95": -0.11545137092879666,
+     "worst_period": -0.21140198058405266,
+     "best_period": 0.1825737395981302,
+     "hit_rate": 0.6061452513966481,
+     "max_drawdown": -0.5913748530323519,
+     "longest_underwater_periods": 67,
+     "max_drawdown_episode": {
+      "peak": "2007-05-31",
+      "trough": "2009-02-27",
+      "recovered": "2013-01-31",
+      "periods_to_recover": 47
+     },
+     "cost_drag_total": 0.061107358748902496
+    },
+    "50bp": {
+     "periods": 358,
+     "total_return": 7.246743853728878,
+     "cagr": 0.07328084885200403,
+     "vol": 0.17288647544701252,
+     "sharpe": 0.49764578381671926,
+     "var_95": -0.07402010746179773,
+     "expected_shortfall_95": -0.11565526051561083,
+     "worst_period": -0.2116945640076017,
+     "best_period": 0.18230776961933234,
+     "hit_rate": 0.6061452513966481,
+     "max_drawdown": -0.5932675257263695,
+     "longest_underwater_periods": 67,
+     "max_drawdown_episode": {
+      "peak": "2007-05-31",
+      "trough": "2009-02-27",
+      "recovered": "2013-01-31",
+      "periods_to_recover": 47
+     },
+     "cost_drag_total": 0.12221471749780499
+    },
+    "break_even_bps": 912.9
+   },
+   "excess_ann": 0.0,
+   "excess_ci95": null,
+   "info_ratio": null,
+   "by_period": {
+    "1997-2002": 0.0,
+    "2003-2008": 0.0,
+    "2009-2015": 0.0,
+    "2016-2026": 0.0
+   },
+   "worst_12m_excess": 0.0
+  },
+  "momentum_top_quintile": {
+   "metrics": {
+    "periods": 358,
+    "total_return": 4.220254909968907,
+    "cagr": 0.05695550579051689,
+    "vol": 0.1714445716645841,
+    "sharpe": 0.4102940589164995,
+    "var_95": -0.07677410619236312,
+    "expected_shortfall_95": -0.11080263187167132,
+    "worst_period": -0.19210523274632024,
+    "best_period": 0.15675200182715313,
+    "hit_rate": 0.5893854748603352,
+    "max_drawdown": -0.5873976485979966,
+    "longest_underwater_periods": 124,
+    "max_drawdown_episode": {
+     "peak": "2007-05-31",
+     "trough": "2009-02-27",
+     "recovered": "2017-10-31",
+     "periods_to_recover": 104
+    }
+   },
+   "avg_turnover": 0.5333086250375001,
+   "costs": {
+    "0bp": {
+     "periods": 358,
+     "total_return": 4.220254909968907,
+     "cagr": 0.05695550579051689,
+     "vol": 0.1714445716645841,
+     "sharpe": 0.4102940589164995,
+     "var_95": -0.07677410619236312,
+     "expected_shortfall_95": -0.11080263187167132,
+     "worst_period": -0.19210523274632024,
+     "best_period": 0.15675200182715313,
+     "hit_rate": 0.5893854748603352,
+     "max_drawdown": -0.5873976485979966,
+     "longest_underwater_periods": 124,
+     "max_drawdown_episode": {
+      "peak": "2007-05-31",
+      "trough": "2009-02-27",
+      "recovered": "2017-10-31",
+      "periods_to_recover": 104
+     },
+     "cost_drag_total": 0.0
+    },
+    "10bp": {
+     "periods": 358,
+     "total_return": 3.315107606189816,
+     "cagr": 0.05023052191854749,
+     "vol": 0.171462216891959,
+     "sharpe": 0.37292755713816744,
+     "var_95": -0.07735503433591306,
+     "expected_shortfall_95": -0.1113578828412474,
+     "worst_period": -0.192640167702459,
+     "best_period": 0.15634324259709728,
+     "hit_rate": 0.5810055865921788,
+     "max_drawdown": -0.5920401527692589,
+     "longest_underwater_periods": 127,
+     "max_drawdown_episode": {
+      "peak": "2007-05-31",
+      "trough": "2009-02-27",
+      "recovered": "2018-01-31",
+      "periods_to_recover": 107
+     },
+     "cost_drag_total": 0.19092448776342502
+    },
+    "25bp": {
+     "periods": 358,
+     "total_return": 2.242313505662878,
+     "cagr": 0.04021624408671509,
+     "vol": 0.1714903640053002,
+     "sharpe": 0.31688911940648934,
+     "var_95": -0.07822642655123796,
+     "expected_shortfall_95": -0.11219075929561148,
+     "worst_period": -0.19344257013666716,
+     "best_period": 0.15573010375201352,
+     "hit_rate": 0.5754189944134078,
+     "max_drawdown": -0.6033248075806656,
+     "longest_underwater_periods": 180,
+     "max_drawdown_episode": {
+      "peak": "2006-01-31",
+      "trough": "2009-02-27",
+      "recovered": "2021-02-26",
+      "periods_to_recover": 144
+     },
+     "cost_drag_total": 0.4773112194085626
+    },
+    "50bp": {
+     "periods": 358,
+     "total_return": 1.012470393999001,
+     "cagr": 0.023719267130199784,
+     "vol": 0.17154175142719477,
+     "sharpe": 0.223526758740637,
+     "var_95": -0.07967874691011279,
+     "expected_shortfall_95": -0.11357888671955164,
+     "worst_period": -0.19477990752701405,
+     "best_period": 0.1547082056768739,
+     "hit_rate": 0.5698324022346368,
+     "max_drawdown": -0.6220578830008259,
+     "longest_underwater_periods": 225,
+     "max_drawdown_episode": {
+      "peak": "2006-01-31",
+      "trough": "2009-02-27",
+      "recovered": "2024-11-29",
+      "periods_to_recover": 189
+     },
+     "cost_drag_total": 0.9546224388171252
+    },
+    "break_even_bps": 86.6
+   },
+   "excess_ann": -0.019790119107099276,
+   "excess_ci95": [
+    -0.057879427684133525,
+    0.015701379754415604
+   ],
+   "info_ratio": -0.1894080702851,
+   "by_period": {
+    "1997-2002": 0.02508080477453549,
+    "2003-2008": -0.020825352708138792,
+    "2009-2015": -0.06388925042140671,
+    "2016-2026": -0.015263185869842794
+   },
+   "worst_12m_excess": -0.33672714855793706
+  },
+  "momentum_bear_off": {
+   "metrics": {
+    "periods": 358,
+    "total_return": 7.296124882553778,
+    "cagr": 0.07349564953124355,
+    "vol": 0.17900340085091657,
+    "sharpe": 0.48739207652581584,
+    "var_95": -0.07677410619236312,
+    "expected_shortfall_95": -0.11479974370137166,
+    "worst_period": -0.21110939716050364,
+    "best_period": 0.18283970957692802,
+    "hit_rate": 0.5921787709497207,
+    "max_drawdown": -0.5627294596077357,
+    "longest_underwater_periods": 70,
+    "max_drawdown_episode": {
+     "peak": "2007-05-31",
+     "trough": "2009-02-27",
+     "recovered": "2013-04-30",
+     "periods_to_recover": 50
+    }
+   },
+   "avg_turnover": 0.5339841190987139,
+   "costs": {
+    "0bp": {
+     "periods": 358,
+     "total_return": 7.296124882553778,
+     "cagr": 0.07349564953124355,
+     "vol": 0.17900340085091657,
+     "sharpe": 0.48739207652581584,
+     "var_95": -0.07677410619236312,
+     "expected_shortfall_95": -0.11479974370137166,
+     "worst_period": -0.21110939716050364,
+     "best_period": 0.18283970957692802,
+     "hit_rate": 0.5921787709497207,
+     "max_drawdown": -0.5627294596077357,
+     "longest_underwater_periods": 70,
+     "max_drawdown_episode": {
+      "peak": "2007-05-31",
+      "trough": "2009-02-27",
+      "recovered": "2013-04-30",
+      "periods_to_recover": 50
+     },
+     "cost_drag_total": 0.0
+    },
+    "10bp": {
+     "periods": 358,
+     "total_return": 5.855034316924389,
+     "cagr": 0.06665179678792676,
+     "vol": 0.1790832027222666,
+     "sharpe": 0.4513937018542927,
+     "var_95": -0.07735503433591306,
+     "expected_shortfall_95": -0.11530750291150921,
+     "worst_period": -0.21271260357332927,
+     "best_period": 0.1827333215854089,
+     "hit_rate": 0.5837988826815642,
+     "max_drawdown": -0.5683413717224632,
+     "longest_underwater_periods": 73,
+     "max_drawdown_episode": {
+      "peak": "2007-05-31",
+      "trough": "2009-02-27",
+      "recovered": "2013-07-31",
+      "periods_to_recover": 53
+     },
+     "cost_drag_total": 0.1911663146373396
+    },
+    "25bp": {
+     "periods": 358,
+     "total_return": 4.147597289433436,
+     "cagr": 0.056459047933098416,
+     "vol": 0.17921279888142724,
+     "sharpe": 0.3974343133833577,
+     "var_95": -0.07822642655123796,
+     "expected_shortfall_95": -0.11606914172671552,
+     "worst_period": -0.21511741319256772,
+     "best_period": 0.1825737395981302,
+     "hit_rate": 0.5782122905027933,
+     "max_drawdown": -0.5812940208789463,
+     "longest_underwater_periods": 92,
+     "max_drawdown_episode": {
+      "peak": "2006-01-31",
+      "trough": "2009-02-27",
+      "recovered": "2013-10-31",
+      "periods_to_recover": 56
+     },
+     "cost_drag_total": 0.477915786593349
+    },
+    "50bp": {
+     "periods": 358,
+     "total_return": 2.1913736265930495,
+     "cagr": 0.03966423829256316,
+     "vol": 0.17945510979012216,
+     "sharpe": 0.30763009292158416,
+     "var_95": -0.07967874691011279,
+     "expected_shortfall_95": -0.1173385397520594,
+     "worst_period": -0.21912542922463182,
+     "best_period": 0.18230776961933234,
+     "hit_rate": 0.5726256983240223,
+     "max_drawdown": -0.6026838721414333,
+     "longest_underwater_periods": 105,
+     "max_drawdown_episode": {
+      "peak": "2006-01-31",
+      "trough": "2009-02-27",
+      "recovered": "2014-11-28",
+      "periods_to_recover": 69
+     },
+     "cost_drag_total": 0.955831573186698
+    },
+    "break_even_bps": 110.5
+   },
+   "excess_ann": -0.002887969048650962,
+   "excess_ci95": [
+    -0.03320435457924834,
+    0.027168663696322894
+   ],
+   "info_ratio": -0.03151074906865453,
+   "by_period": {
+    "1997-2002": 0.03157594237758411,
+    "2003-2008": 0.007379006955138574,
+    "2009-2015": -0.020710033530232028,
+    "2016-2026": -0.015781912308824454
+   },
+   "worst_12m_excess": -0.3006756685417721
+  },
+  "momentum_vol_scaled": {
+   "metrics": {
+    "periods": 358,
+    "total_return": 5.999220808011123,
+    "cagr": 0.06739628782801899,
+    "vol": 0.16883288704598076,
+    "sharpe": 0.47242999068083547,
+    "var_95": -0.07727040838693158,
+    "expected_shortfall_95": -0.10911104885222139,
+    "worst_period": -0.20054334241173324,
+    "best_period": 0.15675200182715313,
+    "hit_rate": 0.5865921787709497,
+    "max_drawdown": -0.5796318616256841,
+    "longest_underwater_periods": 84,
+    "max_drawdown_episode": {
+     "peak": "2007-05-31",
+     "trough": "2009-02-27",
+     "recovered": "2014-06-30",
+     "periods_to_recover": 64
+    }
+   },
+   "avg_turnover": 0.5207238069857691,
+   "costs": {
+    "0bp": {
+     "periods": 358,
+     "total_return": 5.999220808011123,
+     "cagr": 0.06739628782801899,
+     "vol": 0.16883288704598076,
+     "sharpe": 0.47242999068083547,
+     "var_95": -0.07727040838693158,
+     "expected_shortfall_95": -0.10911104885222139,
+     "worst_period": -0.20054334241173324,
+     "best_period": 0.15675200182715313,
+     "hit_rate": 0.5865921787709497,
+     "max_drawdown": -0.5796318616256841,
+     "longest_underwater_periods": 84,
+     "max_drawdown_episode": {
+      "peak": "2007-05-31",
+      "trough": "2009-02-27",
+      "recovered": "2014-06-30",
+      "periods_to_recover": 64
+     },
+     "cost_drag_total": 0.0
+    },
+    "10bp": {
+     "periods": 358,
+     "total_return": 4.812948279482593,
+     "cagr": 0.060772439750529816,
+     "vol": 0.16884034510281898,
+     "sharpe": 0.4353996879427996,
+     "var_95": -0.07786702985031643,
+     "expected_shortfall_95": -0.10963590764894712,
+     "worst_period": -0.20088618527289948,
+     "best_period": 0.15634324259709728,
+     "hit_rate": 0.5810055865921788,
+     "max_drawdown": -0.5839107209513619,
+     "longest_underwater_periods": 92,
+     "max_drawdown_episode": {
+      "peak": "2007-05-31",
+      "trough": "2009-02-27",
+      "recovered": "2015-02-27",
+      "periods_to_recover": 72
+     },
+     "cost_drag_total": 0.18641912290090532
+    },
+    "25bp": {
+     "periods": 358,
+     "total_return": 3.398773436251912,
+     "cagr": 0.05090676444337627,
+     "vol": 0.16885442358946434,
+     "sharpe": 0.3798538627576716,
+     "var_95": -0.07876196204539368,
+     "expected_shortfall_95": -0.11042319584403572,
+     "worst_period": -0.20140044956464886,
+     "best_period": 0.15573010375201352,
+     "hit_rate": 0.5726256983240223,
+     "max_drawdown": -0.5949170765830196,
+     "longest_underwater_periods": 141,
+     "max_drawdown_episode": {
+      "peak": "2006-01-31",
+      "trough": "2009-02-27",
+      "recovered": "2017-11-30",
+      "periods_to_recover": 105
+     },
+     "cost_drag_total": 0.46604780725226336
+    },
+    "50bp": {
+     "periods": 358,
+     "total_return": 1.7626741178428347,
+     "cagr": 0.03464931111578329,
+     "vol": 0.16888559586307697,
+     "sharpe": 0.2872849551594737,
+     "var_95": -0.08025351570385578,
+     "expected_shortfall_95": -0.11173534283585002,
+     "worst_period": -0.20225755671756446,
+     "best_period": 0.1547082056768739,
+     "hit_rate": 0.5614525139664804,
+     "max_drawdown": -0.6130325143257402,
+     "longest_underwater_periods": 182,
+     "max_drawdown_episode": {
+      "peak": "2006-01-31",
+      "trough": "2009-02-27",
+      "recovered": "2021-04-30",
+      "periods_to_recover": 146
+     },
+     "cost_drag_total": 0.9320956145045267
+    },
+    "break_even_bps": 104.5
+   },
+   "excess_ann": -0.010371089040810971,
+   "excess_ci95": [
+    -0.03892232764191344,
+    0.018572473734041042
+   ],
+   "info_ratio": -0.11987915140880667,
+   "by_period": {
+    "1997-2002": 0.029240128813263787,
+    "2003-2008": -0.01227795471180751,
+    "2009-2015": -0.047818247156878727,
+    "2016-2026": -0.006779797877283246
+   },
+   "worst_12m_excess": -0.2382531503024511
+  }
+ }
+}
