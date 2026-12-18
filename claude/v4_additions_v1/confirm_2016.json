@@ -1,0 +1,56 @@
+{
+ "fm_incremental": {
+  "coef": 0.0033,
+  "t": 0.12,
+  "months": 129,
+  "halves": [
+   -0.0178,
+   0.0242
+  ],
+  "controls_t": {
+   "v4": 1.49,
+   "size": 2.99,
+   "leverage": -1.94,
+   "mom_12_1": -0.79
+  }
+ },
+ "holm_over_1_survivor_p": 0.9008052249381463,
+ "holm_over_15_screened_p": 1.0,
+ "resid_ic6_2016": -0.0066,
+ "placebo_pct": 5.6,
+ "ls_net_10bp": -0.002,
+ "ls_net_30bp": -0.0149,
+ "top_quintile_vs_ew_universe": 0.0017,
+ "sell_vs_index": -0.0028,
+ "short_sell_net_2pct_borrow": -0.0172,
+ "corr_with_v4_2016": 0.143,
+ "mde_coef_80pct": 0.075,
+ "dsr": {
+  "sr0_ann": 0.9366852822984383,
+  "dsr": 0.0005100572549578558,
+  "trials": 532
+ },
+ "ledger_trials": 532,
+ "concentration_top5_years": {
+  "2018": -0.0912,
+  "2023": 0.0909,
+  "2016": -0.0893,
+  "2026": -0.0565,
+  "2017": 0.0423
+ },
+ "concentration_top5_sectors": {
+  "Telcm": 0.179,
+  "BusEq": -0.0604,
+  "NoDur": 0.0394,
+  "Manuf": 0.0266,
+  "Chems": 0.0136
+ },
+ "gates": {
+  "abs_t_ge_3": false,
+  "holm": false,
+  "both_halves_positive": "False",
+  "placebo_ge_95": false,
+  "net_10_30_positive": false
+ },
+ "label": "NOT CONFIRMED (v5 not built)"
+}

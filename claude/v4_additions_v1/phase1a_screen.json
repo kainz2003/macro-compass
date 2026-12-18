@@ -1,0 +1,143 @@
+{
+ "phase1a": {
+  "before": {
+   "ic6": 0.0373,
+   "t": 3.81,
+   "ls_net": 0.018,
+   "buy_ex": 0.0172
+  },
+  "after_excluding_mapping_and_stale": {
+   "ic6": 0.0367,
+   "t": 3.88,
+   "ls_net": 0.0174,
+   "buy_ex": 0.0172
+  },
+  "member_months_removed": 1567,
+  "stale_member_months": 265
+ },
+ "screen_2010_2015": {
+  "ind_mom6": {
+   "resid_ic6": -0.0477,
+   "t": -1.67,
+   "months": 71,
+   "corr_v4": 0.002,
+   "median_names": 482,
+   "keep": false
+  },
+  "ind_mom12": {
+   "resid_ic6": -0.0351,
+   "t": -1.54,
+   "months": 71,
+   "corr_v4": 0.003,
+   "median_names": 482,
+   "keep": false
+  },
+  "ind_issuance": {
+   "resid_ic6": 0.0236,
+   "t": 1.56,
+   "months": 68,
+   "corr_v4": 0.001,
+   "median_names": 482,
+   "keep": false
+  },
+  "ind_val_spread": {
+   "resid_ic6": -0.0407,
+   "t": -1.6,
+   "months": 71,
+   "corr_v4": 0.006,
+   "median_names": 482,
+   "keep": false
+  },
+  "nef": {
+   "resid_ic6": -0.0095,
+   "t": -0.4,
+   "months": 65,
+   "corr_v4": 0.275,
+   "median_names": 458,
+   "keep": false
+  },
+  "debt_iss": {
+   "resid_ic6": 0.0037,
+   "t": 0.42,
+   "months": 54,
+   "corr_v4": -0.012,
+   "median_names": 458,
+   "keep": false
+  },
+  "comp_iss5": {
+   "resid_ic6": 0.0148,
+   "t": null,
+   "months": 17,
+   "corr_v4": 0.218,
+   "median_names": 0,
+   "keep": false
+  },
+  "intang_value": {
+   "resid_ic6": -0.0418,
+   "t": -1.58,
+   "months": 71,
+   "corr_v4": -0.091,
+   "median_names": 447,
+   "keep": false
+  },
+  "noa": {
+   "resid_ic6": 0.0188,
+   "t": 0.68,
+   "months": 65,
+   "corr_v4": 0.126,
+   "median_names": 287,
+   "keep": false
+  },
+  "asset_growth": {
+   "resid_ic6": 0.0025,
+   "t": 0.14,
+   "months": 65,
+   "corr_v4": 0.248,
+   "median_names": 458,
+   "keep": false
+  },
+  "hi52": {
+   "resid_ic6": 0.0296,
+   "t": 0.98,
+   "months": 71,
+   "corr_v4": 0.154,
+   "median_names": 479,
+   "keep": false
+  },
+  "max_daily": {
+   "resid_ic6": 0.0041,
+   "t": 0.15,
+   "months": 71,
+   "corr_v4": 0.06,
+   "median_names": 482,
+   "keep": false
+  },
+  "rev_1m": {
+   "resid_ic6": -0.0041,
+   "t": -0.31,
+   "months": 71,
+   "corr_v4": -0.016,
+   "median_names": 481,
+   "keep": false
+  },
+  "resid_mom": {
+   "resid_ic6": 0.0268,
+   "t": 2.21,
+   "months": 49,
+   "corr_v4": 0.216,
+   "median_names": 473,
+   "keep": true
+  },
+  "sue": {
+   "resid_ic6": 0.0004,
+   "t": 0.03,
+   "months": 51,
+   "corr_v4": -0.07,
+   "median_names": 410,
+   "keep": false
+  }
+ },
+ "survivors": [
+  "resid_mom"
+ ]
+}

@@ -19,8 +19,9 @@
   "analyst_revisions": 5,
   "conformal_abstain": 1,
   "qual_rank_v1_armA": 1,
-  "interactions_v1_step1": 2
+  "interactions_v1_step1": 2,
+  "v4_additions_v1": 17
  },
- "prior_total": 515,
+ "prior_total": 532,
  "exploratory_pairs_excluded": 435
 }
