@@ -1,0 +1,171 @@
+{
+ "name": "text-change-v1",
+ "frozen": "2026-12-18",
+ "status": "research only; not part of v4; no scheduled task (awaiting decision)",
+ "signal": "cosine similarity of term frequencies, whole 10-K primary document vs the same company's 10-K filed 9-15 months earlier (compass.hist.tenk); higher similarity = better; industry rank (FF12)",
+ "availability": "business day after EDGAR acceptance; latest filing within 460 days",
+ "portfolios": {
+  "text_sell_flag": "bottom 20% of the industry-ranked similarity within the S&P 500 (expected to underperform)",
+  "v4_text_blend": "0.75*rank(v4 blend4)+0.25*rank(similarity); missing similarity = 0.5; BUY top 20%, SELL bottom 20%"
+ },
+ "horizon": "6-month cohorts, equal weight, 10 bp per side",
+ "pass_rule": ">=24 forward lists; blend L/S 6m net minus v4 L/S > 0 with t>=2; text_sell_flag below universe with t<=-2",
+ "pre_registration_note": "chosen as the best of 6 pre-registered text signals (Holm p 0.006, DSR 0.49); weights 0.25 fixed a priori, not tuned",
+ "in_sample": {
+  "ic1": [
+   0.0048,
+   1.32
+  ],
+  "ic6": [
+   0.0174,
+   3.29
+  ],
+  "ic12": [
+   0.0251,
+   3.53
+  ],
+  "incr_v4_t": 2.91,
+  "buy_ex": {
+   "ann_mean": 0.006,
+   "nw_t": 1.3437,
+   "sharpe": 0.2702,
+   "max_dd": -0.0585
+  },
+  "sell_ex": {
+   "ann_mean": -0.0131,
+   "nw_t": -2.5254,
+   "sharpe": -0.6249,
+   "max_dd": -0.1928
+  },
+  "ls_net": {
+   "ann_mean": 0.0118,
+   "nw_t": 1.5469,
+   "sharpe": 0.3222,
+   "max_dd": -0.1032
+  },
+  "halves_ls": [
+   -0.002,
+   0.0255
+  ],
+  "ic6_survivors_only": [
+   0.0033,
+   0.43
+  ],
+  "checks": {
+   "ic_by_year": {
+    "2009": 0.0066,
+    "2010": 0.038,
+    "2011": -0.015,
+    "2012": 0.0053,
+    "2013": 0.0172,
+    "2014": -0.0133,
+    "2015": 0.0321,
+    "2016": -0.0004,
+    "2017": -0.0219,
+    "2018": 0.0171,
+    "2019": 0.0084,
+    "2020": 0.0092,
+    "2021": 0.0595,
+    "2022": 0.0291,
+    "2023": 0.0723,
+    "2024": 0.0071,
+    "2025": 0.0427,
+    "2026": 0.0193
+   },
+   "ic_2011_2018": 0.0066,
+   "ic_2019_2026": 0.0312,
+   "pct_years_pos": 0.78,
+   "ic6_later_exit_names": [
+    0.0462,
+    4.15
+   ],
+   "ic6_stayers": [
+    0.0033,
+    0.43
+   ],
+   "v4_text_w0.25": {
+    "buy_ex": {
+     "ann_mean": 0.0166,
+     "nw_t": 2.5054,
+     "sharpe": 0.6472,
+     "max_dd": -0.0424
+    },
+    "sell_ex": {
+     "ann_mean": -0.017,
+     "nw_t": -2.0854,
+     "sharpe": -0.575,
+     "max_dd": -0.1829
+    },
+    "ls_net": {
+     "ann_mean": 0.0253,
+     "nw_t": 2.2276,
+     "sharpe": 0.5376,
+     "max_dd": -0.0592
+    },
+    "buy_abs": {
+     "cagr": 0.1476,
+     "sharpe": 0.9366,
+     "max_dd": -0.2682
+    },
+    "ls_diff_ci90_vs_v4": [
+     -0.00022131117989421709,
+     0.014171956490792578
+    ]
+   },
+   "v4_text_w0.5": {
+    "buy_ex": {
+     "ann_mean": 0.0126,
+     "nw_t": 2.1609,
+     "sharpe": 0.5192,
+     "max_dd": -0.0286
+    },
+    "sell_ex": {
+     "ann_mean": -0.0128,
+     "nw_t": -1.7717,
+     "sharpe": -0.499,
+     "max_dd": -0.1727
+    },
+    "ls_net": {
+     "ann_mean": 0.0173,
+     "nw_t": 1.6867,
+     "sharpe": 0.4042,
+     "max_dd": -0.0753
+    },
+    "buy_abs": {
+     "cagr": 0.1432,
+     "sharpe": 0.9147,
+     "max_dd": -0.2671
+    },
+    "ls_diff_ci90_vs_v4": [
+     -0.015373527124955036,
+     0.013989570846577384
+    ]
+   },
+   "v4_2016": {
+    "buy_ex": {
+     "ann_mean": 0.0172,
+     "nw_t": 2.4557,
+     "sharpe": 0.6817,
+     "max_dd": -0.0507
+    },
+    "sell_ex": {
+     "ann_mean": -0.0091,
+     "nw_t": -0.9598,
+     "sharpe": -0.2963,
+     "max_dd": -0.1336
+    },
+    "ls_net": {
+     "ann_mean": 0.018,
+     "nw_t": 1.4158,
+     "sharpe": 0.3848,
+     "max_dd": -0.0842
+    },
+    "buy_abs": {
+     "cagr": 0.1479,
+     "sharpe": 0.9273,
+     "max_dd": -0.2852
+    }
+   }
+  }
+ }
+}

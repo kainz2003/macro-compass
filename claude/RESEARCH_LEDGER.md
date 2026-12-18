@@ -24,3 +24,9 @@ One line per hypothesis family: data, test, result, open issues. Details are in 
 | 12-18 | Regimes: quadrants, credit, hierarchical, continuous, Markov (filtered) | PIT panel 1965+ | OOS R² ≤ 0 except SMB with credit states (+0.5 to +1.2%) | rejected (except SMB × credit, as above) |
 | 12-18 | Portfolio construction on v4 BUY (EW, inverse vol, ERC, HRP, minimum variance, vol target, drawdown overlay, beta hedge) | JB panel 2016+, train 2016–20 / test 2021–26 | DD −2 to −7 points, Sharpe ≈ EW; overlays not robust; PBO 0.82 | EW kept; inverse vol/ERC optional risk preference |
 | 12-18 | PIT macro store (49 series) | FRED/ALFRED | validated vs published GDP/payroll/unemployment releases; IP growth definition gap found | infrastructure |
+| 12-18 | 10-K text change (6 pre-registered: cosine all/1A/7, new 1A sentences, length, composite) | EDGAR 12,721 10-Ks 2007+, JB panel | whole-doc cosine IC 0.017 (t 3.3, Holm 0.006), incr. v4 t 2.9, SELL −1.3%/yr; driven by later index leavers; DSR 0.49; IC 2011–18 0.007 vs 2019–26 0.031 | **frozen spec** `text-change-v1` (no schedule yet) |
+| 12-18 | v4 + 25% text blend | 2016+ | SELL −0.9→−1.7%/yr, L/S +1.8→+2.5% (CI ≈ 0 to +1.4%), BUY unchanged | in the frozen spec |
+| 12-18 | LambdaRank vs LGBM regression vs random-label control | v4 features, purged yearly walk-forward 2016+ | LambdaRank IC 0.002 < control 0.023 < v4 0.037; incr. t −1.8 | rejected |
+| 12-18 | Conformal intervals (CQR) and abstain rule | LGBM quantiles | coverage 79.2% = volatility model; abstain gain not robust 2010+ | rejected / hypothesis |
+| 12-18 | Analyst revisions (5 signals) | DoltHub earnings 2017-10+ | all \|t\| < 1.8; none incremental | rejected (large caps) |
+| 12-18 | Shumway delisting sensitivity (57 unresolved) | JB panel | v4 L/S +2.28% → +2.14% at −100% | conclusions robust |

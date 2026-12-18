@@ -288,6 +288,18 @@ transforms, walk-forward R², perf, deflated Sharpe, PBO (CSCV).
 3. ZipLime 8-K event study.
 4. Philadelphia Fed real-time data and SPF into the store.
 
+## 2l. Text change, learning to rank, conformal, revisions (2026-12-18)
+Report: `claude/TEXT_LTR_REVISIONS.md`; results: `claude/text_ltr_revisions_results.json`.
+- **Module:** `compass/hist/tenk.py` (tests `tests/test_hist_tenk.py`).
+  - Cache `HIST_DIR/tenk/{cik}.pkl.gz`: hashed word counts and sentence hashes per 10-K; no raw text.
+  - Rerun `tenk.download(cik)` to add new filings.
+- **DoltHub earnings clone:** `HIST_DIR/ext/dolt/earnings`; export `eps_estimate_all.csv`.
+  - The dolt binary was a scratch download; reinstall it from the GitHub release if needed.
+- **Only new lead:** 10-K whole-document similarity (SELL side; incremental to v4 t 2.9).
+  - Frozen spec in `claude/forward_test_text/text-change-v1/`.
+  - **Not scheduled**: needs user approval and its own scheduled task. Do not add it to the existing forward-test
+    folders.
+
 ## 3. Known data limits (must be stated in every result)
 
 - **Delisted-company prices: partly solved, not yet solved.** Tiingo has validated history for most removed members
