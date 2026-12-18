@@ -61,6 +61,10 @@ jobs:
             # Yahoo prices (split-adjusted + total return + splits), SEC Company Facts merged with docs/history/fundamentals.json,
             # FRED CAD/USD and T-bill, ALFRED first-release macro. Raw downloads stay in the Actions cache (not committed).
             python -m compass.stockresearch --out docs/research --cache research/cache --history-dir docs/history
+            # Publish the research-only ranking artifacts after the source data is refreshed. These outputs never feed production ranking or trading.
+            python -m compass.company_ranking --docs docs
+            python -m compass.company_ranking_validation --docs docs
+            python -m compass.forecast_contract
           elif [ "${{ inputs.stage }}" = "equity" ]; then
             # equity-market and sector expected returns with walk-forward validation; sectors use the Kenneth French 49 industries
             # (downloaded into the Actions cache, never committed); the daily market-data run then keeps this sector model
