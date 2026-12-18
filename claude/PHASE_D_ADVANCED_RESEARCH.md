@@ -212,6 +212,36 @@ The report and handover are in `claude/POST_V4_RESEARCH.md`; results in `claude/
 - **Market caps** need repair: SEC share-count outliers and dual-class double counting.
 - Frozen v3/v4 and the scheduled task are untouched.
 
+## 2i. Industry-specific alpha discovery (2026-12-18)
+The report is `claude/INDUSTRY_ALPHA.md`; results in `claude/industry_alpha_results.json`.
+- **Code:**
+  - `banks.py`: FDIC Call Report download, lead charters, label panel, signals;
+  - `industry.py`: buy-and-hold cohort long/short evaluator;
+  - `specialist.py`: XBRL signals for insurers, REITs, energy, semis and biopharma.
+- **Caches:** `HIST_DIR/fdic/` (127 quarters, banks ≥ $1bn), `HIST_DIR/fda/` (openFDA Drugs@FDA), `HIST_DIR/macro/DCOILWTICO`.
+- **Result:** 116 tests; none pass Holm or BH. The a priori combined cross-industry long/short is flat (−0.7%/yr, 2012+).
+- **Hypotheses kept:**
+  - bank FDIC fragility (SELL side; incremental to v4 inside banks 2016+);
+  - biopharma goodwill/balance-sheet SELL;
+  - semis capex/R&D SELL.
+- **v4** is the better selector inside energy and biopharma.
+- **Repos audited** (none adds point-in-time data beyond FDIC):
+  - bank panels: mplosser/bankpanel, data_call_report, call-report/data-collector, smkwray/bankalm (FDIC funding
+    fragility; its field list was used);
+  - insurance: EKtheSage/cas-schedule-p-data-model (1988-97 only), kuurtali/ibnr-reserving (synthetic);
+  - REITs: JoshGutierrez56/Cap-Rate-Decomposition (sector-level);
+  - energy and semis: the-agi-solutions/texas-oil-gas-data (county level; latest-12-month operators only),
+    nwfella/memory-price-index (2025-26);
+  - FDA and biopharma: opvia/fda-gxp-datasets (2021-26), IBPA/drug-approval-forecast, Biopharma-Atlas,
+    pharma-pipeline-intelligence, fda-mcp, biovalue;
+  - patents: PatCit (deprecated), patentpulse (proprietary licence), fastpat;
+  - text: 10k-Textual-Analysis, Item7-readability;
+  - SEC datasets and notebooks: SEC-XBRL-Financial-Statement-Dataset, quantisnow notebooks;
+  - general and other: plutus-quant, global-firm-financials (Compustat-derived; licence issue),
+    jordanbell2357/datasets (no licence).
+- **Analyst estimates:** I/B/E/S (WRDS) needs the user's own access; current estimates were never substituted.
+- **Not frozen:** nothing. The research-v5 question from §2h is still open.
+
 ## 3. Known data limits (must be stated in every result)
 
 - **Delisted-company prices: partly solved, not yet solved.** Tiingo has validated history for most removed members
