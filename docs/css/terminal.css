@@ -1,22 +1,11 @@
 
 /* Macro Compass — Institutional Terminal Design */
 :root {
-  color-scheme: dark;
-  --bg: #0b1220;
-  --ink: #e6edf7;
-  --mute: #8b9bb0;
-  --rule: #263449;
-  --panel: #111c2e;
-  --red: #e05b64;
-  --slate: #5da9d6;
-  --pos: #35bd86;
-  --neg: #ed6872;
-  --mid: #1b2a3e;
-  --lo: #a94c59;
-  --hi: #397da5;
-  --none: #101a29;
-  --warn: #e6b65c;
-  --warnbg: #30291b;
+  color-scheme: light;
+  --bg: #f7f9fc; --ink: #102a43; --mute: #52677d; --rule: #d8e1eb;
+  --panel: #eef3f8; --red: #1d5f91; --slate: #397da5; --pos: #167a58;
+  --neg: #b23b45; --mid: #e5eef6; --lo: #b23b45; --hi: #397da5;
+  --none: #f7f9fc; --warn: #8a5a00; --warnbg: #fff4d6;
 }
 
 html, body {
@@ -30,9 +19,9 @@ body {
 }
 
 .top {
-  background: #0d1727;
-  border-bottom: 1px solid #293950;
-  box-shadow: 0 3px 16px #0005;
+  background: #fff;
+  border-bottom: 1px solid var(--rule);
+  box-shadow: 0 3px 16px rgba(16,42,67,.08);
 }
 
 .topin {
@@ -43,7 +32,7 @@ body {
 
 .tab {
   background: transparent;
-  color: #e8f1fc;
+  color: var(--ink);
   font-size: 15px;
   letter-spacing: .02em;
   padding: 8px 12px;
@@ -59,26 +48,26 @@ nav.sec a {
   border-radius: 3px 3px 0 0;
   padding: 10px 11px;
   font-size: 12px;
-  color: #9aabc0;
+  color: var(--mute);
 }
 
 nav.sec a[aria-current=page] {
-  background: #18283d;
-  color: #fff;
+  background: var(--mid);
+  color: var(--ink);
   border-bottom-color: var(--slate);
 }
 
 nav.sec a:hover {
-  background: #17263a;
-  color: #fff;
+  background: var(--panel);
+  color: var(--ink);
 }
 
 .subnav {
   max-width: 1600px;
   padding-left: 22px;
   padding-right: 22px;
-  background: #0d1727;
-  border-color: #263449;
+  background: #fff;
+  border-color: var(--rule);
 }
 
 .subnav a {
@@ -113,8 +102,8 @@ h3 {
 }
 
 .panel {
-  background: #111c2e;
-  border: 1px solid #26374e;
+  background: #fff;
+  border: 1px solid var(--rule);
   border-radius: 5px;
   padding: 15px;
 }
