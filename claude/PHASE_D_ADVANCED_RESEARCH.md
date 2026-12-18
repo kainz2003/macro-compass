@@ -203,6 +203,15 @@ Results:
 A monthly scheduled task (4th of each month, 18:43 UTC, fresh session) runs `forward record` / `forward track` and
 pushes only `claude/forward_test/`.
 
+## 2h. Post-v4 programme (2026-12-18)
+The report and handover are in `claude/POST_V4_RESEARCH.md`; results in `claude/post_v4_results.json`; code in
+`compass/hist/postv4.py` and `filings.py`.
+- **No new general signal** qualified: 47 tests, none pass Holm.
+- **What helped:** a turnover buffer (cost), and late-filing / restatement warning flags (SELL side).
+- **Small-cap spread** reflects dispersion, not information.
+- **Market caps** need repair: SEC share-count outliers and dual-class double counting.
+- Frozen v3/v4 and the scheduled task are untouched.
+
 ## 3. Known data limits (must be stated in every result)
 
 - **Delisted-company prices: partly solved, not yet solved.** Tiingo has validated history for most removed members
