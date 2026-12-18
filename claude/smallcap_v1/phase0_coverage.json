@@ -1,0 +1,78 @@
+{
+ "retrieved": "2026-12-18",
+ "phase0": {
+  "a_priced": {
+   "20100628": {
+    "sampled": 40,
+    "yahoo_priced_at_list_date": 11
+   },
+   "20110627": {
+    "sampled": 40,
+    "yahoo_priced_at_list_date": 18
+   },
+   "20120625": {
+    "sampled": 40,
+    "yahoo_priced_at_list_date": 18
+   },
+   "20140627": {
+    "sampled": 40,
+    "yahoo_priced_at_list_date": 23
+   },
+   "20150626": {
+    "sampled": 40,
+    "yahoo_priced_at_list_date": 20
+   },
+   "20160627": {
+    "sampled": 40,
+    "yahoo_priced_at_list_date": 23
+   },
+   "20170626": {
+    "sampled": 40,
+    "yahoo_priced_at_list_date": 24
+   },
+   "20180625": {
+    "sampled": 40,
+    "yahoo_priced_at_list_date": 21
+   },
+   "20190701": {
+    "sampled": 40,
+    "yahoo_priced_at_list_date": 28
+   },
+   "20200629": {
+    "sampled": 40,
+    "yahoo_priced_at_list_date": 28
+   },
+   "20210628": {
+    "sampled": 40,
+    "yahoo_priced_at_list_date": 28
+   },
+   "20220624": {
+    "sampled": 40,
+    "yahoo_priced_at_list_date": 28
+   },
+   "20230623": {
+    "sampled": 40,
+    "yahoo_priced_at_list_date": 31
+   }
+  },
+  "a_overall": 0.579,
+  "b_departed_priced_yahoo": {
+   "sampled": 120,
+   "priced": 24
+  },
+  "r3000_union_tickers": 6214,
+  "departures": 3930,
+  "departures_with_delist_detection_dlret": 466,
+  "dd_rows": 1029,
+  "dd_dlret_nonnull": 0.963,
+  "dd_buckets": {
+   "merger": 703,
+   "exchange_transfer": 223,
+   "liquidation": 75,
+   "compliance_failure": 18,
+   "unknown": 8,
+   "expiration": 2
+  }
+ },
+ "label": "DATA-BLOCKED"
+}
