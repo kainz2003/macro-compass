@@ -136,6 +136,22 @@ benchmark by ~3%/yr, and the long-short loses money after 100 bp borrow and 25 b
 earlier smoke run (11/328 removed members priced) does not survive, consistent with survivorship bias. This is a
 **null result for the current 18-factor set; nothing is promoted.**
 
+## 2d. Session 2026-12-18 (five-layer mandate)
+
+- `compass/hist/macro_lab.py` (`python -m compass.hist lab`, about 15 s; tests in `tests/test_hist_macro_lab.py`):
+  - E1: conditional momentum.
+  - E2: regime factor timing.
+  - E3: macro overlay vs a same-exposure constant mix, trend and vol targeting.
+  - E4: macro → industry forecasts vs industry momentum.
+- Inputs: French files in `HIST_DIR/french/`; FRED/ALFRED long series in `HIST_DIR/macro/long_monthly.json.gz`.
+- Output: `claude/phase_d_macro_lab.json`.
+- Report: `claude/PHASE_D_FINAL_REPORT.md`, containing comparisons A–F, the 10 deliverable items and the assessment.
+  Source audit batch 2 is in `PHASE_D_SOURCES.md` §6; shallow clones are in `/home/user/ext_audit`.
+- Results:
+  - No macro return edge (E2, E4 are nulls).
+  - Momentum crash control demonstrated (E1).
+  - Macro drawdown overlay: consistent but not significant (E3).
+
 ## 3. Known data limits (must be stated in every result)
 
 - **Delisted-company prices: partly solved, not yet solved.** Tiingo has validated history for most removed members
@@ -164,3 +180,7 @@ State: branch `claude/busy-newton-csafgw`; caches in `HIST_DIR` (`~/.cache/macro
    + rolling beta; record fair value + assumptions per date, then calibrate against 3/6/12-month total returns.
 4. Insider (Form 4 via EDGAR bulk) and FINRA short interest with publication lags.
 5. Analyst estimates remain an open gap (no free PIT source found).
+6. Ranked next experiments are in `PHASE_D_FINAL_REPORT.md` §9:
+   - first, long-only momentum-tilt sizing on the stock panel;
+   - then the E3 overlay out of sample on non-US market prices;
+   - then insider cluster buying from SEC Form 345 data sets.

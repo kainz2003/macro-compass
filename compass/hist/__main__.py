@@ -6,6 +6,7 @@
   pit TICKER DATE [--items revenue net_income]  point-in-time snapshot for one company
   coverage [--start ..] [--step-months 1]       share of members on each decision date with usable PIT fundamentals
   prices [--tickers A B] [--max-symbols N]      Tiingo prices for removed members, validated (budgeted, resumable)
+  lab [--out PATH]                              macro-to-market experiments E1-E4 (French + FRED/ALFRED)
   study [--start 2011-07-01] [--out PATH]       factor ICs + walk-forward (derived statistics only are written)
 """
 from __future__ import annotations
@@ -39,10 +40,16 @@ def main(argv=None) -> int:
     a = sub.add_parser("coverage"); a.add_argument("--start", default="2010-01-01"); a.add_argument("--step-months", type=int, default=3)
     a = sub.add_parser("prices"); a.add_argument("--tickers", nargs="*"); a.add_argument("--start", default="2009-01-01")
     a.add_argument("--max-symbols", type=int)
+    a = sub.add_parser("lab"); a.add_argument("--out", default="claude/phase_d_macro_lab.json")
     a = sub.add_parser("study"); a.add_argument("--start", default="2011-07-01"); a.add_argument("--out", default="claude/phase_d_results.json")
     a.add_argument("--force", action="store_true"); a.add_argument("--source", choices=["johnbrick", "tiingo"], default="johnbrick")
     args = ap.parse_args(argv)
 
+    if args.cmd == "lab":
+        from . import macro_lab
+        macro_lab.run_all(args.out)
+        print("wrote", args.out)
+        return 0
     m = M.build(force=getattr(args, "force", False) and args.cmd == "membership")
     if args.cmd == "membership":
         q = m["quality"]

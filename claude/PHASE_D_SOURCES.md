@@ -90,3 +90,35 @@ chinobing (2019+), thuningxu (2023+ only, where it diverges).
 4. Membership: counts 500–505 on every date; every disagreement with ≥ 2 sources listed.
 5. PIT: no value used before its filing / vintage / publication date (tests in `tests/test_hist_*`).
 6. As-traded vs adjusted: market caps from as-traded closes only.
+
+## 6. Second audit batch (2026-12-18): Perplexity list + five-layer list
+
+Shallow clones in `/home/user/ext_audit` (not in git). None of these sources has been integrated; none replaces a
+validated dataset. The "attached Perplexity research" was not attached; only the named repos and items were audited.
+
+| Source | What it really is | Verdict |
+|---|---|---|
+| bkelly-lab/jkp-data | JKP factor *code*; needs a WRDS subscription; CC BY-NC | **Reject for data** (paid). Use the JKP *published* factor returns as an external benchmark only |
+| hyunyulhenry/globalfactordata | Loader for JKP public factor returns (93 countries, 153 factors), no licence | **Test**: cross-country factor-timing benchmark; licence must be checked before use |
+| Ken French library | CRSP-based industries and factors 1926+ | **Integrated (research)**: already used in `research_data`; now also used in `macro_lab` E1–E4 |
+| DBnomics (API, not the GitHub repo, which is missing) | Aggregator of IMF, OECD, Eurostat and other data; API works (IMF IFS US CPI 1955+) | **Test** for non-US macro, but it serves **latest revised values only** (look-ahead for revised series); market and price series only, or with explicit release lags |
+| FRBNY-RG/New-York-Nowcast | MATLAB DFM plus a data snapshot; no vintage archive in the repo | **Reject as a data source**; method is a reference. We have ALFRED for PIT inputs |
+| jrussellgoodman/gdp_nowcaster | Python mixed-frequency DFM (MIT), live; history is not real-time unless rebuilt on ALFRED | **Test later**: a nowcast is a growth-level input, and E4 shows growth changes add no industry IC |
+| tidyfinance (py) | Teaching wrappers around French and FRED | **Duplicate** of `research_data` / `pit` |
+| brianbeals/sector-rotation-screener | 11 SPDR ETFs; seasonality + cycle + RS; backtest since 2011 | **Duplicate / weak**: cycle mapping is discretionary; tested more rigorously by E4 and prior `report_french` |
+| tobym09, katalin-pazmany, biomklfasery, akashaero DCF repos | Single-ticker DCFs on *current* Yahoo data | **Reject as data**; no PIT inputs. Two-stage DCF + Monte Carlo logic is trivial to rebuild on `pit_table` |
+| skfolio (BSD-3) | sklearn-style optimiser: CVaR/CDaR, HRP/HERC, walk-forward CV, stress tests | **Integrate first if an optimiser is needed** (research only); cleaner and better tested than the alternatives |
+| dcajasn/Riskfolio-Lib (BSD) | Broad optimiser (CVaR, CDaR, EVaR, HRP, risk budgeting) | **Alternative to skfolio**; heavy C++ build. Pick one, not both |
+| quantquant-max/Regime-Adaptative-HRP | HMM + XGBoost + HRP notebooks, no licence | **Reject** (no licence; in-sample HMM). The idea is covered by the E3 constant-mix test |
+| tianrui-yin/systematic-allocation | Teaching project (covariance estimators, smart beta), no licence | **Duplicate** of skfolio |
+| KPH3802/form4-insider-scanner | Form 4 cluster-buy scanner; claims 5-day alpha on 2020–25; no licence | **Test the signal** on our own Form 345 data sets (`research_store.insider_purchases`) and do not reuse the code; the claimed sample is short and in-sample |
+| austin-starks/sec-ownership-disclosures | (batch 1) best Form 3/4/5 engine, MIT | Reference implementation for the insider test |
+| gvdb-dev/gexkit | Gamma exposure maths (Apache); you supply option chains | **Reject for now**: no historical OI or gamma data |
+| chdejager/google-trends-data-pipeline | Google Trends scraper | **Reject**: rate-limited, sampled and non-reproducible data |
+| isaergun/etf-flows-data | Daily flows, shares and AUM, recent history only | **Reject for backtests** (too short); possible live monitor |
+| yieldchaser/etf-data | Holdings of 30 smart-beta ETFs, 2025+ | **Reject** (too short) |
+| cdevesh97/supply-chain-extractor | LLM extraction of customer and supplier links from 10-Ks (MIT) | **Hypothesis only**: needs a paid LLM run over EDGAR; outside scope (no external costs) |
+| Jon-Becker/prediction-market-analysis | 36 GiB Polymarket/Kalshi dataset (MIT) | **Reject**: history too short for macro-regime tests; possible later as an event-probability input |
+| p-ray2/ats-volume | FINRA ATS weekly volume + lead-lag (no licence) | **Reject**: evidence on ATS share → returns is weak and the data has a 2–4 week lag |
+| Name-only items: MAEC, EarningsCall, GammaGrid, QuantPilot, earnings_surprise_analyzer | Unverified or ambiguous identities | **Not audited**: earnings-call text and surprises need analyst estimates or transcripts we do not have (the known gap) |
+| GDELT | Bulk files OK; DOC API returns 429 | **Defer**: news tone is a confirmation signal at best; large build |
