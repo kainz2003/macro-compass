@@ -243,3 +243,7 @@ tbody tr:hover td {
 .subnav a {
   text-transform: none !important;
 }
+
+/* Stage 1 institutional light theme overrides the legacy terminal skin. */
+:root{color-scheme:light;--bg:#fff;--ink:#102a43;--mute:#526579;--rule:#d7e0e8;--panel:#f4f7fa;--red:#1e5b93;--slate:#367da8;--pos:#237a57;--neg:#b44949;--mid:#edf3f7;--none:#f7f9fb;--warn:#946b16;--warnbg:#fff8e5}
+html,body{background:var(--bg);color:var(--ink)}.top{background:#fff;border-bottom-color:var(--rule);box-shadow:0 3px 16px rgba(16,42,67,.08)}.tab{color:var(--ink)}nav.sec a{color:var(--mute)}nav.sec a[aria-current=page]{background:var(--mid);color:var(--ink)}nav.sec a:hover{background:var(--panel);color:var(--ink)}.subnav{background:#fff;border-color:var(--rule)}.subnav a[aria-current=page]{color:var(--red);border-bottom-color:var(--slate)}th{background:var(--panel);color:var(--mute);border-bottom-color:var(--rule)}td{border-bottom-color:var(--rule)}tbody tr:nth-child(even) td{background:#f8fafc}tbody tr:hover td{background:var(--mid)}.btn.ghost,.seg button,.chip,.filters input,.filters select,.hform input,.hform select,.form input,.form select{background:#fff;border-color:var(--rule);color:var(--ink)}.overview,.panel{background:var(--panel)}

@@ -2,6 +2,7 @@
    overview market strip. Uses the shared helpers in window.MC (app.js). Data: economies.json, market/*.json,
    calendar.json, events.json. Yahoo values are labelled as such; prices are end-of-day/delayed, never "live". */
 (() => {
+const fmtET = (t, o) => window.MCTime.fmtET(t, o);   // display in America/Toronto; data stays UTC
 const M = window.MC, { $, $$, esc, isNum, f1, f2, pct, pctu, badge, heat, table, lineChart } = M;
 const reg = (name, fn) => { window.MCViews[name] = fn; dispatchEvent(new CustomEvent('mc:view-registered', { detail: name })); };
 const cache = {};
@@ -43,7 +44,7 @@ reg('economies', async () => {
       { key: 'eq1y', label: 'Equity 1y', num: true, fmt: r => sign(r.eq1y), title: 'Country ETF (USD), Yahoo end-of-day' },
       { key: 'fx1y', label: 'FX vs USD 1y', num: true, fmt: r => r.e.currency === 'USD' ? '<span class="small">base</span>' : sign(r.fx1y) },
       { key: 'lat', label: 'Latest obs.', fmt: r => esc(r.e.latest_observation || '–'), val: r => r.e.latest_observation },
-      { key: 'nxt', label: 'Next major release', fmt: r => r.e.next_event ? `${esc(r.e.next_event.event)}<br><span class="small">${esc(r.e.next_event.local_time || r.e.next_event.time_utc)}</span>` : '–', val: r => r.e.next_event?.time_utc },
+      { key: 'nxt', label: 'Next major release', fmt: r => r.e.next_event ? `${esc(r.e.next_event.event)}<br><span class="small">${esc(r.e.next_event.time_utc ? fmtET(r.e.next_event.time_utc) : r.e.next_event.local_time)}</span>` : '–', val: r => r.e.next_event?.time_utc },
     ], rows, { sort: ECO.sort });
   };
   draw();
@@ -85,7 +86,7 @@ reg('markets', async () => {
   const ret = r => r.returns || {};
   const state = r => r.market_state === 'trading (delayed)' ? badge('trading · delayed', 'b-ok') : badge('closed', 'b-mute');
   const cols = (first) => [first, { key: 'last', label: 'Last', num: true, val: r => r.intraday_last ?? r.last,
-      fmt: r => isNum(r.intraday_last) ? `${num(r.intraday_last, 2)} <span class="small" title="${esc('5-minute bar ' + r.intraday_time_utc + ', delayed; not real-time')}">${esc((r.intraday_time_utc || '').slice(11, 16))} UTC</span>` : num(r.last, 2) },
+      fmt: r => isNum(r.intraday_last) ? `${num(r.intraday_last, 2)} <span class="small" title="${esc('5-minute bar ' + r.intraday_time_utc + ', delayed; not real-time')}">${esc(fmtET(r.intraday_time_utc, { timeOnly: true }))}</span>` : num(r.last, 2) },
     { key: 'state', label: 'Status', fmt: state, val: r => r.market_state },
     { key: 'ich', label: 'Today', num: true, fmt: r => sign(r.intraday_change_pct), val: r => r.intraday_change_pct },
     { key: 'chg', label: '1d', num: true, fmt: r => sign(r.change_pct), val: r => r.change_pct, style: r => heat(r.change_pct, 0.03) },
@@ -129,20 +130,20 @@ reg('calendar', async () => {
     const rows = d.events.filter(e => (CAL.win === 'upcoming' ? e.time_utc >= now && !e.assessment.released : e.assessment.released) && e.importance >= CAL.imp && (CAL.iso === 'All' || e.countries.includes(CAL.iso)));
     if (CAL.win === 'recent') rows.reverse();
     table($('#ct'), [
-      { key: 'time_utc', label: 'Local time', fmt: r => `${esc(r.local_time || r.time_utc)}` },
+      { key: 'time_utc', label: 'Time (ET)', fmt: r => `${esc(fmtET(r.time_utc))}${r.local_time ? `<br><span class="small">local ${esc(r.local_time)}</span>` : ''}` },
       { key: 'iso3', label: 'Economy', fmt: r => esc(r.iso3) }, { key: 'event', label: 'Event', fmt: r => `<a href="#/calendar" data-ev="${esc(r.id)}">${esc(r.event)}</a>${r.period ? ` <span class="small">${esc(r.period)}</span>` : ''}` },
       { key: 'importance', label: 'Imp.', num: true, fmt: r => '●'.repeat(r.importance) },
       { key: 'actual', label: 'Actual', num: true, fmt: r => num(r.facts.actual, 2), val: r => r.facts.actual },
       { key: 'consensus', label: 'Consensus', num: true, fmt: r => num(r.facts.consensus, 2), val: r => r.facts.consensus },
       { key: 'prior', label: 'Prior', num: true, fmt: r => num(r.facts.prior, 2), val: r => r.facts.prior },
       { key: 'surprise', label: 'Surprise', num: true, fmt: r => isNum(r.assessment.surprise) ? `${num(r.assessment.surprise, 2)} <span class="small">${esc(r.assessment.vs_consensus || '')}</span>` : '–', val: r => r.assessment.surprise },
-      { key: 'src', label: 'Updated', fmt: r => `<span class="small">${esc((r.last_updated || '').slice(0, 16).replace('T', ' '))}</span>` },
+      { key: 'src', label: 'Updated', fmt: r => `<span class="small">${esc(fmtET(r.last_updated || ''))}</span>` },
     ], rows, { sort: 'time_utc', dir: 1, limit: 80 });
     $$('#ct a[data-ev]').forEach(a => a.onclick = ev => { ev.preventDefault(); detail(d.events.find(e => e.id === a.dataset.ev)); });
   };
   const detail = e => {
     const a = e.assessment, mr = e.market_reaction;
-    $('#cdet').innerHTML = `<div class="panel sect"><h2>${esc(e.event)} <span class="small">${esc(e.iso3)} · ${esc(e.local_time || e.time_utc)}</span></h2>
+    $('#cdet').innerHTML = `<div class="panel sect"><h2>${esc(e.event)} <span class="small">${esc(e.iso3)} · ${esc(fmtET(e.time_utc))}${e.local_time ? ` (local ${esc(e.local_time)})` : ''}</span></h2>
       <div class="grid g3"><div><h3>Facts</h3><p>Actual <b>${num(e.facts.actual, 2)}</b> · consensus ${num(e.facts.consensus, 2)} · prior ${num(e.facts.prior, 2)}</p><p class="small">Source: ${src(e.source)}</p></div>
       <div><h3>Assessment (computed)</h3><p>${a.released ? `${esc(a.vs_consensus || 'no consensus')}; ${esc(a.direction || 'no prior')} vs prior${isNum(a.surprise_z) ? `; surprise z = ${a.surprise_z}` : ''}` : 'Not yet released.'}</p>
         ${a.history?.length ? `<p class="small">Previous: ${a.history.slice(-5).map(h => `${esc(h.period || h.time_utc.slice(0, 7))} ${num(h.actual, 2)}`).join(' · ')}</p>` : ''}</div>
@@ -169,7 +170,7 @@ reg('earnings', async () => {
     <div class="sect"><h2>Valuation changes</h2><div id="ev"></div></div>`;
   table($('#eu'), [{ key: 'date', label: 'Date' }, { key: 'ticker', label: 'Company', fmt: r => `<a href="#/stock/${esc(r.ticker)}">${esc(r.ticker)}</a> <span class="small">${esc(r.name || '')}</span>` },
     { key: 'eps_estimate', label: 'EPS est.', num: true, fmt: r => num(r.eps_estimate, 2) }, { key: 'revenue_estimate', label: 'Revenue est.', num: true, fmt: r => M.money(r.revenue_estimate) }], up, { sort: 'date', dir: 1, limit: 40 });
-  table($('#ey'), [{ key: 'date', label: 'Date', fmt: r => esc(r.date.replace('T', ' ')) }, { key: 'timing', label: 'Timing', fmt: r => esc(r.timing || '') },
+  table($('#ey'), [{ key: 'date', label: 'Date', fmt: r => esc(fmtET(r.date)) }, { key: 'timing', label: 'Timing', fmt: r => esc(r.timing || '') },
     { key: 'symbol', label: 'Company', fmt: r => `${esc(r.symbol)} <span class="small">${esc(r.company || '')}</span>` }, { key: 'eps_estimate', label: 'EPS est.', num: true, fmt: r => num(r.eps_estimate, 2) },
     { key: 'market_cap', label: 'Market cap', num: true, fmt: r => M.money(r.market_cap) }], yc?.items || [], { sort: 'date', dir: 1, limit: 60 });
   table($('#es'), [{ key: 'expected', label: 'Expected' }, { key: 'ticker', label: 'Company', fmt: r => `${esc(r.ticker)} <span class="small">${esc(r.name || '')}</span>` }], d.upcoming || [], { sort: 'expected', dir: 1, limit: 40 });
@@ -210,7 +211,7 @@ window.MCViews._stockExtras = async (t) => {
   const nextE = (p.earnings?.earnings_dates || []).filter(r => r['EPS Estimate'] != null && r['Reported EPS'] == null).map(r => r['Earnings Date'] || r.index).sort()[0];
   const kv = (l, x) => `<div class="kpi"><b>${x}</b><span>${esc(l)}</span></div>`;
   host.innerHTML = `<h2>Market data ${badge('Yahoo Finance · unverified', 'b-mute')}</h2>
-    <p class="sub small">Yahoo-reported values, retrieved ${esc((p.retrieved_at || '').replace('T', ' '))}. SEC-verified statements and the model valuation above take precedence; these never overwrite them.${mixed ? ` Statement-based ratios (EV, EV/EBITDA, P/S, P/B, FCF yield) are unavailable: the provider mixed ${esc(i.financialCurrency)} statements with a ${esc(i.currency)} market value.` : v.currency_note ? ' ' + esc(v.currency_note) + '.' : ''}</p>
+    <p class="sub small">Yahoo-reported values, retrieved ${esc(fmtET(p.retrieved_at || ''))}. SEC-verified statements and the model valuation above take precedence; these never overwrite them.${mixed ? ` Statement-based ratios (EV, EV/EBITDA, P/S, P/B, FCF yield) are unavailable: the provider mixed ${esc(i.financialCurrency)} statements with a ${esc(i.currency)} market value.` : v.currency_note ? ' ' + esc(v.currency_note) + '.' : ''}</p>
     <div class="kpis">${kv('Market cap', M.money(v.market_cap))}${kv('Enterprise value', M.money(v.enterprise_value))}${kv('P/E trailing', num(v.pe_trailing, 1))}${kv('P/E forward', num(v.pe_forward, 1))}
       ${kv('PEG', num(v.peg, 2))}${kv('EV/EBITDA', num(v.ev_to_ebitda, 1))}${kv('P/S', num(v.price_to_sales, 2))}${kv('P/B', num(v.price_to_book, 2))}${kv('FCF yield', pctu(v.fcf_yield, 1))}${kv('Dividend yield', pctu(v.dividend_yield, 2))}</div>
     <div class="grid g3"><div><h3>Analysts</h3><p>${esc(i.recommendationKey || '–')} · ${num(i.numberOfAnalystOpinions, 0)} analysts<br>Target mean ${num(i.targetMeanPrice, 2)} (low ${num(i.targetLowPrice, 2)}, high ${num(i.targetHighPrice, 2)})</p>
@@ -227,7 +228,7 @@ window.MCViews._stockExtras = async (t) => {
       <div><h3>Insider transactions</h3>${(p.holders?.insider_transactions || []).slice(0, 6).map(t => `<span class="small">${esc(String(t['Start Date'] || '').slice(0, 10))} ${esc(t.Insider || '')}: ${esc(t.Text || t.Transaction || '')}</span>`).join('<br>') || '<p class="small">None reported.</p>'}
         ${(p.holders?.mutualfund_holders || []).length ? `<h3 class="sect">Largest fund holders</h3>${p.holders.mutualfund_holders.slice(0, 4).map(h => `<span class="small">${esc(h.Holder)} ${pctu(h.pctHeld, 2)}${isNum(h.pctChange) ? ' (' + pct(h.pctChange, 1) + ')' : ''}</span>`).join('<br>')}` : ''}</div></div>
     ${p.fund ? fundBlock(p.fund, i) : ''}
-    <div class="sect"><h3>News</h3>${(p.news || []).slice(0, 8).map(n => `<p class="small"><a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${esc(n.title)}</a> · ${esc(n.publisher || '')} · ${esc((n.published || '').slice(0, 16).replace('T', ' '))}</p>`).join('') || '<p class="small">No recent news.</p>'}</div>
+    <div class="sect"><h3>News</h3>${(p.news || []).slice(0, 8).map(n => `<p class="small"><a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${esc(n.title)}</a> · ${esc(n.publisher || '')} · ${esc(fmtET(n.published || ''))}</p>`).join('') || '<p class="small">No recent news.</p>'}</div>
     <p class="small">Parts: ${Object.entries(st).map(([k, s]) => `${esc(k)} ${s.ok ? (s.stale ? badge('stale', 'b-warn') : badge('ok', 'b-ok')) : badge('unavailable', 'b-mute')}`).join(' ')}</p>`;
   ($('#yhost') || $('#view')).append(host);
   const ch = [...(p.options?.calls || []).map(r => ({ ...r, side: 'call' })), ...(p.options?.puts || []).map(r => ({ ...r, side: 'put' }))];
@@ -247,7 +248,7 @@ window.MCViews._overviewExtras = async () => {
   const now = new Date().toISOString();
   const nextEv = (c?.events || []).filter(e => e.time_utc >= now && e.importance >= 3).slice(0, 4);
   host.innerHTML = `<div class="ticker">${pick.map(s => all.find(x => x.symbol === s)).filter(Boolean).map(x => `<a href="#/markets"><b>${esc(x.name)}</b> ${num(x.last, 2)} ${sign(x.change_pct)}</a>`).join('')}</div>
-    ${nextEv.length ? `<div class="small">Next high-importance releases: ${nextEv.map(e => `<a href="#/calendar">${esc(e.iso3)} ${esc(e.event)} <span class="small">${esc(e.local_time || '')}</span></a>`).join(' · ')}</div>` : ''}`;
+    ${nextEv.length ? `<div class="small">Next high-importance releases: ${nextEv.map(e => `<a href="#/calendar">${esc(e.iso3)} ${esc(e.event)} <span class="small">${esc(e.time_utc ? fmtET(e.time_utc) : (e.local_time || ''))}</span></a>`).join(' · ')}</div>` : ''}`;
   $('#view').prepend(host);
 };
 })();

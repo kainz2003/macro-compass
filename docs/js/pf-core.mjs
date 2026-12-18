@@ -310,11 +310,13 @@ export function correlationMatrix(rets, opts = {}) {    // rets: {sym: {dates, r
 export function correlationInsights(cm, weights, toPortfolio = {}, hi = 0.8, div = 0.3) {
   const pairs = [];
   cm.symbols.forEach((a, i) => cm.symbols.forEach((b, j) => { if (j > i && cm.matrix[i][j] != null) pairs.push({ a, b, corr: cm.matrix[i][j], combined_weight: (weights[a] || 0) + (weights[b] || 0) }); }));
-  const high = pairs.filter(p => p.corr >= hi).sort((p, q) => q.combined_weight - p.combined_weight);
+  pairs.forEach(p => { p.offsetting = Math.sign(weights[p.a] || 0) * Math.sign(weights[p.b] || 0) < 0; p.combined_weight = Math.abs(weights[p.a] || 0) + Math.abs(weights[p.b] || 0); });
+  const high = pairs.filter(p => p.corr >= hi && !p.offsetting).sort((p, q) => q.combined_weight - p.combined_weight);
+  const offsetting = pairs.filter(p => p.corr >= hi && p.offsetting);
   const diversifiers = Object.entries(toPortfolio).filter(([, c]) => c != null && c < div).map(([s, c]) => ({ symbol: s, corr_to_portfolio: c }));
   // hidden concentration: weight of holdings that move together (union of highly correlated pairs)
   const linked = new Set(high.flatMap(p => [p.a, p.b]));
-  return { highly_correlated: high, diversifiers, correlated_cluster_weight: [...linked].reduce((s, x) => s + (weights[x] || 0), 0) };
+  return { highly_correlated: high, offsetting_pairs: offsetting, diversifiers, correlated_cluster_weight: [...linked].reduce((s, x) => s + Math.abs(weights[x] || 0), 0) };
 }
 
 /* ------------------------------------------------------------------ concentration */
@@ -322,11 +324,16 @@ export function concentration(holdings, lookThrough = {}) {
   /* holdings: [{symbol, value, sector, country, currency, assetClass}]; lookThrough: {ETF: {holdings: [{symbol, weight, sector, country}], other_weight}}
      ETF look-through replaces an ETF's value by its constituents (top holdings) plus an "other (ETF residual)" bucket, and
      merges constituents with direct holdings by symbol, so nothing is counted twice. */
-  const tot = holdings.reduce((s, h) => s + (h.value > 0 ? h.value : 0), 0);
-  if (!tot) return null;
-  const w = holdings.map(h => ({ ...h, weight: h.value / tot })).sort((a, b) => b.weight - a.weight);
+  /* Long and short positions: weights are signed shares of GROSS exposure (Σ|value|), so concentration measures where
+     the risk capital sits; sector, country and currency buckets are NET (longs minus shorts). Long-only: identical to
+     shares of total value. */
+  const gross = holdings.reduce((s, h) => s + (isNum(h.value) ? Math.abs(h.value) : 0), 0);
+  if (!gross) return null;
+  const tot = holdings.reduce((s, h) => s + (isNum(h.value) ? h.value : 0), 0);
+  const w = holdings.filter(h => isNum(h.value)).map(h => ({ ...h, weight: h.value / gross })).sort((a, b) => Math.abs(b.weight) - Math.abs(a.weight));
   const by = key => w.reduce((m, h) => { const k = h[key] || 'unknown'; m[k] = (m[k] || 0) + h.weight; return m; }, {});
   const hhi = w.reduce((s, h) => s + h.weight ** 2, 0);
+  const short = w.filter(h => h.weight < 0).reduce((s, h) => s - h.weight, 0);
   const lt = {};
   for (const h of w) {
     const L = lookThrough[h.symbol];
@@ -336,12 +343,13 @@ export function concentration(holdings, lookThrough = {}) {
     lt[`${h.symbol} (other holdings)`] = (lt[`${h.symbol} (other holdings)`] || 0) + h.weight * Math.max(0, 1 - covered);
   }
   const ltSorted = Object.entries(lt).sort((a, b) => b[1] - a[1]);
-  return { total: tot, weights: w.map(h => ({ symbol: h.symbol, weight: h.weight })), largest: w[0].weight,
-           top5: w.slice(0, 5).reduce((s, h) => s + h.weight, 0), top10: w.slice(0, 10).reduce((s, h) => s + h.weight, 0),
+  return { total: tot, gross, long_share: 1 - short, short_share: short, unvalued: holdings.filter(h => !isNum(h.value)).map(h => h.symbol),
+           weights: w.map(h => ({ symbol: h.symbol, weight: h.weight })), largest: Math.abs(w[0].weight),
+           top5: w.slice(0, 5).reduce((s, h) => s + Math.abs(h.weight), 0), top10: w.slice(0, 10).reduce((s, h) => s + Math.abs(h.weight), 0),
            hhi, effective_n: 1 / hhi, by_sector: by('sector'), by_industry: by('industry'), by_country: by('country'), by_region: by('region'),
            by_currency: by('currency'), by_asset_class: by('assetClass'), look_through: ltSorted.slice(0, 25),
            look_through_hhi: ltSorted.filter(([k]) => !k.endsWith('(other holdings)')).reduce((s, [, x]) => s + x * x, 0),
-           flags: [w[0].weight > 0.2 && `largest position ${(w[0].weight * 100).toFixed(1)}% of the portfolio`,
+           flags: [Math.abs(w[0].weight) > 0.2 && `largest position ${(Math.abs(w[0].weight) * 100).toFixed(1)}% of ${short ? 'gross exposure' : 'the portfolio'}`,
                    1 / hhi < 8 && `effective number of holdings ${(1 / hhi).toFixed(1)}`].filter(Boolean) };
 }
 
@@ -387,10 +395,10 @@ export function riskContribution(weights, rets, opts = {}) {
   const rows = syms.map((s, i) => ({ symbol: s, weight: w[i], marginal: sig ? Sw[i] / sig * Math.sqrt(P) : null,
     component: sig ? w[i] * Sw[i] / sig * Math.sqrt(P) : null, share: varp ? w[i] * Sw[i] / varp : null,
     standalone_vol: Math.sqrt(cov[i][i] * P), component_var95: sig ? 1.645 * w[i] * Sw[i] / sig : null }));
-  rows.sort((a, b) => (b.share ?? 0) - (a.share ?? 0));
+  rows.sort((a, b) => Math.abs(b.share ?? 0) - Math.abs(a.share ?? 0));          // a hedge (negative share) ranks by size too
   const wsum = w.reduce((a, b) => a + b, 0);
   return { observations: n, period: [from, to], portfolio_vol: sig * Math.sqrt(P), parametric_var95: 1.645 * sig, risky_weight: wsum, rows,
-           diversification_ratio: sig ? rows.reduce((s, r) => s + r.weight * r.standalone_vol, 0) / (sig * Math.sqrt(P)) : null,
+           diversification_ratio: sig ? rows.reduce((s, r) => s + Math.abs(r.weight) * r.standalone_vol, 0) / (sig * Math.sqrt(P)) : null,
            method: 'Euler decomposition on the sample covariance of daily returns (common dates); annualised ×√252; parametric VaR = 1.645σ (normal approximation)' };
 }
 export function currencySplit(pos, price, rate) {
@@ -523,7 +531,7 @@ export function characteristics(holdings, profiles, prices, today) {
     debt_to_equity: v('debt_to_equity'), beta: v('beta'), momentum_12_1: v('momentum_12_1') });
   return out;
 }
-export const DEFAULT_LIMITS = { max_position: 0.15, max_sector: 0.35, max_country: 0.6, max_foreign_currency: 0.6, max_corr_cluster: 0.35, drawdown_alert: -0.15, vol_spike: 1.5 };
+export const DEFAULT_LIMITS = { max_position: 0.15, max_sector: 0.35, max_country: 0.6, max_foreign_currency: 0.6, max_corr_cluster: 0.35, drawdown_alert: -0.15, vol_spike: 1.5, max_stress_loss: 0.15 };
 export function riskWarnings(x, limits = {}) {
   /* x: {conc, risk, corrInsights, recentVol, longVol, base, fundamentals: [{symbol, weight, signal}] }. Each warning
      cites the measured value and the limit (portfolio constraints override the defaults). */
@@ -837,4 +845,263 @@ export function parseCSV(text) {
     if (e.length) errors.push(`line ${i + 2}: ${e.join('; ')}`); else rows.push(t);
   });
   return { rows, errors };
+}
+
+/* ------------------------------------------------------------------ protection (hedge) comparison
+   Defined-risk alternatives only: cash trim, diversifiers, long puts, put spreads, a collar on held SPY (covered call),
+   a sector-ETF put spread. Never naked short options or unlimited-risk structures. Option prices are Black-Scholes
+   ESTIMATES from VIX plus a stated skew add-on (assumption); price from live IBKR quotes before acting. The loss of each
+   option structure is capped at the premium paid. Shocks act on the portfolio through its beta (linear approximation). */
+export const HEDGE_ASSUMPTIONS = { skew: { 0.80: 0.08, 0.90: 0.04, 0.95: 0.02, 1.05: -0.02 }, cost_bp: 10, erp: 0.05, term_premium: 0.01, rate: 0.04, shocks: [-0.10, -0.20, -0.35],
+  option_commission: 0.65, option_half_spread_pct: 0.05, option_half_spread_min: 0.01 };   // USD per contract; half the bid-ask as a share of premium, at least $0.01 a share (assumptions)
+function ncdf(x) { const t = 1 / (1 + 0.3275911 * Math.abs(x) / Math.SQRT2), y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x / 2); return 0.5 * (1 + Math.sign(x) * y); }
+export function bsPut(s, k, t, vol, r = HEDGE_ASSUMPTIONS.rate) {
+  if (t <= 0 || vol <= 0) return Math.max(k - s, 0);
+  const d1 = (Math.log(s / k) + (r + vol * vol / 2) * t) / (vol * Math.sqrt(t)), d2 = d1 - vol * Math.sqrt(t);
+  return k * Math.exp(-r * t) * ncdf(-d2) - s * ncdf(-d1);
+}
+export const bsCall = (s, k, t, vol, r = HEDGE_ASSUMPTIONS.rate) => bsPut(s, k, t, vol, r) + s - k * Math.exp(-r * t);
+export function downMarketBeta(market, asset, q = 0.10) {     // aligned daily return arrays: beta on the worst q of market days
+  const idx = market.map((m, i) => [m, i]).sort((a, b) => a[0] - b[0]).slice(0, Math.max(11, Math.floor(market.length * q))).map(x => x[1]);
+  if (idx.length < 11) return null;
+  const x = idx.map(i => market[i]), y = idx.map(i => asset[i]), mx = mean(x), my = mean(y);
+  const c = x.reduce((s, v, i) => s + (v - mx) * (y[i] - my), 0), v = x.reduce((s, a) => s + (a - mx) ** 2, 0);
+  return v ? c / v : null;
+}
+export function hedgeCandidates(o) {
+  /* o: {beta, cashWeight, spot (SPY), vix (index level), heldSpyWeight, nav, sector: {name, etf, weight, price} | null,
+         downBetas: {IEF, TLT, GLD}, maxLoss = 0.15, horizon = 63}
+     Every residual loss is NET: shock loss + hedge payoff − everything paid to put it on (premium, estimated half
+     bid-ask spread, commissions; for ETF trades the round-trip trading cost). Forgone expected return (cash, bonds) is an
+     opportunity cost over the horizon, reported separately; it is not a loss in the shock. A candidate "meets the limit"
+     only if its net residual loss in a 20% market fall is within maxLoss. Option prices are MODEL ESTIMATES (Black-Scholes
+     on VIX plus a skew assumption), not executable IBKR quotes. */
+  const H = { ...HEDGE_ASSUMPTIONS, ...(o.assumptions || {}) }, maxLoss = o.maxLoss ?? 0.15, horizon = o.horizon ?? 63, t = horizon / 252;
+  if (!isNum(o.beta) || !(o.nav > 0)) return { insufficient: 'needs a portfolio beta and a positive value' };
+  const base = Object.fromEntries(H.shocks.map(s => [s, o.beta * s])), worst = -base[-0.20], eq = 1 - (o.cashWeight || 0);
+  const res = f => Object.fromEntries(H.shocks.map(s => [s, f(s)]));
+  const out = [], tc = H.cost_bp / 1e4;
+  const add = h => { h.meets_limit = -h.residual[-0.20] <= maxLoss + 1e-12; out.push(h); };
+  const trim = worst > maxLoss ? Math.min(0.9, (1 - maxLoss / worst) * 1.02 + tc) : 0;            // sized so the NET loss meets the limit
+  if (trim > 0) { const paid = eq * trim * tc;
+    add({ name: `Trim equity exposure by ${Math.round(trim * 100)}% into cash`, kind: 'cash', price_basis: 'ETF and stock sales at market (cost assumption)', paid, expected_cost: paid + eq * trim * H.erp * t,
+      residual: res(s => base[s] * (1 - trim) - paid), max_loss: 'none beyond trading cost (opportunity cost: forgone equity premium)', assignment: 'none' }); }
+  const sh = trim || 0.2;
+  for (const [b, bd] of Object.entries(o.downBetas || {})) if (isNum(bd)) { const paid = eq * sh * tc * 2;          // sell equity and buy the diversifier
+    add({ name: `Shift ${Math.round(sh * 100)}% of equity into ${b}`, kind: 'diversifier', price_basis: 'ETF trades at market (cost assumption)', paid, expected_cost: paid + eq * sh * (H.erp - (b === 'GLD' ? 0 : H.term_premium)) * t,
+      residual: res(s => base[s] * (1 - sh) + sh * bd * s - paid), max_loss: `${b} price risk (bonds fell with stocks in 2022)`, assignment: 'none', down_market_beta: bd }); }
+  if (o.spot > 0) {
+    const iv = (o.vix > 0 ? o.vix / 100 : 0.20) + (H.vol_shift || 0), n = Math.max(1, Math.round(o.beta * o.nav / (o.spot * 100))), cover = n * o.spot * 100 / o.nav;
+    // implementation cost per leg per contract, as a share of NAV: commission + max(half-spread % of premium, minimum tick)
+    const legCost = (premPerShare, contracts) => contracts * (H.option_commission + 100 * Math.max(H.option_half_spread_pct * premPerShare, H.option_half_spread_min)) / o.nav;
+    const opt = (pay, paid, cv = cover) => res(s => base[s] + cv * pay(1 + s) - paid);
+    const p90 = bsPut(o.spot, o.spot * 0.9, t, iv + H.skew[0.90]), paid90 = p90 * n * 100 / o.nav + legCost(p90, n);
+    add({ name: `SPY put, 90% strike, ${horizon} trading days, ${n} contract${n > 1 ? 's' : ''}`, kind: 'option', price_basis: 'model estimate; no executable IBKR option quote connected', paid: paid90, expected_cost: paid90,
+      residual: opt(x => Math.max(0.9 - x, 0), paid90), max_loss: `everything paid, about ${(paid90 * 100).toFixed(2)}% of value`, assignment: 'none (long option)', iv: iv + H.skew[0.90] });
+    const ph = bsPut(o.spot, o.spot * 0.95, t, iv + H.skew[0.95]), pl = bsPut(o.spot, o.spot * 0.80, t, iv + H.skew[0.80]);
+    const paidS = (ph - pl) * n * 100 / o.nav + legCost(ph, n) + legCost(pl, n);
+    add({ name: `SPY put spread 95/80, ${horizon} trading days, ${n} contract${n > 1 ? 's' : ''}`, kind: 'option', price_basis: 'model estimate; no executable IBKR option quote connected', paid: paidS, expected_cost: paidS,
+      residual: opt(x => Math.max(0.95 - x, 0) - Math.max(0.80 - x, 0), paidS), max_loss: `everything paid, about ${(paidS * 100).toFixed(2)}% of value; no protection below 80%`, assignment: 'short 80% put can be assigned early only if deep in the money' });
+    const nc = Math.floor((o.heldSpyWeight || 0) * o.nav / (o.spot * 100));
+    if (nc >= 1) {
+      const pp = bsPut(o.spot, o.spot * 0.9, t, iv + H.skew[0.90]), cc = bsCall(o.spot, o.spot * 1.05, t, iv + H.skew[1.05]), cv = nc * o.spot * 100 / o.nav;
+      const paidC = (pp - cc) * nc * 100 / o.nav + legCost(pp, nc) + legCost(cc, nc);           // negative = net credit
+      add({ name: `Collar on held SPY (${nc} contract${nc > 1 ? 's' : ''}): buy 90% put, sell 105% call`, kind: 'option', price_basis: 'model estimate; no executable IBKR option quote connected', paid: paidC, expected_cost: paidC,
+        residual: opt(x => Math.max(0.9 - x, 0), paidC, cv), max_loss: 'upside above 105% given up; the call is covered by held shares', assignment: 'short call can be assigned early (often before ex-dividend dates); shares are delivered from the holding' });
+    }
+    const S = o.sector;
+    if (S && S.weight > 0.25 && S.price > 0) {
+      const siv = iv * 1.2, a1 = bsPut(S.price, S.price * 0.95, t, siv + H.skew[0.95]), a2 = bsPut(S.price, S.price * 0.80, t, siv + H.skew[0.80]);
+      const k = Math.max(1, Math.round(S.weight * o.nav / (S.price * 100))), paidX = (a1 - a2) * k * 100 / o.nav + legCost(a1, k) + legCost(a2, k);
+      add({ name: `${S.etf} put spread 95/80 on the ${Math.round(S.weight * 100)}% ${S.name} exposure (${k} contracts)`, kind: 'option', price_basis: 'model estimate; no executable IBKR option quote connected', paid: paidX, expected_cost: paidX,
+        residual: res(s => base[s] - paidX), max_loss: `everything paid, about ${(paidX * 100).toFixed(2)}% of value`, assignment: 'short 80% put: early assignment only if deep in the money',
+        note: 'protects against a sector fall; its payoff in a broad market fall depends on how far the sector falls, so the residual counts only its cost' });
+    }
+  }
+  out.sort((a, b) => a.expected_cost - b.expected_cost);
+  let rec;
+  if (worst <= maxLoss) rec = `No hedge needed: a 20% market fall costs about ${(worst * 100).toFixed(1)}% of value, within the ${maxLoss * 100}% limit.`;
+  else {
+    const b = out.find(h => h.meets_limit);
+    rec = b ? `Hedge candidate: ${b.name}. Expected cost about ${(b.expected_cost * 100).toFixed(2)}% of value; net loss in a 20% market fall ${(-b.residual[-0.20] * 100).toFixed(1)}% after all costs (limit ${maxLoss * 100}%). ${b.kind === 'option' ? 'Option price is a model estimate: get an IBKR quote before deciding. ' : ''}Nothing is placed automatically.`
+      : `No single candidate keeps the net loss in a 20% fall within ${maxLoss * 100}% after costs: combine a trim with protection, or accept the risk.`;
+  }
+  return { shock_loss: base, hedges: out, recommendation: rec, assumptions: H, horizon_days: horizon, max_loss: maxLoss };
+}
+
+export function hedgeSensitivity(o, grid = { half_spread: [0.02, 0.05, 0.10], vol_shift: [-0.05, 0, 0.05], commission: [0.65, 1.30] }) {
+  /* net 20%-fall loss and expected cost of each candidate under alternative execution and volatility assumptions;
+     'robust' = meets the limit in every scenario. Estimates only. */
+  const runs = [];
+  for (const hs of grid.half_spread) for (const vs of grid.vol_shift) for (const c of grid.commission)
+    runs.push({ half_spread: hs, vol_shift: vs, commission: c, X: hedgeCandidates({ ...o, assumptions: { option_half_spread_pct: hs, vol_shift: vs, option_commission: c } }) });
+  if (runs[0].X.insufficient) return { insufficient: runs[0].X.insufficient };
+  const names = runs[0].X.hedges.map(h => h.name);
+  return { scenarios: runs.length, grid, rows: names.map(n => { const xs = runs.map(r => r.X.hedges.find(h => h.name === n)).filter(Boolean);
+    const loss = xs.map(h => -h.residual[-0.2]), cost = xs.map(h => h.expected_cost);
+    return { name: n, loss_min: Math.min(...loss), loss_max: Math.max(...loss), cost_min: Math.min(...cost), cost_max: Math.max(...cost), robust: xs.length === runs.length && xs.every(h => h.meets_limit), meets_in: xs.filter(h => h.meets_limit).length }; }) };
+}
+
+/* ------------------------------------------------------------------ broker account snapshot as a read-only portfolio
+   Every broker position is kept, long or short (signed quantity), priced or not. Valuation: the broker's mark when the
+   snapshot has one (observed), else the latest stored close (observed, older), else "valuation unavailable" (never
+   dropped, never guessed). Every amount is converted into the account's base currency with the stored FX series; a
+   missing FX rate leaves that position unvalued and is reported. Cost basis = signed quantity × the broker's average
+   cost, converted at today's FX (purchase-date FX is not in the snapshot; stated). History is HYPOTHETICAL: today's
+   quantities held constant over past prices and FX (no flows), for ex-ante risk only; it is not realised performance. */
+export function accountFromSnapshot(snap, ctx = {}) {
+  const { prices = {}, fx = {}, today = new Date().toISOString().slice(0, 10), window = 756, minHistory = 250, staleFxDays = 5 } = ctx;
+  const base = ctx.base || snap.account?.currency || 'USD', unitOf_ = c => unitOf(c);
+  const issues = [], holdings = [];
+  const fxAge = c => { const [u] = unitOf_(c), [b] = unitOf_(base); if (u === b) return 0; const ages = [u, b].filter(k => k !== 'USD').map(k => seriesAt(fx[k], today)?.[1]); return ages.some(x => x == null) ? null : Math.max(0, ...ages); };
+  for (const [sym, p] of Object.entries(snap.positions || {})) {
+    const qty = +p.quantity, ccy = p.currency || base;
+    if (!isNum(qty) || qty === 0) { issues.push({ symbol: sym, issue: 'zero or invalid quantity in the broker snapshot' }); continue; }
+    const store = seriesAt(prices[sym], today);
+    let price = null, src = 'no price', asof = null;
+    if (isNum(p.price) && p.price > 0) { price = p.price; src = 'IBKR mark (snapshot)'; asof = p.price_as_of || snap.at; }
+    else if (store) { price = store[0]; src = `last stored close (${store[1]} days old)`; asof = prices[sym].at(-1)[0]; }
+    const r = fxToBase(fx, ccy, base, today), age = fxAge(ccy);
+    const status = price == null ? 'valuation unavailable: no price' : r == null ? `valuation unavailable: no ${unitOf_(ccy)[0]}/${unitOf_(base)[0]} FX rate` : 'valued';
+    if (status !== 'valued') issues.push({ symbol: sym, issue: status });
+    if (r != null && age != null && age > staleFxDays) issues.push({ symbol: sym, issue: `FX ${unitOf_(ccy)[0]}/${unitOf_(base)[0]} is ${age} days old` });
+    const value = status === 'valued' ? qty * price * r : null;
+    const cost = isNum(p.avg_cost) ? qty * p.avg_cost : null, costBase = cost != null && r != null ? cost * r : null;
+    const bars = prices[sym] || [], prev = bars.length > 1 ? (asof && bars.at(-1)[0] < String(asof).slice(0, 10) ? bars.at(-1)[1] : bars.at(-2)[1]) : null;
+    const unit = unitOf_(ccy)[1];
+    holdings.push({ symbol: sym, qty, side: qty < 0 ? 'short' : 'long', currency: ccy, price, price_source: src, price_asof: asof, price_age: store ? store[1] : null, fx: r, fx_age_days: age,
+      valuation_status: status, value, cost, costBase, unrealised: value != null && costBase != null ? value - costBase : null,
+      avg: isNum(p.avg_cost) ? p.avg_cost : null, avg_display: isNum(p.avg_cost) ? p.avg_cost / unit : null, price_display: price != null ? price * unit : null,
+      daily: price != null && prev && r != null ? qty * (price - prev) * r : null, realised: 0, realisedBase: 0, dividends: 0, dividendsBase: 0, fees: 0, opened: null,
+      broker_value: isNum(p.value) ? p.value : null });
+  }
+  const cashBase = isNum(snap.account?.cash) ? snap.account.cash : null;          // IBKR reports cash in the account's base currency
+  if (cashBase == null) issues.push({ symbol: 'cash', issue: 'cash balance missing from the snapshot' });
+  const valued = holdings.filter(h => h.value != null);
+  const total = valued.reduce((s, h) => s + h.value, 0) + (cashBase || 0);
+  const gross = valued.reduce((s, h) => s + Math.abs(h.value), 0);
+  holdings.forEach(h => { h.weight = h.value != null && total ? h.value / total : null; });
+  const nl = snap.account?.equity, recon = isNum(nl) && nl ? { broker_net_liquidation: nl, computed: total, difference_pct: total / nl - 1 } : null;
+  if (recon && Math.abs(recon.difference_pct) > 0.005) issues.push({ symbol: 'account', issue: `computed value differs from IBKR net liquidation by ${(recon.difference_pct * 100).toFixed(2)}% (unvalued positions, FX or price timing)` });
+  // hypothetical constant-quantity history in base currency
+  const hist = valued.filter(h => (prices[h.symbol] || []).length >= minHistory);
+  const noHist = valued.filter(h => !hist.includes(h));
+  noHist.forEach(h => issues.push({ symbol: h.symbol, issue: `fewer than ${minHistory} daily prices: excluded from the hypothetical risk history` }));
+  let dates = null;
+  for (const h of hist) { const s = new Set(prices[h.symbol].map(b => b[0])); dates = dates ? dates.filter(d => s.has(d)) : [...s].sort(); }
+  dates = (dates || []).slice(-(window + 1));
+  // history uses split- and dividend-adjusted closes when given (ctx.history), rescaled so the last value equals the last close
+  const H = ctx.history || {}, histOf = s => { const a = H[s]; if (!a?.length) return prices[s]; const k = prices[s].at(-1)[1] / a.at(-1)[1]; return a.map(([d, v]) => [d, v * k]); };
+  const maps = Object.fromEntries(hist.map(h => [h.symbol, new Map(histOf(h.symbol))]));
+  const values = [], posv = {}, gaps = [];
+  for (const d of dates) {
+    let v = cashBase || 0, miss = [];
+    for (const h of hist) { const r = fxToBase(fx, h.currency, base, d), px = maps[h.symbol].get(d); if (r == null) { miss.push(h.symbol); continue; }
+      const x = h.qty * px * r; v += x; (posv[h.symbol] ||= {})[d] = { value: x, qty: h.qty, price: px, fx: r }; }
+    values.push(miss.length ? null : v); if (miss.length) gaps.push({ date: d, missing: miss });
+  }
+  const vs = { dates, values, flows: dates.map(() => 0), gaps, positions: posv, hypothetical: true };
+  const dr = { dates: [], returns: [] };
+  for (let i = 1; i < dates.length; i++) if (values[i] != null && values[i - 1] > 0) { dr.dates.push(dates[i]); dr.returns.push(values[i] / values[i - 1] - 1); }
+  const coverage = gross ? hist.reduce((s, h) => s + Math.abs(h.value), 0) / gross : null;
+  const ageH = snap.at ? (Date.parse(ctx.now || new Date().toISOString()) - Date.parse(snap.at)) / 36e5 : null;
+  return { base, holdings, open: holdings, cashBase, total, gross, net_exposure: total ? (total - (cashBase || 0)) / total : null, gross_exposure: total ? gross / total : null,
+           vs, dr, coverage, issues, reconciliation: recon,
+           sync: { at: snap.at || null, age_hours: ageH, stale: ageH == null || ageH > (ctx.staleHours ?? 26), source: snap.source || 'IBKR' } };
+}
+
+/* The approval desk's RiskLimits (compass/trading/risk.py) are the one set of limits for the broker account: the
+   monitor shows breaches of the limits that actually gate orders, not a second default set. */
+export function limitsFromDesk(L) {
+  if (!L) return { ...DEFAULT_LIMITS, source: 'portfolio defaults (desk limits unavailable)' };
+  return { ...DEFAULT_LIMITS, max_position: L.max_position ?? DEFAULT_LIMITS.max_position, max_sector: L.max_sector ?? DEFAULT_LIMITS.max_sector,
+           max_foreign_currency: L.max_currency_non_base ?? DEFAULT_LIMITS.max_foreign_currency, drawdown_alert: isNum(L.max_drawdown) ? -L.max_drawdown : DEFAULT_LIMITS.drawdown_alert,
+           source: 'approval desk RiskLimits' };
+}
+
+/* ------------------------------------------------------------------ portfolio impact of a desk proposal
+   One function, used by the Decision Centre for every proposal source: the account (accountFromSnapshot), the trade,
+   daily returns per symbol, sector and currency of each symbol, the desk's RiskLimits and liquidity. Risk is the
+   existing riskContribution (sample covariance, Euler shares). Expected-return effect = Δweight × the proposal's
+   expected return (an estimate; not a calibrated forecast). Costs: est_cost_pct of traded value (the desk's assumption). */
+export function proposalImpact(acct, p, ctx = {}) {
+  const { rets = {}, sectorOf = {}, currencyOf = {}, limits = {}, advValue = null, estCostPct = 0.002 } = ctx;
+  const nav = acct.total, base = acct.base;
+  if (!(nav > 0)) return { insufficient: 'account value unavailable' };
+  const fxr = acct.holdings.find(h => h.symbol === p.symbol)?.fx ?? 1;               // base per unit of the symbol's currency (1 if new and USD-base assumption)
+  const tradeVal = (p.side === 'BUY' ? 1 : -1) * p.quantity * p.reference_price * fxr, cost = Math.abs(tradeVal) * estCostPct;
+  const w0 = Object.fromEntries(acct.holdings.filter(h => isNum(h.value)).map(h => [h.symbol, h.value / nav]));
+  const w1 = { ...w0, [p.symbol]: (w0[p.symbol] || 0) + tradeVal / nav };
+  const navAfter = nav - cost;
+  Object.keys(w1).forEach(k => { w1[k] *= nav / navAfter; if (Math.abs(w1[k]) < 1e-12) delete w1[k]; });
+  const sum = (w, f) => Object.entries(w).reduce((s, [k, x]) => s + f(k, x), 0);
+  const grossOf = w => sum(w, (_, x) => Math.abs(x)), netOf = w => sum(w, (_, x) => x);
+  const sec = sectorOf[p.symbol] || 'unknown', secW = w => sum(w, (k, x) => (sectorOf[k] || 'unknown') === sec ? x : 0);
+  const ccy = currencyOf[p.symbol] || base, nonBase = w => sum(w, (k, x) => ((currencyOf[k] || base) !== base ? Math.abs(x) : 0));
+  const rc = w => { const k = Object.fromEntries(Object.entries(w).filter(([s]) => rets[s]?.returns?.length)); return Object.keys(k).length ? riskContribution(k, rets, { minObs: ctx.minObs ?? 120 }) : { insufficient: 'no return history' }; };
+  const R0 = rc(w0), R1 = rc(w1);
+  const missingHistory = Object.keys(w1).filter(s => !rets[s]?.returns?.length);
+  const head = (lim, v) => isNum(lim) && isNum(v) ? lim - Math.abs(v) : null;
+  const er = isNum(p.expected_return) ? p.expected_return : null, dw = (w1[p.symbol] || 0) - (w0[p.symbol] || 0);
+  const vol0 = R0.portfolio_vol, vol1 = R1.portfolio_vol;
+  return {
+    symbol: p.symbol, base, trade_value_base: tradeVal, est_cost: cost, est_cost_basis: `${(estCostPct * 100).toFixed(2)}% of traded value (desk assumption)`,
+    weight: [w0[p.symbol] || 0, w1[p.symbol] || 0], gross: [grossOf(w0), grossOf(w1)], net: [netOf(w0), netOf(w1)],
+    sector: { name: sec, weight: [secW(w0), secW(w1)] }, currency: { code: ccy, non_base: [nonBase(w0), nonBase(w1)] },
+    vol: [isNum(vol0) ? vol0 : null, isNum(vol1) ? vol1 : null], marginal_share: R1.rows?.find(r => r.symbol === p.symbol)?.share ?? null,
+    risk_note: R1.insufficient || R0.insufficient || (missingHistory.length ? `no return history (excluded from risk): ${missingHistory.join(', ')}` : null),
+    liquidity: isNum(advValue) && advValue > 0 ? { adv_value: advValue, share_of_adv: Math.abs(tradeVal) / advValue } : null,
+    headroom: { position: head(limits.max_position, w1[p.symbol]), sector: head(limits.max_sector, secW(w1)), non_base_currency: head(limits.max_currency_non_base, nonBase(w1)),
+                gross: head(limits.max_gross_exposure, grossOf(w1)) },
+    expected: er == null ? null : { return_contribution: dw * er, per_unit_vol_change: isNum(vol0) && isNum(vol1) && Math.abs(vol1 - vol0) > 1e-6 ? dw * er / (vol1 - vol0) : null,
+                                    basis: 'Δweight × the proposal\'s expected return (estimate)' } };
+}
+
+/* ------------------------------------------------------------------ current vs proposed portfolio (all open proposals)
+   Same inputs as proposalImpact. Statistics on today's weights and after every proposal, from one set of daily
+   returns: volatility, parametric VaR95, historical ES95 (of the hypothetical constant-weight series), beta to the
+   benchmark and the 20%-fall loss (hedging), concentration (effective positions on gross), average pairwise correlation,
+   diversification ratio, sector / country / currency buckets, expected 12-month return from the forecast contract where
+   available (shadow; coverage reported), and transaction costs. Modelled, not realised. */
+export function portfolioCompare(acct, proposals, ctx = {}) {
+  const { rets = {}, sectorOf = {}, countryOf = {}, currencyOf = {}, forecast = {}, bench = null, estCostPct = 0.002 } = ctx;
+  const nav = acct.total;
+  if (!(nav > 0)) return { insufficient: 'account value unavailable' };
+  const w0 = Object.fromEntries(acct.holdings.filter(h => isNum(h.value)).map(h => [h.symbol, h.value / nav]));
+  let w1 = { ...w0 }, cost = 0;
+  const per = [];
+  for (const p of proposals) {
+    const fxr = acct.holdings.find(h => h.symbol === p.symbol)?.fx ?? 1, tv = (p.side === 'BUY' ? 1 : -1) * p.quantity * p.reference_price * fxr;
+    w1[p.symbol] = (w1[p.symbol] || 0) + tv / nav; cost += Math.abs(tv) * estCostPct; per.push({ id: p.id, symbol: p.symbol, trade_weight: tv / nav });
+  }
+  Object.keys(w1).forEach(k => { w1[k] *= nav / (nav - cost); if (Math.abs(w1[k]) < 1e-12) delete w1[k]; });
+  const stats = w => {
+    const syms = Object.keys(w).filter(s => rets[s]?.returns?.length);
+    const cov = syms.length ? covariance(rets, syms, {}) : null;
+    let vol = null, var95 = null, es95 = null, beta = null, corr = null, dr = null;
+    if (cov && cov.n >= 60) {
+      const x = syms.map(s => w[s]), Sx = cov.cov.map(r => r.reduce((t, c, j) => t + c * x[j], 0)), v = x.reduce((t, a, i) => t + a * Sx[i], 0);
+      vol = Math.sqrt(v * 252); var95 = 1.645 * Math.sqrt(v);
+      const sd = syms.map((_, i) => Math.sqrt(cov.cov[i][i]));
+      dr = vol ? syms.reduce((t, s, i) => t + Math.abs(w[s]) * sd[i], 0) * Math.sqrt(252) / vol : null;
+      const pairs = []; for (let i = 0; i < syms.length; i++) for (let j = i + 1; j < syms.length; j++) pairs.push(cov.cov[i][j] / (sd[i] * sd[j] || 1));
+      corr = pairs.length ? pairs.reduce((a, b) => a + b, 0) / pairs.length : null;
+      const sets = syms.map(s => new Map(rets[s].dates.map((d, i) => [d, rets[s].returns[i]])));
+      const days = rets[syms[0]].dates.filter(d => sets.every(m => m.has(d))).slice(-504);
+      const pr = days.map(d => syms.reduce((t, s, i) => t + w[s] * sets[i].get(d), 0)).sort((a, b) => a - b);
+      const k = Math.max(1, Math.floor(pr.length * 0.05)); es95 = -pr.slice(0, k).reduce((a, b) => a + b, 0) / k;
+      if (bench?.returns?.length) { const bm = new Map(bench.dates.map((d, i) => [d, bench.returns[i]])), dd = days.filter(d => bm.has(d));
+        const pp = dd.map(d => syms.reduce((t, s, i) => t + w[s] * sets[i].get(d), 0)), bb = dd.map(d => bm.get(d)), mb = mean(bb), mp = mean(pp);
+        const vb = bb.reduce((t, b) => t + (b - mb) ** 2, 0); beta = vb ? pp.reduce((t, p, i) => t + (p - mp) * (bb[i] - mb), 0) / vb : null; }
+    }
+    const gross = Object.values(w).reduce((t, x) => t + Math.abs(x), 0), hhi = gross ? Object.values(w).reduce((t, x) => t + (x / gross) ** 2, 0) : null;
+    const bucket = f => Object.entries(w).reduce((m, [s, x]) => { const k = f[s] || 'unknown'; m[k] = (m[k] || 0) + x; return m; }, {});
+    const fc = Object.entries(w).filter(([s]) => isNum(forecast[s])), fcw = fc.reduce((t, [, x]) => t + Math.abs(x), 0);
+    return { vol, var95_1d: var95, es95_1d: es95, beta, shock20: isNum(beta) ? -0.2 * beta : null, avg_corr: corr, diversification_ratio: dr,
+             effective_positions: hhi ? 1 / hhi : null, gross, net: Object.values(w).reduce((t, x) => t + x, 0),
+             sector: bucket(sectorOf), country: bucket(countryOf), currency: bucket(currencyOf),
+             expected_return_12m: fcw ? fc.reduce((t, [s, x]) => t + x * forecast[s], 0) : null, forecast_coverage: gross ? fcw / gross : null,
+             missing_history: Object.keys(w).filter(s => !rets[s]?.returns?.length) };
+  };
+  return { current: stats(w0), proposed: stats(w1), trades: per, est_cost: cost, est_cost_pct_nav: cost / nav, modelled: true };
 }

@@ -15,7 +15,7 @@ from __future__ import annotations
 import os
 from datetime import datetime, timezone
 
-from .broker import Broker, Fill, LiveAccountRefused, Order, Position
+from .broker import ApprovalRequired, Broker, Fill, LiveAccountRefused, Order, Position
 
 PAPER_PORTS = {7497, 4002}
 
@@ -157,7 +157,13 @@ class IBKRBroker(Broker):
 
         return float(px), timestamp
 
-    def place(self, order: Order) -> Order:
+    def place(self, order: Order, approval: dict | None = None) -> Order:
+        """the ONLY route to an IBKR order: requires the approval desk's journal record approving this exact proposal
+        (kind 'approve', proposal id == order key, hash-chained record hash). Anything else is refused before contacting
+        IBKR, so no script, engine or loop can submit without a human approval."""
+        if not (isinstance(approval, dict) and approval.get("kind") == "approve" and approval.get("id") and approval.get("id") == order.key
+                and isinstance(approval.get("hash"), str) and len(approval["hash"]) == 64):
+            raise ApprovalRequired(f"IBKR order for {order.symbol} refused: no desk approval record for proposal {order.key!r}")
         m = self._m or _ib_module()
 
         if order.order_type == "MKT":

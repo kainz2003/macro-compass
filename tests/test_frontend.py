@@ -130,7 +130,7 @@ def test_navigation_and_every_section_renders(server, browser):
         if expect:
             assert expect in txt, (route, txt[:300])
     page.goto(server + "/#/allocation")
-    assert page.locator("#subnav a").all_inner_texts() == ["Cross-asset", "Market dashboard", "Expected returns", "Sectors", "Equities", "Global universe", "Opportunities", "Earnings", "News", "Macro allocation", "Recommendations", "Point-in-time view"]
+    assert page.locator("#subnav a").all_inner_texts() == ["Cross-asset", "Market dashboard", "Expected returns", "Sectors", "Equities", "Global universe", "Opportunities", "Earnings", "News", "Macro allocation", "Recommendations", "Point-in-time view", "Research ranking"]
     assert page.get_attribute("#subnav a[aria-current=page]", "href") == "#/allocation"
     page.goto(server + "/#/economies")
     page.wait_for_selector("#etab tbody tr")
