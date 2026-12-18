@@ -183,7 +183,7 @@ def _prep(raw: pd.DataFrame) -> pd.DataFrame:
     return d
 
 
-def lead_charters(d: pd.DataFrame, members: pd.DataFrame) -> pd.DataFrame:
+def lead_charters(d: pd.DataFrame, members: pd.DataFrame, labels=None) -> pd.DataFrame:
     """per (label, quarter) the lead bank charter: the largest charter whose top-tier holding company matches the label's
     reviewed rule in that quarter (or a no-holding-company charter matching its name rule). Quarters with no match keep the
     previous lead charter only while that charter has no holding company or one not claimed by another label (e.g. M&T
@@ -191,6 +191,8 @@ def lead_charters(d: pd.DataFrame, members: pd.DataFrame) -> pd.DataFrame:
     rows = []
     claimed = {}
     for lab, (typ, hre, bre) in RULES.items():
+        if labels is not None and lab not in labels:
+            continue
         m = members[lab]
         idx = m[m].index
         a0, a1 = idx.min() - pd.DateOffset(years=3), idx.max()

@@ -1,0 +1,122 @@
+{
+ "status": "research only; no production use, no portfolio weights, no orders. Independent of frozen v4 and of the other candidate.",
+ "freeze_date": "2026-12-18",
+ "data_through": "2026-11-30",
+ "first_forward_list": "2026-12-31",
+ "code": "compass/hist/fwd_industry.py (python -m compass.hist.fwd_industry record|track); signal code in banks.py / specialist.py / sec.py as of the freeze commit",
+ "formation": "each month end t, using only data public on or before t",
+ "construction": {
+  "ranking": "percentile rank of the frozen score inside the candidate universe at t (higher = BUY side)",
+  "buy": "top third by score (equal weight)",
+  "sell": "bottom third by score (equal weight)",
+  "k": "round(n/3), at least 1",
+  "holding": "6-month buy-and-hold per monthly cohort; six overlapping cohorts averaged (each 1/6); weights drift with prices inside a cohort; no monthly re-equalisation",
+  "benchmark": "equal-weight return of every scored name in the candidate universe (industry-relative)",
+  "exits": "a name that stops trading keeps its proceeds as cash for the rest of the cohort; a missing return is never set to zero; an unverified delisting price is not treated as a terminal shareholder return"
+ },
+ "costs": {
+  "trading_bp_per_side": 10.0,
+  "applied_to": "one-way traded notional x 2 per leg",
+  "borrow_bp_per_year_short": 30.0,
+  "note": "borrow is a theoretical assumption; locate, recalls and short-sale bans (e.g. financials 19 Sep-8 Oct 2008) are not modelled"
+ },
+ "prices": "Johnbrick S&P 500 total-return panel (P[\"rets\"], month-end)",
+ "pre_registered_evaluation": {
+  "minimum_forward_lists_before_any_judgement": 24,
+  "primary": "net long/short of the 6-month overlapping-cohort portfolios (BUY - SELL, after costs and borrow), Newey-West t (lag 6), forward months only",
+  "secondary": [
+   "BUY minus industry and SELL minus industry, 1/3/6 months per list",
+   "Sharpe, Sortino, downside deviation, max drawdown of L/S and of each leg",
+   "incremental test vs frozen v4: monthly cross-sectional regression of next-month return rank on v4 rank and candidate rank inside the candidate universe (v4 scores read from claude/forward_test/research-v4/picks_*.json); Newey-West t of the candidate coefficient",
+   "v4 ranked inside the same universe and run through the same construction, for a like-for-like comparison"
+  ],
+  "pass_rule_stated_in_advance": "after >= 24 forward lists: primary NW t >= 2.0 AND candidate coefficient given v4 has NW t >= 2.0 AND the SELL leg underperforms the industry. Anything less = not validated. Passing makes it eligible for a separate review, never automatic promotion.",
+  "not_allowed": [
+   "changing the definition, universe, thirds, horizon or costs after the freeze",
+   "choosing a better-looking horizon or subset after seeing forward data",
+   "counting any month up to data_through as out-of-sample evidence"
+  ]
+ },
+ "missing_and_stale_data": "a signal missing for a bank is skipped; the composite averages the available signals and groups. A bank with no FDIC assets at t is not scored. S&P bank members without a RULES mapping are listed in each picks file as a coverage gap and not scored. Nothing is filled.",
+ "candidate": "bank-fragility-v1",
+ "name": "Bank fragility (FDIC Call Report) - SELL_FRAGILITY composite",
+ "universe": "S&P 500 members (point-in-time membership) mapped to a lead bank charter through the reviewed RULES table in banks.py, subtype commercial or thrift (custody and card banks excluded), with FDIC total assets available",
+ "definition": {
+  "score": "SELL_FRAGILITY = mean of the FUNDING, CREDIT and CAPITAL group scores; each group = mean of its available signed percentile ranks inside the universe at t; higher = less fragile",
+  "signals": {
+   "FUNDING": {
+    "f_unins": {
+     "sign": -1
+    },
+    "f_brokered": {
+     "sign": -1
+    },
+    "f_fhlb": {
+     "sign": -1
+    },
+    "f_depcost_chg": {
+     "sign": -1
+    }
+   },
+   "CREDIT": {
+    "c_npl_chg": {
+     "sign": -1
+    },
+    "c_early": {
+     "sign": -1
+    },
+    "c_nco": {
+     "sign": -1
+    },
+    "c_cre": {
+     "sign": -1
+    },
+    "c_loangr": {
+     "sign": -1
+    },
+    "c_cover": {
+     "sign": 1
+    }
+   },
+   "CAPITAL": {
+    "k_tce": {
+     "sign": 1
+    },
+    "k_t1": {
+     "sign": 1
+    },
+    "k_unreal": {
+     "sign": 1
+    }
+   }
+  },
+  "formulas": {
+   "f_unins": "uninsured deposits (DEPUNA) / deposits",
+   "f_brokered": "brokered deposits / deposits",
+   "f_fhlb": "FHLB advances / assets",
+   "f_depcost_chg": "change over exactly 4 quarters in annualised domestic deposit interest expense / deposits",
+   "c_npl_chg": "4-quarter change in noncurrent loans / gross loans",
+   "c_early": "loans 30-89 days past due / gross loans",
+   "c_nco": "annualised quarterly net charge-offs / gross loans",
+   "c_cre": "(non-residential + multifamily + construction real-estate loans) / equity",
+   "c_loangr": "gross loan growth over exactly 4 quarters",
+   "c_cover": "loan-loss reserve / noncurrent loans (capped at 20)",
+   "k_tce": "tangible equity / tangible assets",
+   "k_t1": "tier-1 risk-based capital ratio",
+   "k_unreal": "unrealised gain/loss on HTM + AFS securities / tangible equity"
+  },
+  "bank_entity": "the largest charter under the matching top-tier holding company each quarter (lead_charters, 3-year lookback), merger-ambiguous RSSD ids pinned in KEYS"
+ },
+ "pit": {
+  "source": "FDIC BankFind financials API (Call Reports), banks >= $1bn",
+  "availability": "a quarter is usable from the first month end >= quarter end + 60 days",
+  "max_age": "a quarter older than 280 days at t is missing",
+  "ytd_flows": "de-cumulated only across contiguous quarters",
+  "limitation": "the API serves current (amended) Call Report values, not as-first-filed vintages; amendments are rare but this is not a strict vintage"
+ },
+ "bank_secondary": {
+  "credit_state": "BAA-10y spread (FRED BAA10Y, known the next business day) at the end of the prior month minus its value 6 months earlier: widening if > 0; L/S reported separately for widening and narrowing months",
+  "downside_capture": "BUY and SELL average return / bank-industry average return in months the industry falls (and up-capture)",
+  "overlay": "long-only banks equal weight vs banks excluding the SELL third (risk overlay, not a permanent short)"
+ }
+}

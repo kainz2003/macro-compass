@@ -1,0 +1,67 @@
+{
+ "status": "research only; no production use, no portfolio weights, no orders. Independent of frozen v4 and of the other candidate.",
+ "freeze_date": "2026-12-18",
+ "data_through": "2026-11-30",
+ "first_forward_list": "2026-12-31",
+ "code": "compass/hist/fwd_industry.py (python -m compass.hist.fwd_industry record|track); signal code in banks.py / specialist.py / sec.py as of the freeze commit",
+ "formation": "each month end t, using only data public on or before t",
+ "construction": {
+  "ranking": "percentile rank of the frozen score inside the candidate universe at t (higher = BUY side)",
+  "buy": "top third by score (equal weight)",
+  "sell": "bottom third by score (equal weight)",
+  "k": "round(n/3), at least 1",
+  "holding": "6-month buy-and-hold per monthly cohort; six overlapping cohorts averaged (each 1/6); weights drift with prices inside a cohort; no monthly re-equalisation",
+  "benchmark": "equal-weight return of every scored name in the candidate universe (industry-relative)",
+  "exits": "a name that stops trading keeps its proceeds as cash for the rest of the cohort; a missing return is never set to zero; an unverified delisting price is not treated as a terminal shareholder return"
+ },
+ "costs": {
+  "trading_bp_per_side": 10.0,
+  "applied_to": "one-way traded notional x 2 per leg",
+  "borrow_bp_per_year_short": 30.0,
+  "note": "borrow is a theoretical assumption; locate, recalls and short-sale bans (e.g. financials 19 Sep-8 Oct 2008) are not modelled"
+ },
+ "prices": "Johnbrick S&P 500 total-return panel (P[\"rets\"], month-end)",
+ "pre_registered_evaluation": {
+  "minimum_forward_lists_before_any_judgement": 24,
+  "primary": "net long/short of the 6-month overlapping-cohort portfolios (BUY - SELL, after costs and borrow), Newey-West t (lag 6), forward months only",
+  "secondary": [
+   "BUY minus industry and SELL minus industry, 1/3/6 months per list",
+   "Sharpe, Sortino, downside deviation, max drawdown of L/S and of each leg",
+   "incremental test vs frozen v4: monthly cross-sectional regression of next-month return rank on v4 rank and candidate rank inside the candidate universe (v4 scores read from claude/forward_test/research-v4/picks_*.json); Newey-West t of the candidate coefficient",
+   "v4 ranked inside the same universe and run through the same construction, for a like-for-like comparison"
+  ],
+  "pass_rule_stated_in_advance": "after >= 24 forward lists: primary NW t >= 2.0 AND candidate coefficient given v4 has NW t >= 2.0 AND the SELL leg underperforms the industry. Anything less = not validated. Passing makes it eligible for a separate review, never automatic promotion.",
+  "not_allowed": [
+   "changing the definition, universe, thirds, horizon or costs after the freeze",
+   "choosing a better-looking horizon or subset after seeing forward data",
+   "counting any month up to data_through as out-of-sample evidence"
+  ]
+ },
+ "missing_and_stale_data": "a company with no goodwill fact or no positive assets at t is not scored (listed as unscored_members in each picks file). Goodwill is not set to zero when missing. Nothing is filled.",
+ "candidate": "biopharma-goodwill-v1",
+ "name": "Biopharma goodwill intensity - goodwill / total assets (low = BUY)",
+ "universe": "S&P 500 members (point-in-time) with SEC SIC 2834, 2835 or 2836 inside the v4 feature mask (specialist.universe)",
+ "definition": {
+  "score": "percentile rank of -(goodwill / total assets) inside the universe at t; higher = less goodwill-intensive = BUY side",
+  "goodwill": "XBRL Goodwill (latest period end in filings made before t)",
+  "assets": "XBRL Assets (same rule); must be > 0"
+ },
+ "identity": {
+  "rule": "goodwill and assets are read only from filings of the company that is the S&P member at t: the CIK chain from the reviewed ticker map (predecessor registrants -> current registrant). An acquirer's data are never assigned to the acquired company or vice versa.",
+  "corrections_before_freeze": {
+   "AGN": "label AGN (Watson Pharmaceuticals -> Actavis Inc -> Actavis plc -> Allergan plc, member to 2020-04) was mapped to Allergan Inc (CIK 850693), a different company acquired in 2015, so the tested data were Allergan Inc values frozen at 2014-12-31. Frozen chain: CIK 884629 (Watson/Actavis Inc) then 1578845 (Actavis plc/Allergan plc)."
+  },
+  "other_shared_cik_labels_outside_this_universe": [
+   "CB-201601/CB",
+   "JCI-201609/JCI",
+   "IR/TT",
+   "FOX-201903/FOX",
+   "MRK/SGP-200911 (2009 only)"
+  ]
+ },
+ "pit": {
+  "source": "SEC Company Facts (XBRL)",
+  "availability": "values in filings dated strictly before t",
+  "max_age": "a value whose period ended more than 550 days before t is missing (fixed before freeze; the tested run had no age limit)"
+ }
+}

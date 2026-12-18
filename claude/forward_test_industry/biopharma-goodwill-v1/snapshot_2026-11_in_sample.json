@@ -1,0 +1,61 @@
+{
+ "candidate": "biopharma-goodwill-v1",
+ "as_of": "2026-11-30",
+ "n": 16,
+ "buy": [
+  "GILD",
+  "LLY",
+  "MRK",
+  "MRNA",
+  "VRTX"
+ ],
+ "sell": [
+  "ABBV",
+  "ABT",
+  "JNJ",
+  "PFE",
+  "TECH"
+ ],
+ "scores": {
+  "MRNA": 1.0,
+  "LLY": 0.9375,
+  "VRTX": 0.875,
+  "GILD": 0.8125,
+  "MRK": 0.75,
+  "IDXX": 0.6875,
+  "VTRS": 0.625,
+  "ZTS": 0.5625,
+  "AMGN": 0.5,
+  "BIIB": 0.4375,
+  "BMY": 0.375,
+  "JNJ": 0.3125,
+  "ABBV": 0.25,
+  "ABT": 0.1875,
+  "PFE": 0.125,
+  "TECH": 0.0625
+ },
+ "goodwill_assets": {
+  "ABBV": 0.256,
+  "ABT": 0.3016,
+  "AMGN": 0.1943,
+  "BIIB": 0.2181,
+  "BMY": 0.2448,
+  "GILD": 0.1617,
+  "IDXX": 0.1728,
+  "JNJ": 0.2455,
+  "LLY": 0.0667,
+  "MRK": 0.1653,
+  "MRNA": 0.0039,
+  "PFE": 0.3494,
+  "TECH": 0.3687,
+  "VRTX": 0.074,
+  "VTRS": 0.1909,
+  "ZTS": 0.1914
+ },
+ "unscored_members": [
+  "REGN"
+ ],
+ "recorded_on": "2026-12-18",
+ "recorded_late": false,
+ "note": "IN-SAMPLE snapshot at data_through (freeze reference). Not a forward observation; tracking ignores this file."
+}
