@@ -14,10 +14,10 @@ weights, model promotion, deployment or trading changes.
 | SEC EDGAR (company facts, submissions, full-index, entity search) | ✅ | Needs `SEC_USER_AGENT` with a contact; the repo's default UA gets HTTP 403 |
 | Yahoo Finance chart API | ✅ survivors only | AAPL 2009+ adjusted prices, 50 dividends and 2 splits; delisted symbols (LEH, TWTR, SIVBQ) return "No data found" |
 | FRED keyless CSV (`fredgraph.csv`) | ✅ | Latest vintage only |
-| FRED / ALFRED API | ❌ | `FRED_API_KEY` not set. A network secret for `api.stlouisfed.org` adds an `api_key` **header**, but FRED only reads `api_key` from the query string |
 | FINRA | ✅ partly | Daily Reg SHO short-volume files ✅; consolidated short-interest API returns nothing before 2018 |
 | GDELT | ✅ bulk / ⚠️ API | v1/v2 bulk files ✅; DOC 2.0 API rate-limits (HTTP 429) |
-| Tiingo | ❌ | Every data endpoint returns 403 "Please supply a token". The proxy **replaces** any client `Authorization` header (a malformed `Token a b` gets the same answer instead of Tiingo's "no spaces" error), and what it injects is not a `Token <key>` that Tiingo accepts. Not fixable in code |
+| Tiingo (env var, 2026-12-18) | ✅ | Auth OK. AAPL 2009-01-02→today, 4,518 rows, 58 dividends, splits 2014-06-09 (7:1) and 2020-08-31 (4:1). Delisted: TWTR to 2022-10-28, SIVBQ (PINK, 1990→), BBBYQ, YHOO, CELG, AET, DPS ✅; LEH/LEHMQ listing record but **no prices**. Plan: no API exposes it; HTTP **429 after ~50 requests in one hour** confirms the Starter limits recorded in `tiingo_budget.py` (50/h, 1,000/day, 500 symbols/month). Fundamentals endpoint answered for AAPL (DOW-30 sample on free tiers, so not proof of the add-on) |
+| FRED / ALFRED (env var) | ✅ | PAYEMS vintage 2009-03-06: Jan 2009 = 134,419 (latest 134,079) |
 | Stooq | ❌ | CSV download now behind a captcha / API key |
 
 **Decision (user):** switch to environment variables. Delete the `api.tiingo.com` network secret (otherwise it keeps
@@ -68,11 +68,36 @@ CLI: `python -m compass.hist {membership,ciks,sec,pit,coverage}` (needs `SEC_USE
 the cache). A fresh session rebuilds everything in about 40 minutes (`membership`, `ciks`, `sec`), throttled to SEC
 limits.
 
+## 2b. Session 2026-12-18 (env vars)
+
+- SEC cache rebuilt with the existing code: 803 ok, 2 not found, 24 no CIK, 10 predecessor links; PIT coverage
+  reproduced exactly (2010-07 59.5% … 2026-07 99.0%).
+- **prices.py**: Tiingo for the 328 members removed since 2009 (not members today). Findings: a reused ticker returns
+  the current holder's series for old dates (`GENZ` → VanEck ETF; its "2011" closes are ~$32 on ~10k shares, not
+  Genzyme), and some delisted histories start 2016-01-04 (BRCM, HAR, LLTC, PCP). Every series must match the member's
+  name and cover the membership window or it is a gap. Master-file pre-check: 245 covered, 22 partial, 61 with no
+  overlapping listing (pre-2012 exits such as CEPH, GENZ, BMC; reused tickers). Candidates include the bankruptcy
+  `Q` form (SIVB→SIVBQ, BBBY→BBBYQ) and FRC→FRCB. Own budget (25/h, 350/day, 300 symbols/month), no requests in the
+  production cron windows (the paper cycle fails closed without Tiingo). At 2 requests per symbol the run takes
+  about a day; resumable (`python -m compass.hist prices`).
+- **panel.py / study.py**: Yahoo (current members) + validated Tiingo (removed members); PIT market cap
+  `shares_a × close_a × adj_t / adj_a`; 5 price and 13 fundamental factors with pre-specified signs; rank IC at
+  1/3/6/12 months with Newey-West t, Holm and BH; walk-forward (60/12, embargo 1) top-quintile vs equal-weight
+  members through `btaudit.simulate_pit` (last price / −30% / −100% delisting) and `cost_runs`; 12-month block
+  bootstrap CI. `python -m compass.hist study` writes derived statistics only.
+- **Smoke run (not a result)** with 11/328 removed members priced (75% of member-months): sales yield and FCF yield
+  pass BH at every horizon and the walk-forward shows +3.2%/yr excess (CI 0.8–5.5%). This is the pattern
+  survivorship bias produces (cheap stocks that later failed are missing), so it is **not evidence** until the removed
+  members are in.
+
 ## 3. Known data limits (must be stated in every result)
 
-- **Delisted-company prices: no working source.** Yahoo has no delisted history, Tiingo is unverified, and FMP/CRSP
-  are not licensed. **Survivorship bias is NOT solved** until prices and defensible terminal returns exist for the
-  ~300 removed members.
+- **Delisted-company prices: partly solved, not yet solved.** Tiingo has validated history for most removed members
+  but not all: ~61 of 328 have no usable listing (mostly pre-2012 exits and reused tickers) and some histories are
+  truncated. Terminal return = last traded close (cash mergers; bankrupt issuers continue on OTC `Q` tickers).
+  Stock-for-stock mergers and spin-offs (e.g. YHOO→AABA) are treated as last price, which ignores what holders
+  received. **Survivorship bias is NOT solved** until the residual gap is measured per year and bounded with the
+  −30% / −100% sensitivities.
 - XBRL starts mid-2009 for large accelerated filers and mid-2011 for all filers: 2009–2010 decision dates have thin
   fundamentals (absent, not zero). Lehman (2008) and other pre-XBRL exits have no Company Facts.
 - The Wikipedia changes table lists 11–19 changes a year for 2009–2014 (S&P makes ~20–25+). Paired add/remove
@@ -83,10 +108,10 @@ limits.
 
 ## 4. Next steps
 
-1. New session with the environment variables: verify Tiingo (AAPL 2009 prices, AAPL actions, LEH/TWTR/SIVBQ
-   metadata and history) and ALFRED vintages (DGS10, PAYEMS). Decide the delisted-price source from what Tiingo
-   actually covers.
-2. Price ingestion (budgeted Tiingo client in `providers.py`), delisting returns, corporate actions.
-3. Factor framework (fundamental improvement, valuation, momentum, behavioural, macro interactions), monthly decision
+1. Let `python -m compass.hist prices` finish (resumable; check `prices/verdicts.json.gz`), then rerun `study`
+   and report the residual unpriced member-months per year.
+2. Macro interactions: ALFRED first releases via `pit.load_alfred` (PAYEMS, INDPRO, CPI) → regime-conditional ICs.
+3. Interval-level identity for reused tickers; stock-for-stock merger terminal values.
+4. Factor framework (fundamental improvement, valuation, momentum, behavioural, macro interactions), monthly decision
    dates 2010+, 3/6/12-month horizons.
-4. Walk-forward evaluation with costs and borrow, benchmarks, confidence intervals, multiple-testing correction.
+5. Walk-forward evaluation with costs and borrow, benchmarks, confidence intervals, multiple-testing correction.

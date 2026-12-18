@@ -23,7 +23,7 @@ from . import store
 from .ciks import acceptable
 
 BASE = "https://api.tiingo.com"
-CAPS = {"hour": int(os.environ.get("HIST_TIINGO_MAX_HOUR", 30)), "day": int(os.environ.get("HIST_TIINGO_MAX_DAY", 400)),
+CAPS = {"hour": int(os.environ.get("HIST_TIINGO_MAX_HOUR", 25)), "day": int(os.environ.get("HIST_TIINGO_MAX_DAY", 350)),
         "symbols_month": int(os.environ.get("HIST_TIINGO_MAX_SYMBOLS", 300)), "bytes_month": 300 << 20}
 PROD_WINDOWS_UTC = ((21, 40), (1, 10), (12, 20))   # paper-portfolio.yml cron (weekdays)
 QUIET_MIN = 40

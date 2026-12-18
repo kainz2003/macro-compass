@@ -6,6 +6,7 @@
   pit TICKER DATE [--items revenue net_income]  point-in-time snapshot for one company
   coverage [--start ..] [--step-months 1]       share of members on each decision date with usable PIT fundamentals
   prices [--tickers A B] [--max-symbols N]      Tiingo prices for removed members, validated (budgeted, resumable)
+  study [--start 2011-07-01] [--out PATH]       factor ICs + walk-forward (derived statistics only are written)
 """
 from __future__ import annotations
 
@@ -38,6 +39,8 @@ def main(argv=None) -> int:
     a = sub.add_parser("coverage"); a.add_argument("--start", default="2010-01-01"); a.add_argument("--step-months", type=int, default=3)
     a = sub.add_parser("prices"); a.add_argument("--tickers", nargs="*"); a.add_argument("--start", default="2009-01-01")
     a.add_argument("--max-symbols", type=int)
+    a = sub.add_parser("study"); a.add_argument("--start", default="2011-07-01"); a.add_argument("--out", default="claude/phase_d_results.json")
+    a.add_argument("--force", action="store_true")
     args = ap.parse_args(argv)
 
     m = M.build(force=getattr(args, "force", False) and args.cmd == "membership")
@@ -54,6 +57,8 @@ def main(argv=None) -> int:
         v = P.run(m, args.tickers or P.targets(m, args.start), start=args.start, max_symbols=args.max_symbols)
         print(json.dumps(P.summary(v), indent=1))
         return 0
+    if args.cmd == "study":
+        return _study(m, args)
     universe = args.tickers if getattr(args, "tickers", None) else M.ever_members(m, getattr(args, "start", "2009-01-01"), date.today().isoformat())
     if getattr(args, "limit", None):
         universe = universe[: args.limit]
@@ -112,6 +117,49 @@ def main(argv=None) -> int:
         print(json.dumps(rows))
         return 0
     return 2
+
+
+def _study(m, args) -> int:
+    import pandas as pd
+    from . import panel as PN, prices as PR, study as ST, store
+    ever = M.ever_members(m, "2009-01-01", date.today().isoformat())
+    cur = M.members_on(m, date.today().isoformat())
+    verdicts = store.read(store.path("prices", "verdicts.json.gz")) or {}
+    px = PN.combine(PN.yahoo_daily(cur), PN.tiingo_daily(verdicts))
+    adj, close = px["adj"], px["close"]
+    me = PN.month_ends(adj.loc["2009-01-01":])
+    me = me[me < pd.Timestamp(date.today().replace(day=1))]           # complete months only
+    delist = PN.delist_info(adj, px["source"], me[-1])
+    members = PN.membership_mask(m, me, adj.columns)
+    uni = ST.universe(members, adj, delist)
+    rets = PN.monthly_returns(adj, me)
+    cmap = C.resolve(m, ever)
+    pt = ST.pit_table(cmap, ever, me, force=args.force)
+    raw = ST.price_factors(adj, me) | ST.fundamental_factors(pt, close, adj, me)
+    raw.pop("_mcap", None)
+    z = {k: ST.zscore(v.reindex(columns=uni.columns), uni) for k, v in raw.items()}
+    labels = {h: ST.forward_returns(rets, delist, h).reindex(index=me, columns=uni.columns).where(uni) for h in ST.HORIZONS}
+    ic, series = ST.ic_table(z, labels, args.start)
+    wf = ST.walk_forward(z, {f: series[(f, 1)] for f in z}, uni, rets, delist, "2009-01-01")
+    removed = PR.targets(m)
+    cov = pd.DataFrame({"members": members.sum(1), "in_universe": uni.sum(1)})
+    out = {"generated": date.today().isoformat(), "research_only": True, "decision_start": args.start,
+           "price_sources": {"current_members": "Yahoo Finance (adjusted, survivors only)",
+                             "removed_members": "Tiingo EOD, validated per series (name + window)"},
+           "removed_members": {"total": len(removed), "with_validated_prices": sum(1 for t in removed if verdicts.get(t, {}).get("ok")),
+                               "download_complete": "_paused" not in verdicts and all(t in verdicts for t in removed)},
+           "member_months_priced_share": float(cov["in_universe"].sum() / cov["members"].sum()),
+           "coverage_by_year": {str(y): round(float(g["in_universe"].sum() / g["members"].sum()), 4) for y, g in cov.groupby(cov.index.year)},
+           "fundamental_coverage_by_year": {k: {str(y): round(float((v.where(uni).notna().sum(1) / uni.sum(1))[v.index.year == y].mean()), 3)
+                                                for y in sorted(set(me.year))} for k, v in raw.items() if k in ST.FUND_FACTORS and k in ("ey", "roa", "bm")},
+           "ic": ic.round(5).to_dict("records"), "walk_forward": wf}
+    with open(args.out, "w") as f:
+        json.dump(out, f, indent=1, default=lambda x: None if x != x else float(x))
+    sig = ic[(ic.q_bh <= 0.05) & (ic.mean_ic > 0)][["factor", "h", "mean_ic", "nw_t", "q_bh"]]
+    print(json.dumps({k: out[k] for k in ("removed_members", "member_months_priced_share")}, indent=1))
+    print(sig.to_string(index=False) if len(sig) else "no factor x horizon positive at BH q<=0.05")
+    print(json.dumps({k: {"excess_ann_mean": wf[k]["excess_ann_mean"], "ci": wf[k]["excess_ci95"]} for k in ("last_price", "minus_30", "minus_100") if k in wf}))
+    return 0
 
 
 def _count(it):
