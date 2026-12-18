@@ -5,6 +5,7 @@
   sec [--tickers A B] [--start ..] [--limit N]  download / refresh Company Facts (throttled, cached, incremental)
   pit TICKER DATE [--items revenue net_income]  point-in-time snapshot for one company
   coverage [--start ..] [--step-months 1]       share of members on each decision date with usable PIT fundamentals
+  prices [--tickers A B] [--max-symbols N]      Tiingo prices for removed members, validated (budgeted, resumable)
 """
 from __future__ import annotations
 
@@ -35,6 +36,8 @@ def main(argv=None) -> int:
     a.add_argument("--limit", type=int); a.add_argument("--force", action="store_true")
     a = sub.add_parser("pit"); a.add_argument("ticker"); a.add_argument("date"); a.add_argument("--items", nargs="*")
     a = sub.add_parser("coverage"); a.add_argument("--start", default="2010-01-01"); a.add_argument("--step-months", type=int, default=3)
+    a = sub.add_parser("prices"); a.add_argument("--tickers", nargs="*"); a.add_argument("--start", default="2009-01-01")
+    a.add_argument("--max-symbols", type=int)
     args = ap.parse_args(argv)
 
     m = M.build(force=getattr(args, "force", False) and args.cmd == "membership")
@@ -45,6 +48,11 @@ def main(argv=None) -> int:
                             "count_min": q["count_min"], "count_max": q["count_max"],
                             "dates_outside_tolerance": q["dates_outside_tolerance"], "first_bad_date": q["first_bad_date"],
                             "count_by_year": q["count_by_year"], "changes_by_year": q["changes_by_year"]}, indent=1))
+        return 0
+    if args.cmd == "prices":
+        from . import prices as P
+        v = P.run(m, args.tickers or P.targets(m, args.start), start=args.start, max_symbols=args.max_symbols)
+        print(json.dumps(P.summary(v), indent=1))
         return 0
     universe = args.tickers if getattr(args, "tickers", None) else M.ever_members(m, getattr(args, "start", "2009-01-01"), date.today().isoformat())
     if getattr(args, "limit", None):
