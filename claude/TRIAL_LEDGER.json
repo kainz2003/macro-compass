@@ -18,8 +18,9 @@
   "learning_to_rank": 8,
   "analyst_revisions": 5,
   "conformal_abstain": 1,
-  "qual_rank_v1_armA": 1
+  "qual_rank_v1_armA": 1,
+  "interactions_v1_step1": 2
  },
- "prior_total": 513,
+ "prior_total": 515,
  "exploratory_pairs_excluded": 435
 }

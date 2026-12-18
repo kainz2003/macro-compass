@@ -1,0 +1,25 @@
+{
+ "features": 35,
+ "coverage_names_median_2018plus": 478,
+ "1m": {
+  "depth1_ic": 0.0005,
+  "depth1_t": 0.08,
+  "depth2_ic": 0.0047,
+  "depth2_t": 0.76,
+  "diff": 0.0042,
+  "paired_nw_t": 1.92,
+  "months": 166,
+  "pass": false
+ },
+ "6m": {
+  "depth1_ic": 0.0032,
+  "depth1_t": 0.39,
+  "depth2_ic": 0.003,
+  "depth2_t": 0.33,
+  "diff": -0.0003,
+  "paired_nw_t": -0.05,
+  "months": 166,
+  "pass": false
+ },
+ "gate": "NO INTERACTION SIGNAL"
+}
