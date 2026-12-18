@@ -90,6 +90,52 @@ limits.
   survivorship bias produces (cheap stocks that later failed are missing), so it is **not evidence** until the removed
   members are in.
 
+## 2c. Session 2026-12-18 (continued): new sources, macro, corporate actions, validation
+
+**Sources** (full audit: `claude/PHASE_D_SOURCES.md`). Johnbrick123/sp500-data is now the primary research source for
+membership and prices (labels such as `GENZ-201104` are the security identity; PERMNOs for 1,387 labels). It priced
+99.97% of member-months 2009–2026 against 75% for our Tiingo+Yahoo panel, and exposed defects in our own membership
+(AT&T, McKesson, AutoNation, ECHO, SW, MeadWestvaco) and in our Tiingo identity check (AGN: Allergan plc accepted for
+Allergan Inc). **Tiingo download paused** at 30/328 (cache kept); further Tiingo credits only for cross-checks.
+Licence: no LICENSE file and CRSP-derived content → raw data stays in `HIST_DIR`; only derived statistics are committed.
+
+**Built** (all research-only, tests in `tests/test_hist_*.py`, 33 passing):
+- `macro.py`: ALFRED vintage as of t−1 for CPI, core CPI, payrolls, unemployment, IP, NFCI (2011-05+); market series
+  lagged one business day; nine pre-specified regimes; regime-conditional ICs in the results.
+- `actions.py`: explicit event + resolution per removed member: still listed / exit after horizon / cash (inferred,
+  deal price not verified) / stock (acquirer S-4/F-4 naming the target → linked to the acquirer at the implied
+  ratio) / unresolved (−30% / −100% sensitivities). Johnbrick panel: 112 still listed, 62 after horizon, 81 cash,
+  42 successor-linked, 57 unresolved (of 180 in-horizon exits: 32%, the main remaining survivorship risk).
+- `quality.py` + `run.quality_report`: yearly constituents, priced share, exclusions per rebalance with reasons,
+  exits by resolution, extreme moves; `run.membership_xcheck`: ours vs Johnbrick vs chinobing vs thuningxu.
+- `xsource.py`: Johnbrick loaders, as-traded close rebuild (Yahoo rows are split-adjusted), label→ticker crosswalk.
+- `run.final_validation`: hard gate (priced ≥ 99%, 495–510 members, no duplicate dates, ≤ 5 late-priced labels).
+
+**Methodology review** (fixed unless marked):
+| Issue | Finding | Action |
+|---|---|---|
+| Look-ahead: fundamentals | SEC values used only if filed strictly before t | ok |
+| Look-ahead: macro | first-release levels mixed vintages (payroll benchmark leak) | full vintage at t−1 |
+| Look-ahead: selection | 1-month train labels end in the embargo month; test starts t+2 | ok |
+| Survivorship | removed members missing (25% of member-months) | Johnbrick panel: 0.03% missing |
+| Identity | ticker-based matching crossed issuers (AGN, GENZ) | labels / PERMNOs |
+| Market cap | Yahoo `close` split-adjusted | as-traded close rebuilt |
+| Overlapping horizons | NW lag h−1 for ICs; BH assumes positive dependence | added Benjamini-Yekutieli |
+| Holding periods | only 1-month simulated | staggered 1/3/12-month tranches |
+| No-signal months | old weights drifted silently | hold benchmark (excess 0) |
+| Short side / borrow | not simulated | short leg + 25/100/300 bp borrow sensitivity |
+| Benchmark | equal weight only | + PIT cap-weighted |
+| Delistings | last price treated as final | event-specific treatment; modes only for unresolved |
+| Halts | carried closes looked like calm days | Johnbrick `no_trade_days` excluded at formation |
+| Open | cash-deal prices not verified; sector-aware fundamentals (banks) only via a crude flag; one CIK per ticker in the crosswalk | to do |
+
+**Results on the validated panel** (`claude/phase_d_results.json`, 2011-07+ ICs, walk-forward tests 2014-02 → 2026-01):
+no factor × horizon is significant after Benjamini-Yekutieli; the walk-forward top quintile shows no excess over
+equal-weight members at 1, 3 or 12-month holding (≈ 0.0–0.9%/yr, every 95% CI spans zero), trails the cap-weighted
+benchmark by ~3%/yr, and the long-short loses money after 100 bp borrow and 25 bp costs. The value signal in the
+earlier smoke run (11/328 removed members priced) does not survive, consistent with survivorship bias. This is a
+**null result for the current 18-factor set; nothing is promoted.**
+
 ## 3. Known data limits (must be stated in every result)
 
 - **Delisted-company prices: partly solved, not yet solved.** Tiingo has validated history for most removed members
@@ -106,12 +152,15 @@ limits.
   Allergan plc) maps to one issuer. Interval-level resolution is still to do.
 - Bank "revenue" (`Revenues` tag) isn't comparable to industrial revenue; factor definitions must be sector-aware.
 
-## 4. Next steps
+## 4. Next steps (handover)
 
-1. Let `python -m compass.hist prices` finish (resumable; check `prices/verdicts.json.gz`), then rerun `study`
-   and report the residual unpriced member-months per year.
-2. Macro interactions: ALFRED first releases via `pit.load_alfred` (PAYEMS, INDPRO, CPI) → regime-conditional ICs.
-3. Interval-level identity for reused tickers; stock-for-stock merger terminal values.
-4. Factor framework (fundamental improvement, valuation, momentum, behavioural, macro interactions), monthly decision
-   dates 2010+, 3/6/12-month horizons.
-5. Walk-forward evaluation with costs and borrow, benchmarks, confidence intervals, multiple-testing correction.
+State: branch `claude/busy-newton-csafgw`; caches in `HIST_DIR` (`~/.cache/macro-compass/hist`: `sec/`, `macro/`,
+`ext/johnbrick/`, `prices/` Tiingo cache, `study/pit_table.pkl.gz`). Rebuild: `python -m compass.hist membership`,
+`ciks`, `sec` (~40 min), download the Johnbrick release files into `HIST_DIR/ext/johnbrick/`, then
+`python -m compass.hist study` (~6 min; `--source tiingo` for the old panel).
+1. Resolve the 57 unresolved exits (deal terms from 8-K / DEFM14A; S-4 exchange ratios instead of implied ratios).
+2. Industry classification (SIC from EDGAR submissions) → sector-relative factors and industry-specific valuation.
+3. Valuation layer: PIT EV (debt, cash), EV/EBIT, EV/Sales, FCF yield, ROIC; dynamic discount rates from `macro.py`
+   + rolling beta; record fair value + assumptions per date, then calibrate against 3/6/12-month total returns.
+4. Insider (Form 4 via EDGAR bulk) and FINRA short interest with publication lags.
+5. Analyst estimates remain an open gap (no free PIT source found).

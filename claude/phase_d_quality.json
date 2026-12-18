@@ -1,0 +1,5704 @@
+{
+ "generated": "2026-12-18",
+ "download_complete": false,
+ "price_verdicts": {
+  "done": 857,
+  "ok": 857,
+  "ok_with_flags": 0,
+  "failed_by_reason": {},
+  "paused": null
+ },
+ "corporate_actions": {
+  "by_event": {
+   "exit_after_horizon": 62,
+   "still_listed": 112,
+   "cash_acquisition": 81,
+   "unknown_exit": 41,
+   "stock_acquisition": 57,
+   "ticker_change": 1
+  },
+  "by_resolution": {
+   "n/a": 174,
+   "inferred": 81,
+   "unresolved": 57,
+   "successor-linked": 42
+  },
+  "unresolved": [
+   "ACS-201002",
+   "ALXN",
+   "AVB",
+   "AYE-201102",
+   "BBBY-202305",
+   "BDK-201003",
+   "BEAM-201404",
+   "BNI-201002",
+   "BRCM-201601",
+   "CB-201601",
+   "CITGQ-200912",
+   "CMCSK-201512",
+   "CTX-200908",
+   "DISH",
+   "DNB",
+   "DOW-201708",
+   "EKDKQ-201309",
+   "EMC-201609",
+   "ENDP",
+   "EQ-200906",
+   "FOX-201903",
+   "FOXA-201903",
+   "FRX-201406",
+   "FTI-201701",
+   "FTR",
+   "GENZ-201104",
+   "HCBK-201510",
+   "IGT-201504",
+   "JAVA-201001",
+   "JCI-201609",
+   "KRFT-201507",
+   "KSU",
+   "LLL",
+   "LVLT-201710",
+   "MEE-201106",
+   "MER-200812",
+   "MI-201107",
+   "MNK",
+   "MTLQQ-201103",
+   "MWV-201507",
+   "NCC-200812",
+   "NSM-201109",
+   "PBG-201002",
+   "PCP-201601",
+   "PLD-201106",
+   "Q-201103",
+   "RAI-201707",
+   "RKT",
+   "ROH-200904",
+   "SN",
+   "SNI-201803",
+   "SOV-200901",
+   "STI-201912",
+   "UST-200901",
+   "VIAB",
+   "WRK",
+   "WYE-200910"
+  ]
+ },
+ "by_year": {
+  "2009": {
+   "constituents": 524,
+   "removed_members_in_year": 239,
+   "removed_with_valid_prices": 239,
+   "removed_identity_mismatch": 0,
+   "removed_incomplete_or_missing": 0,
+   "member_months_priced_share": 0.9998,
+   "exclusions_member_months": {
+    "exited_before_date": 1,
+    "no_fundamentals": 5914
+   },
+   "exits": 9,
+   "exits_by_resolution": {
+    "successor-linked": 1,
+    "inferred": 0,
+    "unresolved": 8
+   }
+  },
+  "2010": {
+   "constituents": 515,
+   "removed_members_in_year": 226,
+   "removed_with_valid_prices": 226,
+   "removed_identity_mismatch": 0,
+   "removed_incomplete_or_missing": 0,
+   "member_months_priced_share": 0.9997,
+   "exclusions_member_months": {
+    "exited_before_date": 2,
+    "no_fundamentals": 2565
+   },
+   "exits": 11,
+   "exits_by_resolution": {
+    "successor-linked": 3,
+    "inferred": 3,
+    "unresolved": 5
+   }
+  },
+  "2011": {
+   "constituents": 518,
+   "removed_members_in_year": 219,
+   "removed_with_valid_prices": 219,
+   "removed_identity_mismatch": 0,
+   "removed_incomplete_or_missing": 0,
+   "member_months_priced_share": 0.9997,
+   "exclusions_member_months": {
+    "exited_before_date": 2,
+    "no_fundamentals": 875
+   },
+   "exits": 12,
+   "exits_by_resolution": {
+    "successor-linked": 0,
+    "inferred": 5,
+    "unresolved": 7
+   }
+  },
+  "2012": {
+   "constituents": 517,
+   "removed_members_in_year": 207,
+   "removed_with_valid_prices": 207,
+   "removed_identity_mismatch": 0,
+   "removed_incomplete_or_missing": 0,
+   "member_months_priced_share": 0.9997,
+   "exclusions_member_months": {
+    "exited_before_date": 2,
+    "no_fundamentals": 507
+   },
+   "exits": 11,
+   "exits_by_resolution": {
+    "successor-linked": 5,
+    "inferred": 4,
+    "unresolved": 1
+   }
+  },
+  "2013": {
+   "constituents": 518,
+   "removed_members_in_year": 198,
+   "removed_with_valid_prices": 198,
+   "removed_identity_mismatch": 0,
+   "removed_incomplete_or_missing": 0,
+   "member_months_priced_share": 1.0,
+   "exclusions_member_months": {
+    "no_fundamentals": 449
+   },
+   "exits": 8,
+   "exits_by_resolution": {
+    "successor-linked": 1,
+    "inferred": 6,
+    "unresolved": 0
+   }
+  },
+  "2014": {
+   "constituents": 515,
+   "removed_members_in_year": 191,
+   "removed_with_valid_prices": 191,
+   "removed_identity_mismatch": 0,
+   "removed_incomplete_or_missing": 0,
+   "member_months_priced_share": 0.9997,
+   "exclusions_member_months": {
+    "exited_before_date": 2,
+    "no_fundamentals": 395
+   },
+   "exits": 7,
+   "exits_by_resolution": {
+    "successor-linked": 0,
+    "inferred": 2,
+    "unresolved": 2
+   }
+  },
+  "2015": {
+   "constituents": 529,
+   "removed_members_in_year": 191,
+   "removed_with_valid_prices": 191,
+   "removed_identity_mismatch": 0,
+   "removed_incomplete_or_missing": 0,
+   "member_months_priced_share": 0.9997,
+   "exclusions_member_months": {
+    "exited_before_date": 2,
+    "no_fundamentals": 380
+   },
+   "exits": 19,
+   "exits_by_resolution": {
+    "successor-linked": 3,
+    "inferred": 10,
+    "unresolved": 5
+   }
+  },
+  "2016": {
+   "constituents": 531,
+   "removed_members_in_year": 174,
+   "removed_with_valid_prices": 174,
+   "removed_identity_mismatch": 0,
+   "removed_incomplete_or_missing": 0,
+   "member_months_priced_share": 0.999,
+   "exclusions_member_months": {
+    "exited_before_date": 6,
+    "no_fundamentals": 317
+   },
+   "exits": 26,
+   "exits_by_resolution": {
+    "successor-linked": 3,
+    "inferred": 12,
+    "unresolved": 5
+   }
+  },
+  "2017": {
+   "constituents": 531,
+   "removed_members_in_year": 153,
+   "removed_with_valid_prices": 153,
+   "removed_identity_mismatch": 0,
+   "removed_incomplete_or_missing": 0,
+   "member_months_priced_share": 0.9995,
+   "exclusions_member_months": {
+    "exited_before_date": 3,
+    "no_fundamentals": 251
+   },
+   "exits": 17,
+   "exits_by_resolution": {
+    "successor-linked": 2,
+    "inferred": 7,
+    "unresolved": 4
+   }
+  },
+  "2018": {
+   "constituents": 527,
+   "removed_members_in_year": 137,
+   "removed_with_valid_prices": 137,
+   "removed_identity_mismatch": 0,
+   "removed_incomplete_or_missing": 0,
+   "member_months_priced_share": 0.9993,
+   "exclusions_member_months": {
+    "exited_before_date": 4,
+    "no_fundamentals": 189
+   },
+   "exits": 32,
+   "exits_by_resolution": {
+    "successor-linked": 5,
+    "inferred": 7,
+    "unresolved": 6
+   }
+  },
+  "2019": {
+   "constituents": 525,
+   "removed_members_in_year": 120,
+   "removed_with_valid_prices": 120,
+   "removed_identity_mismatch": 0,
+   "removed_incomplete_or_missing": 0,
+   "member_months_priced_share": 0.9998,
+   "exclusions_member_months": {
+    "exited_before_date": 1,
+    "no_fundamentals": 176
+   },
+   "exits": 14,
+   "exits_by_resolution": {
+    "successor-linked": 3,
+    "inferred": 3,
+    "unresolved": 5
+   }
+  },
+  "2020": {
+   "constituents": 520,
+   "removed_members_in_year": 105,
+   "removed_with_valid_prices": 105,
+   "removed_identity_mismatch": 0,
+   "removed_incomplete_or_missing": 0,
+   "member_months_priced_share": 1.0,
+   "exclusions_member_months": {
+    "no_fundamentals": 142
+   },
+   "exits": 10,
+   "exits_by_resolution": {
+    "successor-linked": 3,
+    "inferred": 2,
+    "unresolved": 0
+   }
+  },
+  "2021": {
+   "constituents": 522,
+   "removed_members_in_year": 97,
+   "removed_with_valid_prices": 97,
+   "removed_identity_mismatch": 0,
+   "removed_incomplete_or_missing": 0,
+   "member_months_priced_share": 1.0,
+   "exclusions_member_months": {
+    "no_fundamentals": 109
+   },
+   "exits": 10,
+   "exits_by_resolution": {
+    "successor-linked": 3,
+    "inferred": 2,
+    "unresolved": 2
+   }
+  },
+  "2022": {
+   "constituents": 520,
+   "removed_members_in_year": 81,
+   "removed_with_valid_prices": 81,
+   "removed_identity_mismatch": 0,
+   "removed_incomplete_or_missing": 0,
+   "member_months_priced_share": 0.9993,
+   "exclusions_member_months": {
+    "exited_before_date": 4,
+    "no_fundamentals": 110
+   },
+   "exits": 11,
+   "exits_by_resolution": {
+    "successor-linked": 3,
+    "inferred": 7,
+    "unresolved": 0
+   }
+  },
+  "2023": {
+   "constituents": 517,
+   "removed_members_in_year": 65,
+   "removed_with_valid_prices": 65,
+   "removed_identity_mismatch": 0,
+   "removed_incomplete_or_missing": 0,
+   "member_months_priced_share": 1.0,
+   "exclusions_member_months": {
+    "no_fundamentals": 99
+   },
+   "exits": 3,
+   "exits_by_resolution": {
+    "successor-linked": 0,
+    "inferred": 1,
+    "unresolved": 1
+   }
+  },
+  "2024": {
+   "constituents": 520,
+   "removed_members_in_year": 52,
+   "removed_with_valid_prices": 52,
+   "removed_identity_mismatch": 0,
+   "removed_incomplete_or_missing": 0,
+   "member_months_priced_share": 1.0,
+   "exclusions_member_months": {
+    "no_fundamentals": 82
+   },
+   "exits": 9,
+   "exits_by_resolution": {
+    "successor-linked": 2,
+    "inferred": 1,
+    "unresolved": 1
+   }
+  },
+  "2025": {
+   "constituents": 522,
+   "removed_members_in_year": 38,
+   "removed_with_valid_prices": 38,
+   "removed_identity_mismatch": 0,
+   "removed_incomplete_or_missing": 0,
+   "member_months_priced_share": 1.0,
+   "exclusions_member_months": {
+    "no_fundamentals": 55
+   },
+   "exits": 13,
+   "exits_by_resolution": {
+    "successor-linked": 3,
+    "inferred": 4,
+    "unresolved": 0
+   }
+  },
+  "2026": {
+   "constituents": 522,
+   "removed_members_in_year": 19,
+   "removed_with_valid_prices": 19,
+   "removed_identity_mismatch": 0,
+   "removed_incomplete_or_missing": 0,
+   "member_months_priced_share": 0.9998,
+   "exclusions_member_months": {
+    "exited_before_date": 1,
+    "no_fundamentals": 45
+   },
+   "exits": 17,
+   "exits_by_resolution": {
+    "successor-linked": 1,
+    "inferred": 5,
+    "unresolved": 3
+   }
+  }
+ },
+ "extreme_daily_moves_while_member": [
+  {
+   "ticker": "AIG",
+   "date": "2008-09-15",
+   "return": -0.6079
+  },
+  {
+   "ticker": "AIG",
+   "date": "2009-03-16",
+   "return": 0.66
+  },
+  {
+   "ticker": "AIG",
+   "date": "2009-08-05",
+   "return": 0.6272
+  },
+  {
+   "ticker": "APA",
+   "date": "2020-03-09",
+   "return": -0.5386
+  },
+  {
+   "ticker": "C",
+   "date": "2008-11-24",
+   "return": 0.5782
+  },
+  {
+   "ticker": "CBRE",
+   "date": "2009-03-25",
+   "return": 0.64
+  },
+  {
+   "ticker": "CITGQ-200912",
+   "date": "2008-10-17",
+   "return": 0.6151
+  },
+  {
+   "ticker": "CVH-201305",
+   "date": "2008-10-22",
+   "return": -0.5111
+  },
+  {
+   "ticker": "DDR",
+   "date": "2009-02-24",
+   "return": 0.54
+  },
+  {
+   "ticker": "FITB",
+   "date": "2009-02-06",
+   "return": 0.6037
+  },
+  {
+   "ticker": "FITB",
+   "date": "2009-05-08",
+   "return": 0.5869
+  },
+  {
+   "ticker": "FRC",
+   "date": "2023-03-13",
+   "return": -0.6183
+  },
+  {
+   "ticker": "GL",
+   "date": "2024-04-11",
+   "return": -0.5314
+  },
+  {
+   "ticker": "GMCR-201603",
+   "date": "2015-12-07",
+   "return": 0.7193
+  },
+  {
+   "ticker": "GNW",
+   "date": "2008-09-19",
+   "return": 0.6667
+  },
+  {
+   "ticker": "GNW",
+   "date": "2008-09-30",
+   "return": 0.722
+  },
+  {
+   "ticker": "GNW",
+   "date": "2008-10-13",
+   "return": 0.8057
+  },
+  {
+   "ticker": "GNW",
+   "date": "2008-11-11",
+   "return": -0.5441
+  },
+  {
+   "ticker": "GNW",
+   "date": "2008-11-13",
+   "return": 0.53
+  },
+  {
+   "ticker": "GNW",
+   "date": "2008-11-24",
+   "return": 0.8889
+  },
+  {
+   "ticker": "HBAN",
+   "date": "2008-10-14",
+   "return": 0.5007
+  },
+  {
+   "ticker": "HIG",
+   "date": "2008-10-30",
+   "return": -0.5156
+  },
+  {
+   "ticker": "HIG",
+   "date": "2008-11-03",
+   "return": 0.5775
+  },
+  {
+   "ticker": "HIG",
+   "date": "2008-12-05",
+   "return": 1.0236
+  },
+  {
+   "ticker": "JAVA-201001",
+   "date": "2009-03-18",
+   "return": 0.7887
+  },
+  {
+   "ticker": "KEY",
+   "date": "2008-10-14",
+   "return": 0.5425
+  },
+  {
+   "ticker": "MFE-201102",
+   "date": "2010-08-19",
+   "return": 0.5707
+  },
+  {
+   "ticker": "MMI-201205",
+   "date": "2011-08-15",
+   "return": 0.5578
+  },
+  {
+   "ticker": "MRNA",
+   "date": "2026-08-19",
+   "return": 1.7697
+  },
+  {
+   "ticker": "MS",
+   "date": "2008-10-13",
+   "return": 0.8698
+  },
+  {
+   "ticker": "NSM-201109",
+   "date": "2011-04-05",
+   "return": 0.71
+  },
+  {
+   "ticker": "ODP",
+   "date": "2009-03-10",
+   "return": 0.5593
+  },
+  {
+   "ticker": "OXY",
+   "date": "2020-03-09",
+   "return": -0.5048
+  },
+  {
+   "ticker": "PLD-201106",
+   "date": "2008-11-13",
+   "return": 0.5302
+  },
+  {
+   "ticker": "ROH-200904",
+   "date": "2008-07-10",
+   "return": 0.6422
+  },
+  {
+   "ticker": "STT",
+   "date": "2009-01-20",
+   "return": -0.5904
+  },
+  {
+   "ticker": "THC",
+   "date": "2010-12-10",
+   "return": 0.5501
+  },
+  {
+   "ticker": "XL-201809",
+   "date": "2008-10-09",
+   "return": -0.538
+  },
+  {
+   "ticker": "XL-201809",
+   "date": "2008-10-14",
+   "return": 0.5532
+  },
+  {
+   "ticker": "XL-201809",
+   "date": "2009-02-11",
+   "return": 0.6138
+  }
+ ],
+ "actions": {
+  "AABA": {
+   "event": "exit_after_horizon",
+   "resolution": "n/a",
+   "removed": "2017-06-19",
+   "last_traded": "2019-10-02",
+   "acquirer": null,
+   "successor": null,
+   "note": "stopped trading > 400 days after removal: no position can still be open"
+  },
+  "AAL": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2024-09-23",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "AAP": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2023-08-25",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "ABMD": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2022-12-22",
+   "last_traded": "2022-12-21",
+   "acquirer": "Johnson & Johnson",
+   "successor": null,
+   "note": "no acquirer S-4/F-4 naming the target; deal price not verified"
+  },
+  "ACAS-201701": {
+   "event": "exit_after_horizon",
+   "resolution": "n/a",
+   "removed": "2009-03-04",
+   "last_traded": "2017-01-03",
+   "acquirer": null,
+   "successor": null,
+   "note": "stopped trading > 400 days after removal: no position can still be open"
+  },
+  "ACS-201002": {
+   "event": "unknown_exit",
+   "resolution": "unresolved",
+   "removed": "2010-02-08",
+   "last_traded": "2010-02-05",
+   "acquirer": null,
+   "successor": null,
+   "note": "no crosswalk to a removal reason"
+  },
+  "ADT-201604": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2016-05-03",
+   "last_traded": "2016-04-29",
+   "acquirer": "Apollo",
+   "successor": null,
+   "note": "no acquirer S-4/F-4 naming the target; deal price not verified"
+  },
+  "AET-201811": {
+   "event": "stock_acquisition",
+   "resolution": "successor-linked",
+   "removed": "2018-12-03",
+   "last_traded": "2018-11-28",
+   "acquirer": "CVS",
+   "successor": "CVS",
+   "note": "implied exchange ratio; cash component not separated"
+  },
+  "AGN": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2020-05-12",
+   "last_traded": "2020-05-08",
+   "acquirer": "AbbVie",
+   "successor": null,
+   "note": "no acquirer S-4/F-4 naming the target; deal price not verified"
+  },
+  "AGN-201503": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2015-03-23",
+   "last_traded": "2015-03-16",
+   "acquirer": "AbbVie",
+   "successor": null,
+   "note": "no acquirer S-4/F-4 naming the target; deal price not verified"
+  },
+  "AIRC": {
+   "event": "exit_after_horizon",
+   "resolution": "n/a",
+   "removed": "2020-12-21",
+   "last_traded": "2024-06-27",
+   "acquirer": null,
+   "successor": null,
+   "note": "stopped trading > 400 days after removal: no position can still be open"
+  },
+  "AIV": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2020-12-21",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "AKS": {
+   "event": "exit_after_horizon",
+   "resolution": "n/a",
+   "removed": "2011-12-19",
+   "last_traded": "2020-03-12",
+   "acquirer": null,
+   "successor": null,
+   "note": "stopped trading > 400 days after removal: no position can still be open"
+  },
+  "ALK": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2023-12-18",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "ALTR-201512": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2015-12-29",
+   "last_traded": "2015-12-24",
+   "acquirer": "Intel",
+   "successor": null,
+   "note": "no acquirer S-4/F-4 naming the target; deal price not verified"
+  },
+  "ALXN": {
+   "event": "stock_acquisition",
+   "resolution": "unresolved",
+   "removed": "2021-07-21",
+   "last_traded": "2021-07-20",
+   "acquirer": "AstraZeneca",
+   "successor": null,
+   "note": "acquirer not in the panel"
+  },
+  "AMG": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2019-12-23",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "AMTM": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2024-12-23",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "AN": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2017-08-08",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "ANDV-201809": {
+   "event": "stock_acquisition",
+   "resolution": "successor-linked",
+   "removed": "2018-10-01",
+   "last_traded": "2018-09-28",
+   "acquirer": "Marathon Petroleum",
+   "successor": "MPC",
+   "note": "implied exchange ratio; cash component not separated"
+  },
+  "ANF": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2013-12-23",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "ANRZQ-201607": {
+   "event": "exit_after_horizon",
+   "resolution": "n/a",
+   "removed": "2012-10-02",
+   "last_traded": "2016-07-27",
+   "acquirer": null,
+   "successor": null,
+   "note": "stopped trading > 400 days after removal: no position can still be open"
+  },
+  "ANSS": {
+   "event": "stock_acquisition",
+   "resolution": "successor-linked",
+   "removed": "2025-07-18",
+   "last_traded": "2025-07-16",
+   "acquirer": "Synopsys",
+   "successor": "SNPS",
+   "note": "implied exchange ratio; cash component not separated"
+  },
+  "APC-201908": {
+   "event": "stock_acquisition",
+   "resolution": "successor-linked",
+   "removed": "2019-08-09",
+   "last_traded": "2019-08-08",
+   "acquirer": "Occidental Petroleum",
+   "successor": "OXY",
+   "note": "implied exchange ratio; cash component not separated"
+  },
+  "APOL-201702": {
+   "event": "exit_after_horizon",
+   "resolution": "n/a",
+   "removed": "2013-07-01",
+   "last_traded": "2017-02-01",
+   "acquirer": null,
+   "successor": null,
+   "note": "stopped trading > 400 days after removal: no position can still be open"
+  },
+  "ARG-201605": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2016-05-23",
+   "last_traded": "2016-05-20",
+   "acquirer": "Air Liquide",
+   "successor": null,
+   "note": "no acquirer S-4/F-4 naming the target; deal price not verified"
+  },
+  "ARNC-202308": {
+   "event": "exit_after_horizon",
+   "resolution": "n/a",
+   "removed": "2020-04-06",
+   "last_traded": "2023-08-17",
+   "acquirer": null,
+   "successor": null,
+   "note": "stopped trading > 400 days after removal: no position can still be open"
+  },
+  "ATGE": {
+   "event": "exit_after_horizon",
+   "resolution": "n/a",
+   "removed": "2012-10-01",
+   "last_traded": "2018-08-24",
+   "acquirer": null,
+   "successor": null,
+   "note": "stopped trading > 400 days after removal: no position can still be open"
+  },
+  "ATI": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2015-07-02",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "ATVI": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2023-10-18",
+   "last_traded": "2023-10-12",
+   "acquirer": "Microsoft",
+   "successor": null,
+   "note": "no acquirer S-4/F-4 naming the target; deal price not verified"
+  },
+  "AVB": {
+   "event": "stock_acquisition",
+   "resolution": "unresolved",
+   "removed": "2026-08-18",
+   "last_traded": "2026-08-14",
+   "acquirer": "Equity Residential (now Vivmark Residential)",
+   "successor": null,
+   "note": "acquirer not in the panel"
+  },
+  "AVP": {
+   "event": "exit_after_horizon",
+   "resolution": "n/a",
+   "removed": "2015-03-23",
+   "last_traded": "2020-01-03",
+   "acquirer": null,
+   "successor": null,
+   "note": "stopped trading > 400 days after removal: no position can still be open"
+  },
+  "AYE-201102": {
+   "event": "unknown_exit",
+   "resolution": "unresolved",
+   "removed": "2011-02-28",
+   "last_traded": "2011-02-25",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "AYI": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2018-06-18",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "BBBY-202305": {
+   "event": "unknown_exit",
+   "resolution": "unresolved",
+   "removed": "2017-07-26",
+   "last_traded": "2018-03-07",
+   "acquirer": null,
+   "successor": null,
+   "note": "traded > 30 days after removal, then stopped"
+  },
+  "BBWI": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2024-10-01",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "BCR-201712": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2018-01-03",
+   "last_traded": "2017-12-28",
+   "acquirer": "Becton Dickinson",
+   "successor": null,
+   "note": "no acquirer S-4/F-4 naming the target; deal price not verified"
+  },
+  "BDK-201003": {
+   "event": "unknown_exit",
+   "resolution": "unresolved",
+   "removed": "2010-03-15",
+   "last_traded": "2010-03-12",
+   "acquirer": null,
+   "successor": null,
+   "note": "no crosswalk to a removal reason"
+  },
+  "BEAM-201404": {
+   "event": "unknown_exit",
+   "resolution": "unresolved",
+   "removed": "2014-05-01",
+   "last_traded": "2014-04-30",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "BFH": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2020-06-22",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "BHF": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2019-04-02",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "BIG": {
+   "event": "exit_after_horizon",
+   "resolution": "n/a",
+   "removed": "2013-02-14",
+   "last_traded": "2018-03-27",
+   "acquirer": null,
+   "successor": null,
+   "note": "stopped trading > 400 days after removal: no position can still be open"
+  },
+  "BIO": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2024-09-23",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "BJS-201004": {
+   "event": "stock_acquisition",
+   "resolution": "successor-linked",
+   "removed": "2010-04-30",
+   "last_traded": "2010-04-28",
+   "acquirer": "Baker Hughes",
+   "successor": "BKR",
+   "note": "implied exchange ratio; cash component not separated"
+  },
+  "BLDR": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2026-09-21",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "BMC-201309": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2013-09-11",
+   "last_traded": "2013-09-10",
+   "acquirer": "a consortium",
+   "successor": null,
+   "note": "deal price not verified"
+  },
+  "BMS": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2019-06-11",
+   "last_traded": "2019-06-10",
+   "acquirer": null,
+   "successor": null,
+   "note": "no acquirer S-4/F-4 naming the target; deal price not verified"
+  },
+  "BNI-201002": {
+   "event": "unknown_exit",
+   "resolution": "unresolved",
+   "removed": "2010-02-16",
+   "last_traded": "2010-02-12",
+   "acquirer": null,
+   "successor": null,
+   "note": "no crosswalk to a removal reason"
+  },
+  "BRCM-201601": {
+   "event": "unknown_exit",
+   "resolution": "unresolved",
+   "removed": "2016-02-01",
+   "last_traded": "2016-01-29",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "BTUUQ-201704": {
+   "event": "exit_after_horizon",
+   "resolution": "n/a",
+   "removed": "2014-09-22",
+   "last_traded": "2018-03-27",
+   "acquirer": null,
+   "successor": null,
+   "note": "stopped trading > 400 days after removal: no position can still be open"
+  },
+  "BWA": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2025-03-24",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "BXLT-201606": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2016-06-03",
+   "last_traded": "2016-06-02",
+   "acquirer": "SHPG",
+   "successor": null,
+   "note": "no acquirer S-4/F-4 naming the target; deal price not verified"
+  },
+  "CA-201811": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2018-11-06",
+   "last_traded": "2018-11-02",
+   "acquirer": "Broadcom",
+   "successor": null,
+   "note": "no acquirer S-4/F-4 naming the target; deal price not verified"
+  },
+  "CAG": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2026-06-30",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "CAM-201604": {
+   "event": "stock_acquisition",
+   "resolution": "successor-linked",
+   "removed": "2016-04-04",
+   "last_traded": "2016-04-01",
+   "acquirer": "Schlumberger",
+   "successor": "SLB",
+   "note": "implied exchange ratio; cash component not separated"
+  },
+  "CB-201601": {
+   "event": "unknown_exit",
+   "resolution": "unresolved",
+   "removed": "2016-01-19",
+   "last_traded": "2016-01-14",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "CBE-201211": {
+   "event": "stock_acquisition",
+   "resolution": "successor-linked",
+   "removed": "2012-12-03",
+   "last_traded": "2012-11-29",
+   "acquirer": "Eaton Corp.",
+   "successor": "ETN",
+   "note": "implied exchange ratio; cash component not separated"
+  },
+  "CCE": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2016-05-31",
+   "last_traded": "2016-05-27",
+   "acquirer": null,
+   "successor": null,
+   "note": "no acquirer S-4/F-4 naming the target; deal price not verified"
+  },
+  "CE": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2025-03-24",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "CEG-201203": {
+   "event": "stock_acquisition",
+   "resolution": "successor-linked",
+   "removed": "2012-03-14",
+   "last_traded": "2012-03-12",
+   "acquirer": "Exelon",
+   "successor": "EXC",
+   "note": "implied exchange ratio; cash component not separated"
+  },
+  "CELG": {
+   "event": "stock_acquisition",
+   "resolution": "successor-linked",
+   "removed": "2019-11-21",
+   "last_traded": "2019-11-20",
+   "acquirer": "Bristol-Myers Squibb",
+   "successor": "BMY",
+   "note": "implied exchange ratio; cash component not separated"
+  },
+  "CEPH-201110": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2011-10-17",
+   "last_traded": "2011-10-13",
+   "acquirer": "Teva Pharmaceutical Industries",
+   "successor": null,
+   "note": "no acquirer S-4/F-4 naming the target; deal price not verified"
+  },
+  "CERN": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2022-06-08",
+   "last_traded": "2022-06-07",
+   "acquirer": "Oracle",
+   "successor": null,
+   "note": "no acquirer S-4/F-4 naming the target; deal price not verified"
+  },
+  "CFN-201503": {
+   "event": "stock_acquisition",
+   "resolution": "successor-linked",
+   "removed": "2015-03-18",
+   "last_traded": "2015-03-16",
+   "acquirer": "Becton Dickinson",
+   "successor": "BDX",
+   "note": "implied exchange ratio; cash component not separated"
+  },
+  "CHK": {
+   "event": "exit_after_horizon",
+   "resolution": "n/a",
+   "removed": "2018-03-19",
+   "last_traded": "2024-10-04",
+   "acquirer": null,
+   "successor": null,
+   "note": "stopped trading > 400 days after removal: no position can still be open"
+  },
+  "CITGQ-200912": {
+   "event": "unknown_exit",
+   "resolution": "unresolved",
+   "removed": "2009-07-27",
+   "last_traded": "2009-11-02",
+   "acquirer": null,
+   "successor": null,
+   "note": "no crosswalk to a removal reason"
+  },
+  "CLF": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2014-04-02",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "CMA": {
+   "event": "exit_after_horizon",
+   "resolution": "n/a",
+   "removed": "2024-06-24",
+   "last_traded": "2026-01-30",
+   "acquirer": null,
+   "successor": null,
+   "note": "stopped trading > 400 days after removal: no position can still be open"
+  },
+  "CMCSK-201512": {
+   "event": "unknown_exit",
+   "resolution": "unresolved",
+   "removed": "2015-12-14",
+   "last_traded": "2015-12-11",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "CNX": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2016-03-04",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "COL-201811": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2018-12-03",
+   "last_traded": "2018-11-26",
+   "acquirer": "UTX",
+   "successor": null,
+   "note": "no acquirer S-4/F-4 naming the target; deal price not verified"
+  },
+  "COTY": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2020-09-21",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "COV-201501": {
+   "event": "stock_acquisition",
+   "resolution": "successor-linked",
+   "removed": "2015-01-27",
+   "last_traded": "2015-01-26",
+   "acquirer": "Medtronic",
+   "successor": "MDT",
+   "note": "implied exchange ratio; cash component not separated"
+  },
+  "CPB": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2026-06-22",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "CPGX-201606": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2016-07-06",
+   "last_traded": "2016-06-30",
+   "acquirer": "TRP",
+   "successor": null,
+   "note": "no acquirer S-4/F-4 naming the target; deal price not verified"
+  },
+  "CPRI": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2020-05-12",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "CPWR-201412": {
+   "event": "exit_after_horizon",
+   "resolution": "n/a",
+   "removed": "2012-01-03",
+   "last_traded": "2014-12-15",
+   "acquirer": null,
+   "successor": null,
+   "note": "stopped trading > 400 days after removal: no position can still be open"
+  },
+  "CSRA-201804": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2018-04-04",
+   "last_traded": "2018-04-03",
+   "acquirer": "General Dynamics",
+   "successor": null,
+   "note": "no acquirer S-4/F-4 naming the target; deal price not verified"
+  },
+  "CTLT": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2024-12-23",
+   "last_traded": "2024-12-17",
+   "acquirer": "Novo Holdings A/S",
+   "successor": null,
+   "note": "no acquirer S-4/F-4 naming the target; deal price not verified"
+  },
+  "CTRA": {
+   "event": "stock_acquisition",
+   "resolution": "successor-linked",
+   "removed": "2026-05-07",
+   "last_traded": "2026-05-06",
+   "acquirer": "Devon Energy",
+   "successor": "DVN",
+   "note": "implied exchange ratio; cash component not separated"
+  },
+  "CTVA": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2026-10-06",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "CTX-200908": {
+   "event": "stock_acquisition",
+   "resolution": "unresolved",
+   "removed": "2009-08-19",
+   "last_traded": "2009-08-18",
+   "acquirer": "Pulte Homes",
+   "successor": null,
+   "note": "acquirer not in the panel"
+  },
+  "CTXS": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2022-10-03",
+   "last_traded": "2022-09-29",
+   "acquirer": "Vista Equity Partners",
+   "successor": null,
+   "note": "deal price not verified"
+  },
+  "CVC-201606": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2016-06-24",
+   "last_traded": "2016-06-20",
+   "acquirer": "Altice",
+   "successor": null,
+   "note": "no acquirer S-4/F-4 naming the target; deal price not verified"
+  },
+  "CVG": {
+   "event": "exit_after_horizon",
+   "resolution": "n/a",
+   "removed": "2009-12-21",
+   "last_traded": "2018-10-04",
+   "acquirer": null,
+   "successor": null,
+   "note": "stopped trading > 400 days after removal: no position can still be open"
+  },
+  "CVH-201305": {
+   "event": "stock_acquisition",
+   "resolution": "successor-linked",
+   "removed": "2013-05-09",
+   "last_traded": "2013-05-06",
+   "acquirer": "Aetna",
+   "successor": "AET-201811",
+   "note": "implied exchange ratio; cash component not separated"
+  },
+  "CXO": {
+   "event": "stock_acquisition",
+   "resolution": "successor-linked",
+   "removed": "2021-01-21",
+   "last_traded": "2021-01-15",
+   "acquirer": "ConocoPhillips",
+   "successor": "COP",
+   "note": "implied exchange ratio; cash component not separated"
+  },
+  "CZR": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2025-09-22",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "DAY": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2026-02-09",
+   "last_traded": "2026-02-03",
+   "acquirer": "Thoma Bravo L.P.",
+   "successor": null,
+   "note": "no acquirer S-4/F-4 naming the target; deal price not verified"
+  },
+  "DD-201708": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2017-09-01",
+   "last_traded": "2017-08-31",
+   "acquirer": "The Dow Chemical Company",
+   "successor": null,
+   "note": "no acquirer S-4/F-4 naming the target; deal price not verified"
+  },
+  "DDR": {
+   "event": "exit_after_horizon",
+   "resolution": "n/a",
+   "removed": "2009-03-30",
+   "last_traded": "2018-10-11",
+   "acquirer": null,
+   "successor": null,
+   "note": "stopped trading > 400 days after removal: no position can still be open"
+  },
+  "DELL-201310": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2013-10-29",
+   "last_traded": "2013-10-29",
+   "acquirer": "Founder Michael Dell and Silver Lake Partners",
+   "successor": null,
+   "note": "deal price not verified"
+  },
+  "DF": {
+   "event": "exit_after_horizon",
+   "resolution": "n/a",
+   "removed": "2013-05-24",
+   "last_traded": "2018-03-27",
+   "acquirer": null,
+   "successor": null,
+   "note": "stopped trading > 400 days after removal: no position can still be open"
+  },
+  "DFS": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2025-05-19",
+   "last_traded": "2025-05-16",
+   "acquirer": "Capital One",
+   "successor": null,
+   "note": "deal price not verified"
+  },
+  "DINO": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2021-06-04",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "DISCK": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2022-04-11",
+   "last_traded": "2022-04-08",
+   "acquirer": null,
+   "successor": null,
+   "note": "no acquirer S-4/F-4 naming the target; deal price not verified"
+  },
+  "DISH": {
+   "event": "unknown_exit",
+   "resolution": "unresolved",
+   "removed": "2023-06-20",
+   "last_traded": "2023-12-29",
+   "acquirer": null,
+   "successor": null,
+   "note": "traded > 30 days after removal, then stopped"
+  },
+  "DNB": {
+   "event": "unknown_exit",
+   "resolution": "unresolved",
+   "removed": "2017-04-05",
+   "last_traded": "2018-03-07",
+   "acquirer": null,
+   "successor": null,
+   "note": "traded > 30 days after removal, then stopped"
+  },
+  "DNR": {
+   "event": "exit_after_horizon",
+   "resolution": "n/a",
+   "removed": "2015-03-23",
+   "last_traded": "2020-07-28",
+   "acquirer": null,
+   "successor": null,
+   "note": "stopped trading > 400 days after removal: no position can still be open"
+  },
+  "DO": {
+   "event": "exit_after_horizon",
+   "resolution": "n/a",
+   "removed": "2016-10-03",
+   "last_traded": "2018-03-27",
+   "acquirer": null,
+   "successor": null,
+   "note": "stopped trading > 400 days after removal: no position can still be open"
+  },
+  "DOW-201708": {
+   "event": "unknown_exit",
+   "resolution": "unresolved",
+   "removed": "2017-09-01",
+   "last_traded": "2017-08-31",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "DRE": {
+   "event": "stock_acquisition",
+   "resolution": "successor-linked",
+   "removed": "2022-10-03",
+   "last_traded": "2022-09-30",
+   "acquirer": "Prologis",
+   "successor": "PLD",
+   "note": "implied exchange ratio; cash component not separated"
+  },
+  "DTV-201507": {
+   "event": "stock_acquisition",
+   "resolution": "successor-linked",
+   "removed": "2015-07-29",
+   "last_traded": "2015-07-24",
+   "acquirer": "AT&T",
+   "successor": "T",
+   "note": "implied exchange ratio; cash component not separated"
+  },
+  "DXC": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2023-10-03",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "DYN-201804": {
+   "event": "exit_after_horizon",
+   "resolution": "n/a",
+   "removed": "2009-12-21",
+   "last_traded": "2012-07-05",
+   "acquirer": null,
+   "successor": null,
+   "note": "stopped trading > 400 days after removal: no position can still be open"
+  },
+  "EA": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2026-08-05",
+   "last_traded": "2026-08-04",
+   "acquirer": "An investor consortium comprising Saudi Arabia's Public Investment Fund (PIF), Silver Lake, and Affinity Partners",
+   "successor": null,
+   "note": "deal price not verified"
+  },
+  "EKDKQ-201309": {
+   "event": "unknown_exit",
+   "resolution": "unresolved",
+   "removed": "2010-12-20",
+   "last_traded": "2012-01-18",
+   "acquirer": null,
+   "successor": null,
+   "note": "no crosswalk to a removal reason"
+  },
+  "EMC-201609": {
+   "event": "stock_acquisition",
+   "resolution": "unresolved",
+   "removed": "2016-09-08",
+   "last_traded": "2016-09-06",
+   "acquirer": "Dell",
+   "successor": null,
+   "note": "acquirer label not found"
+  },
+  "EMN": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2025-11-04",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "ENDP": {
+   "event": "unknown_exit",
+   "resolution": "unresolved",
+   "removed": "2017-03-02",
+   "last_traded": "2018-03-27",
+   "acquirer": null,
+   "successor": null,
+   "note": "traded > 30 days after removal, then stopped"
+  },
+  "ENPH": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2025-09-22",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "EP-201205": {
+   "event": "stock_acquisition",
+   "resolution": "successor-linked",
+   "removed": "2012-05-25",
+   "last_traded": "2012-05-24",
+   "acquirer": "Kinder Morgan",
+   "successor": "KMI",
+   "note": "implied exchange ratio; cash component not separated"
+  },
+  "EPAM": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2026-06-02",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "EQ-200906": {
+   "event": "unknown_exit",
+   "resolution": "unresolved",
+   "removed": "2009-07-01",
+   "last_traded": "2009-06-30",
+   "acquirer": null,
+   "successor": null,
+   "note": "no crosswalk to a removal reason"
+  },
+  "ESRX-201812": {
+   "event": "stock_acquisition",
+   "resolution": "successor-linked",
+   "removed": "2018-12-24",
+   "last_traded": "2018-12-20",
+   "acquirer": "Cigna",
+   "successor": "CI",
+   "note": "implied exchange ratio; cash component not separated"
+  },
+  "ESV": {
+   "event": "exit_after_horizon",
+   "resolution": "n/a",
+   "removed": "2016-03-30",
+   "last_traded": "2018-03-07",
+   "acquirer": null,
+   "successor": null,
+   "note": "stopped trading > 400 days after removal: no position can still be open"
+  },
+  "ETFC": {
+   "event": "stock_acquisition",
+   "resolution": "successor-linked",
+   "removed": "2020-10-07",
+   "last_traded": "2020-10-01",
+   "acquirer": "Morgan Stanley",
+   "successor": "MS",
+   "note": "implied exchange ratio; cash component not separated"
+  },
+  "ETSY": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2024-09-23",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "EVHC-201810": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2018-10-11",
+   "last_traded": "2018-10-10",
+   "acquirer": "KKR",
+   "successor": null,
+   "note": "no acquirer S-4/F-4 naming the target; deal price not verified"
+  },
+  "FBIN": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2022-12-19",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "FCPT": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2015-11-11",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "FDO-201507": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2015-07-09",
+   "last_traded": "2015-07-06",
+   "acquirer": null,
+   "successor": null,
+   "note": "deal price not verified"
+  },
+  "FHN": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2013-06-24",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "FII": {
+   "event": "exit_after_horizon",
+   "resolution": "n/a",
+   "removed": "2013-01-02",
+   "last_traded": "2026-09-18",
+   "acquirer": null,
+   "successor": null,
+   "note": "stopped trading > 400 days after removal: no position can still be open"
+  },
+  "FL": {
+   "event": "exit_after_horizon",
+   "resolution": "n/a",
+   "removed": "2019-08-09",
+   "last_traded": "2025-09-05",
+   "acquirer": null,
+   "successor": null,
+   "note": "stopped trading > 400 days after removal: no position can still be open"
+  },
+  "FLIR": {
+   "event": "stock_acquisition",
+   "resolution": "successor-linked",
+   "removed": "2021-05-14",
+   "last_traded": "2021-05-13",
+   "acquirer": "Teledyne Technologies",
+   "successor": "TDY",
+   "note": "implied exchange ratio; cash component not separated"
+  },
+  "FLR": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2019-06-03",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "FLS": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2021-03-22",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "FMC": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2025-03-24",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "FOSL": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2016-01-05",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "FOX-201903": {
+   "event": "unknown_exit",
+   "resolution": "unresolved",
+   "removed": "2019-03-20",
+   "last_traded": "2019-03-19",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "FOXA-201903": {
+   "event": "unknown_exit",
+   "resolution": "unresolved",
+   "removed": "2019-03-20",
+   "last_traded": "2019-03-19",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "FRC": {
+   "event": "exit_after_horizon",
+   "resolution": "n/a",
+   "removed": "2023-05-04",
+   "last_traded": "2026-10-07",
+   "acquirer": null,
+   "successor": null,
+   "note": "stopped trading > 400 days after removal: no position can still be open"
+  },
+  "FRX-201406": {
+   "event": "stock_acquisition",
+   "resolution": "unresolved",
+   "removed": "2014-07-01",
+   "last_traded": "2014-06-30",
+   "acquirer": "Actavis",
+   "successor": null,
+   "note": "acquirer label not found"
+  },
+  "FTI": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2021-02-12",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "FTI-201701": {
+   "event": "unknown_exit",
+   "resolution": "unresolved",
+   "removed": "2017-01-17",
+   "last_traded": "2017-01-13",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "FTR": {
+   "event": "unknown_exit",
+   "resolution": "unresolved",
+   "removed": "2017-03-20",
+   "last_traded": "2018-03-07",
+   "acquirer": null,
+   "successor": null,
+   "note": "traded > 30 days after removal, then stopped"
+  },
+  "FTRE": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2023-07-06",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "GAP": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2022-02-03",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "GAS-201112": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2011-12-13",
+   "last_traded": "2011-12-09",
+   "acquirer": "Southern Company",
+   "successor": null,
+   "note": "no acquirer S-4/F-4 naming the target; deal price not verified"
+  },
+  "GAS-201606": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2016-07-01",
+   "last_traded": "2016-06-30",
+   "acquirer": "Southern Company",
+   "successor": null,
+   "note": "no acquirer S-4/F-4 naming the target; deal price not verified"
+  },
+  "GENZ-201104": {
+   "event": "stock_acquisition",
+   "resolution": "unresolved",
+   "removed": "2011-04-04",
+   "last_traded": "2011-04-08",
+   "acquirer": "Sanofi Aventis",
+   "successor": null,
+   "note": "acquirer not in the panel"
+  },
+  "GGP-201808": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2018-08-28",
+   "last_traded": "2018-08-27",
+   "acquirer": "Brookfield Property Partners",
+   "successor": null,
+   "note": "deal price not verified"
+  },
+  "GHC": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2014-09-22",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "GMCR-201603": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2016-03-07",
+   "last_traded": "2016-03-02",
+   "acquirer": "JAB Holding Company",
+   "successor": null,
+   "note": "no acquirer S-4/F-4 naming the target; deal price not verified"
+  },
+  "GME": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2016-04-25",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "GNW": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2015-11-18",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "GR-201207": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2012-07-31",
+   "last_traded": "2012-07-26",
+   "acquirer": "United Technologies",
+   "successor": null,
+   "note": "no acquirer S-4/F-4 naming the target; deal price not verified"
+  },
+  "GT": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2019-02-27",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "HAR-201703": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2017-03-16",
+   "last_traded": "2017-03-10",
+   "acquirer": "Samsung Electronics",
+   "successor": null,
+   "note": "no acquirer S-4/F-4 naming the target; deal price not verified"
+  },
+  "HBI": {
+   "event": "exit_after_horizon",
+   "resolution": "n/a",
+   "removed": "2021-12-20",
+   "last_traded": "2025-11-28",
+   "acquirer": null,
+   "successor": null,
+   "note": "stopped trading > 400 days after removal: no position can still be open"
+  },
+  "HCBK-201510": {
+   "event": "unknown_exit",
+   "resolution": "unresolved",
+   "removed": "2015-11-03",
+   "last_traded": "2015-10-30",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "HES": {
+   "event": "stock_acquisition",
+   "resolution": "successor-linked",
+   "removed": "2025-07-23",
+   "last_traded": "2025-07-17",
+   "acquirer": "Chevron",
+   "successor": "CVX",
+   "note": "implied exchange ratio; cash component not separated"
+  },
+  "HNZ-201306": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2013-06-07",
+   "last_traded": "2013-06-07",
+   "acquirer": "a consortium",
+   "successor": null,
+   "note": "deal price not verified"
+  },
+  "HOG": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2020-06-22",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "HOLX": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2026-04-09",
+   "last_traded": "2026-04-06",
+   "acquirer": "Blackstone Inc. and TPG Inc.",
+   "successor": null,
+   "note": "no acquirer S-4/F-4 naming the target; deal price not verified"
+  },
+  "HOT-201609": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2016-09-23",
+   "last_traded": "2016-09-22",
+   "acquirer": "MAR",
+   "successor": null,
+   "note": "no acquirer S-4/F-4 naming the target; deal price not verified"
+  },
+  "HP": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2020-05-22",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "HRB": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2020-09-21",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "HSH-201408": {
+   "event": "exit_after_horizon",
+   "resolution": "n/a",
+   "removed": "2012-06-29",
+   "last_traded": "2014-08-28",
+   "acquirer": null,
+   "successor": null,
+   "note": "stopped trading > 400 days after removal: no position can still be open"
+  },
+  "HSP-201509": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2015-09-03",
+   "last_traded": "2015-09-02",
+   "acquirer": null,
+   "successor": null,
+   "note": "deal price not verified"
+  },
+  "IGT-201504": {
+   "event": "unknown_exit",
+   "resolution": "unresolved",
+   "removed": "2014-06-23",
+   "last_traded": "2015-04-06",
+   "acquirer": null,
+   "successor": null,
+   "note": "traded > 30 days after removal, then stopped"
+  },
+  "INFO-202203": {
+   "event": "stock_acquisition",
+   "resolution": "successor-linked",
+   "removed": "2022-03-02",
+   "last_traded": "2022-02-25",
+   "acquirer": "S&P Global",
+   "successor": "SPGI",
+   "note": "implied exchange ratio; cash component not separated"
+  },
+  "IPG": {
+   "event": "stock_acquisition",
+   "resolution": "successor-linked",
+   "removed": "2025-11-28",
+   "last_traded": "2025-11-26",
+   "acquirer": "Omnicom Group",
+   "successor": "OMC",
+   "note": "implied exchange ratio; cash component not separated"
+  },
+  "IPGP": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2022-06-21",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "ITT": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2011-11-01",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "JAVA-201001": {
+   "event": "unknown_exit",
+   "resolution": "unresolved",
+   "removed": "2010-01-29",
+   "last_traded": "2010-01-26",
+   "acquirer": null,
+   "successor": null,
+   "note": "no crosswalk to a removal reason"
+  },
+  "JCI-201609": {
+   "event": "unknown_exit",
+   "resolution": "unresolved",
+   "removed": "2016-09-06",
+   "last_traded": "2016-09-02",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "JCP": {
+   "event": "exit_after_horizon",
+   "resolution": "n/a",
+   "removed": "2013-12-02",
+   "last_traded": "2018-03-27",
+   "acquirer": null,
+   "successor": null,
+   "note": "stopped trading > 400 days after removal: no position can still be open"
+  },
+  "JEF": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2019-09-26",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "JNPR": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2025-07-09",
+   "last_traded": "2025-07-01",
+   "acquirer": "Hewlett Packard Enterprise",
+   "successor": null,
+   "note": "no acquirer S-4/F-4 naming the target; deal price not verified"
+  },
+  "JNS-201705": {
+   "event": "exit_after_horizon",
+   "resolution": "n/a",
+   "removed": "2011-11-23",
+   "last_traded": "2017-05-26",
+   "acquirer": null,
+   "successor": null,
+   "note": "stopped trading > 400 days after removal: no position can still be open"
+  },
+  "JNY-201404": {
+   "event": "exit_after_horizon",
+   "resolution": "n/a",
+   "removed": "2009-03-04",
+   "last_traded": "2014-04-08",
+   "acquirer": null,
+   "successor": null,
+   "note": "stopped trading > 400 days after removal: no position can still be open"
+  },
+  "JOY-201704": {
+   "event": "exit_after_horizon",
+   "resolution": "n/a",
+   "removed": "2015-10-08",
+   "last_traded": "2017-04-05",
+   "acquirer": null,
+   "successor": null,
+   "note": "stopped trading > 400 days after removal: no position can still be open"
+  },
+  "JWN": {
+   "event": "exit_after_horizon",
+   "resolution": "n/a",
+   "removed": "2020-06-22",
+   "last_traded": "2025-05-20",
+   "acquirer": null,
+   "successor": null,
+   "note": "stopped trading > 400 days after removal: no position can still be open"
+  },
+  "K": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2025-12-11",
+   "last_traded": "2025-12-10",
+   "acquirer": "Mars Inc.",
+   "successor": null,
+   "note": "no acquirer S-4/F-4 naming the target; deal price not verified"
+  },
+  "KBH": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2009-12-21",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "KG-201102": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2010-12-20",
+   "last_traded": "2011-02-28",
+   "acquirer": "Pfizer",
+   "successor": null,
+   "note": "no acquirer S-4/F-4 naming the target; deal price not verified"
+  },
+  "KMX": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2025-10-31",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "KRFT-201507": {
+   "event": "unknown_exit",
+   "resolution": "unresolved",
+   "removed": "2015-07-06",
+   "last_traded": "2015-07-02",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "KSS": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2020-09-21",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "KSU": {
+   "event": "stock_acquisition",
+   "resolution": "unresolved",
+   "removed": "2021-12-14",
+   "last_traded": "2021-12-13",
+   "acquirer": "Canadian Pacific",
+   "successor": null,
+   "note": "acquirer not in the panel"
+  },
+  "KVUE": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2026-11-04",
+   "last_traded": "2026-10-30",
+   "acquirer": "S&P 500 constituent Kimberly-Clark",
+   "successor": null,
+   "note": "no acquirer S-4/F-4 naming the target; deal price not verified"
+  },
+  "LEG": {
+   "event": "exit_after_horizon",
+   "resolution": "n/a",
+   "removed": "2021-12-20",
+   "last_traded": "2026-08-26",
+   "acquirer": null,
+   "successor": null,
+   "note": "stopped trading > 400 days after removal: no position can still be open"
+  },
+  "LIFE-201402": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2014-01-24",
+   "last_traded": "2014-02-03",
+   "acquirer": "Thermo Fisher Scientific",
+   "successor": null,
+   "note": "no acquirer S-4/F-4 naming the target; deal price not verified"
+  },
+  "LKQ": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2025-12-22",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "LLL": {
+   "event": "stock_acquisition",
+   "resolution": "unresolved",
+   "removed": "2019-07-01",
+   "last_traded": "2019-06-28",
+   "acquirer": "Harris Corporation",
+   "successor": null,
+   "note": "acquirer label not found"
+  },
+  "LLTC-201703": {
+   "event": "stock_acquisition",
+   "resolution": "successor-linked",
+   "removed": "2017-03-13",
+   "last_traded": "2017-03-10",
+   "acquirer": "Analog Devices",
+   "successor": "ADI",
+   "note": "implied exchange ratio; cash component not separated"
+  },
+  "LM": {
+   "event": "exit_after_horizon",
+   "resolution": "n/a",
+   "removed": "2016-12-02",
+   "last_traded": "2020-07-31",
+   "acquirer": null,
+   "successor": null,
+   "note": "stopped trading > 400 days after removal: no position can still be open"
+  },
+  "LNC": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2023-09-18",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "LO-201506": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2015-06-12",
+   "last_traded": "2015-06-11",
+   "acquirer": null,
+   "successor": null,
+   "note": "deal price not verified"
+  },
+  "LSI-201405": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2014-05-08",
+   "last_traded": "2014-05-06",
+   "acquirer": "Avago",
+   "successor": null,
+   "note": "no acquirer S-4/F-4 naming the target; deal price not verified"
+  },
+  "LUMN": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2023-03-20",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "LVLT-201710": {
+   "event": "stock_acquisition",
+   "resolution": "unresolved",
+   "removed": "2017-10-13",
+   "last_traded": "2017-10-31",
+   "acquirer": "CenturyLink",
+   "successor": null,
+   "note": "acquirer not in the panel"
+  },
+  "LW": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2026-03-23",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "LXK-201611": {
+   "event": "exit_after_horizon",
+   "resolution": "n/a",
+   "removed": "2012-10-01",
+   "last_traded": "2016-11-28",
+   "acquirer": null,
+   "successor": null,
+   "note": "stopped trading > 400 days after removal: no position can still be open"
+  },
+  "M": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2020-04-06",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "MAC": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2019-12-23",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "MAT": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2019-06-07",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "MBC": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2022-12-19",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "MBI": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2009-12-21",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "MDP": {
+   "event": "exit_after_horizon",
+   "resolution": "n/a",
+   "removed": "2011-01-04",
+   "last_traded": "2018-03-27",
+   "acquirer": null,
+   "successor": null,
+   "note": "stopped trading > 400 days after removal: no position can still be open"
+  },
+  "MEE-201106": {
+   "event": "stock_acquisition",
+   "resolution": "unresolved",
+   "removed": "2011-06-02",
+   "last_traded": "2011-06-01",
+   "acquirer": "Alpha Natural Resources",
+   "successor": null,
+   "note": "acquirer label not found"
+  },
+  "MER-200812": {
+   "event": "unknown_exit",
+   "resolution": "unresolved",
+   "removed": "2009-01-02",
+   "last_traded": "2008-12-31",
+   "acquirer": null,
+   "successor": null,
+   "note": "no crosswalk to a removal reason"
+  },
+  "MFE-201102": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2011-03-01",
+   "last_traded": "2011-02-28",
+   "acquirer": "Intel",
+   "successor": null,
+   "note": "no acquirer S-4/F-4 naming the target; deal price not verified"
+  },
+  "MHK": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2025-12-22",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "MHS-201203": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2012-04-04",
+   "last_traded": "2012-03-30",
+   "acquirer": "Express Scripts",
+   "successor": null,
+   "note": "no acquirer S-4/F-4 naming the target; deal price not verified"
+  },
+  "MI-201107": {
+   "event": "stock_acquisition",
+   "resolution": "unresolved",
+   "removed": "2011-07-06",
+   "last_traded": "2011-07-05",
+   "acquirer": "Bank of Montreal",
+   "successor": null,
+   "note": "acquirer not in the panel"
+  },
+  "MIL-201007": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2010-07-15",
+   "last_traded": "2010-07-14",
+   "acquirer": "Merck KGaA",
+   "successor": null,
+   "note": "no acquirer S-4/F-4 naming the target; deal price not verified"
+  },
+  "MJN-201706": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2017-06-19",
+   "last_traded": "2017-06-14",
+   "acquirer": "Reckitt Benckiser",
+   "successor": null,
+   "note": "no acquirer S-4/F-4 naming the target; deal price not verified"
+  },
+  "MKTX": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2025-09-22",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "MMI-201205": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2012-05-25",
+   "last_traded": "2012-05-21",
+   "acquirer": "Google",
+   "successor": null,
+   "note": "no acquirer S-4/F-4 naming the target; deal price not verified"
+  },
+  "MNK": {
+   "event": "unknown_exit",
+   "resolution": "unresolved",
+   "removed": "2017-07-26",
+   "last_traded": "2018-03-27",
+   "acquirer": null,
+   "successor": null,
+   "note": "traded > 30 days after removal, then stopped"
+  },
+  "MOH": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2026-03-23",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "MOLX-201312": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2013-12-10",
+   "last_traded": "2013-12-06",
+   "acquirer": "Koch Industries",
+   "successor": null,
+   "note": "no acquirer S-4/F-4 naming the target; deal price not verified"
+  },
+  "MON-201806": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2018-06-07",
+   "last_traded": "2018-06-06",
+   "acquirer": "Bayer",
+   "successor": null,
+   "note": "no acquirer S-4/F-4 naming the target; deal price not verified"
+  },
+  "MRO": {
+   "event": "stock_acquisition",
+   "resolution": "successor-linked",
+   "removed": "2024-11-26",
+   "last_traded": "2024-11-21",
+   "acquirer": "ConocoPhillips",
+   "successor": "COP",
+   "note": "implied exchange ratio; cash component not separated"
+  },
+  "MTCH": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2026-03-23",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "MTLQQ-201103": {
+   "event": "unknown_exit",
+   "resolution": "unresolved",
+   "removed": "2009-06-03",
+   "last_traded": "2009-06-01",
+   "acquirer": null,
+   "successor": null,
+   "note": "no crosswalk to a removal reason"
+  },
+  "MTW": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2009-09-01",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "MUR": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2017-07-26",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "MWV-201507": {
+   "event": "unknown_exit",
+   "resolution": "unresolved",
+   "removed": "2015-07-02",
+   "last_traded": "2015-07-01",
+   "acquirer": null,
+   "successor": null,
+   "note": "no crosswalk to a removal reason"
+  },
+  "MWW-201610": {
+   "event": "exit_after_horizon",
+   "resolution": "n/a",
+   "removed": "2011-12-19",
+   "last_traded": "2016-10-31",
+   "acquirer": null,
+   "successor": null,
+   "note": "stopped trading > 400 days after removal: no position can still be open"
+  },
+  "MXIM": {
+   "event": "stock_acquisition",
+   "resolution": "successor-linked",
+   "removed": "2021-08-30",
+   "last_traded": "2021-08-25",
+   "acquirer": "Analog Devices",
+   "successor": "ADI",
+   "note": "implied exchange ratio; cash component not separated"
+  },
+  "NAVI": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2018-06-05",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "NBL": {
+   "event": "stock_acquisition",
+   "resolution": "successor-linked",
+   "removed": "2020-10-12",
+   "last_traded": "2020-10-02",
+   "acquirer": "Chevron",
+   "successor": "CVX",
+   "note": "implied exchange ratio; cash component not separated"
+  },
+  "NBR": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2015-03-23",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "NCC-200812": {
+   "event": "unknown_exit",
+   "resolution": "unresolved",
+   "removed": "2009-01-02",
+   "last_traded": "2008-12-31",
+   "acquirer": null,
+   "successor": null,
+   "note": "no crosswalk to a removal reason"
+  },
+  "NE-202102": {
+   "event": "exit_after_horizon",
+   "resolution": "n/a",
+   "removed": "2015-07-20",
+   "last_traded": "2018-03-07",
+   "acquirer": null,
+   "successor": null,
+   "note": "stopped trading > 400 days after removal: no position can still be open"
+  },
+  "NFX-201902": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2019-02-15",
+   "last_traded": "2019-02-13",
+   "acquirer": "Encana",
+   "successor": null,
+   "note": "no acquirer S-4/F-4 naming the target; deal price not verified"
+  },
+  "NKTR": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2019-10-03",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "NLSN": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2022-10-12",
+   "last_traded": "2022-10-11",
+   "acquirer": "Elliott Investment Management",
+   "successor": null,
+   "note": "no acquirer S-4/F-4 naming the target; deal price not verified"
+  },
+  "NOV": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2021-09-20",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "NOVL-201104": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2011-04-28",
+   "last_traded": "2011-04-27",
+   "acquirer": "private equity firms",
+   "successor": null,
+   "note": "deal price not verified"
+  },
+  "NSM-201109": {
+   "event": "unknown_exit",
+   "resolution": "unresolved",
+   "removed": "2011-09-26",
+   "last_traded": "2011-09-23",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "NVLS-201206": {
+   "event": "stock_acquisition",
+   "resolution": "successor-linked",
+   "removed": "2012-06-05",
+   "last_traded": "2012-06-04",
+   "acquirer": "Lam Research",
+   "successor": "LRCX",
+   "note": "implied exchange ratio; cash component not separated"
+  },
+  "NWL": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2023-09-18",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "NYT": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2010-12-20",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "NYX-201311": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2013-11-13",
+   "last_traded": "2013-11-12",
+   "acquirer": "ICE Exchange",
+   "successor": null,
+   "note": "no acquirer S-4/F-4 naming the target; deal price not verified"
+  },
+  "ODP": {
+   "event": "exit_after_horizon",
+   "resolution": "n/a",
+   "removed": "2010-12-20",
+   "last_traded": "2025-12-09",
+   "acquirer": null,
+   "successor": null,
+   "note": "stopped trading > 400 days after removal: no position can still be open"
+  },
+  "OGN": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2023-10-18",
+   "last_traded": "2026-12-10",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "OI": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2016-12-02",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "PAYC": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2026-03-23",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "PBCT": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2022-04-04",
+   "last_traded": "2022-04-01",
+   "acquirer": "M&T Bank",
+   "successor": null,
+   "note": "no acquirer S-4/F-4 naming the target; deal price not verified"
+  },
+  "PBG-201002": {
+   "event": "unknown_exit",
+   "resolution": "unresolved",
+   "removed": "2010-03-01",
+   "last_traded": "2010-02-26",
+   "acquirer": null,
+   "successor": null,
+   "note": "no crosswalk to a removal reason"
+  },
+  "PBI": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2017-03-01",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "PCL-201602": {
+   "event": "stock_acquisition",
+   "resolution": "successor-linked",
+   "removed": "2016-02-22",
+   "last_traded": "2016-02-19",
+   "acquirer": "Weyerhaeuser",
+   "successor": "WY",
+   "note": "implied exchange ratio; cash component not separated"
+  },
+  "PCP-201601": {
+   "event": "unknown_exit",
+   "resolution": "unresolved",
+   "removed": "2016-02-01",
+   "last_traded": "2016-01-29",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "PDCO": {
+   "event": "exit_after_horizon",
+   "resolution": "n/a",
+   "removed": "2018-03-19",
+   "last_traded": "2025-04-16",
+   "acquirer": null,
+   "successor": null,
+   "note": "stopped trading > 400 days after removal: no position can still be open"
+  },
+  "PENN": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2022-09-19",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "PETM-201503": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2015-03-12",
+   "last_traded": "2015-03-11",
+   "acquirer": "private equity consortium",
+   "successor": null,
+   "note": "deal price not verified"
+  },
+  "PGN-201207": {
+   "event": "stock_acquisition",
+   "resolution": "successor-linked",
+   "removed": "2012-07-02",
+   "last_traded": "2012-07-02",
+   "acquirer": "Duke Energy",
+   "successor": "DUK",
+   "note": "implied exchange ratio; cash component not separated"
+  },
+  "PLD-201106": {
+   "event": "unknown_exit",
+   "resolution": "unresolved",
+   "removed": "2011-06-03",
+   "last_traded": "2011-06-02",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "PLL-201508": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2015-08-31",
+   "last_traded": "2015-08-28",
+   "acquirer": null,
+   "successor": null,
+   "note": "deal price not verified"
+  },
+  "POM-201603": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2016-03-30",
+   "last_traded": "2016-03-23",
+   "acquirer": "Exelon",
+   "successor": null,
+   "note": "no acquirer S-4/F-4 naming the target; deal price not verified"
+  },
+  "POOL": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2026-06-22",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "PRGO": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2021-09-20",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "PTV-201011": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2010-11-17",
+   "last_traded": "2010-11-16",
+   "acquirer": "Reynolds Group Holdings",
+   "successor": null,
+   "note": "no acquirer S-4/F-4 naming the target; deal price not verified"
+  },
+  "PVH": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2022-09-19",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "PXD": {
+   "event": "stock_acquisition",
+   "resolution": "successor-linked",
+   "removed": "2024-05-08",
+   "last_traded": "2024-05-02",
+   "acquirer": "ExxonMobil",
+   "successor": "XOM",
+   "note": "implied exchange ratio; cash component not separated"
+  },
+  "Q-201103": {
+   "event": "ticker_change",
+   "resolution": "unresolved",
+   "removed": "2011-04-01",
+   "last_traded": "2011-03-31",
+   "acquirer": null,
+   "successor": null,
+   "note": "successor ticker not parsed automatically"
+  },
+  "QEP": {
+   "event": "exit_after_horizon",
+   "resolution": "n/a",
+   "removed": "2015-07-01",
+   "last_traded": "2021-03-16",
+   "acquirer": null,
+   "successor": null,
+   "note": "stopped trading > 400 days after removal: no position can still be open"
+  },
+  "QLGC-201608": {
+   "event": "exit_after_horizon",
+   "resolution": "n/a",
+   "removed": "2011-01-18",
+   "last_traded": "2016-08-15",
+   "acquirer": null,
+   "successor": null,
+   "note": "stopped trading > 400 days after removal: no position can still be open"
+  },
+  "QRVO": {
+   "event": "exit_after_horizon",
+   "resolution": "n/a",
+   "removed": "2024-12-23",
+   "last_traded": "2026-10-02",
+   "acquirer": null,
+   "successor": null,
+   "note": "stopped trading > 400 days after removal: no position can still be open"
+  },
+  "R": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2017-06-19",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "RAI-201707": {
+   "event": "stock_acquisition",
+   "resolution": "unresolved",
+   "removed": "2017-07-26",
+   "last_traded": "2017-07-24",
+   "acquirer": "British American Tobacco (NYSE MKT:BTI)",
+   "successor": null,
+   "note": "acquirer not in the panel"
+  },
+  "RDC": {
+   "event": "exit_after_horizon",
+   "resolution": "n/a",
+   "removed": "2014-08-19",
+   "last_traded": "2019-04-10",
+   "acquirer": null,
+   "successor": null,
+   "note": "stopped trading > 400 days after removal: no position can still be open"
+  },
+  "RHI": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2024-06-24",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "RHT": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2019-07-15",
+   "last_traded": "2019-07-08",
+   "acquirer": "IBM",
+   "successor": null,
+   "note": "no acquirer S-4/F-4 naming the target; deal price not verified"
+  },
+  "RIG": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2017-07-26",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "RKT": {
+   "event": "unknown_exit",
+   "resolution": "unresolved",
+   "removed": "NaT",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "ROH-200904": {
+   "event": "unknown_exit",
+   "resolution": "unresolved",
+   "removed": "2009-04-02",
+   "last_traded": "2009-04-01",
+   "acquirer": null,
+   "successor": null,
+   "note": "no crosswalk to a removal reason"
+  },
+  "RRC": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2018-06-18",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "RRD": {
+   "event": "exit_after_horizon",
+   "resolution": "n/a",
+   "removed": "2012-12-12",
+   "last_traded": "2022-02-25",
+   "acquirer": null,
+   "successor": null,
+   "note": "stopped trading > 400 days after removal: no position can still be open"
+  },
+  "RSHCQ-201510": {
+   "event": "exit_after_horizon",
+   "resolution": "n/a",
+   "removed": "2011-07-01",
+   "last_traded": "2015-02-02",
+   "acquirer": null,
+   "successor": null,
+   "note": "stopped trading > 400 days after removal: no position can still be open"
+  },
+  "RTN": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2020-04-06",
+   "last_traded": "2020-04-02",
+   "acquirer": "United Technologies corporate spin-off of Otis and Carrier and",
+   "successor": null,
+   "note": "no acquirer S-4/F-4 naming the target; deal price not verified"
+  },
+  "RX-201002": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2010-03-01",
+   "last_traded": "2010-02-25",
+   "acquirer": "affiliates of TPG Capital",
+   "successor": null,
+   "note": "deal price not verified"
+  },
+  "S-202004": {
+   "event": "exit_after_horizon",
+   "resolution": "n/a",
+   "removed": "2013-07-09",
+   "last_traded": "2020-03-31",
+   "acquirer": null,
+   "successor": null,
+   "note": "stopped trading > 400 days after removal: no position can still be open"
+  },
+  "SBNY": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2023-03-15",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "SCG-201812": {
+   "event": "stock_acquisition",
+   "resolution": "successor-linked",
+   "removed": "2019-01-02",
+   "last_traded": "2018-12-31",
+   "acquirer": "Dominion Energy",
+   "successor": "D",
+   "note": "implied exchange ratio; cash component not separated"
+  },
+  "SE-201702": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2017-02-28",
+   "last_traded": "2017-02-24",
+   "acquirer": "ENB",
+   "successor": null,
+   "note": "no acquirer S-4/F-4 naming the target; deal price not verified"
+  },
+  "SEDG": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2023-12-18",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "SEE": {
+   "event": "exit_after_horizon",
+   "resolution": "n/a",
+   "removed": "2023-12-18",
+   "last_traded": "2026-04-08",
+   "acquirer": null,
+   "successor": null,
+   "note": "stopped trading > 400 days after removal: no position can still be open"
+  },
+  "SGP-200911": {
+   "event": "stock_acquisition",
+   "resolution": "successor-linked",
+   "removed": "2009-11-06",
+   "last_traded": "2009-11-03",
+   "acquirer": "Merck & Co",
+   "successor": "MRK",
+   "note": "implied exchange ratio; cash component not separated"
+  },
+  "SHLD-201810": {
+   "event": "exit_after_horizon",
+   "resolution": "n/a",
+   "removed": "2012-09-05",
+   "last_traded": "2018-03-27",
+   "acquirer": null,
+   "successor": null,
+   "note": "stopped trading > 400 days after removal: no position can still be open"
+  },
+  "SIAL-201511": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2015-11-19",
+   "last_traded": "2015-11-17",
+   "acquirer": "Merck KGaA",
+   "successor": null,
+   "note": "no acquirer S-4/F-4 naming the target; deal price not verified"
+  },
+  "SIG": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2018-03-19",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "SII-201008": {
+   "event": "stock_acquisition",
+   "resolution": "successor-linked",
+   "removed": "2010-08-27",
+   "last_traded": "2010-08-27",
+   "acquirer": "Schlumberger",
+   "successor": "SLB",
+   "note": "implied exchange ratio; cash component not separated"
+  },
+  "SIVB": {
+   "event": "exit_after_horizon",
+   "resolution": "n/a",
+   "removed": "2023-03-15",
+   "last_traded": "2024-11-07",
+   "acquirer": null,
+   "successor": null,
+   "note": "stopped trading > 400 days after removal: no position can still be open"
+  },
+  "SLG": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2021-03-22",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "SLM": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2014-05-01",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "SN": {
+   "event": "unknown_exit",
+   "resolution": "unresolved",
+   "removed": "NaT",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "SNDK-201605": {
+   "event": "stock_acquisition",
+   "resolution": "successor-linked",
+   "removed": "2016-05-13",
+   "last_traded": "2016-05-11",
+   "acquirer": "Western Digital",
+   "successor": "WDC",
+   "note": "implied exchange ratio; cash component not separated"
+  },
+  "SNI-201803": {
+   "event": "stock_acquisition",
+   "resolution": "unresolved",
+   "removed": "2018-03-07",
+   "last_traded": "2018-03-06",
+   "acquirer": "Discovery Communications",
+   "successor": null,
+   "note": "acquirer not in the panel"
+  },
+  "SOLS": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2025-12-22",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "SOV-200901": {
+   "event": "unknown_exit",
+   "resolution": "unresolved",
+   "removed": "2009-01-30",
+   "last_traded": "2009-01-29",
+   "acquirer": null,
+   "successor": null,
+   "note": "no crosswalk to a removal reason"
+  },
+  "SPLS-201709": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2017-09-18",
+   "last_traded": "2017-09-12",
+   "acquirer": "Sycamore Partners",
+   "successor": null,
+   "note": "deal price not verified"
+  },
+  "SRCL": {
+   "event": "exit_after_horizon",
+   "resolution": "n/a",
+   "removed": "2018-12-03",
+   "last_traded": "2024-11-01",
+   "acquirer": null,
+   "successor": null,
+   "note": "stopped trading > 400 days after removal: no position can still be open"
+  },
+  "STI-201912": {
+   "event": "stock_acquisition",
+   "resolution": "unresolved",
+   "removed": "2019-12-09",
+   "last_traded": "2019-12-06",
+   "acquirer": "BB&T",
+   "successor": null,
+   "note": "acquirer not in the panel"
+  },
+  "STJ-201701": {
+   "event": "stock_acquisition",
+   "resolution": "successor-linked",
+   "removed": "2017-01-05",
+   "last_traded": "2017-01-04",
+   "acquirer": "Abbott Laboratories",
+   "successor": "ABT",
+   "note": "implied exchange ratio; cash component not separated"
+  },
+  "STR-201609": {
+   "event": "exit_after_horizon",
+   "resolution": "n/a",
+   "removed": "2010-07-01",
+   "last_traded": "2016-09-16",
+   "acquirer": null,
+   "successor": null,
+   "note": "stopped trading > 400 days after removal: no position can still be open"
+  },
+  "SUN-201210": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2012-10-05",
+   "last_traded": "2012-10-04",
+   "acquirer": "Energy Transfer Partners",
+   "successor": null,
+   "note": "deal price not verified"
+  },
+  "SUNEQ-201712": {
+   "event": "exit_after_horizon",
+   "resolution": "n/a",
+   "removed": "2011-12-19",
+   "last_traded": "2016-04-21",
+   "acquirer": null,
+   "successor": null,
+   "note": "stopped trading > 400 days after removal: no position can still be open"
+  },
+  "SVU": {
+   "event": "exit_after_horizon",
+   "resolution": "n/a",
+   "removed": "2012-05-01",
+   "last_traded": "2018-10-19",
+   "acquirer": null,
+   "successor": null,
+   "note": "stopped trading > 400 days after removal: no position can still be open"
+  },
+  "SWN": {
+   "event": "exit_after_horizon",
+   "resolution": "n/a",
+   "removed": "2017-04-04",
+   "last_traded": "2024-09-30",
+   "acquirer": null,
+   "successor": null,
+   "note": "stopped trading > 400 days after removal: no position can still be open"
+  },
+  "SWY-201501": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2015-01-27",
+   "last_traded": "2015-01-29",
+   "acquirer": "a private equity consortium",
+   "successor": null,
+   "note": "deal price not verified"
+  },
+  "TAP": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2026-09-21",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "TDC": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2017-06-19",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "TE-201606": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2016-07-01",
+   "last_traded": "2016-06-30",
+   "acquirer": "EMA",
+   "successor": null,
+   "note": "no acquirer S-4/F-4 naming the target; deal price not verified"
+  },
+  "TEG-201506": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2015-07-01",
+   "last_traded": "2015-06-29",
+   "acquirer": null,
+   "successor": null,
+   "note": "deal price not verified"
+  },
+  "TFX": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2025-03-24",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "TGNA": {
+   "event": "exit_after_horizon",
+   "resolution": "n/a",
+   "removed": "2017-06-02",
+   "last_traded": "2026-03-19",
+   "acquirer": null,
+   "successor": null,
+   "note": "stopped trading > 400 days after removal: no position can still be open"
+  },
+  "THC": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2016-04-18",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "TIE-201301": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2012-12-24",
+   "last_traded": "2013-01-07",
+   "acquirer": "Precision Cast Parts",
+   "successor": null,
+   "note": "no acquirer S-4/F-4 naming the target; deal price not verified"
+  },
+  "TIF": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2021-01-07",
+   "last_traded": "2021-01-06",
+   "acquirer": "LVMH Moet Hennessy-Louis Vuitton SE",
+   "successor": null,
+   "note": "no acquirer S-4/F-4 naming the target; deal price not verified"
+  },
+  "TLAB-201312": {
+   "event": "exit_after_horizon",
+   "resolution": "n/a",
+   "removed": "2011-12-21",
+   "last_traded": "2013-12-03",
+   "acquirer": null,
+   "successor": null,
+   "note": "stopped trading > 400 days after removal: no position can still be open"
+  },
+  "TRIP": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2019-12-23",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "TSS": {
+   "event": "stock_acquisition",
+   "resolution": "successor-linked",
+   "removed": "2019-09-23",
+   "last_traded": "2019-09-17",
+   "acquirer": "Global Payments",
+   "successor": "GPN",
+   "note": "implied exchange ratio; cash component not separated"
+  },
+  "TTD": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2026-09-21",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "TWC-201605": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2016-05-18",
+   "last_traded": "2016-05-17",
+   "acquirer": "Charter",
+   "successor": null,
+   "note": "no acquirer S-4/F-4 naming the target; deal price not verified"
+  },
+  "TWTR": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2022-11-01",
+   "last_traded": "2022-10-27",
+   "acquirer": "Elon Musk",
+   "successor": null,
+   "note": "no acquirer S-4/F-4 naming the target; deal price not verified"
+  },
+  "TWX-201806": {
+   "event": "stock_acquisition",
+   "resolution": "successor-linked",
+   "removed": "2018-06-20",
+   "last_traded": "2018-06-14",
+   "acquirer": "AT&T",
+   "successor": "T",
+   "note": "implied exchange ratio; cash component not separated"
+  },
+  "UA": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2022-06-21",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "UAA": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2022-06-21",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "UNM": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2021-09-20",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "URBN": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2017-03-20",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "UST-200901": {
+   "event": "unknown_exit",
+   "resolution": "unresolved",
+   "removed": "2009-01-06",
+   "last_traded": "2009-01-05",
+   "acquirer": null,
+   "successor": null,
+   "note": "no crosswalk to a removal reason"
+  },
+  "VAR": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2021-04-20",
+   "last_traded": "2021-04-14",
+   "acquirer": "Siemens Healthineers",
+   "successor": null,
+   "note": "no acquirer S-4/F-4 naming the target; deal price not verified"
+  },
+  "VFC": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2024-04-03",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "VIAB": {
+   "event": "stock_acquisition",
+   "resolution": "unresolved",
+   "removed": "2019-12-05",
+   "last_traded": "2019-12-04",
+   "acquirer": "CBS",
+   "successor": null,
+   "note": "acquirer not in the panel"
+  },
+  "VIAV": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2013-12-23",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "VNO": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2023-01-05",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "VNT": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2021-03-22",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "WB-200812": {
+   "event": "stock_acquisition",
+   "resolution": "successor-linked",
+   "removed": "2009-01-02",
+   "last_traded": "2008-12-31",
+   "acquirer": "Wells Fargo",
+   "successor": "WFC",
+   "note": "implied exchange ratio; cash component not separated"
+  },
+  "WBA": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2025-08-28",
+   "last_traded": "2025-08-27",
+   "acquirer": "Sycamore Partners",
+   "successor": null,
+   "note": "deal price not verified"
+  },
+  "WBD": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2026-10-06",
+   "last_traded": "2026-10-05",
+   "acquirer": null,
+   "successor": null,
+   "note": "no acquirer S-4/F-4 naming the target; deal price not verified"
+  },
+  "WCG": {
+   "event": "stock_acquisition",
+   "resolution": "successor-linked",
+   "removed": "2020-01-28",
+   "last_traded": "2020-01-23",
+   "acquirer": "Centene",
+   "successor": "CNC",
+   "note": "implied exchange ratio; cash component not separated"
+  },
+  "WFM-201708": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2017-08-29",
+   "last_traded": "2017-08-25",
+   "acquirer": "Amazon",
+   "successor": null,
+   "note": "no acquirer S-4/F-4 naming the target; deal price not verified"
+  },
+  "WFT": {
+   "event": "exit_after_horizon",
+   "resolution": "n/a",
+   "removed": "2009-02-26",
+   "last_traded": "2019-12-13",
+   "acquirer": null,
+   "successor": null,
+   "note": "stopped trading > 400 days after removal: no position can still be open"
+  },
+  "WHR": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2024-03-18",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "WIN": {
+   "event": "exit_after_horizon",
+   "resolution": "n/a",
+   "removed": "2015-04-07",
+   "last_traded": "2018-03-07",
+   "acquirer": null,
+   "successor": null,
+   "note": "stopped trading > 400 days after removal: no position can still be open"
+  },
+  "WPX": {
+   "event": "exit_after_horizon",
+   "resolution": "n/a",
+   "removed": "2014-03-24",
+   "last_traded": "2021-01-06",
+   "acquirer": null,
+   "successor": null,
+   "note": "stopped trading > 400 days after removal: no position can still be open"
+  },
+  "WRK": {
+   "event": "unknown_exit",
+   "resolution": "unresolved",
+   "removed": "2024-07-08",
+   "last_traded": "2024-07-05",
+   "acquirer": null,
+   "successor": null,
+   "note": "no crosswalk to a removal reason"
+  },
+  "WU": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2021-12-20",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "WYE-200910": {
+   "event": "unknown_exit",
+   "resolution": "unresolved",
+   "removed": "2009-10-16",
+   "last_traded": "2009-10-15",
+   "acquirer": null,
+   "successor": null,
+   "note": "no crosswalk to a removal reason"
+  },
+  "WYND": {
+   "event": "exit_after_horizon",
+   "resolution": "n/a",
+   "removed": "2018-05-31",
+   "last_traded": "2026-09-18",
+   "acquirer": null,
+   "successor": null,
+   "note": "stopped trading > 400 days after removal: no position can still be open"
+  },
+  "X": {
+   "event": "exit_after_horizon",
+   "resolution": "n/a",
+   "removed": "2014-07-02",
+   "last_traded": "2025-06-17",
+   "acquirer": null,
+   "successor": null,
+   "note": "stopped trading > 400 days after removal: no position can still be open"
+  },
+  "XEC": {
+   "event": "exit_after_horizon",
+   "resolution": "n/a",
+   "removed": "2020-03-02",
+   "last_traded": "2021-09-30",
+   "acquirer": null,
+   "successor": null,
+   "note": "stopped trading > 400 days after removal: no position can still be open"
+  },
+  "XL-201809": {
+   "event": "cash_acquisition",
+   "resolution": "inferred",
+   "removed": "2018-09-17",
+   "last_traded": "2018-09-11",
+   "acquirer": "Axa",
+   "successor": null,
+   "note": "no acquirer S-4/F-4 naming the target; deal price not verified"
+  },
+  "XLNX": {
+   "event": "stock_acquisition",
+   "resolution": "successor-linked",
+   "removed": "2022-02-15",
+   "last_traded": "2022-02-11",
+   "acquirer": "Advanced Micro Devices",
+   "successor": "AMD",
+   "note": "implied exchange ratio; cash component not separated"
+  },
+  "XRAY": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2024-04-03",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "XRX": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2021-03-22",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  },
+  "XTO-201006": {
+   "event": "stock_acquisition",
+   "resolution": "successor-linked",
+   "removed": "2010-06-28",
+   "last_traded": "2010-06-25",
+   "acquirer": "ExxonMobil",
+   "successor": "XOM",
+   "note": "implied exchange ratio; cash component not separated"
+  },
+  "ZION": {
+   "event": "still_listed",
+   "resolution": "n/a",
+   "removed": "2024-03-18",
+   "last_traded": "2026-12-16",
+   "acquirer": null,
+   "successor": null,
+   "note": null
+  }
+ },
+ "membership_crosscheck": {
+  "sources": {
+   "johnbrick": "membership_intervals.parquet (release 'data'); CRSP-based before 1996, Wikipedia replay after 2019",
+   "chinobing": "sp_500_historical_components.csv (snapshot per change date)",
+   "thuningxu": "sp500_components_history.csv (snapshot per change date)",
+   "ours": "Wikipedia current list + changes table, reverse walk"
+  },
+  "by_year_mean": {
+   "2009": {
+    "n_ours": 499.0,
+    "n_johnbrick": 498.8,
+    "n_chinobing": 444.2,
+    "n_thuningxu": 498.8,
+    "ours_vs_jb": 64.2,
+    "chinobing_vs_jb": 54.6,
+    "thuningxu_vs_jb": 0.0
+   },
+   "2010": {
+    "n_ours": 499.0,
+    "n_johnbrick": 498.1,
+    "n_chinobing": 445.6,
+    "n_thuningxu": 498.0,
+    "ours_vs_jb": 49.1,
+    "chinobing_vs_jb": 52.5,
+    "thuningxu_vs_jb": 0.1
+   },
+   "2011": {
+    "n_ours": 498.1,
+    "n_johnbrick": 497.0,
+    "n_chinobing": 448.5,
+    "n_thuningxu": 497.0,
+    "ours_vs_jb": 43.1,
+    "chinobing_vs_jb": 48.5,
+    "thuningxu_vs_jb": 0.0
+   },
+   "2012": {
+    "n_ours": 498.2,
+    "n_johnbrick": 497.0,
+    "n_chinobing": 455.3,
+    "n_thuningxu": 497.0,
+    "ours_vs_jb": 36.8,
+    "chinobing_vs_jb": 41.7,
+    "thuningxu_vs_jb": 0.0
+   },
+   "2013": {
+    "n_ours": 499.0,
+    "n_johnbrick": 497.0,
+    "n_chinobing": 459.5,
+    "n_thuningxu": 497.0,
+    "ours_vs_jb": 29.8,
+    "chinobing_vs_jb": 37.5,
+    "thuningxu_vs_jb": 0.0
+   },
+   "2014": {
+    "n_ours": 500.2,
+    "n_johnbrick": 498.2,
+    "n_chinobing": 463.4,
+    "n_thuningxu": 498.2,
+    "ours_vs_jb": 23.8,
+    "chinobing_vs_jb": 34.8,
+    "thuningxu_vs_jb": 0.0
+   },
+   "2015": {
+    "n_ours": 501.6,
+    "n_johnbrick": 500.8,
+    "n_chinobing": 467.0,
+    "n_thuningxu": 500.8,
+    "ours_vs_jb": 23.1,
+    "chinobing_vs_jb": 33.8,
+    "thuningxu_vs_jb": 0.1
+   },
+   "2016": {
+    "n_ours": 502.0,
+    "n_johnbrick": 504.1,
+    "n_chinobing": 478.5,
+    "n_thuningxu": 504.1,
+    "ours_vs_jb": 19.8,
+    "chinobing_vs_jb": 25.6,
+    "thuningxu_vs_jb": 0.0
+   },
+   "2017": {
+    "n_ours": 502.4,
+    "n_johnbrick": 505.0,
+    "n_chinobing": 488.2,
+    "n_thuningxu": 504.9,
+    "ours_vs_jb": 15.9,
+    "chinobing_vs_jb": 16.8,
+    "thuningxu_vs_jb": 0.1
+   },
+   "2018": {
+    "n_ours": 503.0,
+    "n_johnbrick": 505.0,
+    "n_chinobing": 494.2,
+    "n_thuningxu": 504.8,
+    "ours_vs_jb": 11.7,
+    "chinobing_vs_jb": 10.8,
+    "thuningxu_vs_jb": 0.2
+   },
+   "2019": {
+    "n_ours": 503.0,
+    "n_johnbrick": 505.0,
+    "n_chinobing": 497.2,
+    "n_thuningxu": 505.0,
+    "ours_vs_jb": 6.7,
+    "chinobing_vs_jb": 7.8,
+    "thuningxu_vs_jb": 0.0
+   },
+   "2020": {
+    "n_ours": 502.8,
+    "n_johnbrick": 504.2,
+    "n_chinobing": 500.4,
+    "n_thuningxu": 504.2,
+    "ours_vs_jb": 5.3,
+    "chinobing_vs_jb": 3.8,
+    "thuningxu_vs_jb": 0.0
+   },
+   "2021": {
+    "n_ours": 503.0,
+    "n_johnbrick": 504.0,
+    "n_chinobing": 501.0,
+    "n_thuningxu": 504.0,
+    "ours_vs_jb": 5.0,
+    "chinobing_vs_jb": 3.0,
+    "thuningxu_vs_jb": 0.0
+   },
+   "2022": {
+    "n_ours": 501.7,
+    "n_johnbrick": 502.7,
+    "n_chinobing": 498.8,
+    "n_thuningxu": 502.7,
+    "ours_vs_jb": 5.0,
+    "chinobing_vs_jb": 3.9,
+    "thuningxu_vs_jb": 0.0
+   },
+   "2023": {
+    "n_ours": 501.0,
+    "n_johnbrick": 502.0,
+    "n_chinobing": 500.6,
+    "n_thuningxu": 502.0,
+    "ours_vs_jb": 5.0,
+    "chinobing_vs_jb": 2.6,
+    "thuningxu_vs_jb": 2.2
+   },
+   "2024": {
+    "n_ours": 501.1,
+    "n_johnbrick": 502.1,
+    "n_chinobing": 502.0,
+    "n_thuningxu": 502.1,
+    "ours_vs_jb": 4.0,
+    "chinobing_vs_jb": 2.1,
+    "thuningxu_vs_jb": 2.0
+   },
+   "2025": {
+    "n_ours": 501.0,
+    "n_johnbrick": 502.0,
+    "n_chinobing": 501.9,
+    "n_thuningxu": 502.0,
+    "ours_vs_jb": 3.0,
+    "chinobing_vs_jb": 2.2,
+    "thuningxu_vs_jb": 2.3
+   },
+   "2026": {
+    "n_ours": 500.2,
+    "n_johnbrick": 502.0,
+    "n_chinobing": 502.0,
+    "n_thuningxu": 502.0,
+    "ours_vs_jb": 2.4,
+    "chinobing_vs_jb": 0.0,
+    "thuningxu_vs_jb": 7.3
+   }
+  },
+  "discrepancies": [
+   {
+    "ticker": "MCK",
+    "in_sources": [
+     "chinobing",
+     "johnbrick",
+     "thuningxu"
+    ],
+    "months": 215,
+    "first": "2009-01-30",
+    "last": "2026-11-30"
+   },
+   {
+    "ticker": "T",
+    "in_sources": [
+     "chinobing",
+     "johnbrick",
+     "thuningxu"
+    ],
+    "months": 215,
+    "first": "2009-01-30",
+    "last": "2026-11-30"
+   },
+   {
+    "ticker": "ECHO",
+    "in_sources": [
+     "ours"
+    ],
+    "months": 206,
+    "first": "2009-01-30",
+    "last": "2026-02-27"
+   },
+   {
+    "ticker": "SW",
+    "in_sources": [
+     "ours"
+    ],
+    "months": 186,
+    "first": "2009-01-30",
+    "last": "2024-06-28"
+   },
+   {
+    "ticker": "DOW",
+    "in_sources": [
+     "johnbrick",
+     "ours",
+     "thuningxu"
+    ],
+    "months": 153,
+    "first": "2009-01-30",
+    "last": "2023-04-28"
+   },
+   {
+    "ticker": "DOC",
+    "in_sources": [
+     "johnbrick",
+     "ours",
+     "thuningxu"
+    ],
+    "months": 130,
+    "first": "2009-01-30",
+    "last": "2019-10-31"
+   },
+   {
+    "ticker": "BKR",
+    "in_sources": [
+     "johnbrick",
+     "ours",
+     "thuningxu"
+    ],
+    "months": 129,
+    "first": "2009-01-30",
+    "last": "2019-09-30"
+   },
+   {
+    "ticker": "LLL",
+    "in_sources": [
+     "johnbrick",
+     "ours",
+     "thuningxu"
+    ],
+    "months": 126,
+    "first": "2009-01-30",
+    "last": "2019-06-28"
+   },
+   {
+    "ticker": "FOXA",
+    "in_sources": [
+     "johnbrick",
+     "thuningxu"
+    ],
+    "months": 122,
+    "first": "2009-01-30",
+    "last": "2019-02-28"
+   },
+   {
+    "ticker": "TFCF",
+    "in_sources": [
+     "ours"
+    ],
+    "months": 122,
+    "first": "2009-01-30",
+    "last": "2019-02-28"
+   },
+   {
+    "ticker": "TFCFA",
+    "in_sources": [
+     "ours"
+    ],
+    "months": 122,
+    "first": "2009-01-30",
+    "last": "2019-02-28"
+   },
+   {
+    "ticker": "LIN",
+    "in_sources": [
+     "johnbrick",
+     "ours",
+     "thuningxu"
+    ],
+    "months": 117,
+    "first": "2009-01-30",
+    "last": "2018-09-28"
+   },
+   {
+    "ticker": "XL",
+    "in_sources": [
+     "johnbrick",
+     "ours",
+     "thuningxu"
+    ],
+    "months": 116,
+    "first": "2009-01-30",
+    "last": "2018-08-31"
+   },
+   {
+    "ticker": "KDP",
+    "in_sources": [
+     "chinobing",
+     "johnbrick",
+     "thuningxu"
+    ],
+    "months": 114,
+    "first": "2009-01-30",
+    "last": "2018-06-29"
+   },
+   {
+    "ticker": "DPS",
+    "in_sources": [
+     "ours"
+    ],
+    "months": 114,
+    "first": "2009-01-30",
+    "last": "2018-06-29"
+   },
+   {
+    "ticker": "MON",
+    "in_sources": [
+     "johnbrick",
+     "ours",
+     "thuningxu"
+    ],
+    "months": 113,
+    "first": "2009-01-30",
+    "last": "2018-05-31"
+   },
+   {
+    "ticker": "WYN",
+    "in_sources": [
+     "ours"
+    ],
+    "months": 112,
+    "first": "2009-01-30",
+    "last": "2018-04-30"
+   },
+   {
+    "ticker": "TT",
+    "in_sources": [
+     "johnbrick",
+     "ours",
+     "thuningxu"
+    ],
+    "months": 112,
+    "first": "2010-11-30",
+    "last": "2020-02-28"
+   },
+   {
+    "ticker": "WYND",
+    "in_sources": [
+     "johnbrick",
+     "thuningxu"
+    ],
+    "months": 112,
+    "first": "2009-01-30",
+    "last": "2018-04-30"
+   },
+   {
+    "ticker": "CHK",
+    "in_sources": [
+     "johnbrick",
+     "ours",
+     "thuningxu"
+    ],
+    "months": 110,
+    "first": "2009-01-30",
+    "last": "2018-02-28"
+   },
+   {
+    "ticker": "WRK",
+    "in_sources": [
+     "chinobing",
+     "johnbrick",
+     "thuningxu"
+    ],
+    "months": 108,
+    "first": "2015-07-31",
+    "last": "2024-06-28"
+   },
+   {
+    "ticker": "AN",
+    "in_sources": [
+     "chinobing",
+     "johnbrick",
+     "thuningxu"
+    ],
+    "months": 103,
+    "first": "2009-01-30",
+    "last": "2017-07-31"
+   },
+   {
+    "ticker": "AABA",
+    "in_sources": [
+     "johnbrick",
+     "thuningxu"
+    ],
+    "months": 101,
+    "first": "2009-01-30",
+    "last": "2017-05-31"
+   },
+   {
+    "ticker": "YHOO",
+    "in_sources": [
+     "ours"
+    ],
+    "months": 101,
+    "first": "2009-01-30",
+    "last": "2017-05-31"
+   },
+   {
+    "ticker": "DNB",
+    "in_sources": [
+     "johnbrick",
+     "ours",
+     "thuningxu"
+    ],
+    "months": 99,
+    "first": "2009-01-30",
+    "last": "2017-03-31"
+   },
+   {
+    "ticker": "HAR",
+    "in_sources": [
+     "johnbrick",
+     "ours",
+     "thuningxu"
+    ],
+    "months": 98,
+    "first": "2009-01-30",
+    "last": "2017-02-28"
+   },
+   {
+    "ticker": "SE",
+    "in_sources": [
+     "johnbrick",
+     "ours",
+     "thuningxu"
+    ],
+    "months": 97,
+    "first": "2009-01-30",
+    "last": "2017-01-31"
+   },
+   {
+    "ticker": "AA",
+    "in_sources": [
+     "ours"
+    ],
+    "months": 94,
+    "first": "2009-01-30",
+    "last": "2016-10-31"
+   },
+   {
+    "ticker": "HWM",
+    "in_sources": [
+     "johnbrick",
+     "thuningxu"
+    ],
+    "months": 94,
+    "first": "2009-01-30",
+    "last": "2016-10-31"
+   },
+   {
+    "ticker": "HOT",
+    "in_sources": [
+     "johnbrick",
+     "ours",
+     "thuningxu"
+    ],
+    "months": 92,
+    "first": "2009-01-30",
+    "last": "2016-08-31"
+   },
+   {
+    "ticker": "EMC",
+    "in_sources": [
+     "johnbrick",
+     "ours",
+     "thuningxu"
+    ],
+    "months": 92,
+    "first": "2009-01-30",
+    "last": "2016-08-31"
+   },
+   {
+    "ticker": "DO",
+    "in_sources": [
+     "johnbrick",
+     "ours",
+     "thuningxu"
+    ],
+    "months": 91,
+    "first": "2009-02-27",
+    "last": "2016-08-31"
+   },
+   {
+    "ticker": "GAS",
+    "in_sources": [
+     "johnbrick",
+     "ours",
+     "thuningxu"
+    ],
+    "months": 90,
+    "first": "2009-01-30",
+    "last": "2016-06-30"
+   },
+   {
+    "ticker": "CCE",
+    "in_sources": [
+     "johnbrick",
+     "ours",
+     "thuningxu"
+    ],
+    "months": 88,
+    "first": "2009-01-30",
+    "last": "2016-04-29"
+   },
+   {
+    "ticker": "POM",
+    "in_sources": [
+     "johnbrick",
+     "ours",
+     "thuningxu"
+    ],
+    "months": 86,
+    "first": "2009-01-30",
+    "last": "2016-02-29"
+   },
+   {
+    "ticker": "PCP",
+    "in_sources": [
+     "johnbrick",
+     "ours",
+     "thuningxu"
+    ],
+    "months": 85,
+    "first": "2009-01-30",
+    "last": "2016-01-29"
+   },
+   {
+    "ticker": "PCL",
+    "in_sources": [
+     "johnbrick",
+     "ours",
+     "thuningxu"
+    ],
+    "months": 85,
+    "first": "2009-01-30",
+    "last": "2016-01-29"
+   },
+   {
+    "ticker": "URBN",
+    "in_sources": [
+     "johnbrick",
+     "ours",
+     "thuningxu"
+    ],
+    "months": 85,
+    "first": "2010-02-26",
+    "last": "2017-02-28"
+   },
+   {
+    "ticker": "ACE",
+    "in_sources": [
+     "ours"
+    ],
+    "months": 84,
+    "first": "2009-01-30",
+    "last": "2015-12-31"
+   },
+   {
+    "ticker": "CSC",
+    "in_sources": [
+     "ours"
+    ],
+    "months": 83,
+    "first": "2009-01-30",
+    "last": "2015-11-30"
+   },
+   {
+    "ticker": "ALTR",
+    "in_sources": [
+     "johnbrick",
+     "ours",
+     "thuningxu"
+    ],
+    "months": 83,
+    "first": "2009-01-30",
+    "last": "2015-11-30"
+   },
+   {
+    "ticker": "DXC",
+    "in_sources": [
+     "chinobing",
+     "johnbrick",
+     "thuningxu"
+    ],
+    "months": 83,
+    "first": "2009-01-30",
+    "last": "2015-11-30"
+   },
+   {
+    "ticker": "PLL",
+    "in_sources": [
+     "johnbrick",
+     "ours",
+     "thuningxu"
+    ],
+    "months": 79,
+    "first": "2009-01-30",
+    "last": "2015-07-31"
+   },
+   {
+    "ticker": "DTV",
+    "in_sources": [
+     "johnbrick",
+     "ours",
+     "thuningxu"
+    ],
+    "months": 78,
+    "first": "2009-01-30",
+    "last": "2015-06-30"
+   },
+   {
+    "ticker": "MWV",
+    "in_sources": [
+     "chinobing",
+     "johnbrick",
+     "thuningxu"
+    ],
+    "months": 78,
+    "first": "2009-01-30",
+    "last": "2015-06-30"
+   },
+   {
+    "ticker": "TEG",
+    "in_sources": [
+     "johnbrick",
+     "ours",
+     "thuningxu"
+    ],
+    "months": 77,
+    "first": "2009-01-30",
+    "last": "2015-05-29"
+   },
+   {
+    "ticker": "AGN",
+    "in_sources": [
+     "johnbrick",
+     "ours",
+     "thuningxu"
+    ],
+    "months": 74,
+    "first": "2009-01-30",
+    "last": "2015-02-27"
+   },
+   {
+    "ticker": "TYC",
+    "in_sources": [
+     "ours"
+    ],
+    "months": 73,
+    "first": "2010-08-31",
+    "last": "2016-08-31"
+   },
+   {
+    "ticker": "BTUUQ",
+    "in_sources": [
+     "chinobing",
+     "johnbrick",
+     "thuningxu"
+    ],
+    "months": 68,
+    "first": "2009-01-30",
+    "last": "2014-08-29"
+   },
+   {
+    "ticker": "BTU",
+    "in_sources": [
+     "ours"
+    ],
+    "months": 68,
+    "first": "2009-01-30",
+    "last": "2014-08-29"
+   },
+   {
+    "ticker": "UAA",
+    "in_sources": [
+     "ours"
+    ],
+    "months": 64,
+    "first": "2009-01-30",
+    "last": "2014-04-30"
+   },
+   {
+    "ticker": "BEAM",
+    "in_sources": [
+     "johnbrick",
+     "ours",
+     "thuningxu"
+    ],
+    "months": 64,
+    "first": "2009-01-30",
+    "last": "2014-04-30"
+   },
+   {
+    "ticker": "GOOGL",
+    "in_sources": [
+     "chinobing",
+     "johnbrick",
+     "thuningxu"
+    ],
+    "months": 63,
+    "first": "2009-01-30",
+    "last": "2014-03-31"
+   },
+   {
+    "ticker": "GOOG",
+    "in_sources": [
+     "ours"
+    ],
+    "months": 63,
+    "first": "2009-01-30",
+    "last": "2014-03-31"
+   },
+   {
+    "ticker": "AGN",
+    "in_sources": [
+     "johnbrick",
+     "thuningxu"
+    ],
+    "months": 62,
+    "first": "2015-03-31",
+    "last": "2020-04-30"
+   },
+   {
+    "ticker": "LIFE",
+    "in_sources": [
+     "johnbrick",
+     "ours",
+     "thuningxu"
+    ],
+    "months": 60,
+    "first": "2009-01-30",
+    "last": "2013-12-31"
+   },
+   {
+    "ticker": "VIAV",
+    "in_sources": [
+     "chinobing",
+     "johnbrick",
+     "thuningxu"
+    ],
+    "months": 59,
+    "first": "2009-01-30",
+    "last": "2013-11-29"
+   },
+   {
+    "ticker": "JDSU",
+    "in_sources": [
+     "ours"
+    ],
+    "months": 59,
+    "first": "2009-01-30",
+    "last": "2013-11-29"
+   },
+   {
+    "ticker": "DELL",
+    "in_sources": [
+     "johnbrick",
+     "ours",
+     "thuningxu"
+    ],
+    "months": 57,
+    "first": "2009-01-30",
+    "last": "2013-09-30"
+   },
+   {
+    "ticker": "BMC",
+    "in_sources": [
+     "johnbrick",
+     "ours",
+     "thuningxu"
+    ],
+    "months": 56,
+    "first": "2009-01-30",
+    "last": "2013-08-30"
+   },
+   {
+    "ticker": "NE",
+    "in_sources": [
+     "johnbrick",
+     "ours",
+     "thuningxu"
+    ],
+    "months": 56,
+    "first": "2009-01-30",
+    "last": "2015-06-30"
+   },
+   {
+    "ticker": "S",
+    "in_sources": [
+     "johnbrick",
+     "ours",
+     "thuningxu"
+    ],
+    "months": 54,
+    "first": "2009-01-30",
+    "last": "2013-06-28"
+   },
+   {
+    "ticker": "CEG",
+    "in_sources": [
+     "johnbrick",
+     "ours",
+     "thuningxu"
+    ],
+    "months": 53,
+    "first": "2009-01-30",
+    "last": "2023-04-28"
+   },
+   {
+    "ticker": "CVH",
+    "in_sources": [
+     "johnbrick",
+     "ours",
+     "thuningxu"
+    ],
+    "months": 52,
+    "first": "2009-01-30",
+    "last": "2013-04-30"
+   },
+   {
+    "ticker": "FOXA",
+    "in_sources": [
+     "johnbrick",
+     "ours",
+     "thuningxu"
+    ],
+    "months": 50,
+    "first": "2019-03-29",
+    "last": "2023-04-28"
+   },
+   {
+    "ticker": "FOX",
+    "in_sources": [
+     "johnbrick",
+     "ours",
+     "thuningxu"
+    ],
+    "months": 50,
+    "first": "2019-03-29",
+    "last": "2023-04-28"
+   },
+   {
+    "ticker": "TMUS",
+    "in_sources": [
+     "chinobing",
+     "johnbrick",
+     "thuningxu"
+    ],
+    "months": 47,
+    "first": "2009-06-30",
+    "last": "2013-04-30"
+   },
+   {
+    "ticker": "PCS",
+    "in_sources": [
+     "ours"
+    ],
+    "months": 46,
+    "first": "2009-06-30",
+    "last": "2013-03-28"
+   },
+   {
+    "ticker": "DV",
+    "in_sources": [
+     "ours"
+    ],
+    "months": 45,
+    "first": "2009-01-30",
+    "last": "2012-09-28"
+   },
+   {
+    "ticker": "SUN",
+    "in_sources": [
+     "johnbrick",
+     "thuningxu"
+    ],
+    "months": 45,
+    "first": "2009-01-30",
+    "last": "2012-09-28"
+   },
+   {
+    "ticker": "SAI",
+    "in_sources": [
+     "ours"
+    ],
+    "months": 45,
+    "first": "2009-12-31",
+    "last": "2013-08-30"
+   },
+   {
+    "ticker": "LDOS",
+    "in_sources": [
+     "chinobing",
+     "johnbrick",
+     "thuningxu"
+    ],
+    "months": 45,
+    "first": "2009-12-31",
+    "last": "2013-08-30"
+   },
+   {
+    "ticker": "FOSL",
+    "in_sources": [
+     "johnbrick",
+     "ours",
+     "thuningxu"
+    ],
+    "months": 45,
+    "first": "2012-04-30",
+    "last": "2015-12-31"
+   },
+   {
+    "ticker": "RIG",
+    "in_sources": [
+     "johnbrick",
+     "ours",
+     "thuningxu"
+    ],
+    "months": 45,
+    "first": "2013-10-31",
+    "last": "2017-06-30"
+   },
+   {
+    "ticker": "SHLD",
+    "in_sources": [
+     "johnbrick",
+     "ours",
+     "thuningxu"
+    ],
+    "months": 44,
+    "first": "2009-01-30",
+    "last": "2012-08-31"
+   },
+   {
+    "ticker": "ADT",
+    "in_sources": [
+     "johnbrick",
+     "ours",
+     "thuningxu"
+    ],
+    "months": 43,
+    "first": "2012-10-31",
+    "last": "2016-04-29"
+   },
+   {
+    "ticker": "PGN",
+    "in_sources": [
+     "johnbrick",
+     "ours",
+     "thuningxu"
+    ],
+    "months": 42,
+    "first": "2009-01-30",
+    "last": "2012-06-29"
+   },
+   {
+    "ticker": "FOX",
+    "in_sources": [
+     "johnbrick",
+     "thuningxu"
+    ],
+    "months": 42,
+    "first": "2015-09-30",
+    "last": "2019-02-28"
+   },
+   {
+    "ticker": "NVLS",
+    "in_sources": [
+     "johnbrick",
+     "ours",
+     "thuningxu"
+    ],
+    "months": 41,
+    "first": "2009-01-30",
+    "last": "2012-05-31"
+   },
+   {
+    "ticker": "SLE",
+    "in_sources": [
+     "ours"
+    ],
+    "months": 41,
+    "first": "2009-01-30",
+    "last": "2012-05-31"
+   },
+   {
+    "ticker": "HWM",
+    "in_sources": [
+     "johnbrick",
+     "ours",
+     "thuningxu"
+    ],
+    "months": 41,
+    "first": "2016-11-30",
+    "last": "2020-03-31"
+   },
+   {
+    "ticker": "HSH",
+    "in_sources": [
+     "johnbrick",
+     "thuningxu"
+    ],
+    "months": 41,
+    "first": "2009-01-30",
+    "last": "2012-05-31"
+   },
+   {
+    "ticker": "ATGE",
+    "in_sources": [
+     "chinobing",
+     "johnbrick",
+     "thuningxu"
+    ],
+    "months": 40,
+    "first": "2009-06-30",
+    "last": "2012-09-28"
+   },
+   {
+    "ticker": "CPWR",
+    "in_sources": [
+     "johnbrick",
+     "ours",
+     "thuningxu"
+    ],
+    "months": 36,
+    "first": "2009-01-30",
+    "last": "2011-12-30"
+   },
+   {
+    "ticker": "WFR",
+    "in_sources": [
+     "ours"
+    ],
+    "months": 35,
+    "first": "2009-01-30",
+    "last": "2011-11-30"
+   },
+   {
+    "ticker": "AKS",
+    "in_sources": [
+     "johnbrick",
+     "ours",
+     "thuningxu"
+    ],
+    "months": 35,
+    "first": "2009-01-30",
+    "last": "2011-11-30"
+   },
+   {
+    "ticker": "SUNEQ",
+    "in_sources": [
+     "johnbrick",
+     "thuningxu"
+    ],
+    "months": 35,
+    "first": "2009-01-30",
+    "last": "2011-11-30"
+   },
+   {
+    "ticker": "MNK",
+    "in_sources": [
+     "johnbrick",
+     "ours",
+     "thuningxu"
+    ],
+    "months": 35,
+    "first": "2014-08-29",
+    "last": "2017-06-30"
+   },
+   {
+    "ticker": "ITT",
+    "in_sources": [
+     "chinobing",
+     "johnbrick",
+     "thuningxu"
+    ],
+    "months": 34,
+    "first": "2009-01-30",
+    "last": "2011-10-31"
+   },
+   {
+    "ticker": "ITT |",
+    "in_sources": [
+     "ours"
+    ],
+    "months": 33,
+    "first": "2009-01-30",
+    "last": "2011-09-30"
+   },
+   {
+    "ticker": "NSM",
+    "in_sources": [
+     "johnbrick",
+     "ours",
+     "thuningxu"
+    ],
+    "months": 32,
+    "first": "2009-01-30",
+    "last": "2011-08-31"
+   },
+   {
+    "ticker": "SIG",
+    "in_sources": [
+     "johnbrick",
+     "ours",
+     "thuningxu"
+    ],
+    "months": 32,
+    "first": "2015-07-31",
+    "last": "2018-02-28"
+   },
+   {
+    "ticker": "MI",
+    "in_sources": [
+     "johnbrick",
+     "ours",
+     "thuningxu"
+    ],
+    "months": 30,
+    "first": "2009-01-30",
+    "last": "2011-06-30"
+   },
+   {
+    "ticker": "RSHCQ",
+    "in_sources": [
+     "johnbrick",
+     "thuningxu"
+    ],
+    "months": 30,
+    "first": "2009-01-30",
+    "last": "2011-06-30"
+   },
+   {
+    "ticker": "RSH",
+    "in_sources": [
+     "ours"
+    ],
+    "months": 29,
+    "first": "2009-01-30",
+    "last": "2011-05-31"
+   },
+   {
+    "ticker": "FISV",
+    "in_sources": [
+     "johnbrick",
+     "ours"
+    ],
+    "months": 29,
+    "first": "2023-06-30",
+    "last": "2025-10-31"
+   },
+   {
+    "ticker": "FI",
+    "in_sources": [
+     "chinobing",
+     "thuningxu"
+    ],
+    "months": 29,
+    "first": "2023-06-30",
+    "last": "2025-10-31"
+   },
+   {
+    "ticker": "Q",
+    "in_sources": [
+     "johnbrick",
+     "ours",
+     "thuningxu"
+    ],
+    "months": 26,
+    "first": "2009-01-30",
+    "last": "2011-02-28"
+   },
+   {
+    "ticker": "MFE",
+    "in_sources": [
+     "johnbrick",
+     "ours",
+     "thuningxu"
+    ],
+    "months": 25,
+    "first": "2009-01-30",
+    "last": "2011-01-31"
+   },
+   {
+    "ticker": "JOY",
+    "in_sources": [
+     "ours"
+    ],
+    "months": 25,
+    "first": "2009-01-30",
+    "last": "2011-01-31"
+   },
+   {
+    "ticker": "QLGC",
+    "in_sources": [
+     "chinobing",
+     "johnbrick",
+     "thuningxu"
+    ],
+    "months": 24,
+    "first": "2009-01-30",
+    "last": "2010-12-31"
+   },
+   {
+    "ticker": "EKDKQ",
+    "in_sources": [
+     "chinobing",
+     "johnbrick",
+     "thuningxu"
+    ],
+    "months": 23,
+    "first": "2009-01-30",
+    "last": "2010-11-30"
+   },
+   {
+    "ticker": "KG",
+    "in_sources": [
+     "johnbrick",
+     "ours",
+     "thuningxu"
+    ],
+    "months": 23,
+    "first": "2009-01-30",
+    "last": "2010-11-30"
+   },
+   {
+    "ticker": "EK",
+    "in_sources": [
+     "ours"
+    ],
+    "months": 23,
+    "first": "2009-01-30",
+    "last": "2010-11-30"
+   },
+   {
+    "ticker": "UA",
+    "in_sources": [
+     "ours"
+    ],
+    "months": 23,
+    "first": "2014-05-30",
+    "last": "2016-03-31"
+   },
+   {
+    "ticker": "PTV",
+    "in_sources": [
+     "johnbrick",
+     "ours",
+     "thuningxu"
+    ],
+    "months": 22,
+    "first": "2009-01-30",
+    "last": "2010-10-29"
+   },
+   {
+    "ticker": "NE",
+    "in_sources": [
+     "ours"
+    ],
+    "months": 22,
+    "first": "2009-03-31",
+    "last": "2010-12-31"
+   },
+   {
+    "ticker": "SII",
+    "in_sources": [
+     "johnbrick",
+     "ours",
+     "thuningxu"
+    ],
+    "months": 19,
+    "first": "2009-01-30",
+    "last": "2010-07-30"
+   },
+   {
+    "ticker": "MIL",
+    "in_sources": [
+     "johnbrick",
+     "ours",
+     "thuningxu"
+    ],
+    "months": 18,
+    "first": "2009-01-30",
+    "last": "2010-06-30"
+   },
+   {
+    "ticker": "CB",
+    "in_sources": [
+     "chinobing",
+     "johnbrick",
+     "thuningxu"
+    ],
+    "months": 18,
+    "first": "2009-01-30",
+    "last": "2010-06-30"
+   },
+   {
+    "ticker": "STR",
+    "in_sources": [
+     "johnbrick",
+     "ours",
+     "thuningxu"
+    ],
+    "months": 17,
+    "first": "2009-01-30",
+    "last": "2010-05-28"
+   },
+   {
+    "ticker": "ANR",
+    "in_sources": [
+     "ours"
+    ],
+    "months": 16,
+    "first": "2011-06-30",
+    "last": "2012-09-28"
+   },
+   {
+    "ticker": "ANRZQ",
+    "in_sources": [
+     "johnbrick",
+     "thuningxu"
+    ],
+    "months": 16,
+    "first": "2011-06-30",
+    "last": "2012-09-28"
+   },
+   {
+    "ticker": "OKE",
+    "in_sources": [
+     "ours"
+    ],
+    "months": 14,
+    "first": "2009-01-30",
+    "last": "2010-02-26"
+   },
+   {
+    "ticker": "WBD",
+    "in_sources": [
+     "ours"
+    ],
+    "months": 14,
+    "first": "2009-01-30",
+    "last": "2010-02-26"
+   },
+   {
+    "ticker": "PBG",
+    "in_sources": [
+     "chinobing",
+     "johnbrick",
+     "thuningxu"
+    ],
+    "months": 14,
+    "first": "2009-01-30",
+    "last": "2010-02-26"
+   },
+   {
+    "ticker": "BDK",
+    "in_sources": [
+     "chinobing",
+     "johnbrick",
+     "thuningxu"
+    ],
+    "months": 14,
+    "first": "2009-01-30",
+    "last": "2010-02-26"
+   },
+   {
+    "ticker": "URBN",
+    "in_sources": [
+     "ours"
+    ],
+    "months": 13,
+    "first": "2009-01-30",
+    "last": "2010-01-29"
+   },
+   {
+    "ticker": "BNI",
+    "in_sources": [
+     "chinobing",
+     "johnbrick",
+     "thuningxu"
+    ],
+    "months": 13,
+    "first": "2009-01-30",
+    "last": "2010-01-29"
+   },
+   {
+    "ticker": "BRK-B",
+    "in_sources": [
+     "ours"
+    ],
+    "months": 13,
+    "first": "2009-01-30",
+    "last": "2010-01-29"
+   },
+   {
+    "ticker": "ACS",
+    "in_sources": [
+     "chinobing",
+     "johnbrick",
+     "thuningxu"
+    ],
+    "months": 13,
+    "first": "2009-01-30",
+    "last": "2010-01-29"
+   },
+   {
+    "ticker": "JAVA",
+    "in_sources": [
+     "johnbrick",
+     "thuningxu"
+    ],
+    "months": 12,
+    "first": "2009-01-30",
+    "last": "2009-12-31"
+   },
+   {
+    "ticker": "NRG",
+    "in_sources": [
+     "ours"
+    ],
+    "months": 12,
+    "first": "2009-01-30",
+    "last": "2009-12-31"
+   },
+   {
+    "ticker": "ESV",
+    "in_sources": [
+     "chinobing",
+     "johnbrick",
+     "thuningxu"
+    ],
+    "months": 11,
+    "first": "2009-01-30",
+    "last": "2009-11-30"
+   },
+   {
+    "ticker": "ROP",
+    "in_sources": [
+     "ours"
+    ],
+    "months": 11,
+    "first": "2009-01-30",
+    "last": "2009-11-30"
+   },
+   {
+    "ticker": "WYE",
+    "in_sources": [
+     "chinobing",
+     "johnbrick",
+     "thuningxu"
+    ],
+    "months": 9,
+    "first": "2009-01-30",
+    "last": "2009-09-30"
+   },
+   {
+    "ticker": "FSLR",
+    "in_sources": [
+     "ours"
+    ],
+    "months": 9,
+    "first": "2009-01-30",
+    "last": "2009-09-30"
+   },
+   {
+    "ticker": "MTW",
+    "in_sources": [
+     "chinobing",
+     "johnbrick",
+     "thuningxu"
+    ],
+    "months": 8,
+    "first": "2009-01-30",
+    "last": "2009-08-31"
+   },
+   {
+    "ticker": "CFN",
+    "in_sources": [
+     "ours"
+    ],
+    "months": 8,
+    "first": "2009-01-30",
+    "last": "2009-08-31"
+   },
+   {
+    "ticker": "CITGQ",
+    "in_sources": [
+     "chinobing",
+     "johnbrick",
+     "thuningxu"
+    ],
+    "months": 6,
+    "first": "2009-01-30",
+    "last": "2009-06-30"
+   },
+   {
+    "ticker": "PWR",
+    "in_sources": [
+     "ours"
+    ],
+    "months": 6,
+    "first": "2009-01-30",
+    "last": "2009-06-30"
+   },
+   {
+    "ticker": "TT",
+    "in_sources": [
+     "johnbrick",
+     "thuningxu"
+    ],
+    "months": 6,
+    "first": "2009-01-30",
+    "last": "2009-06-30"
+   },
+   {
+    "ticker": "EQ",
+    "in_sources": [
+     "chinobing",
+     "johnbrick",
+     "thuningxu"
+    ],
+    "months": 6,
+    "first": "2009-01-30",
+    "last": "2009-06-30"
+   },
+   {
+    "ticker": "RHT",
+    "in_sources": [
+     "ours"
+    ],
+    "months": 6,
+    "first": "2009-01-30",
+    "last": "2009-06-30"
+   },
+   {
+    "ticker": "WDC",
+    "in_sources": [
+     "ours"
+    ],
+    "months": 6,
+    "first": "2009-01-30",
+    "last": "2009-06-30"
+   },
+   {
+    "ticker": "FLEX",
+    "in_sources": [
+     "chinobing",
+     "johnbrick",
+     "ours"
+    ],
+    "months": 6,
+    "first": "2026-06-30",
+    "last": "2026-11-30"
+   },
+   {
+    "ticker": "POOL",
+    "in_sources": [
+     "thuningxu"
+    ],
+    "months": 6,
+    "first": "2026-06-30",
+    "last": "2026-11-30"
+   },
+   {
+    "ticker": "HONA",
+    "in_sources": [
+     "chinobing",
+     "johnbrick",
+     "ours"
+    ],
+    "months": 6,
+    "first": "2026-06-30",
+    "last": "2026-11-30"
+   },
+   {
+    "ticker": "MRVL",
+    "in_sources": [
+     "chinobing",
+     "johnbrick",
+     "ours"
+    ],
+    "months": 6,
+    "first": "2026-06-30",
+    "last": "2026-11-30"
+   },
+   {
+    "ticker": "CPB",
+    "in_sources": [
+     "thuningxu"
+    ],
+    "months": 6,
+    "first": "2026-06-30",
+    "last": "2026-11-30"
+   },
+   {
+    "ticker": "CAG",
+    "in_sources": [
+     "thuningxu"
+    ],
+    "months": 6,
+    "first": "2026-06-30",
+    "last": "2026-11-30"
+   },
+   {
+    "ticker": "MTLQQ",
+    "in_sources": [
+     "chinobing",
+     "johnbrick",
+     "thuningxu"
+    ],
+    "months": 5,
+    "first": "2009-01-30",
+    "last": "2009-05-29"
+   },
+   {
+    "ticker": "BLDR",
+    "in_sources": [
+     "thuningxu"
+    ],
+    "months": 5,
+    "first": "2023-10-31",
+    "last": "2026-11-30"
+   },
+   {
+    "ticker": "EA",
+    "in_sources": [
+     "thuningxu"
+    ],
+    "months": 4,
+    "first": "2026-08-31",
+    "last": "2026-11-30"
+   },
+   {
+    "ticker": "AVB",
+    "in_sources": [
+     "thuningxu"
+    ],
+    "months": 4,
+    "first": "2026-08-31",
+    "last": "2026-11-30"
+   },
+   {
+    "ticker": "FERG",
+    "in_sources": [
+     "chinobing",
+     "johnbrick",
+     "ours"
+    ],
+    "months": 4,
+    "first": "2026-08-31",
+    "last": "2026-11-30"
+   },
+   {
+    "ticker": "RDDT",
+    "in_sources": [
+     "chinobing",
+     "johnbrick",
+     "ours"
+    ],
+    "months": 4,
+    "first": "2026-08-31",
+    "last": "2026-11-30"
+   },
+   {
+    "ticker": "Q",
+    "in_sources": [
+     "ours"
+    ],
+    "months": 3,
+    "first": "2017-08-31",
+    "last": "2017-10-31"
+   },
+   {
+    "ticker": "ROH",
+    "in_sources": [
+     "chinobing",
+     "johnbrick",
+     "thuningxu"
+    ],
+    "months": 3,
+    "first": "2009-01-30",
+    "last": "2009-03-31"
+   },
+   {
+    "ticker": "DNR",
+    "in_sources": [
+     "ours"
+    ],
+    "months": 3,
+    "first": "2009-01-30",
+    "last": "2009-03-31"
+   },
+   {
+    "ticker": "IQV",
+    "in_sources": [
+     "chinobing",
+     "johnbrick",
+     "thuningxu"
+    ],
+    "months": 3,
+    "first": "2017-08-31",
+    "last": "2017-10-31"
+   },
+   {
+    "ticker": "BE",
+    "in_sources": [
+     "chinobing",
+     "johnbrick",
+     "ours"
+    ],
+    "months": 3,
+    "first": "2026-09-30",
+    "last": "2026-11-30"
+   },
+   {
+    "ticker": "ILMN",
+    "in_sources": [
+     "chinobing",
+     "johnbrick",
+     "ours"
+    ],
+    "months": 3,
+    "first": "2026-09-30",
+    "last": "2026-11-30"
+   },
+   {
+    "ticker": "TTD",
+    "in_sources": [
+     "thuningxu"
+    ],
+    "months": 3,
+    "first": "2026-09-30",
+    "last": "2026-11-30"
+   },
+   {
+    "ticker": "P",
+    "in_sources": [
+     "chinobing",
+     "johnbrick",
+     "ours"
+    ],
+    "months": 3,
+    "first": "2026-09-30",
+    "last": "2026-11-30"
+   },
+   {
+    "ticker": "TAP",
+    "in_sources": [
+     "thuningxu"
+    ],
+    "months": 3,
+    "first": "2026-09-30",
+    "last": "2026-11-30"
+   },
+   {
+    "ticker": "ORLY",
+    "in_sources": [
+     "ours"
+    ],
+    "months": 2,
+    "first": "2009-01-30",
+    "last": "2009-02-27"
+   },
+   {
+    "ticker": "ES",
+    "in_sources": [
+     "ours"
+    ],
+    "months": 2,
+    "first": "2009-01-30",
+    "last": "2009-02-27"
+   },
+   {
+    "ticker": "DDR",
+    "in_sources": [
+     "chinobing",
+     "johnbrick",
+     "thuningxu"
+    ],
+    "months": 2,
+    "first": "2009-01-30",
+    "last": "2009-02-27"
+   },
+   {
+    "ticker": "WBD",
+    "in_sources": [
+     "thuningxu"
+    ],
+    "months": 2,
+    "first": "2026-10-30",
+    "last": "2026-11-30"
+   },
+   {
+    "ticker": "TWC",
+    "in_sources": [
+     "ours"
+    ],
+    "months": 2,
+    "first": "2009-01-30",
+    "last": "2009-02-27"
+   },
+   {
+    "ticker": "ALK",
+    "in_sources": [
+     "chinobing",
+     "johnbrick",
+     "ours"
+    ],
+    "months": 2,
+    "first": "2023-10-31",
+    "last": "2023-11-30"
+   },
+   {
+    "ticker": "SEE",
+    "in_sources": [
+     "chinobing",
+     "johnbrick",
+     "ours"
+    ],
+    "months": 2,
+    "first": "2023-10-31",
+    "last": "2023-11-30"
+   },
+   {
+    "ticker": "SEDG",
+    "in_sources": [
+     "chinobing",
+     "johnbrick",
+     "ours"
+    ],
+    "months": 2,
+    "first": "2023-10-31",
+    "last": "2023-11-30"
+   },
+   {
+    "ticker": "UBER",
+    "in_sources": [
+     "thuningxu"
+    ],
+    "months": 2,
+    "first": "2023-10-31",
+    "last": "2023-11-30"
+   },
+   {
+    "ticker": "JBL",
+    "in_sources": [
+     "thuningxu"
+    ],
+    "months": 2,
+    "first": "2023-10-31",
+    "last": "2023-11-30"
+   },
+   {
+    "ticker": "VYLR",
+    "in_sources": [
+     "chinobing",
+     "johnbrick",
+     "ours"
+    ],
+    "months": 2,
+    "first": "2026-10-30",
+    "last": "2026-11-30"
+   },
+   {
+    "ticker": "TWLO",
+    "in_sources": [
+     "chinobing",
+     "johnbrick",
+     "ours"
+    ],
+    "months": 2,
+    "first": "2026-10-30",
+    "last": "2026-11-30"
+   },
+   {
+    "ticker": "CTVA",
+    "in_sources": [
+     "thuningxu"
+    ],
+    "months": 2,
+    "first": "2026-10-30",
+    "last": "2026-11-30"
+   }
+  ]
+ }
+}
