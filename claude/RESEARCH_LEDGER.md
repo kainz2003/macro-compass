@@ -18,3 +18,9 @@ One line per hypothesis family: data, test, result, open issues. Details are in 
 | 12-18 | PIT growth/inflation/credit regimes | IP, CPI, unemployment, BAA10Y | 11-21 v4 months per regime 2016+; mean spell 3 months | per-regime models not supportable |
 | 12-18 | SMB × credit-spread level | French F-F 1975+ | t 3.8, both halves, OOS R² +2%; survives Holm (106 tests); S&P size halves t 1.8 | **watchlist** allocation hypothesis; not frozen |
 | 12-18 | Neglected small-cap mispricing (security level) | — | not testable: S&P-only universe, no coverage/ownership/borrow history | gap: CRSP + I/B/E/S (WRDS), SEC 13F |
+| 12-18 | Bank-fragility timing by visible stress (8 rules) | FDIC + PIT BAA−10Y, bank index | always-on Sharpe 0.40; every conditional rule lower (0.05–0.38); stress visible after repricing | rejected; frozen candidate unchanged |
+| 12-18 | SMB × credit independent reproduction + investability | French 1975+, IWM/IJR/SPY 2000+ | t 3.8–4.4 (1–6m), survives FF5+UMD; IWM−SPY t 2.05, OOS R² +0.5%; v4 overlay ΔSharpe ≤ +0.02 | watchlist (allocation) |
+| 12-18 | Fundamental-change composite (Δmargin, ΔROA, ΔOCF, Δaccruals, issuance) | JB panel 2010+ | IC 0.009 (t 1.0); margin/earnings change negative; incremental to v4 t −0.5; DSR 0.01 | rejected; claimed IC 0.044 not reproduced |
+| 12-18 | Regimes: quadrants, credit, hierarchical, continuous, Markov (filtered) | PIT panel 1965+ | OOS R² ≤ 0 except SMB with credit states (+0.5 to +1.2%) | rejected (except SMB × credit, as above) |
+| 12-18 | Portfolio construction on v4 BUY (EW, inverse vol, ERC, HRP, minimum variance, vol target, drawdown overlay, beta hedge) | JB panel 2016+, train 2016–20 / test 2021–26 | DD −2 to −7 points, Sharpe ≈ EW; overlays not robust; PBO 0.82 | EW kept; inverse vol/ERC optional risk preference |
+| 12-18 | PIT macro store (49 series) | FRED/ALFRED | validated vs published GDP/payroll/unemployment releases; IP growth definition gap found | infrastructure |

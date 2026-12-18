@@ -254,6 +254,40 @@ The report is `claude/MACRO_INDUSTRY_FACTOR.md`; the ledger is `claude/RESEARCH_
 - **Only robust new result:** SMB after wide credit spreads (t 3.8, 1975+). It is a portfolio-level allocation effect and weak inside the S&P 500 (t 1.8). Watchlist only.
 - **New caches:** `HIST_DIR/macro/{INDPRO,DRTSCILM,BUSLOANS,M2SL,UMCSENT,NEWORDER}.first.json.gz` (ALFRED first releases).
 
+## 2k. Data infrastructure, regimes and strategy discovery (2026-12-18)
+Reports:
+- `claude/DATA_INFRA_REGIME_ALPHA.md`: infrastructure programme, parts 1–15;
+- `claude/ALPHA_STRATEGY_DISCOVERY.md`: strategy assessment, deliverables 1–13;
+- `claude/PERPLEXITY_DISCOVERY_PROMPT.md`.
+
+Results are in `claude/data_infra_alpha_results.json`.
+
+**PIT macro store** (`compass/hist/pitstore.py`; tests `tests/test_hist_pitstore.py`):
+- 49 FRED/ALFRED series in `HIST_DIR/pitstore/<SID>.parquet`, each with `.meta.json`.
+- Vintage series are usable from `realtime_start` + 1 business day. Market series are usable at observation + 1
+  business day and fetched as the current vintage (daily series exceed ALFRED's vintage cap).
+- Backfilled first vintages, and NFCI/ANFCI/STLFSI4, are flagged `uncertain`.
+- Use `growth_asof` (single vintage). `macro_lab.ip_g12` mixes first releases across vintages: correlation 0.72
+  with as-published growth.
+
+**Helpers** (`compass/hist/alpha_lab.py`; tests `tests/test_hist_alpha_lab.py`): numpy HAC OLS, expanding
+transforms, walk-forward R², perf, deflated Sharpe, PBO (CSCV).
+
+**Results:**
+- Fundamental-change composite: not reproduced (IC 0.009, t 1.0; incremental to v4 t −0.5).
+- SMB × credit: reproduced (t 3.8), but investable IWM−SPY is only t 2.05, and the v4 overlay changes the Sharpe by
+  less than 0.02.
+- Regimes: OOS R² ≤ 0.
+- Bank-stress timing: every rule lowers the Sharpe.
+- Risk-based weights: smaller drawdown, same Sharpe; PBO 0.82.
+- **No promotion.**
+
+**Next steps:**
+1. WRDS/IE access check (CRSP, Compustat, I/B/E/S, OptionMetrics).
+2. 10-K text-change signal.
+3. ZipLime 8-K event study.
+4. Philadelphia Fed real-time data and SPF into the store.
+
 ## 3. Known data limits (must be stated in every result)
 
 - **Delisted-company prices: partly solved, not yet solved.** Tiingo has validated history for most removed members
