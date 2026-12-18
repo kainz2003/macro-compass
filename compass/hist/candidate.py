@@ -91,7 +91,7 @@ def blend(rules: pd.DataFrame, ml: pd.DataFrame) -> pd.DataFrame:
 def sp500_tr(me: pd.DatetimeIndex) -> pd.Series:
     """S&P 500 total-return index (Yahoo ^SP500TR), monthly returns aligned to the panel's month ends; cached"""
     p = store.path("study", "sp500tr.pkl")
-    if p.exists():
+    if p.exists() and store.fresh(p, 7):
         s = pd.read_pickle(p)
     else:
         import yfinance as yf
@@ -238,50 +238,208 @@ def run(P: dict) -> dict:
     return out
 
 
-# ---------------------------------------------------------------- frozen forward test
-def freeze(P: dict, res: dict, asof: pd.Timestamp | None = None) -> dict:
-    """freeze the v3 spec, a final ML model trained on labels realised by the freeze date, and the current BUY / SELL
-    lists. Later months are scored by `track` with the frozen spec only."""
+# ---------------------------------------------------------------- research-v4: every conclusion inside the ML engine
+V4 = "research-v4"
+MONO = {"d_accruals": 1, "accruals": 1, "fcf_conv": 1, "issuance": 1, "sh_yield": 1, "gpa": 1, "cheap_x_capex_cut": 1,
+        "fcf_x_accrual_gain": 1}                       # signs established in Phase D: the model may not reverse them
+BEAR_OFF = ("mom_12_1", "mom_6_1", "hi52")             # momentum inputs are hidden in bear states
+V4_PARAMS = {"objective": "regression", "learning_rate": 0.03, "max_depth": 2, "num_leaves": 4, "min_data_in_leaf": 500,
+             "bagging_fraction": 0.7, "bagging_freq": 1, "feature_fraction": 0.7, "lambda_l2": 5.0, "seed": 1, "verbose": -1,
+             "num_threads": 2}
+V4_ROUNDS = 300
+
+
+def v4_inputs(F: dict) -> dict:
+    """industry-relative ranks of every feature and both combinations, size (market-cap percentile, centred: lets the
+    model learn the size-dependent effects), momentum hidden in bear states; no macro-regime inputs"""
+    need = 0.3 * F["mask"].loc["2011-07":].sum(axis=1).median()          # ~150 names in the S&P 500 panel
+    X = {k: v for k, v in F["R"].items() if not k.startswith("_") and v.loc["2011-07":].notna().sum(axis=1).median() >= need}
+    X["size"] = F["mcap"].rank(axis=1, pct=True) - 0.5
+    off = F["bear"].reindex(F["mask"].index).fillna(False).astype(bool)
+    for k in BEAR_OFF:
+        if k in X:
+            X[k] = X[k].mask(off, axis=0)
+    return X
+
+
+def _long(X: dict, mask: pd.DataFrame, feats: list, y: pd.DataFrame | None = None):
+    M = mask.values
+    ii, jj = np.nonzero(M)
+    D = pd.DataFrame({k: X[k].reindex_like(mask).values[ii, jj] for k in feats})
+    D["date"], D["col"] = mask.index.values[ii], jj
+    if y is not None:
+        D["y"] = y.reindex_like(mask).values[ii, jj]
+    return D
+
+
+def _train(D: pd.DataFrame, feats: list, params: dict = V4_PARAMS, rounds: int = V4_ROUNDS):
     import lightgbm as lgb
-    FWD_DIR.mkdir(parents=True, exist_ok=True)
+    prm = dict(params, monotone_constraints=[MONO.get(f, 0) for f in feats], monotone_constraints_method="advanced")
+    return lgb.train(prm, lgb.Dataset(D[feats], D["y"]), num_boost_round=rounds)
+
+
+def v4_walk_forward(F: dict, P: dict, first_test: str = "2016-01-01", h: int = 3) -> pd.DataFrame:
+    X = v4_inputs(F)
+    feats = sorted(X)
+    fwd = ST.forward_returns(P["rets"], P["delist"], h).reindex(index=P["me"], columns=P["uni"].columns).where(F["mask"])
+    y = I.ind_relative(fwd, F["ind"]).rank(axis=1, pct=True) - 0.5
+    D = _long(X, F["mask"], feats, y)
+    arr = np.full(F["mask"].shape, np.nan)
+    pos = {d: i for i, d in enumerate(F["mask"].index)}
+    for yr in range(pd.Timestamp(first_test).year, F["mask"].index[-1].year + 1):
+        t0 = pd.Timestamp(f"{yr}-01-01")
+        cut = t0 - pd.offsets.MonthEnd(h + 1)
+        tr = D[(D["date"] <= cut) & (D["date"] >= pd.Timestamp("2011-07-01")) & D["y"].notna()]
+        te = D[(D["date"] >= t0) & (D["date"] < pd.Timestamp(f"{yr + 1}-01-01"))]
+        if len(tr) < 20000 or te.empty:
+            continue
+        b = _train(tr, feats)
+        arr[[pos[d] for d in te["date"]], te["col"].values] = b.predict(te[feats])
+    return pd.DataFrame(arr, index=F["mask"].index, columns=F["mask"].columns).where(F["mask"])
+
+
+def calibrate(score: pd.DataFrame, P: dict, F: dict, h: int = 12, min_hist: int = 24) -> tuple[pd.DataFrame, dict, dict]:
+    """expected h-month return vs the equal-weight universe for each score decile, from outcomes already realised at
+    t (decision months <= t - h); returns per-stock expectations, OOS calibration statistics and the latest table"""
+    fwd = ST.forward_returns(P["rets"], P["delist"], h).reindex(index=P["me"], columns=P["uni"].columns).where(F["mask"])
+    rel = fwd.sub(fwd.mean(axis=1), axis=0)
+    dec = (score.rank(axis=1, pct=True) * 10).clip(upper=9.999).apply(np.floor)
+    hist = []
+    exp = pd.DataFrame(np.nan, index=score.index, columns=score.columns)
+    months = [t for t in score.index if score.loc[t].notna().sum() >= 100]
+    table = {}
+    for i, t in enumerate(months):
+        ok = [m for m in months if m <= t - pd.offsets.MonthEnd(h)]
+        if len(ok) >= min_hist:
+            H = pd.DataFrame({"d": dec.loc[ok].stack(), "r": rel.loc[ok].stack()}).dropna()
+            g = H.groupby("d")["r"]
+            table = pd.DataFrame({"mean": g.mean(), "p10": g.quantile(0.1), "p50": g.median(), "p90": g.quantile(0.9),
+                                  "hit_rate": g.apply(lambda x: (x > 0).mean()), "n": g.size()})
+            exp.loc[t] = dec.loc[t].map(table["mean"])
+    e, r = exp.stack(), rel.stack()
+    j = pd.concat([e, r], axis=1, keys=["e", "r"]).dropna()
+    stats = {}
+    if len(j) > 1000:
+        slope = float(np.polyfit(j["e"], j["r"], 1)[0])
+        by = j.groupby(pd.qcut(j["e"], 5, labels=False, duplicates="drop")).mean()
+        stats = {"obs": len(j), "months": int(j.index.get_level_values(0).nunique()), "slope_realised_on_expected": slope,
+                 "corr": float(j["e"].corr(j["r"])), "by_expected_quintile": {int(k): {"expected": float(v.e), "realised": float(v.r)} for k, v in by.iterrows()}}
+    latest = {int(k): {c: float(v[c]) for c in table.columns} for k, v in table.iterrows()} if len(table) else {}
+    return exp, stats, latest
+
+
+def run_v4(P: dict, v3: dict | None = None) -> dict:
     F = features(P)
-    asof = asof or P["me"][-1]
-    keys = [k for k in F["R"] if not k.startswith("_") and k not in ("cheap_x_capex_cut", "fcf_x_accrual_gain")
-            and F["R"][k].loc["2011-07":].notna().sum(axis=1).median() >= 150]
+    rules = rules_score(F)
+    ml4 = v4_walk_forward(F, P)
+    bl4 = blend(rules, ml4)
+    ov = credit_overlay(P["me"])
+    size = F["mcap"].rank(axis=1, pct=True)
+    terc = {"small_third": size <= 1 / 3, "mid_third": (size > 1 / 3) & (size <= 2 / 3), "large_third": size > 2 / 3}
+    out = {"generated": date.today().isoformat(), "research_only": True, "version": V4,
+           "design": {"inputs": "industry-relative ranks of all features + combinations + size; momentum hidden in bear states; no regime",
+                      "monotone": MONO, "params": V4_PARAMS, "rounds": V4_ROUNDS, "blend": "mean of v3 rules percentile and v4 ML percentile"},
+           "note": "ML is walk-forward (yearly refits, 3-month embargo); the input design and sign constraints use Phase D conclusions drawn on 2011-2026"}
+    out["portfolios"] = {"v4_blend_2016": portfolios(bl4, P, F, "2016-01-01", overlay=ov), "v4_ml_only_2016": portfolios(ml4, P, F, "2016-01-01")}
+    out["forward_horizons"] = {}
+    for h in RB.HORIZONS:
+        fwd = ST.forward_returns(P["rets"], P["delist"], h).reindex(index=P["me"], columns=P["uni"].columns).where(F["mask"])
+        for name, sc in (("v4_blend", bl4), ("v4_ml", ml4)):
+            out["forward_horizons"].setdefault(name, {})[f"{h}m"] = RB.buy_sell(sc, fwd, "2016-01-01", h)
+    fwd3 = ST.forward_returns(P["rets"], P["delist"], 3).reindex(index=P["me"], columns=P["uni"].columns).where(F["mask"])
+    y3 = I.ind_relative(fwd3, F["ind"])
+    out["ic_3m_industry_relative"] = {"v4_ml": I.summ(I.ic(ml4, y3, "2016-01-01"), 2), "v4_blend": I.summ(I.ic(bl4, y3, "2016-01-01"), 2),
+                                      "v3_rules": I.summ(I.ic(rules, y3, "2016-01-01"), 2)}
+    out["size"] = {tn: portfolios(bl4, P, F, "2016-01-01", subset=sub, q=0.3) for tn, sub in terc.items()}
+    _, cal, table = calibrate(bl4, P, F)
+    out["expected_return_calibration_12m"] = {"oos": cal, "latest_table_by_decile": table}
+    out["_scores"] = {"ml4": ml4, "blend4": bl4, "rules": rules}
+    return out
+
+
+# ---------------------------------------------------------------- frozen forward tests (versioned)
+def vdir(version: str) -> Path:
+    return FWD_DIR / version
+
+
+def _x_at(F: dict, t, feats: list, version: str) -> pd.DataFrame:
+    X = v4_inputs(F) if version == V4 else {k: F["R"][k] for k in feats}
+    cols = F["mask"].columns[F["mask"].loc[t]]
+    return pd.DataFrame({k: X[k].loc[t, cols] for k in feats})
+
+
+def score_frozen(F: dict, version: str, t) -> pd.DataFrame:
+    """scores on month t with a frozen spec and model only (no refitting)"""
+    import lightgbm as lgb
+    spec = json.loads((vdir(version) / "spec.json").read_text())
+    bst = lgb.Booster(model_file=str(vdir(version) / "gbm.txt"))
+    feats = spec["ml_features"]
+    X = _x_at(F, t, feats, version)
+    ml = pd.Series(bst.predict(X), index=X.index, name=t)
+    rules = rules_score(F, spec["rules"]).loc[t]
+    R1, M1 = rules.to_frame().T, ml.to_frame().T.reindex(columns=rules.index)
+    assert list(R1.index) == list(M1.index), "rules and ML rows must align"
+    sc = blend(R1, M1).iloc[0].dropna()
+    out = pd.DataFrame({"score": sc, "rules": rules.reindex(sc.index), "ml": ml.reindex(sc.index)})
+    if version == V4:
+        contrib = pd.DataFrame(bst.predict(X, pred_contrib=True)[:, :-1], index=X.index, columns=feats)
+        out["drivers_up"] = [", ".join(contrib.loc[t_].nlargest(3).index) for t_ in out.index]
+        out["drivers_down"] = [", ".join(contrib.loc[t_].nsmallest(3).index) for t_ in out.index]
+        table = spec.get("expected_return_12m_by_decile", {})
+        dec = np.floor((out["score"].rank(pct=True) * 10).clip(upper=9.999)).astype(int)
+        for c in ("mean", "p10", "p90", "hit_rate"):
+            out[f"exp12m_{c}"] = dec.map(lambda d: (table.get(str(d)) or table.get(d) or {}).get(c))
+    return out.sort_values("score", ascending=False)
+
+
+def write_picks(version: str, t, sc: pd.DataFrame) -> Path:
+    q_hi, q_lo = sc["score"].quantile(0.8), sc["score"].quantile(0.2)
+    rows = {k: {c: (round(float(v), 4) if isinstance(v, (float, np.floating)) else v) for c, v in r.items() if not (isinstance(v, float) and math.isnan(v))}
+            for k, r in sc.iterrows()}
+    picks = {"as_of": str(t.date()), "version": version, "buy": sorted(sc.index[sc["score"] >= q_hi]),
+             "sell": sorted(sc.index[sc["score"] <= q_lo]), "detail": rows}
+    p = vdir(version) / f"picks_{t.strftime('%Y-%m')}.json"
+    p.write_text(json.dumps(picks, indent=1))
+    return p
+
+
+def freeze_v4(P: dict, res: dict) -> dict:
+    vd = vdir(V4)
+    if (vd / "spec.json").exists():
+        raise RuntimeError("research-v4 is already frozen; a changed model must be a new version")
+    vd.mkdir(parents=True, exist_ok=True)
+    F = features(P)
+    asof = P["me"][-1]
+    X = v4_inputs(F)
+    feats = sorted(X)
     fwd = ST.forward_returns(P["rets"], P["delist"], 3).reindex(index=P["me"], columns=P["uni"].columns).where(F["mask"])
     y = I.ind_relative(fwd, F["ind"]).rank(axis=1, pct=True) - 0.5
+    D = _long(X, F["mask"], feats, y)
     cut = asof - pd.offsets.MonthEnd(4)
-    rows = []
-    for t in P["me"][(P["me"] <= cut) & (P["me"] >= pd.Timestamp("2011-07-01"))]:
-        m = F["mask"].loc[t]
-        cols = m.index[m]
-        df = pd.DataFrame({k: F["R"][k].loc[t, cols] for k in keys})
-        df["y"] = y.loc[t, cols]
-        rows.append(df)
-    D = pd.concat(rows).dropna(subset=["y"])
-    prm = {"objective": "regression", "learning_rate": 0.03, "max_depth": 1, "num_leaves": 2, "min_data_in_leaf": 500,
-           "bagging_fraction": 0.7, "bagging_freq": 1, "feature_fraction": 0.7, "lambda_l2": 5.0, "seed": 1, "verbose": -1}
-    bst = lgb.train(prm, lgb.Dataset(D[keys], D["y"]), num_boost_round=300)
-    bst.save_model(str(FWD_DIR / "gbm_v3.txt"))
-    rules = rules_score(F)
-    m = F["mask"].loc[asof]
-    cols = m.index[m]
-    X = pd.DataFrame({k: F["R"][k].loc[asof, cols] for k in keys})
-    ml = pd.Series(bst.predict(X), index=cols)
-    sc = blend(rules.loc[[asof]], pd.DataFrame([ml], index=[asof]).reindex(columns=rules.columns)).loc[asof].dropna()
-    q_hi, q_lo = sc.quantile(0.8), sc.quantile(0.2)
-    spec = {"version": VERSION, "frozen_on": date.today().isoformat(), "data_through": str(asof.date()), "research_only": True,
-            "rules": RULES, "ml_features": keys, "ml_params": prm, "ml_rounds": 300, "ml_trained_on_labels_through": str(cut.date()),
-            "blend": "mean of rules percentile and ML percentile", "buy": "top quintile, equal weight", "sell": "bottom quintile",
-            "overlay": "50% T-bills when US Baa-10y z > 1 (reported separately)",
-            "evaluation": "returns of each month's lists from the month end AFTER the list date; compare BUY, SELL and S&P 500 TR",
-            "rule": "the spec may not be changed; a changed model is a new version with a new freeze date",
-            "backtest_summary_ref": "claude/phase_d_candidate_v3.json"}
-    picks = {"as_of": str(asof.date()), "version": VERSION, "buy": sorted(sc[sc >= q_hi].index), "sell": sorted(sc[sc <= q_lo].index),
-             "score": {k: round(float(v), 4) for k, v in sc.sort_values(ascending=False).items()}}
-    (FWD_DIR / "spec_v3.json").write_text(json.dumps(spec, indent=1))
-    (FWD_DIR / f"picks_{asof.strftime('%Y-%m')}.json").write_text(json.dumps(picks, indent=1))
-    return {"spec": spec, "n_buy": len(picks["buy"]), "n_sell": len(picks["sell"])}
+    b = _train(D[(D["date"] <= cut) & (D["date"] >= pd.Timestamp("2011-07-01")) & D["y"].notna()], feats)
+    b.save_model(str(vd / "gbm.txt"))
+    spec = {"version": V4, "frozen_on": date.today().isoformat(), "data_through": str(asof.date()), "research_only": True,
+            "rules": RULES, "ml_features": feats, "ml_params": V4_PARAMS, "ml_rounds": V4_ROUNDS, "monotone": MONO,
+            "bear_off": list(BEAR_OFF), "ml_trained_on_labels_through": str(cut.date()),
+            "blend": "mean of v3 rules percentile and v4 ML percentile", "buy": "top quintile", "sell": "bottom quintile",
+            "expected_return_12m_by_decile": res["expected_return_calibration_12m"]["latest_table_by_decile"],
+            "expected_return_note": "decile 9 = best; 12-month return vs the equal-weight S&P 500 member average, from walk-forward outcomes realised by the freeze date",
+            "rule": "the spec may not be changed; a changed model is a new version with a new freeze date"}
+    (vd / "spec.json").write_text(json.dumps(spec, indent=1))
+    p = write_picks(V4, asof, score_frozen(F, V4, asof))
+    return {"spec": str(vd / "spec.json"), "picks": str(p)}
+
+
+def record(P: dict) -> dict:
+    """score every month after each frozen version's data_through that has no list yet; never overwrites a list"""
+    F = features(P)
+    out = {}
+    for vd in sorted(d for d in FWD_DIR.iterdir() if (d / "spec.json").exists()):
+        spec = json.loads((vd / "spec.json").read_text())
+        for t in P["me"][P["me"] > pd.Timestamp(spec["data_through"])]:
+            if not (vd / f"picks_{t.strftime('%Y-%m')}.json").exists():
+                out.setdefault(vd.name, []).append(str(write_picks(vd.name, t, score_frozen(F, vd.name, t))))
+    return out
 
 
 def track() -> dict:
@@ -289,17 +447,19 @@ def track() -> dict:
     a name that stops trading is reported, not filled)"""
     import yfinance as yf
     out = {}
-    for f in sorted(FWD_DIR.glob("picks_*.json")):
+    for f in sorted(FWD_DIR.glob("*/picks_*.json")):
         p = json.loads(f.read_text())
         start = pd.Timestamp(p["as_of"])
         tick = sorted(set(p["buy"]) | set(p["sell"]) | {"^SP500TR"})
-        px = yf.download(tick, start=str(start.date()), auto_adjust=True, progress=False)["Close"]
-        px = px[px.index > start - pd.Timedelta(days=5)]
+        px = yf.download([t.replace(".", "-") for t in tick], start=str(start.date()), auto_adjust=True, progress=False)["Close"]
+        px = px[px.index >= start]
+        key = f"{p['version']} {p['as_of']}"
         if len(px) < 2:
-            out[p["as_of"]] = {"note": "no data after the list date yet"}
+            out[key] = {"note": "no data after the list date yet"}
             continue
         r = px.ffill().iloc[-1] / px.bfill().iloc[0] - 1
-        out[p["as_of"]] = {"through": str(px.index[-1].date()), "buy": float(r.reindex(p["buy"]).mean()),
-                           "sell": float(r.reindex(p["sell"]).mean()), "sp500_tr": float(r.get("^SP500TR")),
-                           "missing": sorted(t for t in p["buy"] + p["sell"] if pd.isna(r.get(t)))}
+        g = lambda L: [t.replace(".", "-") for t in L]  # noqa: E731
+        out[key] = {"through": str(px.index[-1].date()), "buy": float(r.reindex(g(p["buy"])).mean()),
+                    "sell": float(r.reindex(g(p["sell"])).mean()), "sp500_tr": float(r.get("^SP500TR")),
+                    "missing": sorted(t for t in g(p["buy"] + p["sell"]) if pd.isna(r.get(t)))}
     return out

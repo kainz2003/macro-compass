@@ -1,0 +1,170 @@
+{
+ "version": "research-v4",
+ "frozen_on": "2026-12-18",
+ "data_through": "2026-11-30",
+ "research_only": true,
+ "rules": [
+  "d_accruals",
+  "accruals",
+  "fcf_conv",
+  "issuance",
+  "sh_yield",
+  "gpa",
+  "cheap_x_capex_cut",
+  "fcf_x_accrual_gain",
+  "mom_12_1"
+ ],
+ "ml_features": [
+  "accruals",
+  "asset_growth",
+  "bm",
+  "capex_da",
+  "capex_growth",
+  "cash_assets",
+  "cheap_x_capex_cut",
+  "d_accruals",
+  "d_margin",
+  "d_ocf",
+  "droa",
+  "earn_mom",
+  "ebit_ev",
+  "ey",
+  "fcf_conv",
+  "fcf_x_accrual_gain",
+  "fcfy",
+  "gpa",
+  "hi52",
+  "int_cover",
+  "issuance",
+  "leverage",
+  "lowvol",
+  "mom_12_1",
+  "mom_6_1",
+  "ocf_conv",
+  "rev_1",
+  "rev_growth",
+  "roa",
+  "sbc",
+  "sh_yield",
+  "size",
+  "sy"
+ ],
+ "ml_params": {
+  "objective": "regression",
+  "learning_rate": 0.03,
+  "max_depth": 2,
+  "num_leaves": 4,
+  "min_data_in_leaf": 500,
+  "bagging_fraction": 0.7,
+  "bagging_freq": 1,
+  "feature_fraction": 0.7,
+  "lambda_l2": 5.0,
+  "seed": 1,
+  "verbose": -1,
+  "num_threads": 2
+ },
+ "ml_rounds": 300,
+ "monotone": {
+  "d_accruals": 1,
+  "accruals": 1,
+  "fcf_conv": 1,
+  "issuance": 1,
+  "sh_yield": 1,
+  "gpa": 1,
+  "cheap_x_capex_cut": 1,
+  "fcf_x_accrual_gain": 1
+ },
+ "bear_off": [
+  "mom_12_1",
+  "mom_6_1",
+  "hi52"
+ ],
+ "ml_trained_on_labels_through": "2026-07-31",
+ "blend": "mean of v3 rules percentile and v4 ML percentile",
+ "buy": "top quintile",
+ "sell": "bottom quintile",
+ "expected_return_12m_by_decile": {
+  "0": {
+   "mean": -0.0011442569729623977,
+   "p10": -0.3861603462001296,
+   "p50": -0.0359799754336009,
+   "p90": 0.343268078487569,
+   "hit_rate": 0.43588269120184014,
+   "n": 8695.0
+  },
+  "1": {
+   "mean": -0.0063948496793764,
+   "p10": -0.34239932919742977,
+   "p50": -0.026371760959844198,
+   "p90": 0.3116292698038927,
+   "hit_rate": 0.4563460443938532,
+   "n": 8785.0
+  },
+  "2": {
+   "mean": -0.013597346254879334,
+   "p10": -0.3293877587040932,
+   "p50": -0.02403646658653673,
+   "p90": 0.29272978254605514,
+   "hit_rate": 0.45949625595643295,
+   "n": 8814.0
+  },
+  "3": {
+   "mean": -0.0007184577741369102,
+   "p10": -0.319248337159788,
+   "p50": -0.015505298799240556,
+   "p90": 0.3057092211691031,
+   "hit_rate": 0.4736662106703146,
+   "n": 8772.0
+  },
+  "4": {
+   "mean": -0.004588429428488582,
+   "p10": -0.3129659156929849,
+   "p50": -0.020630760466675172,
+   "p90": 0.2966454670039855,
+   "hit_rate": 0.46684894053315107,
+   "n": 8778.0
+  },
+  "5": {
+   "mean": -0.01061138016843078,
+   "p10": -0.321094560880254,
+   "p50": -0.023049655849010434,
+   "p90": 0.3041446464510141,
+   "hit_rate": 0.46153846153846156,
+   "n": 8827.0
+  },
+  "6": {
+   "mean": -0.002539881338643571,
+   "p10": -0.31908521428431696,
+   "p50": -0.013305574499307304,
+   "p90": 0.3078183799376043,
+   "hit_rate": 0.47915483357946154,
+   "n": 8803.0
+  },
+  "7": {
+   "mean": 0.009592222058175157,
+   "p10": -0.3051908266405657,
+   "p50": -0.00808071549894851,
+   "p90": 0.32193963571057366,
+   "hit_rate": 0.48593874530342707,
+   "n": 8783.0
+  },
+  "8": {
+   "mean": 0.010963036267546024,
+   "p10": -0.3038213246884144,
+   "p50": -0.005969368558833059,
+   "p90": 0.3254447165678318,
+   "hit_rate": 0.4905852994555354,
+   "n": 8816.0
+  },
+  "9": {
+   "mean": 0.022595104821979038,
+   "p10": -0.3005279484042181,
+   "p50": -0.002533829550683881,
+   "p90": 0.3554328824898281,
+   "hit_rate": 0.4959541469993257,
+   "n": 8898.0
+  }
+ },
+ "expected_return_note": "decile 9 = best; 12-month return vs the equal-weight S&P 500 member average, from walk-forward outcomes realised by the freeze date",
+ "rule": "the spec may not be changed; a changed model is a new version with a new freeze date"
+}

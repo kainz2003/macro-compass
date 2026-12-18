@@ -7,7 +7,8 @@
   coverage [--start ..] [--step-months 1]       share of members on each decision date with usable PIT fundamentals
   prices [--tickers A B] [--max-symbols N]      Tiingo prices for removed members, validated (budgeted, resumable)
   candidate                                     research-v3 backtest vs S&P 500 (claude/phase_d_candidate_v3.json)
-  forward freeze|track                          frozen research-v3 forward test (claude/forward_test/)
+  forward record|track|freeze-v4                frozen forward tests (claude/forward_test/<version>/)
+  jbfetch                                       download the latest Johnbrick release files
   deepdive [--parts rank momentum insider interact]   ranking buy/sell, momentum sizing, insider, interactions
   lab [--out PATH]                              macro-to-market experiments E1-E4 (French + FRED/ALFRED)
   study [--start 2011-07-01] [--out PATH]       factor ICs + walk-forward (derived statistics only are written)
@@ -44,13 +45,18 @@ def main(argv=None) -> int:
     a = sub.add_parser("prices"); a.add_argument("--tickers", nargs="*"); a.add_argument("--start", default="2009-01-01")
     a.add_argument("--max-symbols", type=int)
     sub.add_parser("candidate")
-    a = sub.add_parser("forward"); a.add_argument("action", choices=["freeze", "track"])
+    a = sub.add_parser("forward"); a.add_argument("action", choices=["record", "track", "freeze-v4"])
+    sub.add_parser("jbfetch")
     a = sub.add_parser("deepdive"); a.add_argument("--parts", nargs="*", default=["rank", "momentum", "insider", "interact"])
     a = sub.add_parser("lab"); a.add_argument("--out", default="claude/phase_d_macro_lab.json")
     a = sub.add_parser("study"); a.add_argument("--start", default="2011-07-01"); a.add_argument("--out", default="claude/phase_d_results.json")
     a.add_argument("--force", action="store_true"); a.add_argument("--source", choices=["johnbrick", "tiingo"], default="johnbrick")
     args = ap.parse_args(argv)
 
+    if args.cmd == "jbfetch":
+        from . import xsource as X
+        print(X.jb_fetch())
+        return 0
     if args.cmd in ("candidate", "forward"):
         from . import candidate as CD, deepdive
         if args.cmd == "forward" and args.action == "track":
@@ -61,11 +67,16 @@ def main(argv=None) -> int:
             res = CD.run(P)
             res.pop("_scores", None)
             deepdive._write(res, "claude/phase_d_candidate_v3.json")
+            res4 = CD.run_v4(P)
+            res4.pop("_scores", None)
+            deepdive._write(res4, "claude/phase_d_candidate_v4.json")
+        elif args.action == "record":
+            print(json.dumps(CD.record(P), indent=1))
         else:
-            if (CD.FWD_DIR / "spec_v3.json").exists():
-                print("research-v3 is already frozen; a changed model must be a new version")
-                return 1
-            print(CD.freeze(P, {}))
+            res4 = CD.run_v4(P)
+            res4.pop("_scores", None)
+            deepdive._write(res4, "claude/phase_d_candidate_v4.json")
+            print(CD.freeze_v4(P, res4))
         return 0
     if args.cmd == "deepdive":
         from . import deepdive, run as R

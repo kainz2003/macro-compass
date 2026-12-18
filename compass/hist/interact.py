@@ -84,7 +84,7 @@ def pit_extra(cmap: dict, tickers: list[str], me: pd.DatetimeIndex) -> pd.DataFr
     p = store.path("study", "pit_extra.pkl.gz")
     if p.exists():
         t = pd.read_pickle(p)
-        if set(tickers) <= set(t.attrs.get("tickers", [])):
+        if set(tickers) <= set(t.attrs.get("tickers", [])) and (t.empty or t["date"].max() >= me.max()):
             return t
     rows = []
     for tk in tickers:

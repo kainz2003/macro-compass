@@ -32,6 +32,27 @@ def norm(t: str) -> str:
     return str(t).strip().upper().replace(".", "-")
 
 
+JB_FILES = ["prices.parquet", "membership_intervals.parquet", "no_trade_days.csv", "exit_gaps.csv", "recycled_tickers.csv",
+            "renames.csv"]
+
+
+def jb_fetch() -> dict:
+    """download the Johnbrick release files (overwrites the raw files only; derived caches rebuild when older)"""
+    import requests
+    d = jb_dir()
+    d.mkdir(parents=True, exist_ok=True)
+    out = {}
+    for f in JB_FILES:
+        r = requests.get(JB_RELEASE + f, timeout=600)
+        if r.status_code == 200 and r.content:
+            tmp = d / (f + ".part")
+            tmp.write_bytes(r.content)
+            tmp.replace(d / f)
+        out[f] = r.status_code
+    (d / "retrieved.txt").write_text(pd.Timestamp.now(tz="UTC").isoformat())
+    return out
+
+
 def jb_membership() -> pd.DataFrame:
     m = pd.read_parquet(jb_dir() / "membership_intervals.parquet")
     m["base"] = m["ticker"].map(base)
@@ -121,7 +142,8 @@ def raw_close(g: pd.DataFrame) -> pd.Series:
 def jb_panel(start: str = "2008-01-01", labels: set | None = None, force: bool = False) -> dict:
     """{'adj', 'close' (as traded), 'no_trade' (bool), 'source'}: wide frames by label, cached as a pickle"""
     p = jb_dir() / f"panel_{start[:4]}.pkl"
-    if p.exists() and not force:
+    src = jb_dir() / "prices.parquet"
+    if p.exists() and not force and p.stat().st_mtime >= src.stat().st_mtime:
         return pd.read_pickle(p)
     df = pd.read_parquet(jb_dir() / "prices.parquet", columns=["date", "ticker", "close", "adj_close", "stock_splits", "source"])
     df["date"] = pd.to_datetime(df["date"])

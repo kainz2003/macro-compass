@@ -182,6 +182,27 @@ Results:
   - BUY vs S&P +1.6% gross, +0.4% net (n.s.); SELL −3.1% vs S&P (significant).
 - Frozen forward test in `claude/forward_test/` (spec, model, 2026-11 lists). Do not edit; make a new version instead.
 
+## 2g. Research-v4 ML engine and monthly forward test (2026-12-18)
+**The v4 engine** (`candidate.run_v4`, `freeze_v4`) is gradient-boosted trees built from all Phase D conclusions:
+- industry-relative inputs, the combinations, and size;
+- momentum hidden in bear markets;
+- sign constraints;
+- depth 2;
+- an expected-return table by score decile;
+- the top 3 drivers per stock.
+
+**Results:** `claude/phase_d_candidate_v4.json`; write-up in PHASE_D_CANDIDATE_V3.md §Research-v4.
+- The v4 ML model beats the v3 ML model, but **not the v3 rules**.
+- The expected returns are overstated about 3× (calibration slope 0.31).
+
+**Bug fixed:** `score_frozen` mixed up rows, so the blend silently fell back to rules only.
+- Fixed with an assert, and a test was added.
+- The v3 frozen lists reproduce exactly. The v4 picks were regenerated.
+
+**Frozen folders:** `claude/forward_test/research-v3` and `research-v4`. Runbook: `claude/forward_test/README.md`.
+A monthly scheduled task (4th of each month, 18:43 UTC, fresh session) runs `forward record` / `forward track` and
+pushes only `claude/forward_test/`.
+
 ## 3. Known data limits (must be stated in every result)
 
 - **Delisted-company prices: partly solved, not yet solved.** Tiingo has validated history for most removed members

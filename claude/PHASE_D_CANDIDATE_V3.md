@@ -95,10 +95,10 @@ In the backtest, the machine-learning model did not improve on the rules.
 
 ## Frozen forward test (the only clean test)
 **What is frozen:**
-- `claude/forward_test/spec_v3.json`: rules, ML features and parameters. The data runs through 2026-11-30, and the ML
+- `claude/forward_test/research-v3/spec.json`: rules, ML features and parameters. The data runs through 2026-11-30, and the ML
   model was trained on labels realised by then.
-- `gbm_v3.txt`: the trained model.
-- `picks_2026-11.json`: 99 BUY and 99 SELL names with scores.
+- `research-v3/gbm.txt`: the trained model.
+- `research-v3/picks_2026-11.json`: 99 BUY and 99 SELL names with scores.
   - Top of BUY: KR, SWK, ZBRA, MRK, GDDY, GM, SYF, ES, FDS, MAS, MTB, AMP, VRSK, PYPL, ADBE.
   - Bottom of SELL: APP, KKR, CVNA, STZ, TPL, VMC, GOOGL/GOOG, MLM, NFLX, BSX, FIS, FSLR, WY, MKC.
 
@@ -108,3 +108,61 @@ In the backtest, the machine-learning model did not improve on the rules.
 - Monthly lists need the Johnbrick panel refreshed with new month-end data.
 - Judge it on at least 24 monthly lists, the same BUY − SELL and vs-S&P statistics, and costs.
 - No orders, no paper trading and no production use without separate approval.
+
+## Research-v4: every conclusion inside the machine-learning engine (frozen 2026-12-18)
+Code: `candidate.run_v4` / `freeze_v4`. Results: `claude/phase_d_candidate_v4.json`.
+
+**What v4 changes:**
+- The ML model gets the combination features (cheap × capex cut, FCF × accrual gain) and **size**, so size-dependent
+  effects can be learned.
+- **Momentum inputs are hidden in bear markets.**
+- **No macro-regime inputs.**
+- **Sign constraints:** the model may not reverse the established direction of accrual change, accruals, cash
+  conversion, issuance, shareholder yield, gross profitability or the two combinations.
+- Depth-2 trees allow pairwise interactions.
+- It is blended 50/50 with the v3 rules.
+
+**Walk-forward, 2016 → 2026-11** (yearly refits, 3-month embargo):
+
+| 2016 → 2026-11 | BUY CAGR | BUY Sharpe | BUY max DD | BUY vs S&P /yr (95% CI) | BUY − SELL /yr (95% CI) |
+|---|---|---|---|---|---|
+| **v4 blend** | 15.4% | 0.82 | −27.1% | +0.6% (−3.5, +4.7) | +4.3% (+1.7, +7.2) |
+| v4 blend, net 25 bp | 13.8% | — | — | −0.8% | — |
+| v4 ML only | 14.2% | 0.74 | −24.0% | −0.4% | +2.7% (0.0, +5.5) |
+| v3 rules only | 15.8% | 0.82 | −29.9% | +1.0% | **+4.6% (+1.5, +7.9)** |
+| v3 blend | 15.7% | 0.81 | −27.5% | +1.0% | +3.5% (+0.3, +6.9) |
+| v3 ML only | 14.7% | 0.74 | −27.0% | +0.2% | +2.1% (−1.3, +5.3) |
+| S&P 500 TR | 15.0% | 0.86 | −23.9% | — | — |
+
+**3-month industry-relative IC:**
+- v4 ML only: 0.020 (t 2.3);
+- v4 blend: 0.028 (t 3.4);
+- v3 rules: 0.028 (t 3.3).
+
+**Reading:**
+- Building the conclusions into the ML model improved it: BUY − SELL went from +2.1% (v3 ML) to +2.7% (v4 ML), and
+  max DD improved.
+- **But the simple v3 rules are still at least as good.** The v4 blend's value is a smaller drawdown than the rules
+  (−27% vs −30%), not a larger spread.
+- The SELL list is the robust part: the v4-blend SELL list lags the S&P 500 by 3.7%/yr (CI −7.3% to −0.4%).
+- The BUY lists only match the S&P 500 and trail it after costs.
+- **By size, v4-blend BUY − SELL:** small third +5.2%/yr (CI +2.2 to +8.6); mid +2.4% and large +2.0% (both not
+  significant). The large-cap BUY list had max DD −21%.
+
+**Expected-return engine (12 months, relative to the equal-weight S&P 500 average).**
+- How it works: each month, the score decile maps to the outcomes of that decile already realised by then.
+- Top decile: +2.3% expected. Bottom deciles: about −0.1% to −1.4%.
+- The per-stock range is very wide (10th to 90th percentile about −30% to +36%), and the hit rate is only 0.50.
+- **Out of sample, realised = 0.31 × expected.** The expected values are overstated about 3×, so they should be read
+  as a ranking, not a forecast.
+- The edge is a portfolio-level effect; for a single stock it is swamped by stock-specific risk.
+
+**Explanations.** Each v4 list carries, per stock, the 3 inputs pushing its ML score up and the 3 pulling it down
+(tree contributions), plus the expected-return band.
+
+**Forward tests now running** (`claude/forward_test/`):
+- research-v3 and research-v4, both frozen with data through 2026-11-30.
+- `python -m compass.hist forward record` adds each new month's lists with the frozen models only and never
+  overwrites a list.
+- `forward track` reports returns vs the S&P 500 TR.
+- Runbook: `claude/forward_test/README.md`.
