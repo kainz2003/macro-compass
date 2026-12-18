@@ -109,7 +109,8 @@ def universe(members: pd.DataFrame, adj: pd.DataFrame, delist: dict) -> pd.DataF
     me = members.index
     priced = adj.ffill(limit=5).reindex(me).reindex(columns=members.columns).notna()
     live = pd.DataFrame(True, index=me, columns=members.columns)
-    for t, (d, _) in delist.items():
+    for t, x in delist.items():                         # {ticker: last date} or {ticker: (last date, return)}
+        d = x[0] if isinstance(x, (tuple, list)) else x
         if t in live:
             live.loc[live.index >= pd.Timestamp(d), t] = False
     return members & priced & live
@@ -182,6 +183,11 @@ def block_bootstrap_ci(x: pd.Series, block: int = 12, n: int = 2000, seed: int =
 
 
 # ---------------------------------------------------------------- study
+def ic_series_safe(score: pd.DataFrame, label: pd.DataFrame, min_n: int = 100) -> pd.Series:
+    from ..research import ic_series
+    return ic_series(score, label, min_n=min_n)
+
+
 def ic_table(z: dict, labels: dict, start: str) -> tuple[pd.DataFrame, dict]:
     from ..research import ic_series
     rows, series = [], {}
@@ -198,40 +204,93 @@ def ic_table(z: dict, labels: dict, start: str) -> tuple[pd.DataFrame, dict]:
     hp, bp = holm(pv), bh(pv)
     df["p_holm"] = [hp.get(k) for k in keys]
     df["q_bh"] = [bp.get(k) for k in keys]
+    yp = by(pv)
+    df["q_by"] = [yp.get(k) for k in keys]
     return df, series
 
 
+def by(p: dict) -> dict:
+    """Benjamini-Yekutieli: valid under any dependence (overlapping horizons of the same factor are correlated)"""
+    m = len([k for k in p if p[k] is not None])
+    c = sum(1 / i for i in range(1, m + 1)) if m else 1
+    return {k: min(1.0, v * c) for k, v in bh(p).items()}
+
+
+BORROW_BPS_YR = (25, 100, 300)      # general collateral / warm / hard-to-borrow: no borrow data -> sensitivity only
+
+
+def _staggered(formed: dict, dates: list, K: int, delist: dict | None = None) -> dict:
+    """holding period K months as K overlapping tranches (Jegadeesh-Titman): weights = mean of the last K formations.
+    A name that delisted on or before d sits in cash inside its old tranche (its delisting return was booked in the
+    month it exited)."""
+    gone = {t: pd.Timestamp(x[0]) for t, x in (delist or {}).items()}
+    out = {}
+    for i, d in enumerate(dates):
+        trs = [formed[x] for x in dates[max(0, i - K + 1): i + 1] if x in formed]
+        if not trs:
+            continue
+        w: dict = {}
+        for tr in trs:
+            for t, x in tr.items():
+                k = "_cash" if t in gone and gone[t] <= d else t
+                w[k] = w.get(k, 0) + x / len(trs)
+        out[d] = w
+    return out
+
+
 def walk_forward(z: dict, ic1: dict, mask: pd.DataFrame, rets: pd.DataFrame, delist: dict, start: str,
-                 train: int = 60, test: int = 12, t_min: float = 1.5, q: float = 0.2) -> dict:
+                 train: int = 60, test: int = 12, t_min: float = 1.5, q: float = 0.2, holds=(1, 3, 12),
+                 mcap: pd.DataFrame | None = None) -> dict:
+    """Factor selection on train-window 1-month ICs (labels end inside the embargo month: no overlap with the
+    test). Test months with no selected factor hold the benchmark (excess 0), never stale weights. Long top
+    quintile and short bottom quintile are simulated separately with btaudit.simulate_pit; the short leg pays borrow
+    (sensitivity: 25 / 100 / 300 bp a year) and both legs pay trading costs via cost_runs."""
     from ..btaudit import cost_runs, simulate_pit, walk_forward as folds, DELISTING_MODES
     dates = [d for d in mask.index if str(d.date()) >= start]
-    weights, picks = {}, []
+    top, bot, picks = {}, {}, []
+    bench = {d: {t: 1 / mask.loc[d].sum() for t in mask.columns[mask.loc[d]]} for d in dates if mask.loc[d].sum()}
+    cw = None
+    if mcap is not None:
+        mc = mcap.reindex_like(mask).where(mask)
+        cw = {d: (mc.loc[d].dropna() / mc.loc[d].sum()).to_dict() for d in dates if mc.loc[d].notna().sum() >= 100}
     for fo in folds(dates, train, test, embargo=1):
         tr0, tr1 = fo["train"]
-        # labels of the last train month end after tr1: a 1-month label at tr1 needs tr1+1 (the embargo month)
         chosen = [f for f in z if (lambda s: s is not None and s >= t_min)(nw_t(ic1[f].loc[tr0:tr1], 1))]
         picks.append({"test": [str(fo["test"][0].date()), str(fo["test"][1].date())], "factors": chosen})
-        if not chosen:
-            continue
         for d in [x for x in dates if fo["test"][0] <= x <= fo["test"][1]]:
-            comp = pd.concat([z[f].loc[d] for f in chosen], axis=1).mean(axis=1, skipna=True)
+            comp = pd.concat([z[f].loc[d] for f in chosen], axis=1).mean(axis=1, skipna=True) if chosen else pd.Series(dtype=float)
             comp = comp[mask.loc[d].reindex(comp.index, fill_value=False)].dropna()
             if len(comp) < 100:
+                top[d] = bot[d] = bench[d]                            # no signal: benchmark, excess 0
                 continue
-            top = comp[comp >= comp.quantile(1 - q)].index
-            weights[d] = {t: 1 / len(top) for t in top}
-    if not weights:
-        return {"folds": picks, "note": "no factor passed the train-window filter"}
-    test_dates = sorted(weights)
-    idx = rets.index[(rets.index >= test_dates[0]) & (rets.index <= test_dates[-1] + pd.offsets.MonthEnd(1))]
-    R = rets.loc[idx]
-    bench = {d: {t: 1 / mask.loc[d].sum() for t in mask.columns[mask.loc[d]]} for d in test_dates}
-    out = {"folds": picks, "test_start": str(test_dates[0].date()), "test_end": str(test_dates[-1].date())}
-    for mode in DELISTING_MODES:
-        s = simulate_pit(weights, R, delist, mode, 0.0)
-        b = simulate_pit(bench, R, delist, mode, 0.0)
-        ex = s["returns"]["gross"] - b["returns"]["gross"]
-        out[mode] = {"strategy": s["metrics"], "benchmark": b["metrics"], "excess_ann_mean": float(ex.mean() * 12),
-                     "excess_ci95": block_bootstrap_ci(ex), "costs": cost_runs(s["returns"]["gross"], s["returns"]["turnover"]),
-                     "avg_turnover": float(s["returns"]["turnover"].mean()), "delisting_events": len(s["delisting_events"])}
+            hi, lo = comp[comp >= comp.quantile(1 - q)].index, comp[comp <= comp.quantile(q)].index
+            top[d], bot[d] = {t: 1 / len(hi) for t in hi}, {t: 1 / len(lo) for t in lo}
+    if not top:
+        return {"folds": picks, "note": "no test months"}
+    td = sorted(top)
+    R = rets.loc[rets.index[(rets.index >= td[0]) & (rets.index <= td[-1] + pd.offsets.MonthEnd(1))]]
+    out = {"folds": picks, "test_start": str(td[0].date()), "test_end": str(td[-1].date()),
+           "months_without_signal": sum(1 for d in td if top[d] is bench.get(d))}
+    for K in holds:
+        L, S = _staggered(top, td, K, delist), _staggered(bot, td, K, delist)
+        B = {d: bench[d] for d in td}
+        res = {}
+        for mode in DELISTING_MODES:
+            sl, ss, sb = (simulate_pit(w, R, delist, mode, 0.0) for w in (L, S, B))
+            g_l, g_s, g_b = sl["returns"]["gross"], ss["returns"]["gross"], sb["returns"]["gross"]
+            ex = g_l - g_b
+            ls_gross = g_l - g_s
+            ls_to = sl["returns"]["turnover"] + ss["returns"]["turnover"]
+            res[mode] = {"long": sl["metrics"], "benchmark_ew": sb["metrics"], "excess_ew_ann_mean": float(ex.mean() * 12),
+                         "excess_ew_ci95": block_bootstrap_ci(ex), "long_costs": cost_runs(g_l, sl["returns"]["turnover"]),
+                         "long_avg_turnover": float(sl["returns"]["turnover"].mean()),
+                         "long_short": {f"borrow_{b}bp": cost_runs(ls_gross - b / 1e4 / 12, ls_to, bps=(10.0, 25.0)) for b in BORROW_BPS_YR},
+                         "long_short_ci95_gross": block_bootstrap_ci(ls_gross),
+                         "delisting_events": len(sl["delisting_events"]) + len(ss["delisting_events"])}
+            if cw:
+                C = {d: cw[d] for d in td if d in cw}
+                if C:
+                    sc = simulate_pit(C, R, delist, mode, 0.0)["returns"]["gross"]
+                    res[mode]["excess_cw_ann_mean"] = float((g_l - sc).reindex(g_l.index).mean() * 12)
+        out[f"hold_{K}m"] = res
     return out

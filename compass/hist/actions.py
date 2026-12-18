@@ -30,12 +30,18 @@ from .ciks import acceptable, sec_headers, tokens
 EFTS = "https://efts.sec.gov/LATEST/search-index"
 ACQ = [re.compile(r"^(?P<acq>.+?) acquired (?P<tgt>.+?)(?: to form .*| and changed .*| then .*)?\.?$", re.I),
        re.compile(r"^(?P<tgt>.+?) was acquired by (?P<acq>.+?)(?: \(.*\))?\.?$", re.I),
-       re.compile(r"^(?P<tgt>.+?) was acquired\.?$", re.I)]
+       re.compile(r"^(?P<tgt>.+?) was acquired\.?$", re.I),
+       re.compile(r"^acquisition of (?P<tgt>.+?) by (?P<acq>.+?)\.?$", re.I)]
+HORIZON_DAYS = 400       # longest holding period (12 months) + slack: later exits cannot affect any position
 
 
-def _name_in(name: str | None, text: str | None) -> bool:
+def _name_in(name: str | None, text: str | None, ticker: str | None = None) -> bool:
+    """the text names this company: by ticker, by a subset of its name words ('Cameron' ~ 'Cameron International')
+    or by >= 60% of its name words"""
     a, b = tokens(name), tokens(text)
-    return bool(a) and len(a & b) / len(a) >= 0.6
+    if ticker and re.search(rf"(^|[^A-Z]){re.escape(ticker)}([^A-Z]|$)", text or ""):
+        return True
+    return bool(a) and bool(b) and (b <= a or len(a & b) / len(a) >= 0.6)
 
 
 def removal(m: dict, ticker: str) -> dict | None:
@@ -43,21 +49,21 @@ def removal(m: dict, ticker: str) -> dict | None:
     return max(rows, key=lambda c: c["date"]) if rows else None
 
 
-def parse_reason(reason: str | None, removed_name: str | None) -> dict:
+def parse_reason(reason: str | None, removed_name: str | None, ticker: str | None = None) -> dict:
     """{kind, acquirer} from the reason text, only when the text is about the REMOVED company"""
     r = (reason or "").strip()
     low = r.lower()
     if re.search(r"bankrupt|chapter 11|receivership", low):
         return {"kind": "bankruptcy", "acquirer": None}
-    if re.search(r"changed (its )?ticker|ticker symbol from|changed its name", low) and _name_in(removed_name, r):
+    if re.search(r"changed (its )?ticker|ticker symbol from|changed its name", low) and _name_in(removed_name, r, ticker):
         return {"kind": "ticker_change", "acquirer": None}
     for p in ACQ:
         x = p.match(r)
-        if x and _name_in(removed_name, x.group("tgt")):
+        if x and _name_in(removed_name, x.group("tgt"), ticker):
             acq = x.groupdict().get("acq")
             consortium = bool(acq and re.search(r"consortium|investor|private equity|partners|capital|holdings? l\.?p", acq, re.I))
             return {"kind": "acquisition", "acquirer": acq, "private_buyer": consortium or acq is None}
-    if re.search(r"merged|merger", low) and _name_in(removed_name, r):
+    if re.search(r"merged|merger", low) and _name_in(removed_name, r, ticker):
         return {"kind": "acquisition", "acquirer": None, "private_buyer": False}
     return {"kind": "other", "acquirer": None}
 
@@ -90,9 +96,9 @@ def s4_evidence(target: str, acquirer: str | None, acq_ticker: str | None, last:
     return {"status": "ok", "filings": len(cache[k]), "by_acquirer": len(hit), "example": hit[0] if hit else None}
 
 
-def classify(m: dict, ticker: str, adj: pd.Series | None, verdict: dict | None, efts=s4_evidence) -> dict:
-    chg = removal(m, ticker) or {}
-    rem = chg.get("date")
+def classify(m: dict, ticker: str, adj: pd.Series | None, verdict: dict | None, efts=s4_evidence, removed: str | None = None) -> dict:
+    chg = removal(m, ticker) or {} if ticker else {}
+    rem = removed or chg.get("date")
     base = {"ticker": ticker, "removed": rem, "reason": chg.get("reason")}
     if adj is None or adj.dropna().empty:
         return base | {"event": "no_prices", "resolution": "unresolved", "note": (verdict or {}).get("reasons")}
@@ -101,9 +107,12 @@ def classify(m: dict, ticker: str, adj: pd.Series | None, verdict: dict | None, 
     base["last_traded"] = str(last.date())
     if rem and (last - pd.Timestamp(rem)).days > 30 and (end - last).days <= 10:
         return base | {"event": "still_listed", "resolution": "n/a"}
+    if rem and (last - pd.Timestamp(rem)).days > HORIZON_DAYS:
+        return base | {"event": "exit_after_horizon", "resolution": "n/a",
+                       "note": f"stopped trading > {HORIZON_DAYS} days after removal: no position can still be open"}
     if rem and (last - pd.Timestamp(rem)).days > 30:
         base["note"] = "traded > 30 days after removal, then stopped"
-    pr = parse_reason(chg.get("reason"), chg.get("removed_name") or m.get("names", {}).get(ticker))
+    pr = parse_reason(chg.get("reason"), chg.get("removed_name") or m.get("names", {}).get(ticker), ticker)
     q = bool(verdict and str(verdict.get("tiingo", "")).endswith("Q") and verdict["tiingo"] != ticker)
     if pr["kind"] == "bankruptcy" or q:
         return base | {"event": "bankruptcy", "resolution": "unresolved", "note": "recovery to old equity unknown"}

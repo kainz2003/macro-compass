@@ -30,7 +30,7 @@ def test_classify_stock_cash_bankruptcy_still_listed():
     assert a["event"] == "stock_acquisition" and a["successor"] == "BMY" and a["resolution"] == "successor-linked"
     t = A.classify(M, "TWTR", _s("2022-01-03", "2022-10-27").reindex(pd.bdate_range("2022-01-03", idx_end)), None, no)
     assert t["event"] == "cash_acquisition" and t["resolution"] == "inferred"
-    b = A.classify(M, "SIVB", _s("2022-01-03", "2024-11-07").reindex(pd.bdate_range("2022-01-03", idx_end)), {"tiingo": "SIVBQ"}, no)
+    b = A.classify(M, "SIVB", _s("2022-01-03", "2023-09-29").reindex(pd.bdate_range("2022-01-03", idx_end)), {"tiingo": "SIVBQ"}, no)
     assert b["event"] == "bankruptcy" and b["resolution"] == "unresolved"
     s = A.classify(M, "OLD", _s("2019-01-01", idx_end), None, no)
     assert s["event"] == "still_listed"
@@ -50,3 +50,11 @@ def test_treat_links_successor_and_sets_delist_returns():
     r_bmy = adj["BMY"].iloc[-1] / adj.at[pd.Timestamp("2019-11-20"), "BMY"]
     assert abs(r_celg - r_bmy) < 1e-12 and "CELG" not in delist and exits["CELG"] == "2019-11-20"
     assert delist["TWTR"] == ("2019-11-15", 0.0)
+
+
+def test_exit_long_after_removal_is_outside_every_horizon():
+    no = lambda *a: {"status": "ok", "filings": 0, "by_acquirer": 0, "example": None}
+    s = _s("2019-01-01", "2024-11-07").reindex(pd.bdate_range("2019-01-01", "2026-12-17"))
+    assert A.classify(M, "SIVB", s, {"tiingo": "SIVBQ"}, no)["event"] == "exit_after_horizon"
+    assert A.parse_reason("ANDV was acquired by Marathon Petroleum.", "Andeavor", "ANDV")["acquirer"] == "Marathon Petroleum"
+    assert A.parse_reason("Schlumberger acquired Cameron.", "Cameron International", "CAM")["kind"] == "acquisition"
