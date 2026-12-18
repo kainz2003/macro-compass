@@ -20,8 +20,9 @@
   "conformal_abstain": 1,
   "qual_rank_v1_armA": 1,
   "interactions_v1_step1": 2,
-  "v4_additions_v1": 17
+  "v4_additions_v1": 17,
+  "mkt_neutral_v1": 7
  },
- "prior_total": 532,
+ "prior_total": 539,
  "exploratory_pairs_excluded": 435
 }
