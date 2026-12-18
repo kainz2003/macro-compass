@@ -17,7 +17,7 @@ const fmtET = (t, o) => window.MCTime.fmtET(t, o);   // display in America/Toron
   /* ---------------- forecasts & regimes ---------------- */
   window.MCViews.forecasts = async (arg) => {
     const F = await load('forecasts.json'), v = $('#view');
-    if (!F) { v.innerHTML = '<h1>Forecasts and regimes</h1>' + missing('docs/forecasts.json', 'It is produced by the daily market-data run (python -m compass.forecast).'); return; }
+    if (!F) { v.innerHTML = '<h1>Forecasts and regimes</h1>' + missing('docs/forecasts.json', 'It is produced by the daily market-data workflow.'); return; }
     const E = F.economies, isos = Object.keys(E);
     const iso = arg && E[arg] ? arg : (E.USA ? 'USA' : isos[0]);
     const rows = isos.map(k => { const e = E[k], g = e.regime?.growth, inf = e.regime?.inflation, liq = e.regime?.liquidity, gdp = e.annual?.NGDP_RPCH?.forecasts?.[1], cpi = e.annual?.PCPIPCH?.forecasts?.[1];
@@ -94,7 +94,7 @@ const fmtET = (t, o) => window.MCTime.fmtET(t, o);   // display in America/Toron
     ${n.themes.map(t => `<details class="small"><summary>${esc(t.label)}: transmission</summary><dl class="kv">${[['Beneficiaries', t.beneficiaries], ['Potential losers', t.losers], ['Supply chain', t.supply_chain], ['Commodities', t.commodity], ['Currencies', t.currency], ['Rates', t.rates], ['Immediate', t.horizons?.immediate], ['Medium term', t.horizons?.medium], ['Longer term', t.horizons?.long]].filter(([, x]) => x).map(([k, x]) => `<dt>${k}</dt><dd>${esc(x)}</dd>`).join('')}</dl><p>Model template (rule-based), not a forecast.</p></details>`).join('')}</div>`;
   window.MCViews.news = async (arg, params) => {
     const N = await load('news.json'), v = $('#view');
-    if (!N) { v.innerHTML = '<h1>News intelligence</h1>' + missing('docs/news.json', 'Produced by the daily market-data run (python -m compass.news).'); return; }
+    if (!N) { v.innerHTML = '<h1>News intelligence</h1>' + missing('docs/news.json', 'Produced by the daily market-data workflow.'); return; }
     const all = N.items, uniq = k => [...new Set(all.flatMap(n => n[k] || []))].sort();
     const p = params || new URLSearchParams();
     v.innerHTML = `<h1>News intelligence</h1>
@@ -201,7 +201,7 @@ const fmtET = (t, o) => window.MCTime.fmtET(t, o);   // display in America/Toron
   window.MCViews._propagate = propagate;
   window.MCViews.lab = async (arg, params) => {
     const [T, F] = await Promise.all([load('transmission.json'), load('forecasts.json')]), v = $('#view');
-    if (!T) { v.innerHTML = '<h1>Scenario lab</h1>' + missing('docs/transmission.json', 'Produced by the daily market-data run (python -m compass.transmission).'); return; }
+    if (!T) { v.innerHTML = '<h1>Scenario lab</h1>' + missing('docs/transmission.json', 'Produced by the daily market-data workflow.'); return; }
     const vars = Object.entries(T.macro);
     v.innerHTML = `<h1>Macro transmission and scenario lab ${badge('scenario analysis', 'b-mute')}</h1>
       <p class="sub clamp">Set macro shocks; the engine maps them to factor proxies (historical slopes where significant, documented assumptions otherwise), then to asset classes, sectors, companies and your portfolio. Conditional, associational estimates with ranges: not forecasts and not causal claims.</p>
@@ -237,7 +237,7 @@ const fmtET = (t, o) => window.MCTime.fmtET(t, o);   // display in America/Toron
   /* ---------------- global macro dashboard and country intelligence ---------------- */
   window.MCViews.macro = async () => {
     const [X, F, GR] = await Promise.all([load('macro_intel.json'), load('forecasts.json'), load('growth_risk.json')]), v = $('#view');
-    if (!X) { v.innerHTML = '<h1>Macro dashboard</h1>' + missing('docs/macro_intel.json', 'Produced by the daily market-data run (python -m compass.macro_intel).'); return; }
+    if (!X) { v.innerHTML = '<h1>Macro dashboard</h1>' + missing('docs/macro_intel.json', 'Produced by the daily market-data workflow.'); return; }
     const rows = Object.entries(X.countries).map(([iso, c]) => ({ iso, name: c.name, region: c.region, ...c.snapshot, mom: c.momentum?.score, sur: c.surprises?.index, rec: c.recession_risk?.probability,
       vul: c.vulnerability?.score, phase: F?.economies?.[iso]?.regime?.growth?.phase, infl: F?.economies?.[iso]?.regime?.inflation?.regime, tp: c.turning_points?.signal, rf: c.reaction_function?.gap }));
     const R = X.recession_model, U = X.us_recession, M = X.us_monitor || {};
@@ -274,7 +274,7 @@ const fmtET = (t, o) => window.MCTime.fmtET(t, o);   // display in America/Toron
   /* ---------------- cross-asset ---------------- */
   window.MCViews.crossasset = async () => {
     const X = await load('cross_asset.json'), v = $('#view');
-    if (!X) { v.innerHTML = '<h1>Cross-asset intelligence</h1>' + missing('docs/cross_asset.json', 'Produced by the daily market-data run (python -m compass.cross_asset).'); return; }
+    if (!X) { v.innerHTML = '<h1>Cross-asset intelligence</h1>' + missing('docs/cross_asset.json', 'Produced by the daily market-data workflow.'); return; }
     const r = X.rates || {}, c = X.credit || {};
     const pc = x => isNum(x) ? `${Math.round(x * 100)}th pct` : '–';
     v.innerHTML = `<h1>Cross-asset intelligence</h1><p class="sub clamp">${badge('observed', 'b-ok')} prices and yields · ${badge('percentile', 'b-slate')} vs the last 10 years · ${badge('model', 'b-warn')} estimates. Generated ${esc(fmtET(X.meta.generated))}.</p>

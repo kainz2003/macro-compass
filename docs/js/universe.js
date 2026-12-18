@@ -11,7 +11,7 @@
     const v = $('#view');
     DATA = DATA || await getJSON('universe/screener.json', true);
     const cov = await getJSON('universe/coverage.json', true);
-    if (!DATA) { v.innerHTML = '<h1>Global universe</h1><p class="sub">The universe file has not been built yet (python -m compass.universe build).</p>'; return; }
+    if (!DATA) { v.innerHTML = '<h1>Global universe</h1><p class="sub">The universe file is not present in this published build; no securities are inferred.</p>'; return; }
     const rows = DATA.rows;
     const fresh = { q: '', c: '', x: '', s: '', i: '', tier: '', conf: '', mcapMin: '', minQ: '', minV: '', minM: '', minSf: '', scored: '' };
     if (!UF || params.toString()) UF = { ...fresh };

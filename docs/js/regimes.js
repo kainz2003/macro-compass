@@ -36,7 +36,7 @@ const fmtET = (t, o) => window.MCTime.fmtET(t, o);   // display in America/Toron
     const v = $('#view');
     const L = await load('research/regime_backtest/latest.json'), base = L?.path;
     const S = base ? await load(base + 'summary.json') : null;
-    if (!S) { v.innerHTML = '<h1>Regime history</h1><div class="note">Not built yet. The research workflow (stage equity or global) runs python -m compass.regime_backtest.</div>'; return; }
+    if (!S) { v.innerHTML = '<h1>Regime history</h1><div class="note">Historical regime evidence is not present in this published build. It appears after the validated research workflow completes.</div>'; return; }
     const ok = Object.entries(S.economies).filter(([, e]) => e.status === 'ok').map(([k]) => k);
     const st = { iso: params.get('e') || (ok.includes('USA') ? 'USA' : ok[0]), strat: params.get('s') || 'phase', meth: params.get('m') || 'fixed', reb: params.get('r') || 'M',
       bench: params.get('b') || 'local', from: params.get('from') || '', to: params.get('to') || '', month: params.get('mo') || '', global: params.get('view') === 'global' };
