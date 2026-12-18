@@ -1,0 +1,68 @@
+{
+ "full": {
+  "ic6": 0.0174,
+  "t": 3.29,
+  "months": 214,
+  "sell_ex": {
+   "ann_mean": -0.0131,
+   "nw_t": -2.5254
+  },
+  "ls_net": {
+   "ann_mean": 0.0118,
+   "nw_t": 1.5469
+  }
+ },
+ "a_excl_leavers_12m": {
+  "ic6": 0.0153,
+  "t": 2.92,
+  "months": 214,
+  "sell_ex": {
+   "ann_mean": -0.0134,
+   "nw_t": -2.5807
+  },
+  "ls_net": {
+   "ann_mean": 0.0118,
+   "nw_t": 1.5622
+  },
+  "names_excluded_median": 16
+ },
+ "b_controls": {
+  "text": {
+   "coef": 0.0007,
+   "t": 0.07
+  },
+  "mom_12_1": {
+   "coef": -0.0058,
+   "t": -0.27
+  },
+  "leverage": {
+   "coef": -0.04,
+   "t": -3.29
+  },
+  "altman": {
+   "coef": 0.0065,
+   "t": 0.32
+  },
+  "size": {
+   "coef": 0.0437,
+   "t": 2.7
+  },
+  "months": 196
+ },
+ "altman_coverage_median": 243,
+ "label": "DISTRESS PROXY (stop schedule)",
+ "diag": {
+  "text_only_on_altman_sample": {
+   "text_coef": 0.004,
+   "t": 0.43
+  },
+  "text_only_full": {
+   "text_coef": 0.0174,
+   "t": 3.29
+  },
+  "controls_without_altman_full_sample": {
+   "text_coef": 0.0082,
+   "t": 1.11
+  }
+ }
+}

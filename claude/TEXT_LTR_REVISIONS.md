@@ -156,3 +156,7 @@ The 57 exits still labelled unresolved were given a terminal return in the month
   large caps.
 - Recommendation: run `text-change-v1` as a separate forward test, monthly and frozen, if you approve. Do not change
   v4.
+
+## Update 2026-12-18: pre-schedule check
+
+`text-change-v1` failed the pre-registered distress-control check: text t 0.07 after momentum, leverage, Altman-type and size controls. It is labelled **DISTRESS PROXY** and the forward schedule was not created. See `claude/forward_test_text/text-change-v1/PREREG.md`.

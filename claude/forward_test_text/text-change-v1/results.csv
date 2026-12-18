@@ -1,0 +1,1 @@
+run_date,decision_date,horizon_m,non_overlapping,n_buy,n_sell,ic,ic_ci90_lo,ic_ci90_hi,sell_vs_index,ls_net_10bp,ls_net_30bp,sell_after_2pct_borrow,placebo_pct,excluded_cik_problems,delist_rule,notes

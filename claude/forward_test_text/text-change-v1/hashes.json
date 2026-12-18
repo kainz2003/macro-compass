@@ -1,0 +1,8 @@
+{
+ "algorithm": "sha256",
+ "hashed_on": "2026-12-18",
+ "files": {
+  "spec.json": "1a902b5e0642a4dc000bb88df463cd8b6b9bdb2e56431a6d41eb015a2be06999",
+  "snapshot_2026-11_in_sample.json": "ac3408c99e888e3dd83023bebae678008b2ed57185819df7d3f17b7c633ae7e7"
+ }
+}
