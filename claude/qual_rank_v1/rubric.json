@@ -1,0 +1,14 @@
+{
+ "version": "qual_rank_v1 rubric 2026-12-18",
+ "scale": "integer 1 (worst) to 5 (best), from the dossier only",
+ "factors": {
+  "f1_industry_structure": "industry structure and pricing power",
+  "f2_competitive_position": "competitive position; evidence: margin stability, market share",
+  "f3_balance_sheet": "balance-sheet resilience",
+  "f4_capital_allocation": "capital allocation: issuance, buybacks, M&A",
+  "f5_earnings_quality": "earnings quality",
+  "f6_disclosed_risk": "disclosed risk / going-concern language (5 = least concerning)"
+ },
+ "composite": "equal-weight mean of f1..f6, ranked within FF12 industry after all ratings are saved",
+ "output": "JSON only: {\"id\": str, \"f1\": int, \"f2\": int, \"f3\": int, \"f4\": int, \"f5\": int, \"f6\": int, \"reason\": str (<= 20 words)}"
+}

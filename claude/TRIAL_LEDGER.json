@@ -1,0 +1,24 @@
+{
+ "note": "approximate ledger-wide count of specifications tested in Phase D (from the reports); 435 exploratory pairwise interactions (PHASE_D_DEEP_DIVE) excluded from the main count and reported as a sensitivity",
+ "families": {
+  "phase_d_deep_dive_signals": 31,
+  "phase_d_deep_dive_interactions": 8,
+  "post_v4_signals_and_interactions": 33,
+  "industry_alpha_discovery": 116,
+  "macro_ixf_ic_x_macro": 90,
+  "macro_ixf_bank_x_macro": 20,
+  "macro_ixf_specialist": 24,
+  "macro_ixf_factor_x_macro": 12,
+  "smb_macro_screen": 106,
+  "bank_stress_rules": 8,
+  "fundamental_change": 17,
+  "regime_schemes": 5,
+  "portfolio_construction": 21,
+  "text_change": 7,
+  "learning_to_rank": 8,
+  "analyst_revisions": 5,
+  "conformal_abstain": 1
+ },
+ "prior_total": 512,
+ "exploratory_pairs_excluded": 435
+}
