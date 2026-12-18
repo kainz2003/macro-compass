@@ -173,6 +173,15 @@ Results:
 - Improving accruals is the best fundamental signal (q 0.09).
 - GBM IR 0.5, not significant.
 
+## 2f. Research candidate v3 and forward test (2026-12-18)
+
+- `compass/hist/candidate.py`; report `claude/PHASE_D_CANDIDATE_V3.md`.
+- Results vs S&P 500 TR, 2011-07 to 2026-11:
+  - BUY − SELL +4.7%/yr (CI 2.4 to 7.0).
+  - BUY 15.6% CAGR, Sharpe 0.89, max DD −29.9%; S&P 500 14.1%, 0.89, −23.9%.
+  - BUY vs S&P +1.6% gross, +0.4% net (n.s.); SELL −3.1% vs S&P (significant).
+- Frozen forward test in `claude/forward_test/` (spec, model, 2026-11 lists). Do not edit; make a new version instead.
+
 ## 3. Known data limits (must be stated in every result)
 
 - **Delisted-company prices: partly solved, not yet solved.** Tiingo has validated history for most removed members
