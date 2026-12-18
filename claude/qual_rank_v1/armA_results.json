@@ -1,0 +1,84 @@
+{
+ "ic6": 0.0382,
+ "nw_t": 3.64,
+ "ci90": [
+  0.0209,
+  0.0555
+ ],
+ "months": 201,
+ "mde_ic_80pct_power": 0.0294,
+ "ls_net_10bp": {
+  "ann": 0.0271,
+  "t": 2.29,
+  "sharpe": 0.56
+ },
+ "ls_net_30bp": {
+  "ann": 0.019,
+  "t": 1.59,
+  "sharpe": 0.39
+ },
+ "sell_vs_index": -0.012,
+ "short_sell_net_2pct_borrow": -0.008,
+ "buy_vs_index": 0.0192,
+ "fama_macbeth": {
+  "qual": {
+   "coef": 0.022,
+   "t": 1.38
+  },
+  "v4": {
+   "coef": 0.0241,
+   "t": 1.66
+  },
+  "size": {
+   "coef": 0.0337,
+   "t": 2.21
+  },
+  "leverage": {
+   "coef": -0.0299,
+   "t": -2.03
+  },
+  "mom_12_1": {
+   "coef": -0.0151,
+   "t": -0.67
+  }
+ },
+ "factor_ic6": {
+  "f1": [
+   0.0215,
+   1.79
+  ],
+  "f2": [
+   0.0104,
+   0.82
+  ],
+  "f3": [
+   -0.0069,
+   -0.56
+  ],
+  "f4": [
+   0.0376,
+   3.76
+  ],
+  "f5": [
+   0.0104,
+   1.21
+  ],
+  "f6": [
+   0.0072,
+   1.17
+  ]
+ },
+ "placebo_percentile": 100.0,
+ "dsr": {
+  "ledger_trials": 513,
+  "sr0_ann": 0.7477345385453424,
+  "dsr": 0.15668620689609375,
+  "trials": 513
+ },
+ "dsr_incl_pairs": {
+  "sr0_ann": 0.7916346804842325,
+  "dsr": 0.11771874392575377,
+  "trials": 948
+ },
+ "label": "SIZE/LEVERAGE/QUALITY PROXY: stop; Arms B and C skipped"
+}

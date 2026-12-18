@@ -31,3 +31,4 @@ One line per hypothesis family: data, test, result, open issues. Details are in 
 | 12-18 | Analyst revisions (5 signals) | DoltHub earnings 2017-10+ | all \|t\| < 1.8; none incremental | rejected (large caps) |
 | 12-18 | Shumway delisting sensitivity (57 unresolved) | JB panel | v4 L/S +2.28% → +2.14% at −100% | conclusions robust |
 | 12-18 | text-change-v1 pre-schedule check (trial 7 of the text family) | JB panel 2009+ | excluding 12m leavers IC 0.015 (t 2.9); with momentum/leverage/Altman-type/size controls text t 0.07 | **DISTRESS PROXY**: forward schedule not created |
+| 12-18 | qual_rank_v1 Arm A: mechanical six-factor quality ranks (trial 513 ledger-wide) | PIT XBRL, SEC flags, JB panel 2010+ | IC 0.038 (t 3.6), placebo 100th pct, L/S +2.7%/yr at 10 bp; incremental vs v4+size+leverage+momentum t 1.38; short SELL net 2% borrow −0.8%/yr; DSR 0.16 | **SIZE/LEVERAGE/QUALITY PROXY**: stopped; Arms B/C not run |

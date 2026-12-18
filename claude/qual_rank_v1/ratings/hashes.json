@@ -1,0 +1,5 @@
+{
+ "armA_mechanical.jsonl.gz": "8f6550f857801fba1f3d9b2d4e2b1204aba3147bae0c7948dc84c4b4156623fb",
+ "rubric.json": "c8733c213f500e8a8c75371045b0f7439a2cd5a8b19a8c69a3ea40a33707cc2d",
+ "inputs": "pit_table, pit_extra, sec_sub filings; FF12/SIC; membership mask at t"
+}
