@@ -101,3 +101,4 @@ C,Veroq-api/veroq-python,REJECT-KEY,terminal/paid API,2026-03-31,MIT
 C,welcra/fsynth,REJECT-SCOPE,crypto/FX/real-time/MCP/synthetic/non-US; no keyless US historical equities claimed,2026-08-29,MIT
 A,huggingface:defeatbeta/yahoo-finance-data,REJECT-SURVIVORS,"37.9M rows; probe 6/59 end at delisting, 8 reused tickers, 0/9 named; ODC-BY",2026-12-19,ODC-BY
 web,stockanalysis.com,REJECT-SURVIVORS,"probe 8/59 (13.6%) same company ending at delisting; 34 no page; 14 tickers show a later company; terms: no bulk/scripted download except robots-compliant AI agents; no ML training",2026-12-19,terms-of-use
+web,quotelinks.com (owner-authorized),REFERENCE (2021+ only),"probe on sample names delisted 2021+: 21/27 (78%) end within 10d of delisting; 24/27 listed; weekly split-adjusted closes, no dividends; data source EODHD; covers delistings since 2021 only",2026-12-19,owner
