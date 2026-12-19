@@ -1,0 +1,55 @@
+import pandas as pd, os
+# source_key matches results/<key>.csv (recovery counts are joined from SMALL_CAP_SOURCE_COVERAGE.csv)
+R=[
+('github','eliangcs/pystock-data','https://github.com/eliangcs/pystock-data','pystock','accessible (git; 524 daily tarballs 2015-03-23..2017-03-24)','US listed daily OHLCV snapshot incl. names','useful','2015-17 only; censored 2017-03-24','MIT (repo); data scraped from Yahoo'),
+('github','sye3124/Nasdaq-Cross-Sectional-Return-Prediction','https://github.com/sye3124/Nasdaq-Cross-Sectional-Return-Prediction','sye3124_nasdaq','accessible (Git LFS via media.githubusercontent.com)','Nasdaq listed+delisted daily OHLCV with metadata names','most useful free source','Nasdaq only; provenance undisclosed; 217 files have corrupt final close (open/high/low used only as flag); Q-suffix bankrupt tickers missing; listed file ends 2020-04-01','none stated (treat as research-only)'),
+('github','Stonks/tickers','https://github.com/Stonks/tickers','stonks_tickers','accessible','per-ticker daily CSVs','useful','no names; identity via SEC/FINRA','none stated'),
+('github','willhjw/big_movers','https://github.com/willhjw/big_movers','big_movers','accessible','collected_stocks daily CSVs','marginal','small sample','none stated'),
+('github','Deamoner/ultimate-stock-machine-learning-training-dataset','https://github.com/Deamoner/ultimate-stock-machine-learning-training-dataset','deamoner','accessible','full_history daily CSVs','duplicate','same content as Kaggle qks1lver','none stated'),
+('github','eshaanmattoo/us_stocks','https://github.com/eshaanmattoo/us_stocks','us_stocks','accessible','daily CSVs (current tickers)','not useful','survivor-only','none stated'),
+('github','sahilnale/hft-simulator','https://github.com/sahilnale/hft-simulator','','accessible','daily data','not useful','ends 2006','none stated'),
+('github','sugia/tradeX','https://github.com/sugia/tradeX','','accessible','2021 crawl of Nasdaq.com current tickers','not useful','survivor-only','none stated'),
+('github','PacktPublishing/Hands-On-Deep-Learning-for-Finance','https://github.com/PacktPublishing/Hands-On-Deep-Learning-for-Finance','','accessible','sample data','not useful','few tickers','MIT'),
+('github','petersifter/delisting-hazard','https://github.com/petersifter/delisting-hazard','','accessible','code only','not useful','no data','none stated'),
+('github','FinzData-com/qlib-finzdata','https://github.com/FinzData-com/qlib-finzdata','','accessible','promotional; data is paid','not useful','paid','n/a'),
+('github','Acelogic/WayBackMachineStockScraper','https://github.com/Acelogic/WayBackMachineStockScraper','','accessible','scraper tool','blocked','web.archive.org blocked by platform egress','none stated'),
+('github','api-evangelist/stooq','https://github.com/api-evangelist/stooq','','accessible','API description only','not useful','no data; stooq bulk requires captcha','n/a'),
+('github','ne1cc/ticker-change','https://github.com/ne1cc/ticker-change','','accessible','app only','not useful','no data','none stated'),
+('github','RobertHennings/OpenCampus_Sentiment_Project','https://github.com/RobertHennings/OpenCampus_Sentiment_Project','','accessible','sample prices','not useful','few tickers','none stated'),
+('github','l3a0/quantitative-trading','https://github.com/l3a0/quantitative-trading','','accessible','sample prices','not useful','few tickers','none stated'),
+('github','konstantinosbatsos (SQL Server .bak)','https://github.com/konstantinosbatsos','','accessible','SQL Server backup','not tested','requires SQL Server restore','none stated'),
+('github','benjibb (WIKI copy)','https://github.com/benjibb','','accessible','copy of Quandl WIKI','duplicate','same as WIKI','CC0 (WIKI)'),
+('kaggle','tsaustin/us-historical-stock-prices-with-earnings-data (Alpha Vantage)','https://www.kaggle.com/datasets/tsaustin/us-historical-stock-prices-with-earnings-data','tsaustin','accessible (Kaggle API)','daily OHLCV','useful','no names; censored at dataset date','see Kaggle page'),
+('kaggle','ehallmar/daily-historical-stock-prices-1970-2018','https://www.kaggle.com/datasets/ehallmar/daily-historical-stock-prices-1970-2018','ehallmar','accessible','daily OHLCV + names','useful','ends 2018-08','see Kaggle page'),
+('kaggle','qks1lver/amex-nyse-nasdaq-stock-histories','https://www.kaggle.com/datasets/qks1lver/amex-nyse-nasdaq-stock-histories','qks1lver','accessible','full_history daily','marginal','survivor-heavy','see Kaggle page'),
+('kaggle','borismarjanovic/price-volume-data-for-all-us-stocks-etfs','https://www.kaggle.com/datasets/borismarjanovic/price-volume-data-for-all-us-stocks-etfs','boris','accessible','daily OHLCV','marginal','ends 2017-11; survivor-heavy','CC0'),
+('kaggle','ericstanley (US stocks)','https://www.kaggle.com/ericstanley','ericstanley','accessible','daily OHLCV','marginal','censored','see Kaggle page'),
+('kaggle','polygon via SBG (daily aggregates)','https://www.kaggle.com/','polygon_sbg','accessible','daily aggregates 2022-08-29..2024','useful for 2022-24','2-year window','see Kaggle page'),
+('kaggle','aceofit','https://www.kaggle.com/','aceofit','accessible','daily OHLCV','not useful','survivor-only','see Kaggle page'),
+('kaggle','jacksoncrow/stock-market-dataset','https://www.kaggle.com/datasets/jacksoncrow/stock-market-dataset','jacksoncrow','accessible','daily OHLCV','not useful','survivor-only (2020 snapshot)','see Kaggle page'),
+('kaggle','raymond','https://www.kaggle.com/','raymond','accessible','daily OHLCV','not useful','survivor-only','see Kaggle page'),
+('kaggle','thehss','https://www.kaggle.com/','thehss','accessible','daily OHLCV','not useful','survivor-only','see Kaggle page'),
+('kaggle','Quandl WIKI Prices (Kaggle mirror)','https://www.kaggle.com/','wiki','accessible','daily OHLCV to 2018-03','already used in baseline','ends 2018-03-27','CC0'),
+('huggingface','J0eywang/CRSP','https://huggingface.co/datasets/J0eywang/CRSP','','accessible but licence-restricted','WRDS CRSP/Compustat redistribution','not used','README: for WRDS subscribers only','WRDS licence - not used'),
+('huggingface','Quotelinks deal dataset','https://huggingface.co/','','accessible','deal metadata','not useful','no prices','n/a'),
+('huggingface','FINSABER','https://huggingface.co/','finsaber','accessible','daily prices','already used in baseline','survivor-heavy','see page'),
+('huggingface','defeatbeta','https://huggingface.co/','defeatbeta','accessible','daily prices','already used in baseline','current/recent tickers','see page'),
+('database','DoltHub post-no-preference/stocks','https://www.dolthub.com/repositories/post-no-preference/stocks','dolthub_stocks','accessible (SQL API; per-day queries only)','daily OHLCV 2011+ and symbol table','useful','API timeouts; symbol table only 8,000/24,705 rows retrieved','see DoltHub repo'),
+('api','Sina Finance US daily','https://finance.sina.com.cn','sina','accessible','daily OHLCV, keeps some delisted','useful','no identity metadata','terms of site'),
+('api','Yahoo chart API','https://query1.finance.yahoo.com','yahoo','accessible','daily OHLCV; delisted mostly removed','already used in baseline','delisted histories removed','Yahoo terms'),
+('website','Quotelinks (user-owned site)','https://www.quotelinks.com/delisted.html','quotelinks','accessible','delisted charts with history','useful','subset of delisted names','user-owned'),
+('api','Alpha Vantage LISTING_STATUS (demo)','https://www.alphavantage.co/documentation/','','accessible only for doc example date 2014-07-10','delisted symbols + dates (no prices)','identity/date evidence only','demo key restricted','Alpha Vantage terms'),
+('regulator','FINRA Reg SHO daily short volume files','https://cdn.finra.org/equity/regsho/daily/','','accessible','daily presence of every traded symbol 2009-08+','independent last-trading-day evidence (no prices)','symbol-level only; no names','public'),
+('regulator','SEC EDGAR submissions + Form 25/15 + cik-lookup','https://www.sec.gov/edgar','','accessible','identity, name history, delisting filings','identity + date evidence (no prices)','filing date != last trade date','public'),
+('archive','Internet Archive Wayback / availability API','https://web.archive.org','','blocked (platform egress) / 1,029 of 1,150 availability calls errored','archived quote pages','not usable here','blocked','public'),
+('archive','archive.ph / timetravel / LOC / arquivo.pt','https://archive.ph','','blocked or empty','archived quote pages','not usable','reset/502/Cloudflare/empty','public'),
+('api','EastMoney via akshare stock_us_hist_em','https://github.com/akfamily/akshare','','rate-limited (Push2RateLimitError)','daily US incl. some delisted','untested at scale','IP rate-limited','MIT (akshare)'),
+('vendor','EODHD (user free key)','https://eodhd.com','','not testable here: proxy credential injection failed','delisted daily EOD','unknown - no sample test possible','free tier 20 calls/day; key must be supplied as env var','paid/free tier terms'),
+('vendor','Nasdaq Data Link / Tiingo research key / Backblaze B2','https://data.nasdaq.com','','not used: user declined credentials','-','-','-','-'),
+]
+D=pd.DataFrame(R,columns=['type','source','link','results_key','accessibility','content','usefulness','limitations','licence'])
+cov='/home/user/macro-compass/claude/SMALL_CAP_SOURCE_COVERAGE.csv'
+if os.path.exists(cov):
+    C=pd.read_csv(cov); print(C.columns.tolist())
+    D=D.merge(C,how='left',left_on='results_key',right_on=C.columns[0])
+D.to_csv('/home/user/macro-compass/claude/SMALL_CAP_FREE_DATA_SOURCE_REGISTRY.csv',index=False); print(len(D),'sources')

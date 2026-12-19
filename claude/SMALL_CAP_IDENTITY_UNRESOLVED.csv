@@ -1,0 +1,117 @@
+ticker,company_russell,sec_name,permanent_id,permanent_id_type,category,last_list,finra_last,finra_note,outcome,why
+ACTL,ACTEL CORP,ACTEL CORP,907687.0,SEC CIK,reused_ticker,2010-06-28,2010-11-02,ok; ticker reappears later,wrong_identity,series starts after last membership (later company)
+ATAC,ATC TECHNOLOGY CORP,ATC Technology CORP,933405.0,SEC CIK,reused_ticker,2010-06-28,2010-10-22,ok; ticker reappears later,wrong_identity,series starts after last membership (later company)
+BNE,BOWNE & CO INC,BOWNE & CO INC,13610.0,SEC CIK,reused_ticker,2010-06-28,2010-11-23,ok; ticker reappears later,wrong_identity,series starts after last membership (later company)
+GLG,GLG PARTNERS INC,"GLG Partners, Inc.",1365790.0,SEC CIK,reused_ticker,2010-06-28,2010-10-13,ok; ticker reappears later,unconfirmed,last price 2023-10-27 vs form25 2010-10-14
+IUSA,INFOGROUP INC,infoGROUP Inc.,879437.0,SEC CIK,reused_ticker,2010-06-28,2010-07-01,ok; ticker reappears later,wrong_identity,series starts after last membership (later company)
+SMTS,SOMANETICS CORP,SOMANETICS CORP,704328.0,SEC CIK,reused_ticker,2010-06-28,2010-07-27,ok; ticker reappears later,unconfirmed,last price 2022-11-14 vs form25 2010-07-28
+SXE,STANLEY INC,"Stanley, Inc.",1360555.0,SEC CIK,reused_ticker,2010-06-28,2010-08-17,ok; ticker reappears later,wrong_identity,series starts after last membership (later company)
+SY,SYBASE INC,SYBASE INC,768262.0,SEC CIK,reused_ticker,2010-06-28,2010-07-29,ok; ticker reappears later,unconfirmed,last price 2024-04-26 vs form25 2010-07-29
+TUNE,MICROTUNE INC DEL,MICROTUNE INC,1108058.0,SEC CIK,reused_ticker,2010-06-28,2010-11-30,ok; ticker reappears later,wrong_identity,series starts after last membership (later company)
+WEL,BOOTS & COOTS INC,"Boots & Coots, Inc.",833845.0,SEC CIK,reused_ticker,2010-06-28,2010-09-17,ok; ticker reappears later,partial,series runs to source cutoff 2024-08-20
+ZGEN,ZYMOGENETICS INC,ZYMOGENETICS INC,1129425.0,SEC CIK,reused_ticker,2010-06-28,2010-10-12,ok; ticker reappears later,wrong_identity,series starts after last membership (later company)
+ABAT,ADVANCED BATTERY TECH,"ADVANCED BATTERY TECHNOLOGIES, INC.",745651.0,SEC CIK,reused_ticker,2010-06-28,2011-11-15,ok; ticker reappears later,wrong_identity,series starts after last membership (later company)
+AFP,UNITED CAPITAL CORP,UNITED CAPITAL CORP /DE/,65358.0,SEC CIK,reused_ticker,2011-06-27,2011-07-26,ok,wrong_identity,series starts after last membership (later company)
+APAC,APAC CUSTOMER SERVICES,"APAC CUSTOMER SERVICES, INC",949297.0,SEC CIK,reused_ticker,2011-06-27,2011-10-14,ok; ticker reappears later,unconfirmed,last price 2024-04-02 vs form25 2011-10-14
+APSG,APPLIED SIGNAL TECH,APPLIED SIGNAL TECHNOLOGY INC,741696.0,SEC CIK,reused_ticker,2010-06-28,2011-01-31,ok; ticker reappears later,wrong_identity,series starts after last membership (later company)
+ATHR,ATHEROS COMMUNICATIONS,ATHEROS COMMUNICATIONS INC,1140486.0,SEC CIK,reused_ticker,2010-06-28,2011-05-24,ok; ticker reappears later,wrong_identity,series starts after last membership (later company)
+CGC,CAPITAL GOLD CORP,CAPITAL GOLD CORP,726845.0,SEC CIK,reused_ticker,2010-06-28,2011-04-08,ok; ticker reappears later,unconfirmed,last price 2023-01-24 vs form25 2011-04-15
+CNXT,CONEXANT SYSTEMS INC,CONEXANT SYSTEMS INC,1069353.0,SEC CIK,reused_ticker,2010-06-28,2011-04-18,ok; ticker reappears later,wrong_identity,series starts after last membership (later company)
+DDMX,DYNAMEX INC,DYNAMEX INC,1015483.0,SEC CIK,reused_ticker,2010-06-28,2011-02-22,ok; ticker reappears later,wrong_identity,series starts after last membership (later company)
+EM,EMDEON INC,"Change Healthcare Holdings, Inc.",1444598.0,SEC CIK,reused_ticker,2011-06-27,2011-11-01,ok; ticker reappears later,partial,series runs to source cutoff 2024-08-20
+ICLK,INTERCLICK INC,"interclick, inc.",1378846.0,SEC CIK,reused_ticker,2011-06-27,2011-12-13,ok; ticker reappears later,partial,series runs to source cutoff 2024-08-20
+ID,L-1 IDENTITY SOLUTIONS,"L-1 IDENTITY SOLUTIONS, INC.",1018332.0,SEC CIK,reused_ticker,2011-06-27,2011-07-25,ok; ticker reappears later,unconfirmed,last price 2023-12-26 vs form25 2011-07-26
+LAB,LABRANCHE & CO INC,LABRANCHE & CO INC,1089044.0,SEC CIK,reused_ticker,2010-06-28,2011-06-28,ok; ticker reappears later,unconfirmed,last price 2023-10-09 vs form25 2011-06-29
+MF,MF GLOBAL HOLDINGS LTD,MF Global Holdings Ltd.,1401106.0,SEC CIK,reused_ticker,2011-06-27,2011-10-28,ok; ticker reappears later,unconfirmed,last price 2023-11-17 vs form25 2011-12-14
+NSTC,NESS TECHNOLOGIES INC,NESS TECHNOLOGIES INC,1089638.0,SEC CIK,reused_ticker,2011-06-27,2011-10-11,ok; ticker reappears later,unconfirmed,last price 2024-06-28 vs form25 2011-10-11
+PRS,PRIMUS GUARANTY LTD,PRIMUS GUARANTY LTD,1170593.0,SEC CIK,reused_ticker,2011-06-27,2011-12-19,ok; ticker reappears later,partial,series runs to source cutoff 2024-08-20
+CRED,CREDO PETROLEUM CORP,Forestar Petroleum Corp,277924.0,SEC CIK,reused_ticker,2012-06-25,2012-09-28,ok; ticker reappears later,unconfirmed,last price 2020-05-22 vs form25 2012-09-28
+CSA,COGDELL SPENCER INC,"TH Merger Company, LLC",1332896.0,SEC CIK,reused_ticker,2011-06-27,2012-04-02,ok; ticker reappears later,partial,series runs to source cutoff 2020-06-12
+DIAL,DIAL GLOBAL INC,"DIAL GLOBAL, INC. /DE/",771950.0,SEC CIK,reused_ticker,2012-06-25,2012-11-23,ok; ticker reappears later,wrong_identity,series starts after last membership (later company)
+ERES,ERESEARCHTECHNOLOGY INC,ERESEARCHTECHNOLOGY INC /DE/,1026650.0,SEC CIK,reused_ticker,2010-06-28,2011-03-04,ok; ticker reappears later,unconfirmed,last price 2023-07-03 vs form25 2012-07-03
+FSII,FSI INTL INC,FSI INTERNATIONAL INC,841692.0,SEC CIK,reused_ticker,2012-06-25,2012-10-11,ok; ticker reappears later,wrong_identity,series starts after last membership (later company)
+GRNB,GREEN BANKSHARES INC,"GREEN BANKSHARES, INC.",764402.0,SEC CIK,reused_ticker,2012-06-25,2012-09-18,ok; ticker reappears later,partial,series runs to source cutoff 2019-04-11
+LOOP,LOOPNET INC,"LoopNet, Inc.",1353209.0,SEC CIK,reused_ticker,2011-06-27,2012-04-30,ok; ticker reappears later,partial,series runs to source cutoff 2024-08-20
+MITI,MICROMET INC,"MICROMET, INC.",1131907.0,SEC CIK,reused_ticker,2011-06-27,2012-03-07,ok,partial,series runs to source cutoff 2024-08-20
+MODL,MMODAL INC,MModal Inc.,1441567.0,SEC CIK,reused_ticker,2012-06-25,2012-08-17,ok; ticker reappears later,wrong_identity,series starts after last membership (later company)
+MRX,MEDICIS PHARMACEUTICAL,MEDICIS PHARMACEUTICAL CORP,859368.0,SEC CIK,reused_ticker,2012-06-25,2012-12-10,ok; ticker reappears later,partial,series runs to source cutoff 2026-11-15
+NETL,NETLOGIC MICROSYSTEMS,NETLOGIC MICROSYSTEMS INC,1135711.0,SEC CIK,reused_ticker,2011-06-27,2012-02-16,ok; ticker reappears later,wrong_identity,series starts after last membership (later company)
+RA,RAILAMERICA INC,RAILAMERICA INC /DE,887637.0,SEC CIK,reused_ticker,2012-06-25,2012-10-01,ok; ticker reappears later,wrong_identity,series starts after last membership (later company)
+SOLR,GT SOLAR INTERNATIONAL,"GT SOLAR HOLDINGS, LLC",1440205.0,SEC CIK,reused_ticker,2011-06-27,2011-08-05,ok; ticker reappears later,wrong_identity,series starts after last membership (later company)
+WINN,WINN DIXIE STORES INC,WINN DIXIE STORES INC,107681.0,SEC CIK,reused_ticker,2011-06-27,2012-03-09,ok; ticker reappears later,wrong_identity,series starts after last membership (later company)
+ACTV,ACTIVE NETWORK INC,ACTIVE NETWORK INC,1163932.0,SEC CIK,reused_ticker,2012-06-25,2013-11-15,ok; ticker reappears later,wrong_identity,series starts after last membership (later company)
+ARB,ARBITRON INC,ARBITRON INC,109758.0,SEC CIK,reused_ticker,2012-06-25,2013-09-27,ok; ticker reappears later,partial,series runs to source cutoff 2020-06-12
+ASCA,AMERISTAR CASINOS INC,AMERISTAR CASINOS INC,912145.0,SEC CIK,reused_ticker,2012-06-25,2013-08-13,ok; ticker reappears later,unconfirmed,last price 2024-04-03 vs form25 2013-08-13
+ASTX,ASTEX PHARMACEUTICALS,"Astex Pharmaceuticals, Inc",919722.0,SEC CIK,reused_ticker,2012-06-25,2013-10-10,ok; ticker reappears later,partial,series runs to source cutoff 2026-11-15
+BZ,BOISE INC,BOISE INC.,1391390.0,SEC CIK,reused_ticker,2012-06-25,2013-10-25,ok; ticker reappears later,unconfirmed,last price 2023-03-06 vs form25 2013-10-28
+GNOM,COMPLETE GENOMICS INC,COMPLETE GENOMICS INC,1361103.0,SEC CIK,reused_ticker,2011-06-27,2013-03-18,ok; ticker reappears later,partial,series runs to source cutoff 2020-06-12
+LSE,CAPLEASE INC,"CapLease, Inc.",1057689.0,SEC CIK,reused_ticker,2012-06-25,2013-11-05,ok; ticker reappears later,partial,series runs to source cutoff 2026-11-15
+MAPP,MAP PHARMACEUTICALS INC,"MAP Pharmaceuticals, Inc.",1401923.0,SEC CIK,reused_ticker,2012-06-25,2013-03-01,ok; ticker reappears later,wrong_identity,series starts after last membership (later company)
+MSW,MISSION WEST PROPERTIES,MISSION WEST PROPERTIES INC,1067419.0,SEC CIK,reused_ticker,2012-06-25,2012-12-28,ok; ticker reappears later,wrong_identity,series starts after last membership (later company)
+ORCC,ONLINE RESOURCES CORP,ONLINE RESOURCES CORP,888953.0,SEC CIK,reused_ticker,2010-06-28,2013-03-08,ok; ticker reappears later,unconfirmed,last price 2023-03-13 vs form25 2013-03-11
+PWER,POWER-ONE INC,POWER ONE INC,1042825.0,SEC CIK,reused_ticker,2012-06-25,2013-07-25,ok; ticker reappears later,wrong_identity,series starts after last membership (later company)
+ROMA,ROMA FINANCIAL CORP,ROMA FINANCIAL CORP,1355823.0,SEC CIK,reused_ticker,2012-06-25,2013-12-06,ok; ticker reappears later,wrong_identity,series starts after last membership (later company)
+SPMD,SUPERMEDIA INC,SUPERMEDIA INC.,1367396.0,SEC CIK,reused_ticker,2010-06-28,2013-04-30,ok; ticker reappears later,partial,series runs to source cutoff 2020-06-12
+STEC,STEC INC,"STEC, INC.",1102741.0,SEC CIK,reused_ticker,2012-06-25,2013-09-12,ok; ticker reappears later,wrong_identity,series starts after last membership (later company)
+WRLS,TELULAR CORP,TELULAR CORP,915324.0,SEC CIK,reused_ticker,2012-06-25,2013-06-24,ok; ticker reappears later,wrong_identity,series starts after last membership (later company)
+XIDE,EXIDE TECHNOLOGIES,EXIDE TECHNOLOGIES,813781.0,SEC CIK,reused_ticker,2012-06-25,2013-06-21,ok; ticker reappears later,wrong_identity,series starts after last membership (later company)
+CCIX,COLEMAN CABLE INC,"Coleman Cable, Inc.",1323653.0,SEC CIK,reused_ticker,2012-06-25,2014-02-11,ok; ticker reappears later,wrong_identity,series starts after last membership (later company)
+PULS,PULSE ELECTRONICS CORP,PULSE ELECTRONICS CORP,96763.0,SEC CIK,reused_ticker,2011-06-27,2014-10-16,ok; ticker reappears later,wrong_identity,series starts after last membership (later company)
+STEL,STELLARONE CORP,StellarOne CORP,1036070.0,SEC CIK,reused_ticker,2012-06-25,2013-12-31,ok; ticker reappears later,wrong_identity,series starts after last membership (later company)
+MFI,MICROFINANCIAL INC,MICROFINANCIAL INC,827230.0,SEC CIK,reused_ticker,2012-06-25,2015-01-23,ok; ticker reappears later,partial,series runs to source cutoff 2026-11-15
+SIXD,6D GLOBAL TECHNOLOGIES,"6D Global Technologies, Inc",1382219.0,SEC CIK,reused_ticker,2015-06-26,2015-09-10,ok; ticker reappears later,partial,last price 2016-03-24 vs form25 2016-12-09
+DSCO,DISCOVERY LABORATORIES,WINDTREE THERAPEUTICS INC /DE/,946486.0,SEC CIK,reused_ticker,2012-06-25,2016-04-18,ok; ticker reappears later,unconfirmed,no independent delisting date
+GIG,GIGPEAK INC,"GigPeak, Inc.",1432150.0,SEC CIK,reused_ticker,2016-06-27,2017-04-03,ok; ticker reappears later,unconfirmed,last price 2020-06-10 vs form25 2017-04-11
+GLBL,TERRAFORM GLOBAL INC,"TERRAFORM GLOBAL, INC.",1620702.0,SEC CIK,reused_ticker,2017-06-26,2017-12-28,ok; ticker reappears later,unconfirmed,last price 2023-01-04 vs form25 2017-12-28
+MORE,MONOGRAM RESIDENTIAL TR,"Monogram Residential Trust, Inc.",1384710.0,SEC CIK,reused_ticker,2017-06-26,2017-09-19,ok; ticker reappears later,wrong_identity,series starts after last membership (later company)
+PN,PATRIOT NATIONAL INC,"Patriot National, Inc.",1619917.0,SEC CIK,reused_ticker,2016-06-27,2017-11-22,ok; ticker reappears later,partial,series runs to source cutoff 2017-03-24
+SFR,COLONY STARWOOD HOMES,Invitation Homes,1579471.0,SEC CIK,reused_ticker,2017-06-26,2017-11-15,ok; ticker reappears later,partial,series runs to source cutoff 2017-11-01
+GPT,GRAMERCY PROPERTY TRUST,Gramercy Property Trust,1297587.0,SEC CIK,reused_ticker,2018-06-25,2018-10-09,ok; ticker reappears later,unconfirmed,last price 2019-07-15 vs form25 2018-10-10
+MRT,MEDEQUITIES REALTY TRUST,"MedEquities Realty Trust, Inc.",1616314.0,SEC CIK,reused_ticker,2018-06-25,2019-05-16,ok; ticker reappears later,unconfirmed,last price 2019-06-28 vs form25 2019-05-17
+SIFI,SI FINANCIAL GROUP,"SI Financial Group, Inc.",1500213.0,SEC CIK,reused_ticker,2018-06-25,2019-05-17,ok; ticker reappears later,unconfirmed,last price 2019-06-28 vs form25 2019-05-20
+SN,SANCHEZ ENERGY CORP,Sanchez Energy Corp,1528837.0,SEC CIK,reused_ticker,2018-06-25,2019-02-19,ok; ticker reappears later,unconfirmed,last price 2019-05-29 vs form25 2019-03-08
+INCR,INC RESEARCH HOLDINGS,"Syneos Health, Inc.",1610950.0,SEC CIK,reused_ticker,2017-06-26,2018-01-05,ok; ticker reappears later,partial,series runs to source cutoff 2024-08-20
+AMB,AMB PROPERTY CORP,,,none (identity unverified),unverified_identity,2010-06-28,2011-06-02,ok,no_data,
+CPII,CPI INTERNATIONAL INC,"CPI INTERNATIONAL, INC.",1279176,SEC CIK,unverified_identity,2010-06-28,2011-02-10,ok; ticker reappears later,wrong_identity,series starts after last membership (later company)
+CPY,CPI CORP,CPI CORP,25354,SEC CIK,unverified_identity,2010-06-28,2012-02-08,ok,no_data,
+DPTR,DELTA PETROLEUM CORP,"PAR PACIFIC HOLDINGS, INC.",821483,SEC CIK,unverified_identity,2010-06-28,2011-07-12,ok; ticker reappears later,no_data,
+ENER,ENERGY CONVERSION DEVIC,ENERGY CONVERSION DEVICES INC,32878,SEC CIK,unverified_identity,2010-06-28,2012-02-23,ok; ticker reappears later,unconfirmed,last price 2023-12-26 vs form25 2012-03-14
+GTEC,GLOBAL DEFENSE TECH,"SOTERA DEFENSE SOLUTIONS, INC.",1471038,SEC CIK,unverified_identity,2010-06-28,2011-04-04,ok; ticker reappears later,partial,series runs to source cutoff 2024-08-20
+HRP,HRPT PROPERTIES TRUST,EQC Liquidating Trust,803649,SEC CIK,unverified_identity,2010-06-28,2010-06-30,ok,no_data,
+INDM,UNITED AMERICA INDEMNIT,"UNITED AMERICA INDEMNITY, LTD",1263813,SEC CIK,unverified_identity,2010-06-28,2010-07-02,ok,no_data,
+NGA,NORTH AMERN GALVANZNG,NORTH AMERICAN GALVANIZING & COATINGS INC,55805,SEC CIK,unverified_identity,2010-06-28,2010-07-28,ok; ticker reappears later,wrong_identity,series starts after last membership (later company)
+ORITD,ORITANI FINANCIAL CORP,,,none (identity unverified),unverified_identity,2010-06-28,2010-07-22,ok,no_data,
+PNCL,PINNACLE AIRL CORP,PINNACLE AIRLINES CORP,1166291,SEC CIK,unverified_identity,2010-06-28,2012-04-10,ok,no_data,
+RAME,RAM ENERGY RESOURCES IN,BATTALION OIL CORP,1282648,SEC CIK,unverified_identity,2010-06-28,2011-05-05,ok,no_data,
+RODM,RODMAN & RENSHAW CAP GP,DIRECT MARKETS HOLDINGS CORP.,1054303,SEC CIK,unverified_identity,2010-06-28,2012-05-31,ok; ticker reappears later,wrong_identity,series starts after last membership (later company)
+TRID,TRIDENT MICROSYSTEMS IN,TRIDENT MICROSYSTEMS INC,859475,SEC CIK,unverified_identity,2010-06-28,2012-01-18,ok,no_data,
+VOL,VOLT INFORMATION SCI,"VOLT INFORMATION SCIENCES, INC.",103872,SEC CIK,unverified_identity,2010-06-28,2011-01-26,ok,no_data,
+VRX,VALEANT PHARMA INTL,,,none (identity unverified),unverified_identity,2010-06-28,2018-07-13,ok,unconfirmed,last price 2018-07-18 vs nan NaT
+DCTH,DELCATH SYS INC,"DELCATH SYSTEMS, INC.",872912,SEC CIK,unverified_identity,2011-06-27,2017-09-14,ok; ticker reappears later,unconfirmed,last price 2024-07-17 vs form25 2017-12-07
+LIZ,LIZ CLAIBORNE INC,,,none (identity unverified),unverified_identity,2011-06-27,2012-05-14,ok,no_data,
+UXG,US GOLD CORP,,,none (identity unverified),unverified_identity,2011-06-27,2012-01-26,ok,no_data,
+ALC,ASSISTED LIVING CONCPT,ASSISTED LIVING CONCEPTS INC,929994,SEC CIK,unverified_identity,2012-06-25,2013-07-11,ok; ticker reappears later,partial,series runs to source cutoff 2020-06-12
+CEDC,CENTRAL EUROPEAN DISTRI,CENTRAL EUROPEAN DISTRIBUTION CORP,1046880,SEC CIK,unverified_identity,2012-06-25,2013-04-11,ok,no_data,
+CMRG,CASUAL MALE RETAIL GROU,,,none (identity unverified),unverified_identity,2012-06-25,2012-12-04,ok,no_data,
+CRFN,CRESCENT FINL BANCSHARE,"VANTAGESOUTH BANCSHARES, INC.",1143921,SEC CIK,unverified_identity,2012-06-25,2013-07-19,ok,no_data,
+CV,CENTRAL VERMONT PUB SVC,CENTRAL VERMONT PUBLIC SERVICE CORP,18808,SEC CIK,unverified_identity,2012-06-25,2012-06-27,ok; ticker reappears later,wrong_identity,series starts after last membership (later company)
+DDMG,DIGITAL DOMAIN MEDIA GR,"Digital Domain Media Group, Inc.",1490930,SEC CIK,unverified_identity,2012-06-25,2012-09-10,ok,no_data,
+DTG,DOLLAR THRIFTY AUTO,DOLLAR THRIFTY AUTOMOTIVE GROUP INC,1049108,SEC CIK,unverified_identity,2012-06-25,2012-11-16,ok; ticker reappears later,partial,series runs to source cutoff 2024-08-20
+DUSA,DUSA PHARMACEUTICALS IN,DUSA PHARMACEUTICALS INC,879993,SEC CIK,unverified_identity,2012-06-25,2012-12-20,ok; ticker reappears later,wrong_identity,series starts after last membership (later company)
+FCAL,FIRST CALIFORNIA FINL G,"First California Financial Group, Inc.",1370291,SEC CIK,unverified_identity,2012-06-25,2013-05-31,ok; ticker reappears later,wrong_identity,series starts after last membership (later company)
+FNBN,F N B UNITED CORP,,,none (identity unverified),unverified_identity,2012-06-25,2013-06-28,ok,no_data,
+GRZ,GOLD RESV INC,GOLD RESERVE LTD,1072725,SEC CIK,unverified_identity,2012-06-25,2013-03-14,ok,no_data,
+KFFG,KAISER FEDERAL FIN GRP,"Simplicity Bancorp, Inc.",1412109,SEC CIK,unverified_identity,2012-06-25,2012-11-12,ok,no_data,
+KFT,KRAFT FOODS INC,,,none (identity unverified),unverified_identity,2012-06-25,2012-10-01,ok,no_data,
+MCBI,METROCORP BANCSHARES IN,"MetroCorp Bancshares, Inc.",1068300,SEC CIK,unverified_identity,2012-06-25,2014-01-17,ok,wrong_identity,series starts after last membership (later company)
+OCZ,OCZ TECHNOLOGY GROUP IN,ZCO LIQUIDATING Corp,1355128,SEC CIK,unverified_identity,2012-06-25,2013-12-26,ok,no_data,
+PBNY,PROVIDENT NY BANCORP,,,none (identity unverified),unverified_identity,2012-06-25,2013-10-31,ok,no_data,
+SARA,SARATOGA RES INC TEX,,,none (identity unverified),unverified_identity,2012-06-25,2015-06-18,ok,unconfirmed,no independent delisting date
+TINY,HARRIS & HARRIS GROUP,180 DEGREE CAPITAL CORP. /NY/,893739,SEC CIK,unverified_identity,2012-06-25,2017-03-24,ok; ticker reappears later,partial,series runs to source cutoff 2017-03-24
+TSPT,TRANSCEPT PHARM INC,"Paratek Pharmaceuticals, Inc.",1178711,SEC CIK,unverified_identity,2012-06-25,2014-10-30,ok,no_data,
+XTXI,CROSSTEX ENERGY INC,,,none (identity unverified),unverified_identity,2012-06-25,2014-03-07,ok,no_data,
+CBK,CHRISTOPHER & BANKS COR,,,none (identity unverified),unverified_identity,2015-06-26,2019-04-17,ok; ticker reappears later,unconfirmed,last price 2019-08-12 vs nan NaT
+UDF,UNITED DEV FDG IV,,,none (identity unverified),unverified_identity,2015-06-26,2016-02-18,ok,unconfirmed,last price 2016-10-17 vs nan NaT
+BPI,BRIDGEPOINT ED INC,Zovio Inc,1305323,SEC CIK,unverified_identity,2017-06-26,2019-04-12,ok; ticker reappears later,unconfirmed,last price 2019-07-29 vs form25 2019-04-12
+WRD,WILDHORSE RESOURCE DEV,"Brazos Valley Longhorn, L.L.C.",1681714,SEC CIK,unverified_identity,2018-06-25,2019-01-31,ok; ticker reappears later,unconfirmed,last price 2019-02-26 vs form25 2019-02-01
+MNR,MONMOUTH REIT CL A,,,none (identity unverified),unverified_identity,2021-06-28,2022-02-25,ok; ticker reappears later,unconfirmed,no independent delisting date

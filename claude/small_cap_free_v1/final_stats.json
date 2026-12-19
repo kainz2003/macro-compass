@@ -1,0 +1,64 @@
+{
+ "confirmed_total": 884,
+ "remaining": 266,
+ "coverage": 0.9002,
+ "coverage_if_unconfirmed": 0.9416,
+ "outcome": {
+  "confirmed": 884,
+  "unconfirmed": 109,
+  "no_data": 80,
+  "wrong_identity": 44,
+  "partial": 33
+ },
+ "by_year": {
+  "2010": "46/60",
+  "2011": "106/152",
+  "2012": "96/133",
+  "2013": "69/100",
+  "2014": "62/97",
+  "2015": "22/26",
+  "2016": "30/42",
+  "2017": "38/46",
+  "2018": "92/109",
+  "2019": "86/110",
+  "2020": "80/88",
+  "2021": "54/64",
+  "2022": "28/31",
+  "2023": "36/44",
+  "2024": "21/24",
+  "2025": "8/10",
+  "2026": "10/14"
+ },
+ "by_period": {
+  "2010-14": "379/542",
+  "2015-17": "90/114",
+  "2018-20": "258/307",
+  "2021-26": "157/187"
+ },
+ "by_exchange": {
+  "NYSE": "205/259",
+  "NYSE American": "17/27",
+  "Nasdaq": "446/551",
+  "OTC": "3/3",
+  "unknown": "213/310"
+ },
+ "by_type": {
+  "bankruptcy (8-K item 1.03)": "72/128",
+  "deregistration (Form 15)": "1/1",
+  "exchange delisting (Form 25; reason not classified)": "11/17",
+  "listing-standard failure (8-K item 3.01)": "24/44",
+  "merger": "1/2",
+  "merger/acquisition (merger proxy, tender offer or 8-K 2.01)": "545/650",
+  "unknown": "230/308"
+ },
+ "by_category": {
+  "conflicting_price_end": "296/347",
+  "genuine_data_failure": "311/381",
+  "partial_price_censored": "2/6",
+  "reused_ticker": "57/129",
+  "still_trading_elsewhere": "2/3",
+  "universe_review": "7/12",
+  "unverified_identity": "106/150",
+  "unverified_terminal": "103/122"
+ }
+}

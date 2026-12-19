@@ -1,0 +1,18 @@
+{
+ "sye3124_field_validation": {
+  "rows": 550,
+  "tickers": 187,
+  "open_field_matches_pystock_close": 0.991,
+  "close_field_matches": 0.32
+ },
+ "cik_overrides": 119,
+ "rename_then_delist": 21,
+ "checksums": {
+  "SMALL_CAP_FREE_RECOVERIES.csv": "52a546759a1a19cd",
+  "SMALL_CAP_IDENTITY_UNRESOLVED.csv": "9f4c43ccff98b1d9",
+  "SMALL_CAP_FREE_DATA_SOURCE_REGISTRY.csv": "a3034542c9ca3f44",
+  "SMALL_CAP_MISSING_SECURITIES.csv": "c0532e1f08c8111b",
+  "SMALL_CAP_STILL_MISSING.csv": "5da5be7c2a221737",
+  "SMALL_CAP_SOURCE_COVERAGE.csv": "f3ee49f4559edca7"
+ }
+}
