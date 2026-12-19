@@ -1,0 +1,42 @@
+{
+ "biotech": {
+  "sic_ciks_listed": 2604,
+  "active_sampled": 60,
+  "priced_at_mid_window": 0.433,
+  "share_no_longer_filing": 0.5,
+  "dead_priced": 0.067,
+  "n_dead": 30
+ },
+ "mining": {
+  "sic_ciks_listed": 1223,
+  "active_sampled": 60,
+  "priced_at_mid_window": 0.25,
+  "share_no_longer_filing": 0.717,
+  "dead_priced": 0.07,
+  "n_dead": 43
+ },
+ "banks": {
+  "sic_ciks_listed": 3477,
+  "active_sampled": 60,
+  "priced_at_mid_window": 0.333,
+  "share_no_longer_filing": 0.633,
+  "dead_priced": 0.0,
+  "n_dead": 38
+ },
+ "shipping": {
+  "sic_ciks_listed": 256,
+  "active_sampled": 60,
+  "priced_at_mid_window": 0.433,
+  "share_no_longer_filing": 0.517,
+  "dead_priced": 0.032,
+  "n_dead": 31
+ },
+ "ep": {
+  "sic_ciks_listed": 1668,
+  "active_sampled": 60,
+  "priced_at_mid_window": 0.133,
+  "share_no_longer_filing": 0.8,
+  "dead_priced": 0.0,
+  "n_dead": 48
+ }
+}

@@ -1,0 +1,9 @@
+source,commit_or_date,access_license,role
+"royelee/delist-detection","806078a","keyless; MIT","1,029 Form 25 delistings, mostly large/mid caps; DLRET needs a last close (no prices)"
+"kact998/Russell3000Components","2e259d1","keyless","Russell 3000 tickers 2010–2023 (no 2013); no prices"
+"YLiu95/delisted-equity-data","37b4198","keyless","delisted ticker → name lists; no prices"
+"slimissa/corporate-actions","97c29ee","keyless","2,062 splits/dividends sourced from Yahoo; no prices for dead names"
+"Johnbrick123/sp500-data","(cached release)","keyless release files","S&P 500 only; already the v4 panel"
+"SEC EDGAR browse-by-SIC + submissions","2026-12-19","SEC fair access (UA only)","PIT universe skeleton: 9,228 CIKs across 15 SICs"
+"Yahoo chart endpoint","2026-12-19","no key","live tickers only; returns 404 for delisted symbols"
+"WIKI / Tiingo / Stooq / Massive","—","UNAVAILABLE","key or registration needed (WIKI, Tiingo, Massive); Stooq blocks with JavaScript"
