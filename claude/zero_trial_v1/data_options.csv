@@ -1,0 +1,9 @@
+vendor,one_month_price,delisted_prices,delisting_returns,history_start,license,probe_via_free_tier,source
+CRSP via WRDS (university),UNVERIFIED (institutional subscription; no public price),UNVERIFIED (CRSP is the delisted-inclusive standard; not stated on fetched pages),UNVERIFIED (DLRET is a CRSP field; not stated on fetched pages),UNVERIFIED,institutional research terms UNVERIFIED,no public trial; needs an institutional account,wrds-www.wharton.upenn.edu; crsp.org redirects to Morningstar (not followed)
+Sharadar SEP/SFA (Nasdaq Data Link),UNVERIFIED (page JavaScript-rendered),UNVERIFIED,UNVERIFIED,UNVERIFIED,UNVERIFIED,UNVERIFIED,data.nasdaq.com/databases/SEP
+Norgate Data,UNVERIFIED (pricing pages 404),UNVERIFIED,UNVERIFIED,UNVERIFIED,UNVERIFIED,UNVERIFIED,norgatedata.com (404)
+Tiingo Power,"$30/month for individuals (Starter $0, 500 symbols/month)",UNVERIFIED,UNVERIFIED,"""30+ years""",personal/internal use only; business $50/month,Starter free (500 symbols/month) could run the 59-name probe,tiingo.com/about/pricing
+EODHD Historian,$19.99/month; minimum one month,UNVERIFIED (delisted page 403),UNVERIFIED,30+ years on paid plans,personal plans; commercial and academic separate (not fetched),"free sandbox, 20 calls/day, no card: 59-name probe over about 3 days",eodhd.com/pricing
+Polygon/Massive Stocks Advanced,"$199/month, individual use only",UNVERIFIED,UNVERIFIED,"""20+ years""",individual use only,free API key exists; stock history scope UNVERIFIED,massive.com/pricing
+Alpha Vantage Premium,"$49.99/month, cancel anytime",UNVERIFIED (LISTING_STATUS lists delisted symbols; price coverage UNVERIFIED),UNVERIFIED,UNVERIFIED,personal-use limits on real-time data,free tier 25 requests/day: probe over 3 days,alphavantage.co/premium
+Financial Modeling Prep,UNVERIFIED (403),UNVERIFIED,UNVERIFIED,UNVERIFIED,UNVERIFIED,UNVERIFIED,site.financialmodelingprep.com (403)

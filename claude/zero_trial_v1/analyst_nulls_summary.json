@@ -1,0 +1,19 @@
+{
+ "null_share": 0.329,
+ "firms_in_window": 654,
+ "firms_never_matched": 6,
+ "null_from_never_matched_firms": 0.01,
+ "null_with_count_in_adjacent_month": 0.891,
+ "null_to_positive_jumps": 14885,
+ "zero_counts_observed": 0,
+ "dolt_symbols_per_month_min_median_max": [
+  3470,
+  3858,
+  4325
+ ],
+ "months_with_dolt_gap(<50% median)": [],
+ "median_listing_age_null_vs_nonnull": [
+  13.4,
+  14.0
+ ]
+}

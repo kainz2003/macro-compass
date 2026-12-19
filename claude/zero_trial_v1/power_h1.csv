@@ -1,0 +1,2 @@
+months,first,last,mean_diff,block_se,mde_t2,mde_80pct_power,v4_ic,effect_25pct,effect_50pct,median_n_low,verdict
+75,2017-11-30,2026-09-30,0.005,0.0195,0.0391,0.0547,0.037,0.0092,0.0185,165,SKIP
