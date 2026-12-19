@@ -1,0 +1,95 @@
+{
+ "total": 1369,
+ "by_resolution": {
+  "needs_data": 1150,
+  "resolved": 219
+ },
+ "by_category": {
+  "genuine_data_failure": 381,
+  "conflicting_price_end": 347,
+  "resolved_verified": 193,
+  "unverified_identity": 150,
+  "reused_ticker": 129,
+  "unverified_terminal": 122,
+  "still_trading_new_ticker_priced": 14,
+  "universe_review": 12,
+  "still_trading_elsewhere_priced": 12,
+  "partial_price_censored": 6,
+  "still_trading_elsewhere": 3
+ },
+ "needs_by_year": {
+  "2010": 60,
+  "2011": 152,
+  "2012": 133,
+  "2013": 100,
+  "2014": 97,
+  "2015": 26,
+  "2016": 42,
+  "2017": 46,
+  "2018": 109,
+  "2019": 110,
+  "2020": 88,
+  "2021": 64,
+  "2022": 31,
+  "2023": 44,
+  "2024": 24,
+  "2025": 10,
+  "2026": 14
+ },
+ "needs_by_exchange": {
+  "Nasdaq": 547,
+  "unknown": 310,
+  "NYSE": 256,
+  "NYSE American": 27,
+  "Nasdaq;Nasdaq": 3,
+  "OTC;OTC": 2,
+  "NYSE;NYSE;NYSE": 2,
+  "NYSE;NYSE": 1,
+  "Nasdaq;Nasdaq;Nasdaq": 1,
+  "OTC": 1
+ },
+ "needs_by_type": {
+  "exchange delisting (Form 25; reason not classified)": 831,
+  "unknown": 308,
+  "deregistration (Form 15)": 9,
+  "merger": 2
+ },
+ "gap_years": {
+  "2009": 0,
+  "2010": 196,
+  "2011": 304,
+  "2012": 395,
+  "2013": 262,
+  "2014": 171,
+  "2015": 105,
+  "2016": 111,
+  "2017": 143,
+  "2018": 247,
+  "2019": 232,
+  "2020": 187,
+  "2021": 154,
+  "2022": 111,
+  "2023": 89,
+  "2024": 48,
+  "2025": 24,
+  "2026": 14
+ },
+ "missing_days_quartiles": {
+  "0.25": 177.0,
+  "0.5": 362.0,
+  "0.75": 642.0
+ },
+ "gate_b": {
+  "departed": 3090,
+  "still_trading": 454,
+  "excluded": 0,
+  "dead": 2636,
+  "with_verified_final": 1489,
+  "share": 0.565,
+  "upper_if_unverified_accepted": 0.611
+ },
+ "rest_status": {
+  "terminal": 1296,
+  "alive": 425
+ }
+}
