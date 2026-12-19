@@ -1,0 +1,132 @@
+"""Prospective, immutable daily archive (research only; nothing here is evidence until >= 12 months are archived).
+
+Each pull is written once as HIST_DIR/archive/<source>/<YYYY-MM-DD>/<source>_<UTC stamp>.<ext>.gz with mode 0444;
+an existing file is never overwritten (a re-pull gets a new stamp). Every write appends a line to
+archive/MANIFEST.jsonl: source, url(s), UTC pull time, bytes, sha256, rows.
+
+Sources (all keyless):
+  symbols   Nasdaq Trader symbol directories (nasdaqlisted.txt, otherlisted.txt): every exchange-listed US name
+  prices    Yahoo chart v8, range=5d, per symbol: daily OHLC + volume (survivor source; archived daily so dead
+            names keep their path from now on)
+  shares    SEC XBRL frames dei:EntityCommonStockSharesOutstanding for the current calendar quarter (instant)
+  delist    EDGAR daily form index, filtered to Forms 25, 25-NSE, 15-12B, 15-12G, 15-15D
+"""
+from __future__ import annotations
+
+import datetime as dt
+import gzip
+import hashlib
+import io
+import json
+import os
+import time
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+from . import store
+
+DELIST_FORMS = ("25", "25-NSE", "15-12B", "15-12G", "15-15D")
+
+
+def root() -> Path:
+    return store.root() / "archive"
+
+
+def _get(url: str, ua: str | None = None, timeout: int = 30) -> bytes | None:
+    h = {"User-Agent": ua or os.environ.get("SEC_USER_AGENT", "macro-compass-research/0.1")}
+    for k in range(3):
+        try:
+            return urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=timeout).read()
+        except urllib.error.HTTPError as e:
+            if e.code in (403, 404):
+                return None
+            time.sleep(2 * (k + 1))
+        except Exception:
+            time.sleep(2 * (k + 1))
+    return None
+
+
+def write(source: str, data: bytes, ext: str, urls, rows: int | None = None, now: dt.datetime | None = None) -> Path:
+    """immutable write + manifest line; never overwrites"""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    d = root() / source / now.strftime("%Y-%m-%d")
+    d.mkdir(parents=True, exist_ok=True)
+    p = d / f"{source}_{now.strftime('%Y%m%dT%H%M%S%fZ')}.{ext}.gz"
+    if p.exists():
+        raise FileExistsError(p)
+    with open(p, "xb") as f:
+        f.write(gzip.compress(data))
+    os.chmod(p, 0o444)
+    line = {"source": source, "path": str(p.relative_to(root())), "urls": urls if isinstance(urls, list) else [urls],
+            "pulled_utc": now.isoformat(), "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(), "rows": rows}
+    with open(root() / "MANIFEST.jsonl", "a") as f:
+        f.write(json.dumps(line) + "\n")
+    return p
+
+
+def pull_symbols() -> list[str]:
+    urls = ["https://www.nasdaqtrader.com/dynamic/SymDir/nasdaqlisted.txt",
+            "https://www.nasdaqtrader.com/dynamic/SymDir/otherlisted.txt"]
+    raw = [_get(u, ua="Mozilla/5.0") for u in urls]
+    if any(r is None for r in raw):
+        raise RuntimeError("symbol directory unavailable")
+    blob = b"\n#####\n".join(raw)
+    syms = []
+    for r, col in zip(raw, ("Symbol", "ACT Symbol")):
+        lines = r.decode("latin-1").splitlines()
+        hdr = lines[0].split("|")
+        i, te, et = hdr.index(col), hdr.index("Test Issue"), (hdr.index("ETF") if "ETF" in hdr else None)
+        for ln in lines[1:]:
+            f = ln.split("|")
+            if len(f) == len(hdr) and f[te] == "N" and not (et is not None and f[et] == "Y"):
+                syms.append(f[i])
+    write("symbols", blob, "txt", urls, rows=len(syms))
+    return syms
+
+
+def pull_prices(symbols: list[str], workers: int = 4, pause: float = 0.25) -> dict:
+    def one(s):
+        b = _get(f"https://query1.finance.yahoo.com/v8/finance/chart/{s.replace('.', '-')}?range=5d&interval=1d",
+                 ua="Mozilla/5.0")
+        time.sleep(pause)
+        return s, (json.loads(b) if b else None)
+    with ThreadPoolExecutor(workers) as ex:
+        res = dict(ex.map(one, symbols))
+    ok = {s: v for s, v in res.items() if v}
+    write("prices", json.dumps(ok).encode(), "json", "query1.finance.yahoo.com/v8/finance/chart/<sym>?range=5d",
+          rows=len(ok))
+    return {"requested": len(symbols), "ok": len(ok)}
+
+
+def pull_shares(today: dt.date | None = None) -> int:
+    today = today or dt.date.today()
+    q = (today.month - 1) // 3 + 1
+    rows = 0
+    for y, qq in ((today.year, q), ((today.year, q - 1) if q > 1 else (today.year - 1, 4))):
+        u = f"https://data.sec.gov/api/xbrl/frames/dei/EntityCommonStockSharesOutstanding/shares/CY{y}Q{qq}I.json"
+        b = _get(u)
+        if b:
+            n = len(json.loads(b).get("data", []))
+            write("shares", b, "json", u, rows=n)
+            rows += n
+    return rows
+
+
+def pull_delist(day: dt.date) -> int:
+    q = (day.month - 1) // 3 + 1
+    u = f"https://www.sec.gov/Archives/edgar/daily-index/{day.year}/QTR{q}/form.{day.strftime('%Y%m%d')}.idx"
+    b = _get(u)
+    if b is None:
+        return -1                                     # no index that day (weekend/holiday or not yet published)
+    keep = [ln for ln in b.decode("latin-1").splitlines() if ln.split(" ")[0] in DELIST_FORMS]
+    write("delist", ("\n".join(keep)).encode(), "txt", u, rows=len(keep))
+    return len(keep)
+
+
+def storage_by_month() -> dict:
+    out = {}
+    for p in root().rglob("*.gz"):
+        m = p.parent.name[:7]
+        out[m] = out.get(m, 0) + p.stat().st_size
+    return out

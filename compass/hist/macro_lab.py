@@ -86,7 +86,24 @@ def load_panel() -> dict:
         else:
             M[f"{name}_g12"], M[f"{name}_g3"] = p["g12"], p["g3"]
     M["sahm"] = M["unrate"].rolling(3).mean() - M["unrate"].rolling(3).mean().rolling(12).min().shift(1)
+    apply_ip_correction(M)
     return {"macro": M, "ind": ind, "f3": f3, "f5": f5, "umd": umd.iloc[:, 0].rename("UMD")}
+
+
+def apply_ip_correction(M: pd.DataFrame) -> None:
+    """DATA CORRECTION 2026-12-19 (ledgered, not a trial; claude/zero_trial_v1/IP_CORRECTION.md).
+    The first-release INDPRO growth mixed vintages (each level from its own first release, so a 12m change spans
+    re-basings). Replace ip_g12/ip_g3 with as-published growth: both ends from the same ALFRED vintage known at the
+    decision date (pitstore.growth_asof, log). The old values are kept as ip_g12_legacy / ip_g3_legacy."""
+    from . import pitstore
+    M["ip_g12_legacy"], M["ip_g3_legacy"] = M["ip_g12"], M["ip_g3"]
+    try:
+        v = pitstore.load("INDPRO")
+    except Exception as e:  # never fall back silently to the mixed-vintage series
+        raise RuntimeError("as-published INDPRO vintages missing: run pitstore.ingest('INDPRO')") from e
+    for col, mo in (("ip_g12", 12), ("ip_g3", 3)):
+        M[col] = [pitstore.growth_asof(v, t, months=mo) for t in M.index]
+    M.attrs["ip_source"] = "ALFRED as-published (same-vintage) growth; legacy columns retained"
 
 
 # ---------------------------------------------------------------- statistics

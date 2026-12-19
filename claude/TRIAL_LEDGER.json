@@ -25,5 +25,13 @@
   "altdata_v1": 6
  },
  "prior_total": 545,
- "exploratory_pairs_excluded": 435
+ "exploratory_pairs_excluded": 435,
+ "data_corrections": [
+  {
+   "date": "2026-12-19",
+   "item": "macro_lab ip_g12/ip_g3 -> ALFRED as-published (same-vintage) growth; legacy columns kept",
+   "trials": 0,
+   "regime_change_growth_falling_pct": 22.2
+  }
+ ]
 }
