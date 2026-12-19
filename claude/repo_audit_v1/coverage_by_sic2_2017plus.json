@@ -1,0 +1,86 @@
+{
+ "13": {
+  "names": 34,
+  "analyst_cov": 0.69
+ },
+ "20": {
+  "names": 26,
+  "analyst_cov": 0.69
+ },
+ "28": {
+  "names": 62,
+  "analyst_cov": 0.68
+ },
+ "29": {
+  "names": 10,
+  "analyst_cov": 0.67
+ },
+ "33": {
+  "names": 10,
+  "analyst_cov": 0.64
+ },
+ "35": {
+  "names": 49,
+  "analyst_cov": 0.69
+ },
+ "36": {
+  "names": 53,
+  "analyst_cov": 0.7
+ },
+ "37": {
+  "names": 19,
+  "analyst_cov": 0.68
+ },
+ "38": {
+  "names": 54,
+  "analyst_cov": 0.68
+ },
+ "48": {
+  "names": 24,
+  "analyst_cov": 0.51
+ },
+ "49": {
+  "names": 51,
+  "analyst_cov": 0.7
+ },
+ "50": {
+  "names": 9,
+  "analyst_cov": 0.7
+ },
+ "53": {
+  "names": 10,
+  "analyst_cov": 0.7
+ },
+ "56": {
+  "names": 8,
+  "analyst_cov": 0.6
+ },
+ "59": {
+  "names": 13,
+  "analyst_cov": 0.65
+ },
+ "60": {
+  "names": 26,
+  "analyst_cov": 0.66
+ },
+ "62": {
+  "names": 27,
+  "analyst_cov": 0.69
+ },
+ "63": {
+  "names": 32,
+  "analyst_cov": 0.63
+ },
+ "67": {
+  "names": 36,
+  "analyst_cov": 0.67
+ },
+ "70": {
+  "names": 8,
+  "analyst_cov": 0.7
+ },
+ "73": {
+  "names": 88,
+  "analyst_cov": 0.67
+ }
+}

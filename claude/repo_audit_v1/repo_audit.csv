@@ -1,0 +1,102 @@
+tier,repo,verdict,evidence,last_commit,license
+A,defeat-beta/defeatbeta-api,REJECT-SURVIVORS,probe 6/59 end at delisting; 0/9 named,2026-12-08,Apache
+A,dgunning/edgartools,ADOPT,keyless (SEC UA); filing/acceptance dates; delisted filers retained in EDGAR,2026-12-19,MIT
+A,john-friedman/datamule-python,REFERENCE,SEC wrapper; redundant with edgartools; cloud features keyed,2026-11-27,MIT
+A,imrsrfer/edgar-store,REFERENCE,no license (gate 6),2026-11-26,none
+A,swiftkit-dev/sec-edgar-financials,REFERENCE,XBRL wrapper; redundant,2026-10-04,MIT
+A,kact998/Russell3000Components,ADOPT,keyless annual Russell 3000 rosters 2010-23 (no 2013); tickers only; no license file,2024-01-20,none
+A,NavnoorBawa/russell3000-pairs-trading,REJECT-SCOPE,pairs strategy demo; Yahoo prices,2026-12-11,MIT
+A,JerBouma/FinanceDatabase,REFERENCE,"symbol metadata snapshot, not PIT",2026-12-18,MIT
+A,theOGognf/finagg,REJECT-KEY,BEA/FRED keys; SEC part redundant,2026-03-22,Apache
+A,pydata/pandas-datareader,REJECT-SURVIVORS,keyless backends Yahoo/Stooq (blocked); Tiingo keyed,2026-07-21,BSD
+A,hydrosquall/tiingo-python,REJECT-KEY,Tiingo key,2025-06-22,MIT
+A,polygon-io/client-python,REJECT-KEY,key,2026-12-17,MIT
+A,matthiasgomolka/simfinapi,REJECT-KEY,key,2025-08-13,none
+A,Fincept-Corporation/FinceptTerminal,REFERENCE,method source (scores); data via keyed/Yahoo providers,2026-12-17,MIT
+A,OpenBB-finance/OpenBB,REJECT-SURVIVORS,keyless providers Yahoo-based; others keyed,2026-11-29,Apache
+A,LenkaV/CIF,REJECT-DEAD,last commit 2022,2022-06-18,MIT
+A,dr-leo/pandaSDMX,REJECT-DEAD,last commit 2023; superseded,2023-02-25,Apache
+A,TomasKoutek/pystlouisfed,REJECT-KEY,FRED key (ALFRED already in pitstore),2024-01-09,MIT
+A,tidy-finance/r-tidyfinance,REFERENCE,R; CRSP via WRDS; French data already used,2026-12-17,present
+A,Nnamdi-sys/finalytics,REJECT-SURVIVORS,Yahoo backend,2026-12-19,Apache
+A,econdb/inquisitor,REJECT-DEAD,2019,2019-10-10,none
+A,avelkoski/FRB,REJECT-DEAD,2018; FRED key,2018-12-22,MIT
+A,ymyke/tessa,REJECT-SURVIVORS,yfinance/CoinGecko,2026-04-09,MIT
+A,davidastephens/pandas-finance,REJECT-SURVIVORS,Yahoo,2025-03-07,BSD
+A,compendiumfi/pendax-sdk,REJECT-SCOPE,crypto exchanges,2024-05-09,none
+B,ranaroussi/yfinance,REJECT-SURVIVORS,Yahoo: delisted symbols 404; prior probe 24/120 departed priced,2026-12-17,Apache
+B,dpguthrie/yahooquery,REJECT-SURVIVORS,Yahoo,2025-05-15,MIT
+B,akfamily/akshare,REJECT-SURVIVORS,Sina US: 32/59 end at delisting (38/59 if reused tickers cut at gap) <70%; ticker reuse splices paths; EastMoney rate-limited,2026-12-19,MIT
+B,FinanceData/FinanceDataReader,REJECT-SURVIVORS,US via Yahoo,2026-12-10,MIT
+B,jugaad-py/jugaad-data,REJECT-SCOPE,India,2026-11-22,present
+B,ropensci/rb3,REJECT-SCOPE,Brazil,2026-11-30,present
+B,msperlin/GetHFData,REJECT-DEAD,"2020, Brazil",2020-06-30,none
+B,msperlin/GetTDData,REJECT-SCOPE,Brazil Treasury,2026-12-01,present
+B,JerBouma/FinanceToolkit,REJECT-KEY,FMP key,2026-12-18,MIT
+B,JerBouma/FundamentalAnalysis,REJECT-KEY,FMP key,2026-12-18,MIT
+B,quandl/quandl-python,REJECT-KEY,Nasdaq Data Link key; 2021,2021-12-08,MIT
+B,alpacahq/alpaca-trade-api-python,REJECT-KEY,key,2024-01-12,Apache
+B,alpacahq/marketstore,REJECT-DEAD,repo unavailable,,
+B,edtechre/pybroker,REFERENCE,backtest engine; data Yahoo/Alpaca,2026-12-12,MIT
+B,backtrader/backtrader,REFERENCE,engine; 2023,2023-04-19,MIT
+B,ricequant/rqalpha,REJECT-SCOPE,China,2026-12-10,Apache
+B,yutiansut/QUANTAXIS,REJECT-SCOPE,China,2026-09-18,MIT
+B,skillachie/finsymbols,REJECT-DEAD,2017,2017-07-23,none
+B,waditu/tushare,REJECT-SCOPE,China; token,2020-03-04,MIT
+B,rainx/pytdx,REJECT-SCOPE,China,2020-04-15,none
+B,EMen11/swiss-finance-data,REJECT-SCOPE,Switzerland,2026-04-13,MIT
+B,borschai/uk-company-number,REJECT-DEAD,repo unavailable,,
+B,borschai/uk-sic-codes,REJECT-DEAD,repo unavailable,,
+B,wilsonfreitas/python-bcb,REJECT-SCOPE,Brazil central bank,2026-12-17,MIT
+B,wilsonfreitas/rbcb,REJECT-SCOPE,Brazil,2026-11-29,present
+B,JuliaQuant/MarketData.jl,REJECT-SURVIVORS,Yahoo,2026-11-12,MIT
+B,cuemacro/findatapy,REJECT-KEY,Bloomberg/keyed; keyless = Yahoo,2026-07-02,Apache
+C,cttn/Stockex,REJECT-DEAD,dead API or stale (last 2021-09-15),2021-09-15,present
+C,datawrestler/after-hours,REJECT-SCOPE,crypto/FX/real-time/MCP/synthetic/non-US; no keyless US historical equities claimed,2020-06-21,MIT
+C,lukaszbanasiak/yahoo-finance,REJECT-DEAD,dead API or stale (last 2021-12-15),2021-12-15,none
+C,hongtaocai/googlefinance,REJECT-DEAD,dead API or stale (last 2018-09-23),2018-09-23,MIT
+C,cgoldberg/ystockquote,REJECT-DEAD,dead API or stale (last 2017-03-10),2017-03-10,none
+C,alvarobartt/investpy,REJECT-DEAD,dead API or stale (last 2022-10-02),2022-10-02,MIT
+C,mcdallas/wallstreet,REJECT-SCOPE,crypto/FX/real-time/MCP/synthetic/non-US; no keyless US historical equities claimed,2024-03-09,MIT
+C,vsjha18/nsetools,REJECT-SCOPE,crypto/FX/real-time/MCP/synthetic/non-US; no keyless US historical equities claimed,2025-03-18,MIT
+C,addisonlynch/iexfinance,REJECT-DEAD,dead API or stale (last 2026-06-15),2026-06-15,Apache
+C,timkpaine/pyEX,REJECT-DEAD,dead API or stale (last 2024-02-05),2024-02-05,Apache
+C,slawek87/yql-finance,REJECT-DEAD,dead API or stale (last 2015-08-29),2015-08-29,MIT
+C,nickelkr/yfi,REJECT-DEAD,dead API or stale (last 2016-02-11),2016-02-11,MIT
+C,innes213/pyhoofinance,REJECT-DEAD,dead API or stale (last 2016-10-07),2016-10-07,MIT
+C,Karthik005/yfinanceapi,REJECT-DEAD,dead API or stale (last 2020-05-26),2020-05-26,MIT
+C,jamescnowell/ticks,REJECT-DEAD,dead API or stale (last 2016-01-08),2016-01-08,MIT
+C,yahoofinancelive/yliveticker,REJECT-SCOPE,crypto/FX/real-time/MCP/synthetic/non-US; no keyless US historical equities claimed,2026-11-01,MIT
+C,Mattbusel/fin-stream,REJECT-SCOPE,crypto/FX/real-time/MCP/synthetic/non-US; no keyless US historical equities claimed,2026-12-16,MIT
+C,femtotrader/OnlineResamplers.jl,REJECT-SCOPE,crypto/FX/real-time/MCP/synthetic/non-US; no keyless US historical equities claimed,2026-01-06,MIT
+C,sdrdis/bsedata,REJECT-DEAD,repo unavailable,,
+C,pratik-choudhari/nse-insights,REJECT-DEAD,repo unavailable,,
+C,Rblp/Rblpapi,REJECT-KEY,terminal/paid API,2026-08-02,GPL
+C,bpsmith/pybbg,REJECT-KEY,terminal/paid API,2015-01-20,none
+C,matthewgilbert/pdblp,REJECT-KEY,terminal/paid API,2024-12-14,MIT
+C,ran404/bbgbridge,REJECT-KEY,terminal/paid API,2020-01-07,present
+C,bmoscon/cryptofeed,REJECT-SCOPE,crypto/FX/real-time/MCP/synthetic/non-US; no keyless US historical equities claimed,2026-12-04,present
+C,barnumbirr/coinmarketcap,REJECT-SCOPE,crypto/FX/real-time/MCP/synthetic/non-US; no keyless US historical equities claimed,2023-05-23,Apache
+C,tradingstrategy-ai/trading-strategy,REJECT-SCOPE,crypto/FX/real-time/MCP/synthetic/non-US; no keyless US historical equities claimed,2026-12-11,present
+C,xFFFFF/Gekko-Datasets,REJECT-DEAD,dead API or stale (last 2018-05-31),2018-05-31,MIT
+C,tardis-dev/tardis-python,REJECT-KEY,terminal/paid API,2026-11-25,present
+C,crypto-lake/lake-api,REJECT-KEY,terminal/paid API,2025-11-02,Apache
+C,Optixal/CryptoInscriber,REJECT-SCOPE,crypto/FX/real-time/MCP/synthetic/non-US; no keyless US historical equities claimed,2017-11-19,MIT
+C,jangorecki/Rbitcoin,REJECT-DEAD,dead API or stale (last 2016-10-25),2016-10-25,present
+C,eslazarev/pricehub,REJECT-SCOPE,crypto/FX/real-time/MCP/synthetic/non-US; no keyless US historical equities claimed,2026-06-17,MIT
+C,bhftbootcamp/CryptoExchangeAPIs.jl,REJECT-SCOPE,crypto/FX/real-time/MCP/synthetic/non-US; no keyless US historical equities claimed,2026-07-06,Apache
+C,coinpaprika/coinpaprika-api-python-client,REJECT-SCOPE,crypto/FX/real-time/MCP/synthetic/non-US; no keyless US historical equities claimed,2026-12-13,Apache
+C,coinpaprika/dexpaprika-sdk-python,REJECT-SCOPE,crypto/FX/real-time/MCP/synthetic/non-US; no keyless US historical equities claimed,2026-12-16,MIT
+C,soutone/coinpulse-python,REJECT-SCOPE,crypto/FX/real-time/MCP/synthetic/non-US; no keyless US historical equities claimed,2026-11-11,MIT
+C,whoareunot/btc-orderbook-research,REJECT-SCOPE,crypto/FX/real-time/MCP/synthetic/non-US; no keyless US historical equities claimed,2026-04-21,none
+C,horustechltd/horus-flow-mcp,REJECT-SCOPE,crypto/FX/real-time/MCP/synthetic/non-US; no keyless US historical equities claimed,2026-10-27,MIT
+C,lsbardel/ccy,REJECT-SCOPE,crypto/FX/real-time/MCP/synthetic/non-US; no keyless US historical equities claimed,2026-03-28,MIT
+C,bhftbootcamp/CcyConv.jl,REJECT-SCOPE,crypto/FX/real-time/MCP/synthetic/non-US; no keyless US historical equities claimed,2026-07-03,MIT
+C,akarat/exchange,REJECT-SCOPE,crypto/FX/real-time/MCP/synthetic/non-US; no keyless US historical equities claimed,2015-07-07,MIT
+C,UniRate-API/unirate-api-python,REJECT-KEY,terminal/paid API,2026-12-02,none
+C,OilpriceAPI/python-sdk,REJECT-KEY,terminal/paid API,2026-12-19,MIT
+C,grahammccain/chart-library-mcp,REJECT-SCOPE,crypto/FX/real-time/MCP/synthetic/non-US; no keyless US historical equities claimed,2026-12-12,MIT
+C,vdalhambra/financekit-mcp,REJECT-SCOPE,crypto/FX/real-time/MCP/synthetic/non-US; no keyless US historical equities claimed,2026-04-17,MIT
+C,Veroq-api/veroq-python,REJECT-KEY,terminal/paid API,2026-03-31,MIT
+C,welcra/fsynth,REJECT-SCOPE,crypto/FX/real-time/MCP/synthetic/non-US; no keyless US historical equities claimed,2026-08-29,MIT
+A,huggingface:defeatbeta/yahoo-finance-data,REJECT-SURVIVORS,"37.9M rows; probe 6/59 end at delisting, 8 reused tickers, 0/9 named; ODC-BY",2026-12-19,ODC-BY

@@ -1,0 +1,207 @@
+{
+ "check2_defeatbeta_vs_cache": {
+  "names": 100,
+  "found": 100,
+  "median_abs_close_gap": 0.0,
+  "p90_abs_gap": 0.50556,
+  "median_missing_day_share": 0.0,
+  "ratio_jumps_gt5pct_total": 56
+ },
+ "check3_alfred": {
+  "credit": "market series (no revisions); not applicable",
+  "credit_baa_aaa": "market series (no revisions); not applicable",
+  "curve": "market series (no revisions); not applicable",
+  "gs10": "market series (no revisions); not applicable",
+  "ip_g12": {
+   "corr_with_as_published": 0.748,
+   "median_abs_diff": 0.011,
+   "flag": "LOOK-AHEAD (mixed vintages)"
+  },
+  "ip_g3": {
+   "corr_with_as_published": 0.75,
+   "median_abs_diff": 0.003,
+   "flag": "LOOK-AHEAD (mixed vintages)"
+  },
+  "cpi_g12": {
+   "corr_with_as_published": 0.999,
+   "median_abs_diff": 0.001,
+   "flag": "ok"
+  },
+  "cpi_g3": {
+   "corr_with_as_published": 0.999,
+   "median_abs_diff": 0.0,
+   "flag": "ok"
+  },
+  "unrate": {
+   "share_equal_latest_known_asof": 1.0,
+   "note": "stored = first release indexed by reference month; as-of view at month-end lags 1 month"
+  },
+  "sahm": "derived from unrate"
+ },
+ "check4_proxy_nulls": {
+  "a_13F_holders": {
+   "null_share": 1.0,
+   "null_small": 1.0,
+   "null_mid": 1.0,
+   "null_large": 1.0
+  },
+  "b_filings_12m": {
+   "null_share": 0.0,
+   "null_small": 0.0,
+   "null_mid": 0.0,
+   "null_large": 0.0
+  },
+  "c_finra_short_volume": {
+   "null_share": 0.078,
+   "null_small": 0.086,
+   "null_mid": 0.071,
+   "null_large": 0.047
+  },
+  "d_mcap": {
+   "null_share": 0.055,
+   "null_small": 0.0,
+   "null_mid": 0.0,
+   "null_large": 0.0
+  },
+  "d_float": {
+   "null_share": 1.0,
+   "null_small": 1.0,
+   "null_mid": 1.0,
+   "null_large": 1.0
+  },
+  "e_analysts_2017_11+": {
+   "null_share": 0.329,
+   "null_small": 0.344,
+   "null_mid": 0.319,
+   "null_large": 0.316
+  }
+ },
+ "check4_coverage_by_sic2": {
+  "13": {
+   "names": 34,
+   "b_filings_12m": 1.0,
+   "c_finra_short_volume": 0.94,
+   "e_analysts_2017_11+": 0.25
+  },
+  "20": {
+   "names": 26,
+   "b_filings_12m": 1.0,
+   "c_finra_short_volume": 0.9,
+   "e_analysts_2017_11+": 0.36
+  },
+  "28": {
+   "names": 62,
+   "b_filings_12m": 1.0,
+   "c_finra_short_volume": 0.94,
+   "e_analysts_2017_11+": 0.37
+  },
+  "29": {
+   "names": 10,
+   "b_filings_12m": 1.0,
+   "c_finra_short_volume": 0.89,
+   "e_analysts_2017_11+": 0.35
+  },
+  "33": {
+   "names": 10,
+   "b_filings_12m": 1.0,
+   "c_finra_short_volume": 0.83,
+   "e_analysts_2017_11+": 0.27
+  },
+  "35": {
+   "names": 49,
+   "b_filings_12m": 1.0,
+   "c_finra_short_volume": 0.95,
+   "e_analysts_2017_11+": 0.37
+  },
+  "36": {
+   "names": 53,
+   "b_filings_12m": 1.0,
+   "c_finra_short_volume": 0.97,
+   "e_analysts_2017_11+": 0.38
+  },
+  "37": {
+   "names": 19,
+   "b_filings_12m": 1.0,
+   "c_finra_short_volume": 0.91,
+   "e_analysts_2017_11+": 0.4
+  },
+  "38": {
+   "names": 54,
+   "b_filings_12m": 1.0,
+   "c_finra_short_volume": 0.92,
+   "e_analysts_2017_11+": 0.42
+  },
+  "48": {
+   "names": 24,
+   "b_filings_12m": 1.0,
+   "c_finra_short_volume": 0.72,
+   "e_analysts_2017_11+": 0.22
+  },
+  "49": {
+   "names": 51,
+   "b_filings_12m": 1.0,
+   "c_finra_short_volume": 0.97,
+   "e_analysts_2017_11+": 0.36
+  },
+  "50": {
+   "names": 9,
+   "b_filings_12m": 1.0,
+   "c_finra_short_volume": 0.99,
+   "e_analysts_2017_11+": 0.39
+  },
+  "53": {
+   "names": 10,
+   "b_filings_12m": 1.0,
+   "c_finra_short_volume": 0.98,
+   "e_analysts_2017_11+": 0.32
+  },
+  "56": {
+   "names": 8,
+   "b_filings_12m": 1.0,
+   "c_finra_short_volume": 0.84,
+   "e_analysts_2017_11+": 0.24
+  },
+  "59": {
+   "names": 13,
+   "b_filings_12m": 1.0,
+   "c_finra_short_volume": 0.83,
+   "e_analysts_2017_11+": 0.3
+  },
+  "60": {
+   "names": 26,
+   "b_filings_12m": 1.0,
+   "c_finra_short_volume": 0.95,
+   "e_analysts_2017_11+": 0.34
+  },
+  "62": {
+   "names": 27,
+   "b_filings_12m": 1.0,
+   "c_finra_short_volume": 0.96,
+   "e_analysts_2017_11+": 0.38
+  },
+  "63": {
+   "names": 32,
+   "b_filings_12m": 1.0,
+   "c_finra_short_volume": 0.86,
+   "e_analysts_2017_11+": 0.33
+  },
+  "67": {
+   "names": 36,
+   "b_filings_12m": 1.0,
+   "c_finra_short_volume": 0.92,
+   "e_analysts_2017_11+": 0.42
+  },
+  "70": {
+   "names": 8,
+   "b_filings_12m": 1.0,
+   "c_finra_short_volume": 0.99,
+   "e_analysts_2017_11+": 0.48
+  },
+  "73": {
+   "names": 88,
+   "b_filings_12m": 1.0,
+   "c_finra_short_volume": 0.92,
+   "e_analysts_2017_11+": 0.42
+  }
+ }
+}
