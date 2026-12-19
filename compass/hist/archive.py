@@ -197,5 +197,84 @@ def daily(today: dt.date | None = None) -> dict:
             "coverage_gap": "OTC/Pink names are not in the Nasdaq Trader directories and are NOT archived"}
 
 
+# ------------------------------------------------------------------ parquet + B2 (daily sink)
+DATASETS = ("symbols", "prices", "shares", "delist", "failed", "form25_check")
+
+
+def _latest(source: str, day: dt.date) -> tuple[bytes, str] | None:
+    fs = sorted((root() / source / day.isoformat()).glob("*.gz"))
+    return (gzip.decompress(fs[-1].read_bytes()), fs[-1].name) if fs else None
+
+
+def to_frame(source: str, raw: bytes, pulled: str):
+    import pandas as pd
+    if source == "prices":
+        rows = []
+        for s, d in json.loads(raw).items():
+            r = (d.get("chart", {}).get("result") or [None])[0]
+            if not r or not r.get("timestamp"):
+                continue
+            q = r["indicators"]["quote"][0]
+            for i, ts in enumerate(r["timestamp"]):
+                rows.append((s, dt.datetime.fromtimestamp(ts, dt.timezone.utc).date().isoformat(), q["open"][i],
+                             q["high"][i], q["low"][i], q["close"][i], q["volume"][i]))
+        df = pd.DataFrame(rows, columns=["symbol", "date", "open", "high", "low", "close", "volume"])
+    elif source == "shares":
+        df = pd.DataFrame(json.loads(raw).get("data", []))
+    elif source == "form25_check":
+        df = pd.DataFrame(json.loads(raw)).astype(str)
+    else:
+        df = pd.DataFrame({"line": raw.decode("latin-1").splitlines()})
+    df["pulled_file"] = pulled
+    return df
+
+
+def sink_b2(day: dt.date, auth: dict | None = None) -> dict:
+    """convert the day's latest raw pull of each dataset to parquet, upload, then upload the manifest"""
+    from . import b2
+    auth = b2.authorize() if auth is None else auth
+    ym, man = day.strftime("%Y/%m"), {"date": day.isoformat(), "objects": []}
+    for ds in DATASETS:
+        got = _latest(ds, day)
+        if got is None:
+            continue
+        buf = io.BytesIO()
+        to_frame(ds, *got).to_parquet(buf, index=False)
+        man["objects"].append({**b2.upload(auth, f"{ds}/{ym}/{day.isoformat()}.parquet", buf.getvalue()),
+                               "source_file": got[1]})
+    mb = json.dumps(man, indent=1).encode()
+    b2.upload(auth, f"manifest/{ym}/{day.isoformat()}.json", mb, "application/json")
+    man["manifest_sha256"] = hashlib.sha256(mb).hexdigest()
+    return man
+
+
+def restore_test(day: dt.date, auth: dict | None = None) -> dict:
+    """download the day's manifest and every object; verify sha256"""
+    from . import b2
+    auth = b2.authorize() if auth is None else auth
+    man = json.loads(b2.download(auth, f"manifest/{day.strftime('%Y/%m')}/{day.isoformat()}.json"))
+    bad = [o["key"] for o in man["objects"] if hashlib.sha256(b2.download(auth, o["key"])).hexdigest() != o["sha256"]]
+    return {"date": day.isoformat(), "objects": len(man["objects"]), "checksum_failures": bad}
+
+
+def prev_weekday(d: dt.date) -> dt.date:
+    d -= dt.timedelta(days=1)
+    while d.weekday() >= 5:
+        d -= dt.timedelta(days=1)
+    return d
+
+
 if __name__ == "__main__":
-    print(json.dumps(daily()))
+    import sys
+    today = dt.datetime.now(dt.timezone.utc).date()
+    rep = daily(today)
+    if "--b2" in sys.argv:
+        from . import b2
+        auth = b2.authorize()
+        man = sink_b2(today, auth)
+        rep["b2_objects"] = [(o["key"], o["sha256"][:16], o["bytes"]) for o in man["objects"]]
+        try:
+            rep["restore_test"] = restore_test(prev_weekday(today), auth)
+        except Exception as e:  # first day has nothing to restore
+            rep["restore_test"] = {"date": prev_weekday(today).isoformat(), "error": type(e).__name__}
+    print(json.dumps(rep, default=str))
