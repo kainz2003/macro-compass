@@ -94,9 +94,11 @@ def pull_prices(symbols: list[str], workers: int = 4, pause: float = 0.25) -> di
     with ThreadPoolExecutor(workers) as ex:
         res = dict(ex.map(one, symbols))
     ok = {s: v for s, v in res.items() if v}
+    failed = sorted(s for s, v in res.items() if not v)
     write("prices", json.dumps(ok).encode(), "json", "query1.finance.yahoo.com/v8/finance/chart/<sym>?range=5d",
           rows=len(ok))
-    return {"requested": len(symbols), "ok": len(ok)}
+    write("failed", "\n".join(failed).encode(), "txt", "prices pull: symbols with no response", rows=len(failed))
+    return {"requested": len(symbols), "ok": len(ok), "failed": len(failed)}
 
 
 def pull_shares(today: dt.date | None = None) -> int:
@@ -130,3 +132,70 @@ def storage_by_month() -> dict:
         m = p.parent.name[:7]
         out[m] = out.get(m, 0) + p.stat().st_size
     return out
+
+
+def _cik_tickers() -> dict:
+    b = _get("https://www.sec.gov/files/company_tickers.json")
+    if not b:
+        return {}
+    write("cik_tickers", b, "json", "https://www.sec.gov/files/company_tickers.json")
+    out = {}
+    for v in json.loads(b).values():
+        out.setdefault(int(v["cik_str"]), []).append(v["ticker"])
+    return out
+
+
+def _archived_bars(ticker: str) -> list[str]:
+    days = set()
+    for p in sorted((root() / "prices").rglob("*.json.gz")):
+        d = json.loads(gzip.decompress(p.read_bytes())).get(ticker)
+        if d and d.get("chart", {}).get("result"):
+            for ts in d["chart"]["result"][0].get("timestamp") or []:
+                days.add(dt.datetime.fromtimestamp(ts, dt.timezone.utc).strftime("%Y-%m-%d"))
+    return sorted(days)
+
+
+def check_form25(today: dt.date, tickers_by_cik: dict) -> list[dict]:
+    """for each archived Form 25/25-NSE whose effective date (filing + 10 calendar days) is at least 5 business
+    days before `today`: does the archive hold a price bar on or after the filing date? (final price captured)"""
+    out, seen = [], set()
+    for p in sorted((root() / "delist").rglob("*.txt.gz")):
+        for ln in gzip.decompress(p.read_bytes()).decode("latin-1").splitlines():
+            f = ln.split()
+            if not f or f[0] not in ("25", "25-NSE"):
+                continue
+            try:
+                cik, filed = int(f[-3]), dt.datetime.strptime(f[-2], "%Y%m%d").date()
+            except (ValueError, IndexError):
+                continue
+            if (cik, filed) in seen:
+                continue
+            seen.add((cik, filed))
+            eff = filed + dt.timedelta(days=10)
+            if sum(1 for k in range((today - eff).days) if (eff + dt.timedelta(days=k + 1)).weekday() < 5) < 5:
+                continue
+            tks = tickers_by_cik.get(cik, [])
+            bars = sorted({b for t in tks for b in _archived_bars(t)})
+            after = [b for b in bars if b >= filed.isoformat()]
+            out.append({"cik": cik, "form": f[0], "filed": filed.isoformat(), "effective_est": eff.isoformat(),
+                        "tickers": tks, "last_archived_bar": after[-1] if after else None,
+                        "final_price_captured": bool(after) and after[-1] >= (eff - dt.timedelta(days=3)).isoformat()})
+    return out
+
+
+def daily(today: dt.date | None = None) -> dict:
+    today = today or dt.datetime.now(dt.timezone.utc).date()
+    syms = pull_symbols()
+    pr = pull_prices(syms)
+    sh = pull_shares(today)
+    dl = {str(today - dt.timedelta(days=k)): pull_delist(today - dt.timedelta(days=k)) for k in (1, 2, 3)}
+    chk = check_form25(today, _cik_tickers())
+    write("form25_check", json.dumps(chk).encode(), "json", "derived from archive", rows=len(chk))
+    return {"date": str(today), "symbols": len(syms), **pr, "shares_rows": sh, "delist": dl,
+            "form25_checked": len(chk), "form25_final_price": sum(c["final_price_captured"] for c in chk),
+            "storage_bytes_by_month": storage_by_month(),
+            "coverage_gap": "OTC/Pink names are not in the Nasdaq Trader directories and are NOT archived"}
+
+
+if __name__ == "__main__":
+    print(json.dumps(daily()))
