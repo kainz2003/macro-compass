@@ -1,0 +1,58 @@
+{
+ "A2": {
+  "CAR_0_5": {
+   "mean": 0.0009,
+   "date_clustered_t": -0.06,
+   "events": 413,
+   "dates": 372
+  },
+  "CAR_0_60": {
+   "mean": -0.0076,
+   "date_clustered_t": -0.73,
+   "events": 403,
+   "dates": 363
+  }
+ },
+ "A9": {
+  "CAR_0_5": {
+   "mean": 0.0015,
+   "date_clustered_t": 0.76,
+   "events": 595,
+   "dates": 550
+  },
+  "CAR_0_60": {
+   "mean": -0.0054,
+   "date_clustered_t": -0.9,
+   "events": 582,
+   "dates": 539
+  }
+ },
+ "A8_purchases": {
+  "CAR_0_5": {
+   "mean": 0.0005,
+   "date_clustered_t": 0.38,
+   "events": 20551,
+   "dates": 1746
+  },
+  "CAR_0_60": {
+   "mean": -0.0003,
+   "date_clustered_t": 2.0,
+   "events": 19600,
+   "dates": 1713
+  }
+ },
+ "A8_sales": {
+  "CAR_0_5": {
+   "mean": -0.0002,
+   "date_clustered_t": 0.99,
+   "events": 19106,
+   "dates": 1545
+  },
+  "CAR_0_60": {
+   "mean": -0.0007,
+   "date_clustered_t": -1.13,
+   "events": 17936,
+   "dates": 1506
+  }
+ }
+}
