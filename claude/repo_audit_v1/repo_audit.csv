@@ -102,3 +102,9 @@ C,welcra/fsynth,REJECT-SCOPE,crypto/FX/real-time/MCP/synthetic/non-US; no keyles
 A,huggingface:defeatbeta/yahoo-finance-data,REJECT-SURVIVORS,"37.9M rows; probe 6/59 end at delisting, 8 reused tickers, 0/9 named; ODC-BY",2026-12-19,ODC-BY
 web,stockanalysis.com,REJECT-SURVIVORS,"probe 8/59 (13.6%) same company ending at delisting; 34 no page; 14 tickers show a later company; terms: no bulk/scripted download except robots-compliant AI agents; no ML training",2026-12-19,terms-of-use
 web,quotelinks.com (owner-authorized),REFERENCE (2021+ only),"probe on sample names delisted 2021+: 21/27 (78%) end within 10d of delisting; 24/27 listed; weekly split-adjusted closes, no dividends; data source EODHD; covers delistings since 2021 only",2026-12-19,owner
+kaggle,marketneutral/quandl-wiki-prices-us-equites (WIKI Prices),ADOPT-REFERENCE (<=2017),"keyless Kaggle copy of WIKI_PRICES: 3,199 tickers, 15.4M rows, 1962-01-02..2018-03-27; probe 16/59 overall (WIKI cannot reach post-Mar-2018 deaths); combined coverage of pre-2018 deaths 16/18"
+hf,finsaber-team/FINSABER-reproduce (all_sp500_prices_2000_2024_delisted_include),REFERENCE (S&P only),"1,017 symbols, 334 end before 2024-06; probe 12/59; S&P 500 names only, not small caps"
+kaggle,rodas86/arandkei-historical-delisted-assets-archive,REJECT-TOO-SMALL,"21 tickers only (22 MB); CC BY 4.0"
+github,tenicho/data-cleaning,REJECT-PAID,"build code only, no price files; needs a paid Sharadar key"
+github,YLiu95/delisted-equity-data,REJECT-IDENTITY-ONLY,"2,859 curated delistings across 13 markets, no prices; our US delisting list is larger"
+web,Wayback Machine (archived Yahoo CSVs),BLOCKED,"web.archive.org resets connections from this environment; not tested"
