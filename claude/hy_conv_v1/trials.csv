@@ -1,0 +1,22 @@
+id,strategy,description,params,benchmark
+S1a,1,HYG 10m MA filter else BIL,asset=HYG;ma=10,HYG
+S1b,1,JNK 10m MA filter else BIL,asset=JNK;ma=10,JNK
+S2a,2,HYG; BIL when 3m change of credit spread >0,spread=BAA10Y(proxy for HY OAS);d3m>0,HYG
+S2b,2,HYG; BIL when spread > expanding 80th pct (since 1986) AND 3m change >0,spread=BAA10Y;pct=80;d3m>0,HYG
+S3a,3,CWB 10m MA filter else BIL,asset=CWB;ma=10,CWB
+S3b,3,ICVT 10m MA filter else BIL,asset=ICVT;ma=10 (no design-period data: INSUFFICIENT expected),ICVT
+S4,4,SPY 10m MA filter else BIL,asset=SPY;ma=10,SPY
+S5a,5,60/40 SPY/HYG monthly rebalance,w=60/40,60/40 SPY/AGG
+S5b,5,60/40 SPY/CWB monthly rebalance,w=60/40,60/40 SPY/AGG
+S5c,5,SPY/HYG/CWB 60/20/20 monthly rebalance,w=60/20/20,60/40 SPY/AGG
+S6a,6,SPY + 10% sleeve (50/50 HYG/CWB each 10m-MA filtered else BIL),w=10,SPY
+S6b,6,SPY + 20% sleeve,w=20,SPY
+S6c,6,SPY + 30% sleeve,w=30,SPY
+S7,7,BB vs CCC rotation on OAS regime,NOT RUN: free BB/CCC OAS and TR on FRED start 2023-12-19 (3y licence window); INSUFFICIENT,50/50 BB/CCC
+S8,8,SPY>MA10 & spread 3m change>0 -> 50% SPY/50% BIL; SPY>MA10 & change<=0 -> SPY; SPY<MA10 -> BIL,spread=BAA10Y;ma=10,SPY
+S9a,9,Hold top of {SPY;HYG;CWB} by 12-1 momentum,lookback=12-1,static 1/3 SPY/HYG/CWB
+S9b,9,Curve slope 10y-2y: >1.5 SPY; 0.5-1.5 CWB; <0.5 HYG,thresholds=0.5/1.5,static 1/3 SPY/HYG/CWB
+S10,10,Inverse-vol SPY/HYG/CWB/AGG monthly,vol=63d daily,static EW SPY/HYG/CWB/AGG
+S11,11,9 SPDR sectors: rolling 36m beta to monthly spread change; spread widened last month -> long 3 least credit-sensitive; else 3 most; EW,spread=BAA10Y;beta=36m;k=3,EW 9 sectors
+S12a,12,Pool {HYG;JNK;USHY;CWB;ICVT;11 SPDRs;AGG} with >=13m history: long top third by 12-1 EW,lookback=12-1;third,EW pool
+S12b,12,Same pool: top third minus bottom third (long-short),lookback=12-1;third,zero
