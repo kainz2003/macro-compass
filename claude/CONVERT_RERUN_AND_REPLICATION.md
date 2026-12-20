@@ -10,8 +10,8 @@ Ledger: 940 → 961. The 16 reruns and 5 replication trials are logged under the
 
 - **Nothing is VALIDATED.**
 - The parser made the overall convert universe testable: a median of 218 issuers a month, up from 16.
-- The only "PASS" under the original rules (C11, top-tier convert vs top-tier stock) is a **simulation artifact**, not conviction. Simulated converts beat their own stocks by more Sharpe in the bottom tier (+0.84) than the top tier (+0.31).
-- Two results are PROMISING but weak: overall conviction spreads C01 and C06 (+1.9%/yr, t 1.2), and C12 (convert vs CWB, biased upward).
+- **C11 (top-tier convert vs top-tier stock): pre-registered verdict PASS (q 0.007), which stands.** A separately labelled **post-hoc reclassification marks it REJECTED**, because the convexity diagnostic shows the effect is not conviction: simulated converts beat their own stocks by more Sharpe in the bottom tier (+0.84) than the top tier (+0.31).
+- **C01/C06 (overall conviction spread) are uninformative, not an edge:** +1.9%/yr, t 1.2, and the 95% CI (−1.1..5.1%/yr) includes zero. C12 (convert vs CWB) is not significant and is biased upward.
 - **Replications:** the HY trend filter (R4a) is REJECTED, with an informative null. The convertible trend filter (R4b) is PROMISING on drawdown only. R1–R3 are INSUFFICIENT: no free Russell lists outside 2010–2023.
 
 ## 1. Parser accuracy and issuer counts
@@ -46,6 +46,8 @@ The point-in-time date is the filing date. An amendment is a new record. Two qua
 - Premium is computed from the conversion price and stock price, as before.
 - A convert counts as outstanding from its filing date to its stated maturity. Early conversions and repurchases are unknown.
 
+**Borderline field and tested rubric.** The conversion-price field is borderline: its error rate is exactly 10%, the maximum allowed. The tested rubric is therefore not the full pre-registered one: both principal-based terms (convert size vs market cap, and biotech cash vs converts due) were dropped after principal failed validation.
+
 **Issuers per month in the Russell panel (2010-07..2024-06, 168 months):**
 
 | Bucket | Median | 10th pct | Max | Months ≥ 45 (minimum for 3 tiers of 15) |
@@ -65,12 +67,12 @@ The spread is in %/month, net of 25 bps per round trip.
 
 | ID | Arm / bucket | Tier test | Design | Confirm | Full net | t | Sharpe | maxDD | Hit | DSR (N = 16) | No sye3124 (t) | Effect, %/yr (95% CI) | MDE, %/yr | Original verdict | Grade |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| C01 | A, overall | Top − bottom | 0.13 | 0.20 | 0.16 | 1.23 | 0.29 | −13% | 53% | 0.01 | 1.15 | 1.9 (−1.1..5.1) | 4.4 | FAIL | **PROMISING** |
-| C06 | B, overall | Top − bottom | 0.12 | 0.19 | 0.15 | 1.21 | 0.28 | −15% | 57% | 0.01 | 1.09 | 1.8 (−1.1..4.8) | 4.3 | FAIL | **PROMISING** |
+| C01 | A, overall | Top − bottom | 0.13 | 0.20 | 0.16 | 1.23 | 0.29 | −13% | 53% | 0.01 | 1.15 | 1.9 (−1.1..5.1) | 4.4 | FAIL | **Uninformative** (CI includes 0) |
+| C06 | B, overall | Top − bottom | 0.12 | 0.19 | 0.15 | 1.21 | 0.28 | −15% | 57% | 0.01 | 1.09 | 1.8 (−1.1..4.8) | 4.3 | FAIL | **Uninformative** (CI includes 0) |
 | C13 | A, balanced | Top − bottom | −0.05 | −0.13 | −0.10 | −0.53 | −0.16 | −25% | 45% | 0.00 | −0.61 | −1.2 (−5.4..3.1) | 6.1 | FAIL | REJECTED |
 | C14 | A, busted | Top − bottom | 0.04 | −0.08 | −0.02 | −0.22 | −0.06 | −20% | 51% | 0.00 | 0.04 | −0.3 (−2.6..2.0) | 3.3 | FAIL | REJECTED (CI just reaches 2%) |
 | C15 | A, equity-like | Top − bottom | −0.09 | 0.87 | 0.43 | 1.58 | 0.46 | −19% | 54% | 0.06 | 1.66 | 5.2 (−1.2..11.6) | 9.2 | FAIL | REJECTED (sign flip) |
-| C11 | A, overall | Top-tier convert − top-tier stock, ΔSharpe | +0.52 | +0.13 | +0.27 (90% CI 0.16..0.38) | p 0.001 | — | — | — | — | — | — | — | PASS | **REJECTED: simulation artifact** |
+| C11 | A, overall | Top-tier convert − top-tier stock, ΔSharpe | +0.52 | +0.13 | +0.27 (90% CI 0.16..0.38) | p 0.001 | — | — | — | — | — | — | — | **PASS (pre-registered; q 0.007)** | Post-hoc reclassification: **REJECTED** (convexity diagnostic, below) |
 | C12 | A, overall | Top-tier convert − CWB, ΔSharpe | +0.24 | +0.09 | +0.16 (0.00..0.38) | p 0.12 | — | — | — | — | — | — | — | FAIL | PROMISING (biased up) |
 | C02–C05, C07–C10 | Sector buckets | — | — | — | — | — | — | — | — | — | — | — | — | INSUFFICIENT | INSUFFICIENT |
 | C16 | LLM | — | — | — | — | — | — | — | — | — | — | — | — | INSUFFICIENT | INSUFFICIENT |
@@ -78,7 +80,7 @@ The spread is in %/month, net of 25 bps per round trip.
 **Effective trials:** the five spread series form **one correlation cluster** (|ρ| > 0.5). With the two Sharpe-difference tests, that makes 3 effective trials. BH q across effective trials: C01 and C06 0.14, C12 0.12. Deflated Sharpe ≤ 0.06 everywhere, so nothing is VALIDATED.
 
 **Answers to the questions asked:**
-- **Does conviction beat the stock?** C11's advantage does not come from conviction. The diagnostic (convert − stock Sharpe: top +0.31, middle +0.54, bottom +0.84) shows the modelled convexity and coupon help *low*-conviction names most.
+- **Does conviction beat the stock?** C11 passed under the pre-registered rule, and that verdict is not overwritten. Under post-hoc reclassification it is REJECTED, because the advantage does not come from conviction. The diagnostic (convert − stock Sharpe: top +0.31, middle +0.54, bottom +0.84) shows the modelled convexity and coupon help *low*-conviction names most.
 - **Does it beat CWB?** Not significantly. Simulated converts have no issuer calls, which biases them upward.
 - **Does conviction matter more for balanced converts?** No: the balanced spread is negative (C13).
 - **Is any null informative?** Not really. Every 95% CI except C14's reaches above 2%/yr, and C14 sits at the boundary.
@@ -106,6 +108,14 @@ The R4a and R4b strategy series correlate at ρ = 0.48, so they count as 2 effec
 - **R4 samples.** Mutual-fund NAV returns, not ETFs, with funds' frequent-trading limits. FCVSX is an active fund, not an index.
 - **Premium paid.** Converts give up upside relative to stock: in this sample the top-tier simulated convert trails its stock in strong markets, and the Sharpe advantage comes only from cutting losses.
 - **Leakage.** None for the mechanical arms, which use point-in-time filing dates. The LLM arm was not run.
+
+## Closure
+
+1. **The convert-conviction line is closed.** There will be no further trials, no more simulated-payoff analyses and no new thresholds. The LLM arm and all four sector buckets stay INSUFFICIENT.
+2. **R1–R3 stay INSUFFICIENT.** No substitute universe will be built. These are data requirements, not tasks; they would be needed before any replication:
+   - point-in-time Russell 3000/2000 membership history outside 2010–2023 (2024 and later, and before 2010);
+   - CRSP-quality small-cap data: delisting returns, complete dead-name prices and point-in-time fundamentals before XBRL.
+3. **Final ledger: 961 trials.**
 
 ## Files
 
