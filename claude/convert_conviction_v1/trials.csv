@@ -1,0 +1,17 @@
+id,arm,bucket,test,description,pass_stat
+C01,A_mech,overall,T1,top-third minus bottom-third simulated convert return (EW),spread>0
+C02,A_mech,biotech,T1,same within biotech/pharma,spread>0
+C03,A_mech,software,T1,same within software/internet,spread>0
+C04,A_mech,semis_hw,T1,same within AI/semis/hardware,spread>0
+C05,A_mech,other_tech,T1,same within other tech,spread>0
+C06,B_mech+sector,overall,T1,score = base + sector add-ons; tiers within bucket; pooled spread,spread>0
+C07,B_mech+sector,biotech,T1,base + biotech add-ons,spread>0
+C08,B_mech+sector,software,T1,base + software add-ons,spread>0
+C09,B_mech+sector,semis_hw,T1,base + semis add-ons,spread>0
+C10,B_mech+sector,other_tech,T1,base + tech add-ons,spread>0
+C11,A_mech,overall,T2,top-tier convert minus top-tier stock (Sharpe diff),dSharpe>0
+C12,A_mech,overall,T2,top-tier convert minus CWB (Sharpe diff),dSharpe>0
+C13,A_mech,overall_balanced,T5,top-bottom spread within balanced converts (delta 0.4-0.7),spread>0
+C14,A_mech,overall_busted,T5,top-bottom spread within busted/yield converts (delta<0.4),spread>0
+C15,A_mech,overall_equitylike,T5,top-bottom spread within equity-like converts (delta>0.7),spread>0
+C16,C_LLM,overall,T4,LLM rubric score incremental to mechanical (clean vs leakage windows),beta_LLM>0
