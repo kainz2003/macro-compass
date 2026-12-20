@@ -22,9 +22,10 @@
   "interactions_v1_step1": 2,
   "v4_additions_v1": 17,
   "mkt_neutral_v1": 7,
-  "altdata_v1": 6
+  "altdata_v1": 6,
+  "smallcap_edge_v1": 238
  },
- "prior_total": 545,
+ "prior_total": 783,
  "exploratory_pairs_excluded": 435,
  "data_corrections": [
   {
