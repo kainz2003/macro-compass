@@ -26,9 +26,11 @@
   "smallcap_edge_v1": 238,
   "industry_regime_v1": 120,
   "hy_conv_v1": 21,
-  "convert_conviction_v1": 16
+  "convert_conviction_v1": 16,
+  "replication_v1": 5,
+  "convert_conviction_v1_rerun": 16
  },
- "prior_total": 940,
+ "prior_total": 961,
  "exploratory_pairs_excluded": 435,
  "data_corrections": [
   {
