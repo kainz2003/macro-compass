@@ -1,0 +1,15 @@
+{
+ "issuer_months": 2801,
+ "issuers": 141,
+ "median_issuers_per_month": 16.0,
+ "max_issuers_month": 39,
+ "median_top_tier": 7.0,
+ "bucket_median": {
+  "biotech": 2.0,
+  "other": 6.0,
+  "other_tech": 1.0,
+  "semis_hw": 1.0,
+  "software": 5.0
+ },
+ "months_any_bucket_ge45": 0
+}

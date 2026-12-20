@@ -1,0 +1,17 @@
+id,d_n,d_okfrac,d_mean,d_gross,d_t,d_sr,d_mdd,d_worst,d_hit,c_n,c_okfrac,c_mean,c_gross,c_t,c_sr,c_mdd,c_worst,c_hit,f_n,f_okfrac,f_mean,f_gross,f_t,f_sr,f_mdd,f_worst,f_hit,insufficient,p,ci5,ci95,note,q,dsr16,dsr940,sign_both,verdict
+C01,0.0,0.0,,,,,,,,0.0,0.0,,,,,,,,0.0,0.0,,,,,,,,True,,,,,,,,False,INSUFFICIENT
+C02,0.0,0.0,,,,,,,,0.0,0.0,,,,,,,,0.0,0.0,,,,,,,,True,,,,,,,,False,INSUFFICIENT
+C03,0.0,0.0,,,,,,,,0.0,0.0,,,,,,,,0.0,0.0,,,,,,,,True,,,,,,,,False,INSUFFICIENT
+C04,0.0,0.0,,,,,,,,0.0,0.0,,,,,,,,0.0,0.0,,,,,,,,True,,,,,,,,False,INSUFFICIENT
+C05,0.0,0.0,,,,,,,,0.0,0.0,,,,,,,,0.0,0.0,,,,,,,,True,,,,,,,,False,INSUFFICIENT
+C06,0.0,0.0,,,,,,,,0.0,0.0,,,,,,,,0.0,0.0,,,,,,,,True,,,,,,,,False,INSUFFICIENT
+C07,0.0,0.0,,,,,,,,0.0,0.0,,,,,,,,0.0,0.0,,,,,,,,True,,,,,,,,False,INSUFFICIENT
+C08,0.0,0.0,,,,,,,,0.0,0.0,,,,,,,,0.0,0.0,,,,,,,,True,,,,,,,,False,INSUFFICIENT
+C09,0.0,0.0,,,,,,,,0.0,0.0,,,,,,,,0.0,0.0,,,,,,,,True,,,,,,,,False,INSUFFICIENT
+C10,0.0,0.0,,,,,,,,0.0,0.0,,,,,,,,0.0,0.0,,,,,,,,True,,,,,,,,False,INSUFFICIENT
+C11,78.0,,0.1772491074432989,,,,,,,77.0,,-0.0169427090946392,,,,,,,155.0,,0.0930585320848981,,,,,,,False,0.2185,-0.0232192495450017,0.2217355574558465,top tier median 7 names/month (<15 required),0.437,,,False,INSUFFICIENT
+C12,78.0,,-0.0869568378465793,,,,,,,77.0,,-0.2675944426705872,,,,,,,155.0,,-0.1451538671444505,,,,,,,False,0.2775,-0.3543001220931933,0.0794218616000884,top tier median 7 names/month (<15 required),0.2775,,,False,INSUFFICIENT
+C13,0.0,0.0,,,,,,,,0.0,0.0,,,,,,,,0.0,0.0,,,,,,,,True,,,,,,,,False,INSUFFICIENT
+C14,0.0,0.0,,,,,,,,0.0,0.0,,,,,,,,0.0,0.0,,,,,,,,True,,,,,,,,False,INSUFFICIENT
+C15,0.0,0.0,,,,,,,,0.0,0.0,,,,,,,,0.0,0.0,,,,,,,,True,,,,,,,,False,INSUFFICIENT
+C16,,,,,,,,,,,,,,,,,,,,,,,,,,,,True,,,,LLM arm not run (no API key; 144A OMs not on EDGAR; clean window beyond panel),,,,False,INSUFFICIENT
