@@ -1,0 +1,9 @@
+field,n_extracted,n_wrong,error_rate,kept
+coupon,50,0,0.0,True
+maturity,50,0,0.0,True
+conversion_price,50,5,0.1,True
+call_protection,22,1,0.045454545454545456,True
+principal,50,8,0.16,False
+premium,23,5,0.21739130434782608,False
+put,5,2,0.4,False
+settlement,13,4,0.3076923076923077,False

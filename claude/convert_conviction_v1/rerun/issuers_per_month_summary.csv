@@ -1,0 +1,7 @@
+bucket,median,p10,max,months_ge45,months
+biotech,36.0,18.0,51,16,168
+other,125.0,111.0,172,168,168
+other_tech,18.0,14.0,26,0,168
+semis_hw,20.0,13.0,24,0,168
+software,25.0,10.0,62,53,168
+overall,218.0,170.0,321,168,168

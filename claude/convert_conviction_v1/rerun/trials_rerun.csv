@@ -1,0 +1,4 @@
+id,type,description
+C01..C16,rerun,original pre-registered trials (commit 1d4408c) rerun with parsed EDGAR terms; specs unchanged except data
+V01,parser_validation,hand-check of 50 random issuers (field error rates; not a return test)
+D01,diagnostic,convert-minus-stock Sharpe by tier for C11 artifact check (no inference; not graded)

@@ -1,0 +1,6 @@
+id,original_id,sample,status
+R1,liquid_minus_illiquid,Russell lists outside 2010-2023,INSUFFICIENT (no free data)
+R2,SC_additions_minus_rest,Russell lists outside 2010-2023,INSUFFICIENT (no free data)
+R3,gpa,Russell lists outside 2010-2023 / pre-2010 XBRL,INSUFFICIENT (no free data)
+R4a,S1a,VWEHX 1985-11..2007-03,run
+R4b,S3a,FCVSX 1987-11..2009-03,run
