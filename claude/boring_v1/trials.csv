@@ -1,13 +1,13 @@
-id,description,predicted_sign,min_sample
-B1-T1a,composite boring(8-10) minus exciting(1-3) EW LS net,positive,>=24 months per split; >=30 names per leg
-B1-T1b,long-only boring 8-10 minus EW universe net,positive,>=24 months per split; >=30 names per leg
-B1-T2a,industry component single-sort LS,positive,>=24 months per split; >=30 names per leg
-B1-T2b,name component single-sort LS,positive,>=24 months per split; >=30 names per leg
-B1-T2c,age component single-sort LS,positive,>=24 months per split; >=30 names per leg
-B1-T3a,FF5+Mom alpha of T1a LS,positive,>=24 months per split; >=30 names per leg
-B1-T3b,Fama-MacBeth boringness coef with controls,positive,>=24 months per split; >=30 names per leg
-B1-T4a,boringness x B/M 3x3 avg within-tercile LS,positive,>=24 months per split; >=30 names per leg
-B1-T4b,boringness x GP/A 3x3 avg within-tercile LS,positive,>=24 months per split; >=30 names per leg
-B1-T5,"T1a LS by macro regime (10y chg, BAA-10Y vs median, NBER)",positive,>=24 months per split; >=30 names per leg
-B1-T6,small banks plain vs fancy name LS + FM dummy,positive,>=24 months per split; >=30 names per leg
-B1-T7,LLM boringness vs rule score (only if own API key),positive,>=24 months per split; >=30 names per leg
+id,description,predicted_sign,min_sample,net_d,net_c,net_all,alpha_all,alpha_lo_all,alpha_hi_all,alpha_t_all,alpha_p_all,p_bonf,dsr,mde80_alpha,grade,note
+B1-T1a,composite boring(8-10) minus exciting(1-3) EW LS net,positive,>=24 months per split; >=30 names per leg,0.0068987841755149,0.0080628154830016,0.0078606783098452,0.0130842253161205,-0.0062726414433477,0.0324410920755888,1.3248570617479778,0.1852185646512807,1.0,0.3243711780292381,0.027652666799240354,PROMISING,
+B1-T1b,long-only boring 8-10 minus EW universe net,positive,>=24 months per split; >=30 names per leg,-0.0045108359674548,0.0033131350906993,0.001954481433894,0.0099411684003444,-0.000441819447159,0.0203241562478479,1.876597598961855,0.0605732667135784,0.7268792005629419,0.2762873491048587,0.014832839782147786,REJECTED,
+B1-T2a,industry component single-sort LS,positive,>=24 months per split; >=30 names per leg,-0.0046537360245831,-0.0176017738623162,-0.0153533122018716,0.0031869583466382,-0.0176933275942366,0.0240672442875131,0.2991548284874302,0.7648219135152728,1.0,0.1087704062750986,0.029828979915535497,REJECTED,
+B1-T2b,name component single-sort LS,positive,>=24 months per split; >=30 names per leg,-0.0239406132726329,-0.0010844816040465,-0.0050535104566753,0.0080021820240099,-0.0172225952238479,0.0332269592718679,0.6217805855308965,0.5340861540008566,1.0,0.149486738198568,0.036035396068368426,REJECTED,
+B1-T2c,age component single-sort LS,positive,>=24 months per split; >=30 names per leg,0.0165422864603519,0.0309594572014434,0.0284558766535892,0.0244047933033269,0.0073853014419602,0.0414242851646937,2.810506639337447,0.0049463568389796,0.0593562820677553,0.7343251211051951,0.0243135598019525,PROMISING,
+B1-T3a,FF5+Mom alpha of T1a LS,positive,>=24 months per split; >=30 names per leg,0.0068987841755149,0.0080628154830016,0.0078606783098452,0.0130842253161205,-0.0062726414433477,0.0324410920755888,1.3248570617479778,0.1852185646512807,1.0,0.3243711780292381,0.027652666799240354,PROMISING,same series as T1a; FF5+Mom alpha
+B1-T3b,Fama-MacBeth boringness coef with controls,positive,>=24 months per split; >=30 names per leg,,,,,,,,,,,,INSUFFICIENT,FM coef x z-spread (gross) months 21/138
+B1-T4a,boringness x B/M 3x3 avg within-tercile LS,positive,>=24 months per split; >=30 names per leg,-0.0021832283981283,0.0075243426915891,0.0058869210619982,0.0071919433249748,-0.0158818895693676,0.0302657762193173,0.61091752642479,0.541254181265955,1.0,0.3105665361575161,0.03296261842048922,REJECTED,"cells: -0.012, -0.007, 0.032"
+B1-T4b,boringness x GP/A 3x3 avg within-tercile LS,positive,>=24 months per split; >=30 names per leg,,,,,,,,,,,,INSUFFICIENT,"cells: 0.030, -0.007, -0.040 months 22/138"
+B1-T5,"T1a LS by macro regime (10y chg, BAA-10Y vs median, NBER)",positive,>=24 months per split; >=30 names per leg,,,,,,,,,,,,PROMISING,y10_up=True:INSUFFICIENT; y10_up=False:REJECTED; baa_hi=True:REJECTED; baa_hi=False:INSUFFICIENT; rec=True:INSUFFICIENT; rec=False:PROMISING
+B1-T6,small banks plain vs fancy name LS + FM dummy,positive,>=24 months per split; >=30 names per leg,,,,,,,,,,,,INSUFFICIENT,qualifying months 143; FM plain coef 0.022/yr t 2.22 months 5/138
+B1-T7,LLM boringness vs rule score (only if own API key),positive,>=24 months per split; >=30 names per leg,,,,,,,,,,,,INSUFFICIENT,no LLM API key of our own in environment; not substituted
