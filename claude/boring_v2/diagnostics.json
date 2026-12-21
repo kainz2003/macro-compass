@@ -1,0 +1,50 @@
+{
+ "sector_neutral_T1a": {
+  "net_d": -0.010488845559135993,
+  "net_c": -0.026824554971443714,
+  "alpha": -0.03512866064892527,
+  "alpha_t": -2.8421793945778098
+ },
+ "age_vs_ipo_FM_agepct_coef": {
+  "ann_d": -0.024095495015771795,
+  "ann_c": -0.02263936966024721,
+  "t_all": -1.4031827672387989
+ },
+ "T1a_ex_banks_utils": {
+  "net_d": -0.02462862611681657,
+  "net_c": -0.02915988010505549,
+  "alpha": -0.04368643765284611,
+  "alpha_t": -2.527022446654107
+ },
+ "survivorship_gauge_scoredEW_minus_fullEW": {
+  "ann_d": 0.016644084780712935,
+  "ann_c": 0.004758220955813194
+ },
+ "spearman_mom": -0.00784966599628645,
+ "spearman_lowvol": 0.2640588315964546,
+ "industry_R2_sic2_2005": 0.544999099458809,
+ "T1a_net_1996-02..2007": -0.02638146470186391,
+ "T1a_net_2008-01..2009": -0.041619051065094295,
+ "T1a_net_2013-01..2030": -0.026334009976087674,
+ "T1a_net_ex_dotcom_1998_2002": -0.019538518831002917,
+ "T1a_alpha_t_ex_dotcom": -1.068817156489445,
+ "coverage": {
+  "member_months_1996on": 186008,
+  "scored_member_months": 124367,
+  "names_per_month_med_design": 300.0,
+  "names_per_month_med_confirm": 455.0,
+  "dropped_no_next_return": 84,
+  "age_src": {
+   "wikidata": 554,
+   "lower_bound": 108,
+   "ritter": 34
+  },
+  "age_src_member_months": {
+   "wikidata": 0.853,
+   "lower_bound": 0.082,
+   "ritter": 0.065
+  },
+  "t1a_leg_med": 113.0,
+  "kf49_rated": 49
+ }
+}
