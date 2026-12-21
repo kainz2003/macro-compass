@@ -1,0 +1,12 @@
+{
+  "name": "v5-candidate-A (paper only, frozen 2026-12-21)",
+  "status": "PAPER-TRACK CANDIDATE, not validated, not deployed",
+  "base": "T3: v4 blend score, top quintile of S&P 500 PIT members with FF12 industry, market-cap weighted (repaired caps), quarterly rebalance at Mar/Jun/Sep/Dec month-end, 20% rank buffer",
+  "change_vs_T3": "rules half = mean of >=4 available industry-relative centred ranks of RULES + ['roa'] (10 components; mom_12_1 masked in bear states as in v4); ML half = frozen v4 LightGBM unchanged; blend = mean of percentiles as v4",
+  "roa_definition": "trailing net income / average total assets, EDGAR point-in-time (filed < as-of), industry-relative rank (interact.ind_rank, min_n 6)",
+  "market_cap": "price x EDGAR shares; repair: implied shares outside [1/3, 3] x trailing 12m median of prior months -> that median; turnover (12m dollar volume / cap) outside [0.01, 50] x cross-sectional median -> cap = dvol12 / median turnover",
+  "costs": "3 bp one-way (report 10 bp)",
+  "benchmarks": ["T3", "frozen v4 equal-weight BUY (monthly)", "S&P 500 total return"],
+  "mechanism": "profitability adds a quality tilt that cushions drawdowns of the cash-flow/accrual rules",
+  "engine": "claude/v5_engine/scripts/v5eng.py (separate from compass/ v4 code)"
+}

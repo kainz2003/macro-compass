@@ -1,0 +1,109 @@
+{
+ "mcap_repair_flags": {
+  "share_spike": 646,
+  "turnover": 894,
+  "name_months_in_universe": 105481,
+  "share_of_universe": 0.014599785743404025
+ },
+ "v4_inputs": {
+  "decile_changed_share": {
+   "ey": 0.04970605394768043,
+   "sy": 0.058741664317245756,
+   "fcfy": 0.05376845788624377,
+   "bm": 0.05784078318986854,
+   "sh_yield": 0.05903503682834434,
+   "cheap_x_capex_cut": 0.03599395000906822,
+   "fcf_x_accrual_gain": 0.03625581522638669
+  },
+  "size_tercile_reassigned_share": 0.1469067284707821,
+  "effects": {
+   "rules_old|S1": {
+    "ic": 0.02452758037218522,
+    "buy_sell": 0.03637961981481135,
+    "sharpe_net": 1.120395662793364,
+    "maxdd": -0.1927972459344519
+   },
+   "rules_repaired|S1": {
+    "ic": 0.024610899797389812,
+    "buy_sell": 0.03836698232947826,
+    "sharpe_net": 1.1358275123053758,
+    "maxdd": -0.19060097673051557
+   },
+   "v4_repaired_cost_tiers|S1": {
+    "ic": 0.02452758037218522,
+    "buy_sell": 0.03637961981481135,
+    "sharpe_net": 1.1216259779587678,
+    "maxdd": -0.19272209777597082
+   },
+   "v4_raw_cost_tiers|S1": {
+    "ic": 0.02452758037218522,
+    "buy_sell": 0.03637961981481135,
+    "sharpe_net": 1.120395662793364,
+    "maxdd": -0.1927972459344519
+   },
+   "rules_old|C": {
+    "ic": 0.01730639647172421,
+    "buy_sell": 0.04666101166814883,
+    "sharpe_net": 0.7647066459559047,
+    "maxdd": -0.3044911134305476
+   },
+   "rules_repaired|C": {
+    "ic": 0.01740395342211351,
+    "buy_sell": 0.04601856248611309,
+    "sharpe_net": 0.7722888958222703,
+    "maxdd": -0.30252695327626633
+   },
+   "v4_repaired_cost_tiers|C": {
+    "ic": 0.016894585857604272,
+    "buy_sell": 0.041698676811971994,
+    "sharpe_net": 0.7642650361512023,
+    "maxdd": -0.27173133177573827
+   },
+   "v4_raw_cost_tiers|C": {
+    "ic": 0.016894585857604272,
+    "buy_sell": 0.041698676811971994,
+    "sharpe_net": 0.7637893303814656,
+    "maxdd": -0.27176409955475933
+   }
+  },
+  "note": "frozen v4 ML used the unrepaired size and value ranks; v4 is not changed"
+ },
+ "russell_panel": {
+  "flag_share_spike": 2674,
+  "flag_turnover": 3268,
+  "name_months": 391106,
+  "max_mcap_raw_bn": 7929280905.01886,
+  "max_mcap_rep_bn": 18113262.14588,
+  "size_tercile_reassigned": 0.01128673388755464,
+  "p20_filter_flips": 0.011444694201614399
+ },
+ "prices": {
+  "P_jb_reversing_spikes": 130,
+  "P_jb_daily_obs": 3251147,
+  "long_panel_reversing_spikes": 141,
+  "long_panel_daily_obs": 6357216,
+  "P_jb_delist_records": 200,
+  "L_delist_records": 599,
+  "P_jb_universe_exits": 864
+ },
+ "pre2010_dvol_proxy_tracking": {
+  "1996-2002": {
+   "cagr": 0.0692081534253215,
+   "sp_cagr": 0.053313035040856604,
+   "corr": 0.9328101666059023,
+   "te": 0.11956241418427248
+  },
+  "2003-2009": {
+   "cagr": 0.07759504478856805,
+   "sp_cagr": 0.05371729725120056,
+   "corr": 0.9795778683823242,
+   "te": 0.05009230006830596
+  },
+  "2010-2015": {
+   "cagr": 0.12416390289826729,
+   "sp_cagr": 0.1271215005648454,
+   "corr": 0.9869579305420263,
+   "te": 0.029440760699191916
+  }
+ }
+}
