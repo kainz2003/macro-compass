@@ -1,0 +1,203 @@
+id,block,config,kind,status,stable,placebo,plateau,promoted
+0,S,grid tf=rank neut=ind orth=0 w=eq,prediction,configured,False,False,False,False
+1,S,grid tf=rank neut=ind orth=0 w=ivar,prediction,configured,False,False,False,False
+2,S,grid tf=rank neut=ind orth=0 w=icw,prediction,configured,False,False,False,False
+3,S,grid tf=rank neut=ind orth=1 w=eq,prediction,configured,False,False,False,False
+4,S,grid tf=rank neut=ind orth=1 w=ivar,prediction,configured,False,False,False,False
+5,S,grid tf=rank neut=ind orth=1 w=icw,prediction,configured,False,False,False,False
+6,S,grid tf=rank neut=raw orth=0 w=eq,prediction,configured,False,False,False,False
+7,S,grid tf=rank neut=raw orth=0 w=ivar,prediction,configured,False,False,False,False
+8,S,grid tf=rank neut=raw orth=0 w=icw,prediction,configured,False,False,False,False
+9,S,grid tf=rank neut=raw orth=1 w=eq,prediction,configured,False,False,False,False
+10,S,grid tf=rank neut=raw orth=1 w=ivar,prediction,configured,False,False,False,False
+11,S,grid tf=rank neut=raw orth=1 w=icw,prediction,configured,False,False,False,False
+12,S,grid tf=rank neut=indsize orth=0 w=eq,prediction,configured,False,False,False,False
+13,S,grid tf=rank neut=indsize orth=0 w=ivar,prediction,configured,False,False,False,False
+14,S,grid tf=rank neut=indsize orth=0 w=icw,prediction,configured,False,False,False,False
+15,S,grid tf=rank neut=indsize orth=1 w=eq,prediction,configured,False,False,False,False
+16,S,grid tf=rank neut=indsize orth=1 w=ivar,prediction,configured,False,False,False,False
+17,S,grid tf=rank neut=indsize orth=1 w=icw,prediction,configured,False,False,False,False
+18,S,grid tf=z3 neut=ind orth=0 w=eq,prediction,configured,False,False,False,False
+19,S,grid tf=z3 neut=ind orth=0 w=ivar,prediction,configured,False,False,False,False
+20,S,grid tf=z3 neut=ind orth=0 w=icw,prediction,configured,False,False,False,False
+21,S,grid tf=z3 neut=ind orth=1 w=eq,prediction,configured,False,False,False,False
+22,S,grid tf=z3 neut=ind orth=1 w=ivar,prediction,configured,False,False,False,False
+23,S,grid tf=z3 neut=ind orth=1 w=icw,prediction,configured,False,False,False,False
+24,S,grid tf=z3 neut=raw orth=0 w=eq,prediction,configured,False,False,False,False
+25,S,grid tf=z3 neut=raw orth=0 w=ivar,prediction,configured,False,False,False,False
+26,S,grid tf=z3 neut=raw orth=0 w=icw,prediction,configured,False,False,False,False
+27,S,grid tf=z3 neut=raw orth=1 w=eq,prediction,configured,False,False,False,False
+28,S,grid tf=z3 neut=raw orth=1 w=ivar,prediction,configured,False,False,False,False
+29,S,grid tf=z3 neut=raw orth=1 w=icw,prediction,configured,False,False,False,False
+30,S,grid tf=z3 neut=indsize orth=0 w=eq,prediction,configured,False,False,False,False
+31,S,grid tf=z3 neut=indsize orth=0 w=ivar,prediction,configured,False,False,False,False
+32,S,grid tf=z3 neut=indsize orth=0 w=icw,prediction,configured,False,False,False,False
+33,S,grid tf=z3 neut=indsize orth=1 w=eq,prediction,configured,False,False,False,False
+34,S,grid tf=z3 neut=indsize orth=1 w=ivar,prediction,configured,False,False,False,False
+35,S,grid tf=z3 neut=indsize orth=1 w=icw,prediction,configured,False,False,False,False
+36,S,grid tf=p1 neut=ind orth=0 w=eq,prediction,configured,False,False,False,False
+37,S,grid tf=p1 neut=ind orth=0 w=ivar,prediction,configured,False,False,False,False
+38,S,grid tf=p1 neut=ind orth=0 w=icw,prediction,configured,False,False,False,False
+39,S,grid tf=p1 neut=ind orth=1 w=eq,prediction,configured,False,False,False,False
+40,S,grid tf=p1 neut=ind orth=1 w=ivar,prediction,configured,False,False,False,False
+41,S,grid tf=p1 neut=ind orth=1 w=icw,prediction,configured,False,False,False,False
+42,S,grid tf=p1 neut=raw orth=0 w=eq,prediction,configured,False,False,False,False
+43,S,grid tf=p1 neut=raw orth=0 w=ivar,prediction,configured,False,False,False,False
+44,S,grid tf=p1 neut=raw orth=0 w=icw,prediction,configured,False,False,False,False
+45,S,grid tf=p1 neut=raw orth=1 w=eq,prediction,configured,False,False,False,False
+46,S,grid tf=p1 neut=raw orth=1 w=ivar,prediction,configured,False,False,False,False
+47,S,grid tf=p1 neut=raw orth=1 w=icw,prediction,configured,False,False,False,False
+48,S,grid tf=p1 neut=indsize orth=0 w=eq,prediction,configured,False,False,False,False
+49,S,grid tf=p1 neut=indsize orth=0 w=ivar,prediction,configured,False,False,False,False
+50,S,grid tf=p1 neut=indsize orth=0 w=icw,prediction,configured,False,False,False,False
+51,S,grid tf=p1 neut=indsize orth=1 w=eq,prediction,configured,False,False,False,False
+52,S,grid tf=p1 neut=indsize orth=1 w=ivar,prediction,configured,False,False,False,False
+53,S,grid tf=p1 neut=indsize orth=1 w=icw,prediction,configured,False,False,False,False
+54,S,drop d_accruals,prediction,configured,False,False,True,False
+55,S,drop accruals,prediction,configured,False,False,True,False
+56,S,drop fcf_conv,prediction,configured,False,False,False,False
+57,S,drop issuance,prediction,configured,False,False,True,False
+58,S,drop sh_yield,prediction,configured,False,False,True,False
+59,S,drop gpa,prediction,configured,False,False,True,False
+60,S,drop cheap_x_capex_cut,prediction,configured,False,False,False,False
+61,S,drop fcf_x_accrual_gain,prediction,configured,False,False,False,False
+62,S,drop mom_12_1,prediction,configured,False,False,False,False
+63,S,add roa,prediction,configured,False,False,True,False
+64,S,add earn_mom,prediction,configured,False,False,True,False
+65,S,add rev_1,prediction,stable,True,False,True,False
+66,S,add lowvol,prediction,stable,True,False,True,False
+67,S,add insider,prediction,configured,False,False,False,False
+68,S,add all,prediction,configured,False,False,True,False
+69,M,ridge1 h=1 alone,prediction,stable|S1 INSUFFICIENT,True,False,False,False
+70,M,ridge1 h=1 blend,prediction,stable,True,False,False,False
+71,M,ridge1 h=3 alone,prediction,stable|S1 INSUFFICIENT,True,False,False,False
+72,M,ridge1 h=3 blend,prediction,stable,True,False,False,False
+73,M,ridge10 h=1 alone,prediction,stable|S1 INSUFFICIENT,True,False,False,False
+74,M,ridge10 h=1 blend,prediction,stable,True,False,False,False
+75,M,ridge10 h=3 alone,prediction,stable|S1 INSUFFICIENT,True,False,False,False
+76,M,ridge10 h=3 blend,prediction,stable,True,False,False,False
+77,M,ridge100 h=1 alone,prediction,stable|S1 INSUFFICIENT,True,False,False,False
+78,M,ridge100 h=1 blend,prediction,stable,True,False,False,False
+79,M,ridge100 h=3 alone,prediction,stable|S1 INSUFFICIENT,True,False,False,False
+80,M,ridge100 h=3 blend,prediction,stable,True,False,False,False
+81,M,gbm_reg h=1 alone,prediction,stable|S1 INSUFFICIENT,True,False,False,False
+82,M,gbm_reg h=1 blend,prediction,stable,True,False,False,False
+83,M,gbm_reg h=3 alone,prediction,stable|S1 INSUFFICIENT,True,False,False,False
+84,M,gbm_reg h=3 blend,prediction,stable,True,False,False,False
+85,M,gbm_v4 h=1 alone,prediction,stable|S1 INSUFFICIENT,True,False,False,False
+86,M,gbm_v4 h=1 blend,prediction,stable,True,False,False,False
+87,M,gbm_v4 h=3 alone,prediction,stable|S1 INSUFFICIENT,True,False,False,False
+88,M,gbm_v4 h=3 blend,prediction,stable,True,False,False,False
+89,P,wt=ew q=0.1 buf=0 reb=m,portfolio/risk,configured,False,False,False,False
+90,P,wt=ew q=0.1 buf=0 reb=q,portfolio/risk,configured,False,False,False,False
+91,P,wt=ew q=0.1 buf=0.1 reb=m,portfolio/risk,configured,False,False,False,False
+92,P,wt=ew q=0.1 buf=0.1 reb=q,portfolio/risk,stable,True,False,False,False
+93,P,wt=ew q=0.1 buf=0.2 reb=m,portfolio/risk,configured,False,False,False,False
+94,P,wt=ew q=0.1 buf=0.2 reb=q,portfolio/risk,configured,False,False,False,False
+95,P,wt=ew q=0.1 buf=0.3 reb=m,portfolio/risk,configured,False,False,False,False
+96,P,wt=ew q=0.1 buf=0.3 reb=q,portfolio/risk,configured,False,False,False,False
+97,P,wt=ew q=0.1 buf=0.4 reb=m,portfolio/risk,configured,False,False,False,False
+98,P,wt=ew q=0.1 buf=0.4 reb=q,portfolio/risk,configured,False,False,False,False
+99,P,wt=ew q=0.2 buf=0 reb=m,portfolio/risk,configured,False,False,False,False
+100,P,wt=ew q=0.2 buf=0 reb=q,portfolio/risk,configured,False,False,False,False
+101,P,wt=ew q=0.2 buf=0.1 reb=m,portfolio/risk,configured,False,False,False,False
+102,P,wt=ew q=0.2 buf=0.1 reb=q,portfolio/risk,configured,False,False,False,False
+103,P,wt=ew q=0.2 buf=0.2 reb=m,portfolio/risk,configured,False,False,False,False
+104,P,wt=ew q=0.2 buf=0.2 reb=q,portfolio/risk,configured,False,False,False,False
+105,P,wt=ew q=0.2 buf=0.3 reb=m,portfolio/risk,configured,False,False,False,False
+106,P,wt=ew q=0.2 buf=0.3 reb=q,portfolio/risk,configured,False,False,False,False
+107,P,wt=ew q=0.2 buf=0.4 reb=m,portfolio/risk,configured,False,False,False,False
+108,P,wt=ew q=0.2 buf=0.4 reb=q,portfolio/risk,stable,True,False,False,False
+109,P,wt=ew q=0.3 buf=0 reb=m,portfolio/risk,configured,False,False,False,False
+110,P,wt=ew q=0.3 buf=0 reb=q,portfolio/risk,configured,False,False,False,False
+111,P,wt=ew q=0.3 buf=0.1 reb=m,portfolio/risk,configured,False,False,False,False
+112,P,wt=ew q=0.3 buf=0.1 reb=q,portfolio/risk,configured,False,False,False,False
+113,P,wt=ew q=0.3 buf=0.2 reb=m,portfolio/risk,configured,False,False,False,False
+114,P,wt=ew q=0.3 buf=0.2 reb=q,portfolio/risk,configured,False,False,True,False
+115,P,wt=ew q=0.3 buf=0.3 reb=m,portfolio/risk,configured,False,False,False,False
+116,P,wt=ew q=0.3 buf=0.3 reb=q,portfolio/risk,configured,False,False,False,False
+117,P,wt=ew q=0.3 buf=0.4 reb=m,portfolio/risk,configured,False,False,False,False
+118,P,wt=ew q=0.3 buf=0.4 reb=q,portfolio/risk,configured,False,False,False,False
+119,P,wt=iv q=0.1 buf=0 reb=m,portfolio/risk,configured,False,False,True,False
+120,P,wt=iv q=0.1 buf=0 reb=q,portfolio/risk,stable,True,False,True,False
+121,P,wt=iv q=0.1 buf=0.1 reb=m,portfolio/risk,configured,False,False,False,False
+122,P,wt=iv q=0.1 buf=0.1 reb=q,portfolio/risk,stable,True,False,False,False
+123,P,wt=iv q=0.1 buf=0.2 reb=m,portfolio/risk,configured,False,False,False,False
+124,P,wt=iv q=0.1 buf=0.2 reb=q,portfolio/risk,configured,False,False,False,False
+125,P,wt=iv q=0.1 buf=0.3 reb=m,portfolio/risk,configured,False,False,False,False
+126,P,wt=iv q=0.1 buf=0.3 reb=q,portfolio/risk,stable,True,False,False,False
+127,P,wt=iv q=0.1 buf=0.4 reb=m,portfolio/risk,stable,True,False,False,False
+128,P,wt=iv q=0.1 buf=0.4 reb=q,portfolio/risk,stable,True,False,False,False
+129,P,wt=iv q=0.2 buf=0 reb=m,portfolio/risk,stable,True,False,False,False
+130,P,wt=iv q=0.2 buf=0 reb=q,portfolio/risk,stable,True,False,False,False
+131,P,wt=iv q=0.2 buf=0.1 reb=m,portfolio/risk,stable,True,False,False,False
+132,P,wt=iv q=0.2 buf=0.1 reb=q,portfolio/risk,configured,False,False,False,False
+133,P,wt=iv q=0.2 buf=0.2 reb=m,portfolio/risk,stable,True,False,False,False
+134,P,wt=iv q=0.2 buf=0.2 reb=q,portfolio/risk,placebo,True,True,False,False
+135,P,wt=iv q=0.2 buf=0.3 reb=m,portfolio/risk,stable,True,False,False,False
+136,P,wt=iv q=0.2 buf=0.3 reb=q,portfolio/risk,stable,True,False,False,False
+137,P,wt=iv q=0.2 buf=0.4 reb=m,portfolio/risk,stable,True,False,False,False
+138,P,wt=iv q=0.2 buf=0.4 reb=q,portfolio/risk,stable,True,False,False,False
+139,P,wt=iv q=0.3 buf=0 reb=m,portfolio/risk,configured,False,False,False,False
+140,P,wt=iv q=0.3 buf=0 reb=q,portfolio/risk,configured,False,False,False,False
+141,P,wt=iv q=0.3 buf=0.1 reb=m,portfolio/risk,configured,False,True,False,False
+142,P,wt=iv q=0.3 buf=0.1 reb=q,portfolio/risk,configured,False,False,False,False
+143,P,wt=iv q=0.3 buf=0.2 reb=m,portfolio/risk,stable,True,False,False,False
+144,P,wt=iv q=0.3 buf=0.2 reb=q,portfolio/risk,configured,False,False,False,False
+145,P,wt=iv q=0.3 buf=0.3 reb=m,portfolio/risk,stable,True,False,False,False
+146,P,wt=iv q=0.3 buf=0.3 reb=q,portfolio/risk,stable,True,False,False,False
+147,P,wt=iv q=0.3 buf=0.4 reb=m,portfolio/risk,configured,False,False,False,False
+148,P,wt=iv q=0.3 buf=0.4 reb=q,portfolio/risk,configured,False,False,False,False
+149,P,wt=rank q=0.1 buf=0 reb=m,portfolio/risk,configured,False,False,True,False
+150,P,wt=rank q=0.1 buf=0 reb=q,portfolio/risk,configured,False,False,True,False
+151,P,wt=rank q=0.1 buf=0.1 reb=m,portfolio/risk,configured,False,False,True,False
+152,P,wt=rank q=0.1 buf=0.1 reb=q,portfolio/risk,configured,False,False,True,False
+153,P,wt=rank q=0.1 buf=0.2 reb=m,portfolio/risk,configured,False,False,True,False
+154,P,wt=rank q=0.1 buf=0.2 reb=q,portfolio/risk,configured,False,False,True,False
+155,P,wt=rank q=0.1 buf=0.3 reb=m,portfolio/risk,configured,False,False,False,False
+156,P,wt=rank q=0.1 buf=0.3 reb=q,portfolio/risk,stable,True,False,False,False
+157,P,wt=rank q=0.1 buf=0.4 reb=m,portfolio/risk,stable,True,False,False,False
+158,P,wt=rank q=0.1 buf=0.4 reb=q,portfolio/risk,stable,True,False,False,False
+159,P,wt=rank q=0.2 buf=0 reb=m,portfolio/risk,configured,False,False,True,False
+160,P,wt=rank q=0.2 buf=0 reb=q,portfolio/risk,configured,False,False,True,False
+161,P,wt=rank q=0.2 buf=0.1 reb=m,portfolio/risk,configured,False,False,True,False
+162,P,wt=rank q=0.2 buf=0.1 reb=q,portfolio/risk,configured,False,False,True,False
+163,P,wt=rank q=0.2 buf=0.2 reb=m,portfolio/risk,configured,False,False,True,False
+164,P,wt=rank q=0.2 buf=0.2 reb=q,portfolio/risk,configured,False,False,True,False
+165,P,wt=rank q=0.2 buf=0.3 reb=m,portfolio/risk,configured,False,False,False,False
+166,P,wt=rank q=0.2 buf=0.3 reb=q,portfolio/risk,configured,False,False,True,False
+167,P,wt=rank q=0.2 buf=0.4 reb=m,portfolio/risk,configured,False,False,False,False
+168,P,wt=rank q=0.2 buf=0.4 reb=q,portfolio/risk,stable,True,False,False,False
+169,P,wt=rank q=0.3 buf=0 reb=m,portfolio/risk,configured,False,False,True,False
+170,P,wt=rank q=0.3 buf=0 reb=q,portfolio/risk,stable,True,False,True,False
+171,P,wt=rank q=0.3 buf=0.1 reb=m,portfolio/risk,configured,False,False,True,False
+172,P,wt=rank q=0.3 buf=0.1 reb=q,portfolio/risk,configured,False,False,True,False
+173,P,wt=rank q=0.3 buf=0.2 reb=m,portfolio/risk,configured,False,False,True,False
+174,P,wt=rank q=0.3 buf=0.2 reb=q,portfolio/risk,stable,True,False,True,False
+175,P,wt=rank q=0.3 buf=0.3 reb=m,portfolio/risk,configured,False,False,True,False
+176,P,wt=rank q=0.3 buf=0.3 reb=q,portfolio/risk,stable,True,False,True,False
+177,P,wt=rank q=0.3 buf=0.4 reb=m,portfolio/risk,configured,False,False,False,False
+178,P,wt=rank q=0.3 buf=0.4 reb=q,portfolio/risk,stable,True,False,True,False
+179,P,ew q=0.2 name cap 2xEW,portfolio/risk,configured,False,False,False,False
+180,P,ew q=0.2 sector cap 30%,portfolio/risk,configured,False,False,False,False
+181,R,voltarget 15% lb=3,portfolio/risk,configured,False,False,False,False
+182,R,voltarget 15% lb=6,portfolio/risk,configured,False,False,False,False
+183,R,voltarget 15% lb=12,portfolio/risk,configured,False,False,False,False
+184,R,dd,portfolio/risk,configured,False,False,False,False
+185,R,breadth,portfolio/risk,stable,True,False,True,False
+186,R,corr,portfolio/risk,configured,False,False,True,False
+187,R,credit_c,portfolio/risk,configured,False,False,True,False
+188,R,credit_b,portfolio/risk,configured,False,False,True,False
+189,C,turnover budget 20%,portfolio/risk,configured,False,False,True,False
+190,C,turnover budget 10%,portfolio/risk,configured,False,False,True,False
+191,C,trade only if expected gain > cost,portfolio/risk,configured,False,False,True,False
+192,X,X cumulative S [S=add all],prediction,configured,False,False,True,False
+193,X,"X cumulative S+M [S=add all, M=ridge100 h=1 alone]",prediction,configured,False,False,False,False
+194,X,"X cumulative S+M+P [S=add all, M=ridge100 h=1 alone, P=wt=iv q=0.3 buf=0.1 reb=m]",prediction,configured,False,False,False,False
+195,X,"X cumulative S+M+P+R [S=add all, M=ridge100 h=1 alone, P=wt=iv q=0.3 buf=0.1 reb=m, R=credit_c]",prediction,configured,False,False,False,False
+196,X,"X cumulative S+M+P+R+C [S=add all, M=ridge100 h=1 alone, P=wt=iv q=0.3 buf=0.1 reb=m, R=credit_c, C=trade only if expected gain > cost]",prediction,configured,False,False,False,False
+197,X,"X full minus S [M=ridge100 h=1 alone, P=wt=iv q=0.3 buf=0.1 reb=m, R=credit_c, C=trade only if expected gain > cost]",prediction,configured,False,False,False,False
+198,X,"X full minus M [S=add all, P=wt=iv q=0.3 buf=0.1 reb=m, R=credit_c, C=trade only if expected gain > cost]",prediction,configured,False,False,True,False
+199,X,"X full minus P [S=add all, M=ridge100 h=1 alone, R=credit_c, C=trade only if expected gain > cost]",prediction,configured,False,False,False,False
+200,X,"X full minus R [S=add all, M=ridge100 h=1 alone, P=wt=iv q=0.3 buf=0.1 reb=m, C=trade only if expected gain > cost]",prediction,configured,False,False,False,False
+201,X,"X full minus C [S=add all, M=ridge100 h=1 alone, P=wt=iv q=0.3 buf=0.1 reb=m, R=credit_c]",prediction,configured,False,False,False,False
