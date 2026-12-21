@@ -1,0 +1,9 @@
+id,hypothesis,description,predicted_sign,statistic,min_sample
+N3-H1a,H1,stock CAR[-1,+1] vs size-matched benchmark around convert announcement filing date,negative,mean CAR per event (descriptive; not tradable: window starts before filing),>=30 events per split
+N3-H1b,H1,drift CAR[+2,+60] (short from day+1 close; 20 bps round trip),negative,mean CAR per event net,>=30 events per split
+N3-H2,H2,weak-terms composite (z premium + z call-protection years + z coupon; within filing year) top-minus-bottom tercile 12m CAR[+2,+252],negative,tercile spread per event net (20 bps),>=30 events per split
+N3-H3,H3,LLM vs Loughran-McDonald sentiment tercile 6m excess return (post-cutoff only),positive,top-bottom tercile spread,INSUFFICIENT if no API key in environment
+N3-H4,H4,LLM leakage 2x2 (before/after cutoff x original/anonymized) on 100 pre-cutoff events,diff-in-diff accuracy >0 = leakage,methods result,INSUFFICIENT if no API key in environment
+N3-H5a,H5,10m SMA trend filter on gold (GLD),positive,annualized net return diff vs buy-and-hold,>=60 months per split
+N3-H5b,H5,10m SMA trend filter on REITs (VNQ),positive,same,>=60 months per split
+N3-H5c,H5,10m SMA trend filter on EM bonds (PREMX T. Rowe Price EM Bond fund),positive,same,>=60 months per split
