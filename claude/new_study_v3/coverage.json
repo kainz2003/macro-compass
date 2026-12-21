@@ -1,0 +1,20 @@
+{
+ "issues": 1506,
+ "issuers": 872,
+ "with_ticker": 988,
+ "ticker_master": 164,
+ "with_yahoo_px": 853,
+ "carA": 733,
+ "carB": 733,
+ "car252": 734,
+ "size_fallback_share_carB": 0.28240109140518416,
+ "h2_comp": 1071,
+ "h2_tested": 489,
+ "h2_by_split": {
+  "confirm": 305,
+  "design": 184
+ },
+ "kf_last": "2026-10-30",
+ "yf_tickers_ok": 446,
+ "yf_tickers_tried": 527
+}
