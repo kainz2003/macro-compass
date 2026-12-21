@@ -45,7 +45,7 @@
 
 - **Ex-US BAB** (factors_v1): VALIDATED as a factor premium (+8.5%/yr), but it is a long-short factor index and is not investable as tested.
 - **Boring stocks, small caps and industry × regime bets:** REJECTED or null.
-- **Bank and biopharma industry candidates:** in live forward test since 2027-01, so no results yet.
+- **Bank and biopharma industry candidates:** forward test starts 2027-01-05, so no results yet.
 
 ## Bottom line
 
