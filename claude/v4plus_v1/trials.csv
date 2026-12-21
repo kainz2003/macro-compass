@@ -1,0 +1,7 @@
+id,layers,targets
+V4P-L1,buffer20,"dSharpe>0, dMaxDD>0 (shallower), dSpread>0"
+V4P-L2,warning flags,same
+V4P-L3,defensive quality/lowvol tilt (curve<1.0),same
+V4P-L4,10m trend overlay on BUY,same
+V4P-L123,L1+L2+L3,same
+V4P-ALL,L1+L2+L3+L4,same
