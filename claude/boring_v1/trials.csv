@@ -1,0 +1,13 @@
+id,description,predicted_sign,min_sample
+B1-T1a,composite boring(8-10) minus exciting(1-3) EW LS net,positive,>=24 months per split; >=30 names per leg
+B1-T1b,long-only boring 8-10 minus EW universe net,positive,>=24 months per split; >=30 names per leg
+B1-T2a,industry component single-sort LS,positive,>=24 months per split; >=30 names per leg
+B1-T2b,name component single-sort LS,positive,>=24 months per split; >=30 names per leg
+B1-T2c,age component single-sort LS,positive,>=24 months per split; >=30 names per leg
+B1-T3a,FF5+Mom alpha of T1a LS,positive,>=24 months per split; >=30 names per leg
+B1-T3b,Fama-MacBeth boringness coef with controls,positive,>=24 months per split; >=30 names per leg
+B1-T4a,boringness x B/M 3x3 avg within-tercile LS,positive,>=24 months per split; >=30 names per leg
+B1-T4b,boringness x GP/A 3x3 avg within-tercile LS,positive,>=24 months per split; >=30 names per leg
+B1-T5,"T1a LS by macro regime (10y chg, BAA-10Y vs median, NBER)",positive,>=24 months per split; >=30 names per leg
+B1-T6,small banks plain vs fancy name LS + FM dummy,positive,>=24 months per split; >=30 names per leg
+B1-T7,LLM boringness vs rule score (only if own API key),positive,>=24 months per split; >=30 names per leg
