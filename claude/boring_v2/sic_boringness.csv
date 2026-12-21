@@ -1,0 +1,71 @@
+sic_lo,sic_hi,rating,label
+0100,0999,4,agriculture
+1000,1299,3,metal/coal mining
+1300,1399,3,oil & gas extraction
+1400,1499,4,nonmetallic mining
+1500,1799,4,construction
+2000,2099,5,food
+2100,2199,5,tobacco
+2200,2399,4,textiles/apparel
+2400,2499,4,lumber
+2500,2599,4,furniture
+2600,2699,5,paper
+2700,2799,4,printing/publishing
+2800,2832,4,chemicals
+2833,2834,2,pharmaceutical preparations
+2835,2836,1,diagnostics/biologicals (biotech)
+2837,2899,4,chemicals other
+2900,2999,4,petroleum refining
+3000,3199,4,rubber/plastics/leather
+3200,3299,5,stone/clay/glass/building materials
+3300,3399,4,primary metals
+3400,3499,5,fabricated metals
+3500,3569,4,industrial machinery
+3570,3579,2,computers & office equipment
+3580,3599,4,machinery other
+3600,3659,3,electrical equipment
+3660,3669,2,communications equipment
+3670,3673,2,electronic components
+3674,3674,1,semiconductors
+3675,3699,2,electronic components other
+3700,3719,3,motor vehicles
+3720,3799,3,aerospace/transport equipment
+3800,3839,2,instruments
+3840,3851,2,medical devices
+3852,3999,3,misc manufacturing
+4000,4099,5,railroads
+4100,4799,4,transportation
+4800,4811,3,communications
+4812,4813,2,telephone/internet communications
+4814,4899,3,communications other
+4900,4999,5,utilities
+5000,5199,5,wholesale
+5200,5399,4,building/general retail
+5400,5499,5,food stores
+5500,5799,4,retail
+5800,5813,3,restaurants
+5814,5999,4,retail other
+6000,6020,4,depository other
+6021,6036,5,commercial banks & thrifts
+6037,6099,4,banking other
+6100,6199,4,credit institutions
+6200,6299,3,brokers/exchanges
+6300,6411,5,insurance
+6412,6499,4,insurance other
+6500,6553,4,real estate
+6554,6797,4,holding/other investment
+6798,6798,4,REITs
+6799,6799,3,investors nec
+6800,6999,4,other finance
+7000,7299,4,hotels/personal services
+7300,7369,3,business services
+7370,7379,1,software/internet/data processing
+7380,7799,3,services other
+7800,7841,3,motion pictures/media
+7842,7999,3,amusement & recreation
+8000,8099,3,health services
+8100,8699,4,legal/education/social services
+8700,8730,3,engineering/accounting services
+8731,8731,1,commercial physical & biological research
+8732,8999,3,services other
+9000,9999,3,public admin/nonclassifiable

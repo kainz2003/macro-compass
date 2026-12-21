@@ -1,0 +1,13 @@
+id,description,predicted_sign,min_sample
+B2-T1a,composite LS EW net (S&P500 scored subset),positive,">=120 design months, >=60 confirm months; >=30 names/leg"
+B2-T1b,long-only boring minus EW scored universe,positive,">=120 design months, >=60 confirm months; >=30 names/leg"
+B2-T2a,industry single sort,positive,">=120 design months, >=60 confirm months; >=30 names/leg"
+B2-T2b,name single sort,positive,">=120 design months, >=60 confirm months; >=30 names/leg"
+B2-T2c,true firm age single sort,positive,">=120 design months, >=60 confirm months; >=30 names/leg"
+B2-T2d,KF49 industry-component LS 1926+ (portfolio level),positive,">=120 design months, >=60 confirm months; >=30 names/leg"
+B2-T3a,FF5+Mom alpha of T1a,positive,">=120 design months, >=60 confirm months; >=30 names/leg"
+B2-T3b,Fama-MacBeth with mom+vol controls only,positive,">=120 design months, >=60 confirm months; >=30 names/leg"
+B2-T4a,boringness x B/M (INSUFFICIENT by construction),positive,">=120 design months, >=60 confirm months; >=30 names/leg"
+B2-T4b,boringness x GP/A (INSUFFICIENT by construction),positive,">=120 design months, >=60 confirm months; >=30 names/leg"
+B2-T5,T1a by macro regime,positive,">=120 design months, >=60 confirm months; >=30 names/leg"
+B2-T6,small banks (INSUFFICIENT by construction),positive,">=120 design months, >=60 confirm months; >=30 names/leg"
