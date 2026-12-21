@@ -1,5 +1,7 @@
 # Scoreboard: every approach vs the S&P 500
 
+> **Superseded for cap-weighted rows:** market caps were broken before the repair in `retail_v1` (correlation .88 even after 2016). See `retail_v1/REPORT.md`; with repaired caps, cap-weighted v4 BUY is +1.9%/yr in 2016–26 and +2.1% [+0.5,+4.8] in 2010–15.
+
 **Method:**
 - One engine, the S&P 500 point-in-time panel, and size-tiered costs of 10/15/25 bp, all net.
 - Monthly rebalancing; long-only unless stated.

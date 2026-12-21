@@ -129,7 +129,8 @@ def _sector_cap(w: pd.Series, sec: pd.Series, cap: float) -> pd.Series:
 
 def portfolio(score: pd.DataFrame, ctx: dict, months, side: str = 'buy', q: float = 0.2, buf: float = 0.0,
               wt: str = 'ew', reb: str = 'm', ncap: bool = False, scap: float | None = None,
-              budget: float | None = None, gaincost: bool = False, expret: pd.DataFrame | None = None) -> pd.DataFrame:
+              budget: float | None = None, gaincost: bool = False, expret: pd.DataFrame | None = None,
+              nfix: int | None = None, wcap: float | None = None) -> pd.DataFrame:
     """monthly gross/net/turnover of a long list; weights set at t, earn fw1 over t->t+1; costs on drifted weights"""
     fw = ctx['fw1']; bp = ctx['bp']; vol = ctx['vol12']; mask = ctx['mask']
     pct = score.where(mask).rank(axis=1, pct=True)
@@ -141,7 +142,7 @@ def portfolio(score: pd.DataFrame, ctx: dict, months, side: str = 'buy', q: floa
         r = fw.loc[t].fillna(0)
         if len(s) < 30:
             out.append((t, np.nan, np.nan, np.nan)); continue
-        n_t = max(int(round(q * len(s))), 1)
+        n_t = nfix if nfix else max(int(round(q * len(s))), 1)
         held = prev.index[prev > 0]
         if reb == 'q' and t.month not in (3, 6, 9, 12) and len(held):
             w = prev.copy()
@@ -173,6 +174,8 @@ def portfolio(score: pd.DataFrame, ctx: dict, months, side: str = 'buy', q: floa
                 w = pd.Series(1.0, index=names)
             elif wt == 'iv':
                 v = vol.loc[t].reindex(names); w = 1 / v.fillna(v.median())
+            elif wt == 'captilt':
+                v = ctx['mcap'].loc[t].reindex(names); w = v.fillna(v.median()) * (0.5 + s.reindex(names))
             elif wt == 'cap':
                 v = ctx['mcap'].loc[t].reindex(names); w = v.fillna(v.median())
             else:
@@ -180,6 +183,8 @@ def portfolio(score: pd.DataFrame, ctx: dict, months, side: str = 'buy', q: floa
             w = w / w.sum()
             if ncap:
                 w = _cap(w, 2 / len(w))
+            if wcap:
+                w = _cap(w, wcap)
             if scap:
                 w = _sector_cap(w, ctx['ind'], scap)
         allx = w.index.union(prev.index)
