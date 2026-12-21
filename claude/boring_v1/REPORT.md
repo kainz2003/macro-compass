@@ -54,7 +54,6 @@
 
   The sign is unstable. The 1995–2007 subperiod and the dot-com exclusion cannot be run, because the data starts in 2010.
 - **Banks and utilities:** excluding SIC 60xx and 49xx raises T1a net from +0.8% to +1.7%/yr. The weak effect is **not** carried by banks or utilities.
-- **Value weighting:** the value-weighted T1a is negative and extremely noisy (design −19%/yr, from a few mega-caps among the exciting stocks). Equal weight is primary, as pre-registered.
 
 ## Data availability
 
@@ -62,7 +61,6 @@
 - SEC: `data.sec.gov` returned 200; names, former names and first filing dates came from the cached entities file.
 - Ken French: 5 factors, momentum and ME breakpoints.
 - FRED: DGS10, BAA10Y, USREC.
-- AQR BAB was reachable but is not part of the pre-registered tests, so it was not used.
 
 **Gaps:**
 - No free Green-Jame fluency file exists, so the frozen pronounceability rule was used.
@@ -77,11 +75,10 @@
 
 ## Caveats
 
-1. **History.** The requested 1995–2012 design period is impossible without CRSP. The usable design split is 29 months, which is why T3b, T4b and T6 fail the pre-registered 24-month minimum. That happens because XBRL controls and bank leg counts are thin in 2010–11.
+1. **History.** The requested 1995–2012 design period is impossible without CRSP. The usable design split is 29 months, which is why T3b, T4b and T6 fail the pre-registered 24-month minimum.
 2. **Age is top-coded.** EDGAR begins around 1993–96, so 48% of stock-months have a first filing before 1997. The age sort therefore partly separates "listed before EDGAR" from recent IPOs. T2c may be the known underperformance of young firms and recent IPOs, not "boringness".
 3. **Industry ratings and the name word list** are subjective. They were frozen beforehand but not validated.
-4. **Russell 3000 only:** microcaps and non-index stocks are excluded.
-5. Costs are a simple per-side rate on |Δweight|; market impact is not modelled.
+4. **Scope and costs:** Russell 3000 only (no microcaps); costs are a per-side rate on |Δweight|, with no market impact.
 
 ## Does boringness predict returns beyond known factors?
 
@@ -90,5 +87,4 @@
 - It disappears within industries, and boringness is mostly a value, low-volatility and industry tilt.
 - Neither the industry nor the name component has any standalone effect, consistent with Green & Jame's null on name fluency.
 - The only component with signal is firm age: +2.4%/yr alpha, t 2.8, positive in both splits. It narrowly misses Bonferroni across 12 trials (adjusted p 0.06). Because age is top-coded at the start of EDGAR, it is most likely the established young-firm/IPO underperformance effect rather than a new boringness premium.
-- Regime, value and profitability interactions show no stable pattern.
 - Because every CI still includes +2%/yr, the study cannot rule out a modest boringness premium. It can say that none is visible beyond factor and industry exposure in 2010–2024 Russell 3000 data.
