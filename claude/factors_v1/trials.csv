@@ -1,42 +1,42 @@
-id,part,factor,sample,statistic,predicted_sign
-F1-size-S1pre,A,size,S1pre,net LS mean (S5: ETF-SPY),positive
-F1-size-S2post,A,size,S2post,net LS mean (S5: ETF-SPY),positive
-F1-size-S3dev,A,size,S3dev,net LS mean (S5: ETF-SPY),positive
-F1-size-S4em,A,size,S4em,net LS mean (S5: ETF-SPY),positive
-F1-size-S5etf,A,size,S5etf,net LS mean (S5: ETF-SPY),positive
-F1-value-S1pre,A,value,S1pre,net LS mean (S5: ETF-SPY),positive
-F1-value-S2post,A,value,S2post,net LS mean (S5: ETF-SPY),positive
-F1-value-S3dev,A,value,S3dev,net LS mean (S5: ETF-SPY),positive
-F1-value-S4em,A,value,S4em,net LS mean (S5: ETF-SPY),positive
-F1-value-S5etf,A,value,S5etf,net LS mean (S5: ETF-SPY),positive
-F1-mom-S1pre,A,mom,S1pre,net LS mean (S5: ETF-SPY),positive
-F1-mom-S2post,A,mom,S2post,net LS mean (S5: ETF-SPY),positive
-F1-mom-S3dev,A,mom,S3dev,net LS mean (S5: ETF-SPY),positive
-F1-mom-S4em,A,mom,S4em,net LS mean (S5: ETF-SPY),positive
-F1-mom-S5etf,A,mom,S5etf,net LS mean (S5: ETF-SPY),positive
-F1-quality-S1pre,A,quality,S1pre,net LS mean (S5: ETF-SPY),positive
-F1-quality-S2post,A,quality,S2post,net LS mean (S5: ETF-SPY),positive
-F1-quality-S3dev,A,quality,S3dev,net LS mean (S5: ETF-SPY),positive
-F1-quality-S4em,A,quality,S4em,net LS mean (S5: ETF-SPY),positive
-F1-quality-S5etf,A,quality,S5etf,net LS mean (S5: ETF-SPY),positive
-F1-lowvol-S1pre,A,lowvol,S1pre,net LS mean (S5: ETF-SPY),positive
-F1-lowvol-S2post,A,lowvol,S2post,net LS mean (S5: ETF-SPY),positive
-F1-lowvol-S3dev,A,lowvol,S3dev,net LS mean (S5: ETF-SPY),positive
-F1-lowvol-S4em,A,lowvol,S4em,net LS mean (S5: ETF-SPY),positive
-F1-lowvol-S5etf,A,lowvol,S5etf,net LS mean (S5: ETF-SPY),positive
-F1-divyld-S1pre,A,divyld,S1pre,net LS mean (S5: ETF-SPY),positive
-F1-divyld-S2post,A,divyld,S2post,net LS mean (S5: ETF-SPY),positive
-F1-divyld-S3dev,A,divyld,S3dev,net LS mean (S5: ETF-SPY),positive
-F1-divyld-S4em,A,divyld,S4em,net LS mean (S5: ETF-SPY),positive
-F1-divyld-S5etf,A,divyld,S5etf,net LS mean (S5: ETF-SPY),positive
-F1-CYC-size,A,size,cycle_2000+,phase-dispersion circular-shift p,phase pattern
-F1-CYC-value,A,value,cycle_2000+,phase-dispersion circular-shift p,phase pattern
-F1-CYC-mom,A,mom,cycle_2000+,phase-dispersion circular-shift p,phase pattern
-F1-CYC-quality,A,quality,cycle_2000+,phase-dispersion circular-shift p,phase pattern
-F1-CYC-lowvol,A,lowvol,cycle_2000+,phase-dispersion circular-shift p,phase pattern
-F1-CYC-divyld,A,divyld,cycle_2000+,phase-dispersion circular-shift p,phase pattern
-F1-B-configs(336),B,combo,design,see partB_configs.csv,Sharpe improvement
-F1-B-walkforward,B,combo,design WF,dSharpe vs blend,positive
-F1-B-sealed-bestSharpe,B,combo,sealed 2016+,dSharpe/dCalmar vs blend,positive
-F1-B-sealed-bestCalmar,B,combo,sealed 2016+,dSharpe/dCalmar vs blend,positive
-F1-B-sealed-EWblend,B,combo,sealed 2016+,dSharpe/dCalmar vs blend,positive
+id,part,factor,sample,statistic,predicted_sign,effect,ci_lo,ci_hi,p_raw,p_bonf,dsr,grade
+F1-size-S1pre,A,size,S1pre,net LS mean (S5: ETF-SPY),positive,0.0732,0.004990779864392,0.141409220135608,0.0354298883643543,1.0,5.3401038041685524e-08,PROMISING
+F1-size-S2post,A,size,S2post,net LS mean (S5: ETF-SPY),positive,-0.0066579925650557,-0.0529460231859594,0.0396300380558479,0.7780024707752901,1.0,1.207347468747109e-10,REJECTED
+F1-size-S3dev,A,size,S3dev,net LS mean (S5: ETF-SPY),positive,0.0020752293577981,-0.0200750573784233,0.0242255160940197,0.8543039963200472,1.0,6.953292083622833e-08,PROMISING
+F1-size-S4em,A,size,S4em,net LS mean (S5: ETF-SPY),positive,0.0119892857142857,-0.0182951364898166,0.042273707918388,0.4377823576500935,1.0,1.7270713176049958e-06,REJECTED
+F1-size-S5etf,A,size,S5etf,net LS mean (S5: ETF-SPY),positive,0.0074738657066086,-0.0259786814580164,0.0409264128712336,0.6614608043831817,1.0,8.844088793371432e-06,REJECTED
+F1-value-S1pre,A,value,S1pre,net LS mean (S5: ETF-SPY),positive,0.0683954887218045,0.0194103401343395,0.1173806373092695,0.0062068479500136,1.0,2.4103822156301904e-07,PROMISING
+F1-value-S2post,A,value,S2post,net LS mean (S5: ETF-SPY),positive,0.0201369458128078,-0.0314616187576933,0.071735510383309,0.4443233410445709,1.0,7.671397254167033e-06,REJECTED
+F1-value-S3dev,A,value,S3dev,net LS mean (S5: ETF-SPY),positive,0.0483247706422018,0.0083321420369769,0.0883173992474267,0.0178676137689577,1.0,0.0312252912764584,PROMISING
+F1-value-S4em,A,value,S4em,net LS mean (S5: ETF-SPY),positive,0.0777241071428571,0.0400188068026039,0.1154294074831102,5.339177707652315e-05,0.0200753081807727,0.2708158420501401,PROMISING
+F1-value-S5etf,A,value,S5etf,net LS mean (S5: ETF-SPY),positive,-0.0040417048017631,-0.0632593217909499,0.0551759121874235,0.8935817692180009,1.0,0.0002428371362031,REJECTED
+F1-mom-S1pre,A,mom,S1pre,net LS mean (S5: ETF-SPY),positive,0.0816985074626865,0.0338503349122675,0.1295466800131055,0.0008180682022018,0.3075936440278891,0.0001266702646364,PROMISING
+F1-mom-S2post,A,mom,S2post,net LS mean (S5: ETF-SPY),positive,0.0084609137055837,-0.0658986525074041,0.0828204799185716,0.8235228671137682,1.0,3.735196617913346e-07,PROMISING
+F1-mom-S3dev,A,mom,S3dev,net LS mean (S5: ETF-SPY),positive,0.0424166666666666,0.0015748001728445,0.0832585331604888,0.0417930889850054,1.0,0.0009589348434583,PROMISING
+F1-mom-S4em,A,mom,S4em,net LS mean (S5: ETF-SPY),positive,0.0657285067873303,0.0276220396135842,0.1038349739610764,0.0007229218581592,0.271818618667875,0.0464826325375748,PROMISING
+F1-mom-S5etf,A,mom,S5etf,net LS mean (S5: ETF-SPY),positive,0.0081049693177771,-0.0301891388546762,0.0463990774902306,0.6782626289279974,1.0,0.0013552183513069,REJECTED
+F1-quality-S1pre,A,quality,S1pre,net LS mean (S5: ETF-SPY),positive,0.0236336633663366,-0.0110731450138532,0.0583404717465264,0.1819858457957243,1.0,5.86984831943507e-07,PROMISING
+F1-quality-S2post,A,quality,S2post,net LS mean (S5: ETF-SPY),positive,0.0286207792207792,-0.0472698575599346,0.1045114160014931,0.4597986127044514,1.0,0.0061425816187213,REJECTED
+F1-quality-S3dev,A,quality,S3dev,net LS mean (S5: ETF-SPY),positive,0.0317009174311926,0.0140626887814149,0.0493391460809704,0.0004272102262849,0.1606310450831594,0.0764092704667957,PROMISING
+F1-quality-S4em,A,quality,S4em,net LS mean (S5: ETF-SPY),positive,0.0260603773584905,0.0033811988349095,0.0487395558820715,0.024308817888226,1.0,0.0024424401615688,PROMISING
+F1-quality-S5etf,A,quality,S5etf,net LS mean (S5: ETF-SPY),positive,-0.0029614967663784,-0.0182611480177977,0.0123381544850408,0.7043983251402823,1.0,0.0001164189144968,REJECTED
+F1-lowvol-S1pre,A,lowvol,S1pre,net LS mean (S5: ETF-SPY),positive,0.019367816091954,-0.0539395105381356,0.0926751427220436,0.6045751090060496,1.0,3.510105487078733e-08,PROMISING
+F1-lowvol-S2post,A,lowvol,S2post,net LS mean (S5: ETF-SPY),positive,-0.0184890756302521,-0.1421139823884162,0.105135831127912,0.7694201942342206,1.0,6.446118337122115e-06,REJECTED
+F1-lowvol-S3dev,A,lowvol,S3dev,net LS mean (S5: ETF-SPY),positive,0.0853374427363494,0.0479434873404587,0.12273139813224,7.71469048913661e-06,0.0029007236239153,0.5301425442544667,VALIDATED
+F1-lowvol-S4em,A,lowvol,S4em,net LS mean (S5: ETF-SPY),positive,,,,,,,INSUFFICIENT
+F1-lowvol-S5etf,A,lowvol,S5etf,net LS mean (S5: ETF-SPY),positive,-0.0285186266877202,-0.0648665142829236,0.0078292609074831,0.1240926333503141,1.0,2.462466579381364e-07,REJECTED
+F1-divyld-S1pre,A,divyld,S1pre,net LS mean (S5: ETF-SPY),positive,0.0157199999999999,-0.0270673270623963,0.0585073270623962,0.471462768770008,1.0,3.739021400927358e-10,PROMISING
+F1-divyld-S2post,A,divyld,S2post,net LS mean (S5: ETF-SPY),positive,-0.0011713147410358,-0.0451541187520112,0.0428114892699395,0.9583716060921446,1.0,1.7343159512904415e-09,REJECTED
+F1-divyld-S3dev,A,divyld,S3dev,net LS mean (S5: ETF-SPY),positive,0.0436098039215686,0.0149733310076872,0.0722462768354499,0.0028372909020946,1.0,0.0022550824633315,PROMISING
+F1-divyld-S4em,A,divyld,S4em,net LS mean (S5: ETF-SPY),positive,,,,,,,INSUFFICIENT
+F1-divyld-S5etf,A,divyld,S5etf,net LS mean (S5: ETF-SPY),positive,-0.0148083629817321,-0.0393280285706043,0.0097113026071401,0.2365243570156552,1.0,1.7374968809397067e-07,REJECTED
+F1-CYC-size,A,size,cycle_2000+,phase-dispersion circular-shift p,phase pattern,,,,0.108695652173913,1.0,,REJECTED
+F1-CYC-value,A,value,cycle_2000+,phase-dispersion circular-shift p,phase pattern,,,,0.2267080745341615,1.0,,REJECTED
+F1-CYC-mom,A,mom,cycle_2000+,phase-dispersion circular-shift p,phase pattern,,,,0.5124223602484472,1.0,,REJECTED
+F1-CYC-quality,A,quality,cycle_2000+,phase-dispersion circular-shift p,phase pattern,,,,0.031055900621118,1.0,,PROMISING
+F1-CYC-lowvol,A,lowvol,cycle_2000+,phase-dispersion circular-shift p,phase pattern,,,,0.2298136645962732,1.0,,REJECTED
+F1-CYC-divyld,A,divyld,cycle_2000+,phase-dispersion circular-shift p,phase pattern,,,,0.1211180124223602,1.0,,REJECTED
+F1-B-configs(336),B,combo,design,see partB_configs.csv,Sharpe improvement,,,,,,,"logged in partB_configs.csv (0 failed); hypothesis generation, ungraded"
+F1-B-walkforward,B,combo,design WF,dSharpe vs blend,positive,0.0024065916131128517,-0.19469975676019413,0.25110345858171773,0.957,1.0,,PROMISING (by rule; dSharpe ~0)
+F1-B-sealed-bestSharpe,B,combo,sealed 2016+,dSharpe/dCalmar vs blend,positive,-0.0917437792758579,-0.4541921078674101,0.2490489365850316,0.531,1.0,0.9988374276386577,"REJECTED (design dSharpe>0, sealed <0)"
+F1-B-sealed-bestCalmar,B,combo,sealed 2016+,dSharpe/dCalmar vs blend,positive,-0.1690852554680449,-0.5588416495326016,0.2220103944870585,0.361,1.0,0.9916912317053642,"REJECTED (design dSharpe>0, sealed <0)"
+F1-B-sealed-EWblend,B,combo,sealed 2016+,dSharpe/dCalmar vs blend,positive,,,,,,,control
