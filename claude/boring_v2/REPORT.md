@@ -71,4 +71,4 @@ T2d's long leg is Food, Soda, Beer, Smoke, BldMt, FabPr, Util, Paper, Boxes, Tra
 - The negative sign holds within industries, without banks and utilities, and in every regime.
 - The true-age component (founding dates) shows no premium for old firms once listing age is controlled.
 - boring_v1's weak positive composite (Russell 3000, 2010–24) does not generalize to large caps or to a longer window. The name component remains untested at scale.
-- The boring line is closed for large caps. A small-cap test would still need pre-2009 market caps and fundamentals, which have no free source.
+- Further large-cap boringness trials are not recommended. A small-cap test over a long history would still need pre-2009 market caps and fundamentals, which have no free source.
