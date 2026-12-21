@@ -61,16 +61,16 @@ H5 design splits run to 2017-12 for GLD and VNQ, and to the first 60% of history
 2. **Parser fields.**
    - The conversion price used in the H2 premium is borderline, with 10% error in validation.
    - A missing call date was treated as missing, not as "non-callable", per the pre-registration. So the call-protection input is often absent and the composite often rests on premium and coupon.
-3. **Day 0** is the first parsed 8-K filing date. Pricing 8-Ks sometimes follow a launch press release by one day, which [−1,+1] covers.
+3. **Day 0** is the first parsed 8-K filing date.
 4. **Benchmark.** It is a value-weighted size decile, not a characteristics-matched peer group. 28% of events use the coarse fallback.
 5. **Data quality.** Yahoo adjusted closes for small issuers can contain errors. CARs were not winsorized, because that was not pre-registered.
-6. **Choices made at implementation.** The Newey-West lag follows the standard rule, floor(4·(T/100)^(2/9)). Bonferroni and the informative-null CI use the pooled sample, while sign consistency uses the two splits. All of these are disclosed here and were not tuned.
+6. **Implementation choices (disclosed, not tuned):** the Newey-West lag follows floor(4·(T/100)^(2/9)); Bonferroni and the informative-null CI use the pooled sample, and sign consistency uses the two splits.
 7. **Sample period.** The sample starts in 2001, so the pre-2000 vs arbitrage-era contrast could not be tested.
 
 ## What was and wasn't learned
 
 **Learned:**
-- Convertible issue announcements still come with a reliable negative stock reaction. It is about −1.5% over [−1,+1], significant in both splits and far beyond Bonferroni. It is smaller than in the 2000s, plausibly because hedge-fund shorting now happens at pricing and the announcement itself is less of a surprise. That reaction is not tradable from the filing.
+- Convertible issue announcements still come with a reliable negative stock reaction. It is about −1.5% over [−1,+1], significant in both splits and far beyond Bonferroni. It is smaller than in the 2000s, plausibly because hedge-fund shorting now happens at pricing and the announcement itself is less of a surprise.
 - The supposed post-issue underperformance does not show up in this survivor-tilted sample. The 60-day drift is slightly positive, and the CI rules out a short-side edge of ≥1% per event net. So there is no exploitable post-filing short.
 - The 10-month trend filter adds no net return on gold or REITs; for both, the CI rules out ≥2%/yr.
 - On REITs and EM bonds, the trend filter roughly halves maximum drawdown at the cost of return. That makes it a risk-control tool, not alpha.
