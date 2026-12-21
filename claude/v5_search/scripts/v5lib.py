@@ -173,6 +173,8 @@ def portfolio(score: pd.DataFrame, ctx: dict, months, side: str = 'buy', q: floa
                 w = pd.Series(1.0, index=names)
             elif wt == 'iv':
                 v = vol.loc[t].reindex(names); w = 1 / v.fillna(v.median())
+            elif wt == 'cap':
+                v = ctx['mcap'].loc[t].reindex(names); w = v.fillna(v.median())
             else:
                 w = s.reindex(names).rank()
             w = w / w.sum()
