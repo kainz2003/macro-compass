@@ -64,7 +64,9 @@ Research only. The search starts from **T3** (retail_v1): cap-weighted v4 BUY li
 7. Information ratio by year and over rolling 3 years.
 8. Decay from 2010–15 to 2016–26, with a block-bootstrap CI.
 
-## Phase 3: fixed search space (73 configurations plus 200 placebo runs; nothing added after results)
+## Phase 3: fixed search space (71 configurations plus 200 placebo runs; nothing added after results)
+
+*Erratum (recorded before any Phase 3 result): the header first said 73, but the blocks listed below add to 20+18+10+4+15+4 = 71. No configuration was added or removed.*
 
 **Evaluation:**
 - Every configuration is evaluated on S1 (S&P 2010-07..2015-12, contaminated-selection), C (S&P 2016-01..2026-10, contaminated era) and U2L where it can be defined.
