@@ -1,0 +1,42 @@
+id,part,factor,sample,statistic,predicted_sign
+F1-size-S1pre,A,size,S1pre,net LS mean (S5: ETF-SPY),positive
+F1-size-S2post,A,size,S2post,net LS mean (S5: ETF-SPY),positive
+F1-size-S3dev,A,size,S3dev,net LS mean (S5: ETF-SPY),positive
+F1-size-S4em,A,size,S4em,net LS mean (S5: ETF-SPY),positive
+F1-size-S5etf,A,size,S5etf,net LS mean (S5: ETF-SPY),positive
+F1-value-S1pre,A,value,S1pre,net LS mean (S5: ETF-SPY),positive
+F1-value-S2post,A,value,S2post,net LS mean (S5: ETF-SPY),positive
+F1-value-S3dev,A,value,S3dev,net LS mean (S5: ETF-SPY),positive
+F1-value-S4em,A,value,S4em,net LS mean (S5: ETF-SPY),positive
+F1-value-S5etf,A,value,S5etf,net LS mean (S5: ETF-SPY),positive
+F1-mom-S1pre,A,mom,S1pre,net LS mean (S5: ETF-SPY),positive
+F1-mom-S2post,A,mom,S2post,net LS mean (S5: ETF-SPY),positive
+F1-mom-S3dev,A,mom,S3dev,net LS mean (S5: ETF-SPY),positive
+F1-mom-S4em,A,mom,S4em,net LS mean (S5: ETF-SPY),positive
+F1-mom-S5etf,A,mom,S5etf,net LS mean (S5: ETF-SPY),positive
+F1-quality-S1pre,A,quality,S1pre,net LS mean (S5: ETF-SPY),positive
+F1-quality-S2post,A,quality,S2post,net LS mean (S5: ETF-SPY),positive
+F1-quality-S3dev,A,quality,S3dev,net LS mean (S5: ETF-SPY),positive
+F1-quality-S4em,A,quality,S4em,net LS mean (S5: ETF-SPY),positive
+F1-quality-S5etf,A,quality,S5etf,net LS mean (S5: ETF-SPY),positive
+F1-lowvol-S1pre,A,lowvol,S1pre,net LS mean (S5: ETF-SPY),positive
+F1-lowvol-S2post,A,lowvol,S2post,net LS mean (S5: ETF-SPY),positive
+F1-lowvol-S3dev,A,lowvol,S3dev,net LS mean (S5: ETF-SPY),positive
+F1-lowvol-S4em,A,lowvol,S4em,net LS mean (S5: ETF-SPY),positive
+F1-lowvol-S5etf,A,lowvol,S5etf,net LS mean (S5: ETF-SPY),positive
+F1-divyld-S1pre,A,divyld,S1pre,net LS mean (S5: ETF-SPY),positive
+F1-divyld-S2post,A,divyld,S2post,net LS mean (S5: ETF-SPY),positive
+F1-divyld-S3dev,A,divyld,S3dev,net LS mean (S5: ETF-SPY),positive
+F1-divyld-S4em,A,divyld,S4em,net LS mean (S5: ETF-SPY),positive
+F1-divyld-S5etf,A,divyld,S5etf,net LS mean (S5: ETF-SPY),positive
+F1-CYC-size,A,size,cycle_2000+,phase-dispersion circular-shift p,phase pattern
+F1-CYC-value,A,value,cycle_2000+,phase-dispersion circular-shift p,phase pattern
+F1-CYC-mom,A,mom,cycle_2000+,phase-dispersion circular-shift p,phase pattern
+F1-CYC-quality,A,quality,cycle_2000+,phase-dispersion circular-shift p,phase pattern
+F1-CYC-lowvol,A,lowvol,cycle_2000+,phase-dispersion circular-shift p,phase pattern
+F1-CYC-divyld,A,divyld,cycle_2000+,phase-dispersion circular-shift p,phase pattern
+F1-B-configs(336),B,combo,design,see partB_configs.csv,Sharpe improvement
+F1-B-walkforward,B,combo,design WF,dSharpe vs blend,positive
+F1-B-sealed-bestSharpe,B,combo,sealed 2016+,dSharpe/dCalmar vs blend,positive
+F1-B-sealed-bestCalmar,B,combo,sealed 2016+,dSharpe/dCalmar vs blend,positive
+F1-B-sealed-EWblend,B,combo,sealed 2016+,dSharpe/dCalmar vs blend,positive
