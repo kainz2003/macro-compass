@@ -1,0 +1,323 @@
+signal,direction,basis,higher_is,source,definition,v7_direction,osap_ls_mean_pct_month,top_minus_bottom_6495,t_6495,top_minus_bottom_9624,t_9624,sign_check,v7_wrong_direction
+AM,1.0,OSAP SignalDoc Sign,better,Fama and French 1992 JF,Total assets to market,1.0,0.4981,0.2209,0.9357,0.2287,0.5224,agrees (OSAP LS > 0),False
+AOP,-1.0,OSAP SignalDoc Sign,worse,Frankel and Lee 1998 JAE,Analyst Optimism,-1.0,0.1536,-0.1679,-0.8497,-0.1484,-0.8686,agrees (OSAP LS > 0),False
+AbnormalAccruals,-1.0,OSAP SignalDoc Sign,worse,Xie 2001 AR,Abnormal Accruals,-1.0,0.1527,-0.6182,-6.6552,-0.1546,-1.2088,agrees (OSAP LS > 0),False
+Accruals,-1.0,OSAP SignalDoc Sign,worse,Sloan 1996 AR,Accruals,-1.0,0.378,-0.6576,-6.1529,0.0317,0.2449,agrees (OSAP LS > 0),False
+AccrualsBM,1.0,OSAP SignalDoc Sign,better,Bartov and Kim 2004 RFQA,Book-to-market and accruals,1.0,1.2468,,,,,agrees (OSAP LS > 0),False
+Activism1,1.0,OSAP SignalDoc Sign,better,Cremers and Nair 2005 JF,Takeover vulnerability,1.0,0.1415,0.2242,0.6828,0.1031,0.2892,agrees (OSAP LS > 0),False
+Activism2,1.0,OSAP SignalDoc Sign,better,Cremers and Nair 2005 JF,Active shareholders,1.0,0.55,,,,,agrees (OSAP LS > 0),False
+AdExp,1.0,OSAP SignalDoc Sign,better,"Chan, Lakonishok and Sougiannis 2001 JF",Advertising Expense,1.0,0.3952,0.4174,1.5307,0.3025,0.8327,agrees (OSAP LS > 0),False
+AgeIPO,1.0,OSAP SignalDoc Sign,better,Ritter 1991 JF,IPO and age,1.0,0.7316,,,,,agrees (OSAP LS > 0),False
+AnalystRevision,1.0,OSAP SignalDoc Sign,better,"Hawkins, Chamberlin, Daniel 1984 FAJ",EPS forecast revision,1.0,0.6284,1.0189,8.4975,0.0122,0.0768,agrees (OSAP LS > 0),False
+AnalystValue,1.0,OSAP SignalDoc Sign,better,Frankel and Lee 1998 JAE,Analyst Value,1.0,0.2491,0.278,1.5508,0.5129,1.5018,agrees (OSAP LS > 0),False
+AnnouncementReturn,1.0,OSAP SignalDoc Sign,better,"Chan, Jegadeesh and Lakonishok 1996 JF",Earnings announcement return,1.0,0.9609,1.0174,9.0312,0.3234,2.1048,agrees (OSAP LS > 0),False
+AssetGrowth,-1.0,OSAP SignalDoc Sign,worse,"Cooper, Gulen and Schill 2008 JF",Asset growth,-1.0,0.867,-0.7018,-4.9052,-0.5972,-2.8069,agrees (OSAP LS > 0),False
+BM,1.0,OSAP SignalDoc Sign,better,Stattman 1980 Other,"Book to market, original (Stattman 1980)",1.0,0.6932,0.7068,3.7468,0.1779,0.7288,agrees (OSAP LS > 0),False
+BMdec,1.0,OSAP SignalDoc Sign,better,Fama and French 1992 JF,Book to market using December ME,1.0,0.703,0.7049,3.5711,0.0733,0.2892,agrees (OSAP LS > 0),False
+BPEBM,-1.0,OSAP SignalDoc Sign,worse,"Penman, Richardson and Tuna 2007 JAR",Leverage component of BM,-1.0,0.1276,-0.2522,-2.8906,-0.0149,-0.1318,agrees (OSAP LS > 0),False
+Beta,1.0,OSAP SignalDoc Sign,better,Fama and MacBeth 1973 JPE,CAPM beta,1.0,0.3424,-0.0113,-0.0343,0.0985,0.1957,agrees (OSAP LS > 0),False
+BetaFP,1.0,OSAP SignalDoc Sign,better,Frazzini and Pedersen 2014 JFE,Frazzini-Pedersen Beta,1.0,0.0376,-0.3312,-1.0529,-0.0487,-0.095,agrees (OSAP LS > 0),False
+BetaLiquidityPS,1.0,OSAP SignalDoc Sign,better,Pastor and Stambaugh 2003 JPE,Pastor-Stambaugh liquidity beta,1.0,0.1482,0.0938,0.6815,-0.058,-0.3184,agrees (OSAP LS > 0),False
+BetaTailRisk,1.0,OSAP SignalDoc Sign,better,Kelly and Jiang 2014 RFS,Tail risk beta,1.0,0.3812,0.4457,2.1384,0.2918,0.854,agrees (OSAP LS > 0),False
+BidAskSpread,1.0,OSAP SignalDoc Sign,better,Amihud and Mendelson 1986 JFE,Bid-ask spread,1.0,0.5195,-0.1685,-0.8908,-0.4459,-0.9803,agrees (OSAP LS > 0),False
+BookLeverage,-1.0,OSAP SignalDoc Sign,worse,Fama and French 1992 JF,Book leverage (annual),-1.0,0.0432,0.0619,0.3761,0.3165,1.0398,agrees (OSAP LS > 0),False
+BrandInvest,-1.0,OSAP SignalDoc Sign,worse,"Belo, Lin and Vitorino 2014 RED",Brand capital investment,-1.0,0.1834,,,,,agrees (OSAP LS > 0),False
+CBOperProf,1.0,OSAP SignalDoc Sign,better,Ball et al. 2016 JFE,Cash-based operating profitability,1.0,0.5034,0.6442,4.7963,0.8178,4.1798,agrees (OSAP LS > 0),False
+CF,1.0,OSAP SignalDoc Sign,better,"Lakonishok, Shleifer, Vishny 1994 JF",Cash flow to market,1.0,0.3991,0.509,2.3363,0.3497,0.9392,agrees (OSAP LS > 0),False
+CPVolSpread,1.0,OSAP SignalDoc Sign,better,Bali and Hovakimian 2009 MS,Call minus Put Vol,1.0,0.6446,,,0.5098,4.4298,agrees (OSAP LS > 0),False
+Cash,1.0,OSAP SignalDoc Sign,better,Palazzo 2012 JFE,Cash to assets,1.0,0.5109,,,0.3121,0.8427,agrees (OSAP LS > 0),False
+CashProd,-1.0,OSAP SignalDoc Sign,worse,Chandrashekar and Rao 2009 WP,Cash Productivity,-1.0,0.3313,-0.1781,-0.8395,-0.1702,-0.7471,agrees (OSAP LS > 0),False
+ChAssetTurnover,1.0,OSAP SignalDoc Sign,better,Soliman 2008 AR,Change in Asset Turnover,1.0,0.1879,0.3728,3.9738,0.0452,0.3666,agrees (OSAP LS > 0),False
+ChEQ,-1.0,OSAP SignalDoc Sign,worse,Lockwood and Prombutr 2010 JFR,Growth in book equity,-1.0,0.4768,-0.5128,-3.2979,-0.6692,-3.3132,agrees (OSAP LS > 0),False
+ChForecastAccrual,1.0,OSAP SignalDoc Sign,better,Barth and Hutton 2004 RAS,Change in Forecast and Accrual,1.0,0.22,,,,,agrees (OSAP LS > 0),False
+ChInv,-1.0,OSAP SignalDoc Sign,worse,Thomas and Zhang 2002 RAS,Inventory Growth,-1.0,0.5617,-0.6685,-5.8659,-0.09,-0.67,agrees (OSAP LS > 0),False
+ChInvIA,-1.0,OSAP SignalDoc Sign,worse,Abarbanell and Bushee 1998 AR,Change in capital inv (ind adj),-1.0,0.3124,-0.2723,-3.0236,-0.1822,-1.2019,agrees (OSAP LS > 0),False
+ChNAnalyst,-1.0,OSAP SignalDoc Sign,worse,Scherbina 2008 ROF,Decline in Analyst Coverage,-1.0,0.5322,,,,,agrees (OSAP LS > 0),False
+ChNNCOA,-1.0,OSAP SignalDoc Sign,worse,Soliman 2008 AR,Change in Net Noncurrent Op Assets,-1.0,0.2115,-0.2667,-3.1523,-0.248,-2.1416,agrees (OSAP LS > 0),False
+ChNWC,-1.0,OSAP SignalDoc Sign,worse,Soliman 2008 AR,Change in Net Working Capital,-1.0,0.1459,-0.3423,-4.4138,-0.0129,-0.1323,agrees (OSAP LS > 0),False
+ChTax,1.0,OSAP SignalDoc Sign,better,Thomas and Zhang 2011 JAR,Change in Taxes,1.0,0.9313,0.8822,5.7292,-0.0204,-0.1283,agrees (OSAP LS > 0),False
+ChangeInRecommendation,1.0,OSAP SignalDoc Sign,better,Jegadeesh et al. 2004 JF,Change in recommendation,1.0,0.5332,,,0.0181,0.1464,agrees (OSAP LS > 0),False
+CitationsRD,1.0,OSAP SignalDoc Sign,better,"Hirschleifer, Hsu and Li 2013 JFE",Citations to RD expenses,1.0,0.1678,,,,,agrees (OSAP LS > 0),False
+CompEquIss,-1.0,OSAP SignalDoc Sign,worse,Daniel and Titman 2006 JF,Composite equity issuance,-1.0,0.2939,-0.3855,-2.5049,-0.2753,-0.9824,agrees (OSAP LS > 0),False
+CompositeDebtIssuance,-1.0,OSAP SignalDoc Sign,worse,"Lyandres, Sun and Zhang 2008 RFS",Composite debt issuance,-1.0,0.2139,-0.2758,-2.8554,-0.0546,-0.5001,agrees (OSAP LS > 0),False
+ConsRecomm,-1.0,OSAP SignalDoc Sign,worse,Barber et al. 2001 JF,Consensus Recommendation,-1.0,0.3793,,,,,agrees (OSAP LS > 0),False
+ConvDebt,-1.0,OSAP SignalDoc Sign,worse,Valta 2016 JFQA,Convertible debt indicator,-1.0,0.2377,,,,,agrees (OSAP LS > 0),False
+CoskewACX,-1.0,OSAP SignalDoc Sign,worse,"Ang, Chen and Xing 2006 RFS",Coskewness using daily returns,-1.0,0.325,-0.2505,-2.1047,-0.5121,-2.0196,agrees (OSAP LS > 0),False
+Coskewness,-1.0,OSAP SignalDoc Sign,worse,Harvey and Siddique 2000 JF,Coskewness,-1.0,0.1073,-0.4139,-3.5364,-0.4663,-2.4906,agrees (OSAP LS > 0),False
+CredRatDG,-1.0,OSAP SignalDoc Sign,worse,Dichev and Piotroski 2001 JF,Credit Rating Downgrade,-1.0,0.4224,,,,,agrees (OSAP LS > 0),False
+CustomerMomentum,1.0,OSAP SignalDoc Sign,better,Cohen and Frazzini 2008 JF,Customer momentum,1.0,0.7615,,,,,agrees (OSAP LS > 0),False
+DebtIssuance,-1.0,OSAP SignalDoc Sign,worse,Spiess and Affleck-Graves 1999 JFE,Debt Issuance,-1.0,0.2258,,,,,agrees (OSAP LS > 0),False
+DelBreadth,1.0,OSAP SignalDoc Sign,better,"Chen, Hong and Stein 2002 JFE",Breadth of ownership,1.0,0.5842,,,0.6003,2.0136,agrees (OSAP LS > 0),False
+DelCOA,-1.0,OSAP SignalDoc Sign,worse,Richardson et al. 2005 JAE,Change in current operating assets,-1.0,0.3724,-0.5226,-3.6293,0.0387,0.2219,agrees (OSAP LS > 0),False
+DelCOL,-1.0,OSAP SignalDoc Sign,worse,Richardson et al. 2005 JAE,Change in current operating liabilities,-1.0,0.2157,-0.0705,-0.5383,0.0392,0.1867,agrees (OSAP LS > 0),False
+DelDRC,1.0,OSAP SignalDoc Sign,better,Prakash and Sinha 2013 CAR,Deferred Revenue,1.0,0.5744,,,0.3661,1.8513,agrees (OSAP LS > 0),False
+DelEqu,-1.0,OSAP SignalDoc Sign,worse,Richardson et al. 2005 JAE,Change in equity to assets,-1.0,0.4845,-0.4484,-2.7028,-0.5741,-2.6808,agrees (OSAP LS > 0),False
+DelFINL,-1.0,OSAP SignalDoc Sign,worse,Richardson et al. 2005 JAE,Change in financial liabilities,-1.0,0.4757,-0.5075,-6.012,-0.1881,-1.5283,agrees (OSAP LS > 0),False
+DelLTI,-1.0,OSAP SignalDoc Sign,worse,Richardson et al. 2005 JAE,Change in long-term investment,-1.0,0.17,-0.1301,-1.6187,-0.1143,-1.0957,agrees (OSAP LS > 0),False
+DelNetFin,1.0,OSAP SignalDoc Sign,better,Richardson et al. 2005 JAE,Change in net financial assets,1.0,0.2932,0.3875,4.3518,0.0766,0.627,agrees (OSAP LS > 0),False
+DivInit,1.0,OSAP SignalDoc Sign,better,"Michaely, Thaler and Womack 1995 JF",Dividend Initiation,1.0,0.3606,,,,,agrees (OSAP LS > 0),False
+DivOmit,-1.0,OSAP SignalDoc Sign,worse,"Michaely, Thaler and Womack 1995 JF",Dividend Omission,-1.0,0.6669,,,,,agrees (OSAP LS > 0),False
+DivSeason,1.0,OSAP SignalDoc Sign,better,Hartzmark and Salomon 2013 JFE,Dividend seasonality,1.0,0.2949,,,,,agrees (OSAP LS > 0),False
+DivYieldST,1.0,OSAP SignalDoc Sign,better,Litzenberger and Ramaswamy 1979 JFE,Predicted div yield next month,1.0,0.6189,,,,,agrees (OSAP LS > 0),False
+DolVol,-1.0,OSAP SignalDoc Sign,worse,"Brennan, Chordia, Subra 1998 JFE",Past trading volume,-1.0,0.7158,-0.2968,-1.7827,-0.0023,-0.0107,agrees (OSAP LS > 0),False
+DownRecomm,-1.0,OSAP SignalDoc Sign,worse,Barber et al. 2001 JF,Down forecast EPS,-1.0,0.3162,,,,,agrees (OSAP LS > 0),False
+EBM,1.0,OSAP SignalDoc Sign,better,"Penman, Richardson and Tuna 2007 JAR",Enterprise component of BM,1.0,0.2315,0.3565,3.6006,0.1031,0.7957,agrees (OSAP LS > 0),False
+EP,1.0,OSAP SignalDoc Sign,better,Basu 1977 JF,Earnings-to-Price Ratio,1.0,0.3112,0.3292,1.6064,0.2317,0.8489,agrees (OSAP LS > 0),False
+EarnSupBig,1.0,OSAP SignalDoc Sign,better,Hou 2007 RFS,Earnings surprise of big firms,1.0,0.3559,0.3808,1.4444,,,agrees (OSAP LS > 0),False
+EarningsConsistency,1.0,OSAP SignalDoc Sign,better,Alwathainani 2009 BAR,Earnings consistency,1.0,0.2897,0.1212,0.8692,0.2868,1.7954,agrees (OSAP LS > 0),False
+EarningsForecastDisparity,-1.0,OSAP SignalDoc Sign,worse,Da and Warachka 2011 JFE,Long-vs-short EPS forecasts,-1.0,0.4436,-0.5276,-2.757,-0.1657,-0.7286,agrees (OSAP LS > 0),False
+EarningsStreak,1.0,OSAP SignalDoc Sign,better,Loh and Warachka 2012 MS,Earnings surprise streak,1.0,0.9209,1.1637,5.7032,0.3359,2.5123,agrees (OSAP LS > 0),False
+EarningsSurprise,1.0,OSAP SignalDoc Sign,better,"Foster, Olsen and Shevlin 1984 AR",Earnings Surprise,1.0,0.6681,0.6461,6.3088,-0.1243,-0.969,agrees (OSAP LS > 0),False
+EntMult,-1.0,OSAP SignalDoc Sign,worse,Loughran and Wellman 2011 JFQA,Enterprise Multiple,-1.0,0.6546,-0.2021,-0.9719,-0.6347,-1.7547,agrees (OSAP LS > 0),False
+EquityDuration,-1.0,OSAP SignalDoc Sign,worse,"Dechow, Sloan and Soliman 2004 RAS",Equity Duration,-1.0,0.4698,-0.8034,-4.2012,-0.2769,-1.0144,agrees (OSAP LS > 0),False
+ExchSwitch,-1.0,OSAP SignalDoc Sign,worse,Dharan and Ikenberry 1995 JF,Exchange Switch,-1.0,0.6336,,,,,agrees (OSAP LS > 0),False
+ExclExp,-1.0,OSAP SignalDoc Sign,worse,"Doyle, Lundholm and Soliman 2003 RAS",Excluded Expenses,-1.0,0.0805,0.0582,0.4818,-0.2945,-2.283,agrees (OSAP LS > 0),False
+FEPS,1.0,OSAP SignalDoc Sign,better,"Cen, Wei, and Zhang 2006 WP",Analyst earnings per share,1.0,0.8153,0.4634,2.0834,0.3973,1.0172,agrees (OSAP LS > 0),False
+FR,1.0,OSAP SignalDoc Sign,better,Franzoni and Marin 2006 JF,Pension Funding Status,1.0,-0.0992,0.3992,2.7967,-0.3794,-2.413,agrees (own spread),False
+FirmAge,-1.0,OSAP SignalDoc Sign,worse,Barry and Brown 1984 JFE,Firm age based on CRSP,-1.0,-0.0995,0.0627,0.3938,0.2444,0.7171,own spread disagrees,False
+FirmAgeMom,1.0,OSAP SignalDoc Sign,better,Zhang 2006 JF,Firm Age - Momentum,1.0,1.1031,1.6206,3.809,,,agrees (OSAP LS > 0),False
+ForecastDispersion,-1.0,OSAP SignalDoc Sign,worse,"Diether, Malloy and Scherbina 2002 JF",EPS Forecast Dispersion,-1.0,0.5213,-0.5361,-2.6415,-0.1511,-0.5362,agrees (OSAP LS > 0),False
+Frontier,1.0,OSAP SignalDoc Sign,better,Nguyen and Swanson 2009 JFQA,Efficient frontier index,1.0,1.2425,0.2755,0.9699,-0.1476,-0.3965,agrees (OSAP LS > 0),False
+GP,1.0,OSAP SignalDoc Sign,better,Novy-Marx 2013 JFE,gross profits / total assets,1.0,0.4357,0.4772,2.9857,0.6179,2.6934,agrees (OSAP LS > 0),False
+Governance,-1.0,OSAP SignalDoc Sign,worse,"Gompers, Ishii and Metrick 2003 QJE",Governance Index,-1.0,-0.1283,0.1418,0.7615,0.0714,0.2776,own spread disagrees,False
+GrAdExp,-1.0,OSAP SignalDoc Sign,worse,Lou 2014 RFS,Growth in advertising expenses,-1.0,0.2537,-0.2377,-1.3706,-0.2695,-1.1578,agrees (OSAP LS > 0),False
+GrLTNOA,1.0,OSAP SignalDoc Sign,better,"Fairfield, Whisenant and Yohn 2003 AR",Growth in long term operating assets,1.0,0.1562,0.3467,3.2413,-0.1291,-1.0852,agrees (OSAP LS > 0),False
+GrSaleToGrInv,1.0,OSAP SignalDoc Sign,better,Abarbanell and Bushee 1998 AR,Sales growth over inventory growth,1.0,0.2047,0.4589,4.6859,0.1465,1.2244,agrees (OSAP LS > 0),False
+GrSaleToGrOverhead,1.0,OSAP SignalDoc Sign,better,Abarbanell and Bushee 1998 AR,Sales growth over overhead growth,1.0,0.0143,0.0011,0.0095,-0.0927,-0.5592,agrees (OSAP LS > 0),False
+Herf,-1.0,OSAP SignalDoc Sign,worse,Hou and Robinson 2006 JF,Industry concentration (sales),-1.0,0.0503,0.0311,0.3102,-0.1641,-0.5922,agrees (OSAP LS > 0),False
+HerfAsset,-1.0,OSAP SignalDoc Sign,worse,Hou and Robinson 2006 JF,Industry concentration (assets),-1.0,-0.009,-0.0032,-0.0302,-0.0726,-0.2507,agrees (own spread),False
+HerfBE,-1.0,OSAP SignalDoc Sign,worse,Hou and Robinson 2006 JF,Industry concentration (equity),-1.0,0.0391,-0.0328,-0.3116,0.0499,0.1931,agrees (OSAP LS > 0),False
+High52,1.0,OSAP SignalDoc Sign,better,George and Hwang 2004 JF,52 week high,1.0,0.0374,,,,,agrees (OSAP LS > 0),False
+IO_ShortInterest,1.0,OSAP SignalDoc Sign,better,Asquith Pathak and Ritter 2005 JFE,Inst own among high short interest,1.0,3.6526,,,,,agrees (OSAP LS > 0),False
+IdioVol3F,-1.0,OSAP SignalDoc Sign,worse,Ang et al. 2006 JF,Idiosyncratic risk (3 factor),-1.0,0.5271,-0.6157,-2.4725,-0.6028,-1.3276,agrees (OSAP LS > 0),False
+IdioVolAHT,-1.0,OSAP SignalDoc Sign,worse,"Ali, Hwang, and Trombley 2003 JFE",Idiosyncratic risk (AHT),-1.0,0.2543,-0.4908,-1.5914,-0.4307,-0.8423,agrees (OSAP LS > 0),False
+Illiquidity,1.0,OSAP SignalDoc Sign,better,Amihud 2002 JFM,Amihud's illiquidity,1.0,0.2624,0.395,2.5038,0.0131,0.0775,agrees (OSAP LS > 0),False
+IndIPO,-1.0,OSAP SignalDoc Sign,worse,Ritter 1991 JF,Initial Public Offerings,-1.0,0.4714,,,,,agrees (OSAP LS > 0),False
+IndMom,1.0,OSAP SignalDoc Sign,better,Grinblatt and Moskowitz 1999 JF,Industry Momentum,1.0,0.3631,0.4151,1.9378,0.4206,1.1064,agrees (OSAP LS > 0),False
+IndRetBig,1.0,OSAP SignalDoc Sign,better,Hou 2007 RFS,Industry return of big firms,1.0,1.3982,,,,,agrees (OSAP LS > 0),False
+IntMom,1.0,OSAP SignalDoc Sign,better,Novy-Marx 2012 JFE,Intermediate Momentum,1.0,1.1754,1.28,6.1011,0.1806,0.5562,agrees (OSAP LS > 0),False
+IntanBM,-1.0,OSAP SignalDoc Sign,worse,Daniel and Titman 2006 JF,Intangible return using BM,-1.0,0.3194,-0.4735,-1.8927,-0.0242,-0.083,agrees (OSAP LS > 0),False
+IntanCFP,-1.0,OSAP SignalDoc Sign,worse,Daniel and Titman 2006 JF,Intangible return using CFtoP,-1.0,0.314,-0.3762,-1.7181,-0.2852,-1.0459,agrees (OSAP LS > 0),False
+IntanEP,-1.0,OSAP SignalDoc Sign,worse,Daniel and Titman 2006 JF,Intangible return using EP,-1.0,0.2983,-0.2621,-1.2073,-0.3226,-1.2373,agrees (OSAP LS > 0),False
+IntanSP,-1.0,OSAP SignalDoc Sign,worse,Daniel and Titman 2006 JF,Intangible return using Sale2P,-1.0,0.568,-0.3176,-1.6121,-0.3796,-1.2762,agrees (OSAP LS > 0),False
+InvGrowth,-1.0,OSAP SignalDoc Sign,worse,Belo and Lin 2012 RFS,Inventory Growth,-1.0,0.6599,-0.7386,-5.6912,-0.2366,-1.2998,agrees (OSAP LS > 0),False
+InvestPPEInv,-1.0,OSAP SignalDoc Sign,worse,"Lyandres, Sun and Zhang 2008 RFS",change in ppe and inv/assets,-1.0,0.5058,-0.727,-5.9567,-0.3,-1.7201,agrees (OSAP LS > 0),False
+Investment,-1.0,OSAP SignalDoc Sign,worse,"Titman, Wei and Xie 2004 JFQA",Investment to revenue,-1.0,0.1681,-0.4914,-5.7313,-0.3073,-2.1448,agrees (OSAP LS > 0),False
+LRreversal,-1.0,OSAP SignalDoc Sign,worse,De Bondt and Thaler 1985 JF,Long-run reversal,-1.0,0.6084,-0.3448,-1.7619,-0.4214,-1.4519,agrees (OSAP LS > 0),False
+Leverage,1.0,OSAP SignalDoc Sign,better,Bhandari 1988 JF,Market leverage,1.0,0.3873,0.2217,1.0351,0.3639,0.827,agrees (OSAP LS > 0),False
+MRreversal,-1.0,OSAP SignalDoc Sign,worse,De Bondt and Thaler 1985 JF,Medium-run reversal,-1.0,0.3941,-0.3827,-2.1421,-0.2663,-0.9194,agrees (OSAP LS > 0),False
+MS,1.0,OSAP SignalDoc Sign,better,Mohanram 2005 RAS,Mohanram G-score,1.0,0.8336,,,,,agrees (OSAP LS > 0),False
+MaxRet,-1.0,OSAP SignalDoc Sign,worse,"Bali, Cakici, and Whitelaw 2011 JFE",Maximum return over month,-1.0,0.6391,-0.6662,-2.9298,-0.5285,-1.2313,agrees (OSAP LS > 0),False
+MeanRankRevGrowth,1.0,OSAP SignalDoc Sign,better,"Lakonishok, Shleifer, Vishny 1994 JF",Revenue Growth Rank,1.0,0.2351,0.465,3.2861,-0.1353,-0.7276,agrees (OSAP LS > 0),False
+Mom12m,1.0,OSAP SignalDoc Sign,better,Jegadeesh and Titman 1993 JF,Momentum (12 month),1.0,0.8892,1.4898,5.8196,0.7705,1.6902,agrees (OSAP LS > 0),False
+Mom12mOffSeason,1.0,OSAP SignalDoc Sign,better,Heston and Sadka 2008 JFE,Momentum without the seasonal part,1.0,1.0096,1.2337,5.0034,0.7439,1.7277,agrees (OSAP LS > 0),False
+Mom6m,1.0,OSAP SignalDoc Sign,better,Jegadeesh and Titman 1993 JF,Momentum (6 month),1.0,0.6251,0.84,3.6436,0.7383,1.781,agrees (OSAP LS > 0),False
+Mom6mJunk,1.0,OSAP SignalDoc Sign,better,Avramov et al 2007 JF,Junk Stock Momentum,1.0,1.5099,0.5019,1.1156,0.9254,2.0621,agrees (OSAP LS > 0),False
+MomOffSeason,-1.0,OSAP SignalDoc Sign,worse,Heston and Sadka 2008 JFE,Off season long-term reversal,-1.0,0.9465,-0.7662,-4.1175,-0.5407,-1.6518,agrees (OSAP LS > 0),False
+MomOffSeason06YrPlus,-1.0,OSAP SignalDoc Sign,worse,Heston and Sadka 2008 JFE,Off season reversal years 6 to 10,-1.0,0.5409,-0.3334,-2.7453,-0.3083,-1.7784,agrees (OSAP LS > 0),False
+MomOffSeason11YrPlus,-1.0,OSAP SignalDoc Sign,worse,Heston and Sadka 2008 JFE,Off season reversal years 11 to 15,-1.0,0.2421,-0.1809,-1.6703,-0.1719,-1.3387,agrees (OSAP LS > 0),False
+MomOffSeason16YrPlus,-1.0,OSAP SignalDoc Sign,worse,Heston and Sadka 2008 JFE,Off season reversal years 16 to 20,-1.0,0.2289,-0.2686,-2.4766,0.0989,0.7776,agrees (OSAP LS > 0),False
+MomRev,1.0,OSAP SignalDoc Sign,better,Chan and Ko 2006 JOIM,Momentum and LT Reversal,1.0,0.652,,,,,agrees (OSAP LS > 0),False
+MomSeason,1.0,OSAP SignalDoc Sign,better,Heston and Sadka 2008 JFE,Return seasonality years 2 to 5,1.0,0.6485,0.2683,2.2659,0.1666,0.9093,agrees (OSAP LS > 0),False
+MomSeason06YrPlus,1.0,OSAP SignalDoc Sign,better,Heston and Sadka 2008 JFE,Return seasonality years 6 to 10,1.0,0.6033,0.4235,3.9976,0.5593,3.4834,agrees (OSAP LS > 0),False
+MomSeason11YrPlus,1.0,OSAP SignalDoc Sign,better,Heston and Sadka 2008 JFE,Return seasonality years 11 to 15,1.0,0.469,0.3802,3.7598,0.1368,0.991,agrees (OSAP LS > 0),False
+MomSeason16YrPlus,1.0,OSAP SignalDoc Sign,better,Heston and Sadka 2008 JFE,Return seasonality years 16 to 20,1.0,0.5017,0.3109,2.9573,0.564,4.2843,agrees (OSAP LS > 0),False
+MomSeasonShort,1.0,OSAP SignalDoc Sign,better,Heston and Sadka 2008 JFE,Return seasonality last year,1.0,0.8272,0.8781,6.0658,0.0298,0.1116,agrees (OSAP LS > 0),False
+MomVol,1.0,OSAP SignalDoc Sign,better,Lee and Swaminathan 2000 JF,Momentum in high volume stocks,1.0,1.1846,,,,,agrees (OSAP LS > 0),False
+NOA,-1.0,OSAP SignalDoc Sign,worse,Hirshleifer et al. 2004 JAE,Net Operating Assets,-1.0,0.7439,-0.5689,-3.3621,-0.7145,-3.7024,agrees (OSAP LS > 0),False
+NetDebtFinance,-1.0,OSAP SignalDoc Sign,worse,"Bradshaw, Richardson, Sloan 2006 JAE",Net debt financing,-1.0,0.6451,-0.4385,-4.5894,-0.1395,-1.0644,agrees (OSAP LS > 0),False
+NetDebtPrice,-1.0,OSAP SignalDoc Sign,worse,"Penman, Richardson and Tuna 2007 JAR",Net debt to price,-1.0,0.4348,-0.0451,-0.298,-0.1344,-0.4808,agrees (OSAP LS > 0),False
+NetEquityFinance,-1.0,OSAP SignalDoc Sign,worse,"Bradshaw, Richardson, Sloan 2006 JAE",Net equity financing,-1.0,0.7651,-0.5421,-3.1533,-0.5036,-1.9792,agrees (OSAP LS > 0),False
+NetPayoutYield,1.0,OSAP SignalDoc Sign,better,Boudoukh et al. 2007 JF,Net Payout Yield,1.0,0.5679,0.4041,2.6132,0.483,1.8551,agrees (OSAP LS > 0),False
+NumEarnIncrease,1.0,OSAP SignalDoc Sign,better,Loh and Warachka 2012 MS,Earnings streak length,1.0,0.4437,,,,,agrees (OSAP LS > 0),False
+OPLeverage,1.0,OSAP SignalDoc Sign,better,Novy-Marx 2011 ROF,Operating leverage,1.0,0.3123,0.2239,1.3687,0.3723,1.9428,agrees (OSAP LS > 0),False
+OScore,-1.0,OSAP SignalDoc Sign,worse,Dichev 1998 JF,O Score,-1.0,0.8757,,,,,agrees (OSAP LS > 0),False
+OperProf,1.0,OSAP SignalDoc Sign,better,Fama and French 2006 JFE,operating profits / book equity,1.0,0.4242,0.2736,1.9071,0.6402,2.4364,agrees (OSAP LS > 0),False
+OperProfRD,1.0,OSAP SignalDoc Sign,better,Ball et al. 2016 JFE,Operating profitability R&D adjusted,1.0,0.4241,0.3941,2.2517,0.7587,3.2748,agrees (OSAP LS > 0),False
+OptionVolume1,-1.0,OSAP SignalDoc Sign,worse,Johnson and So 2012 JFE,Option to stock volume,-1.0,0.4175,,,-0.1708,-0.6262,agrees (OSAP LS > 0),False
+OptionVolume2,-1.0,OSAP SignalDoc Sign,worse,Johnson and So 2012 JFE,Option volume to average,-1.0,0.2422,,,-0.1841,-1.8381,agrees (OSAP LS > 0),False
+OrderBacklog,-1.0,OSAP SignalDoc Sign,worse,"Rajgopal, Shevlin, Venkatachalam 2003 RAS",Order backlog,-1.0,-0.0295,-0.0832,-0.3369,,,agrees (own spread),False
+OrderBacklogChg,1.0,OSAP SignalDoc Sign,better,Baik and Ahn 2007 Other,Change in order backlog,1.0,0.4391,0.1952,0.733,,,agrees (OSAP LS > 0),False
+OrgCap,1.0,OSAP SignalDoc Sign,better,Eisfeldt and Papanikolaou 2013 JF,Organizational capital,1.0,0.3851,0.3164,3.1045,0.4365,3.226,agrees (OSAP LS > 0),False
+PS,1.0,OSAP SignalDoc Sign,better,Piotroski 2000 JAR,Piotroski F-score,1.0,0.672,,,,,agrees (OSAP LS > 0),False
+PatentsRD,1.0,OSAP SignalDoc Sign,better,"Hirschleifer, Hsu and Li 2013 JFE",Patents to RD expenses,1.0,0.2468,,,,,agrees (OSAP LS > 0),False
+PayoutYield,1.0,OSAP SignalDoc Sign,better,Boudoukh et al. 2007 JF,Payout Yield,1.0,0.366,0.1969,1.0123,0.5097,2.3536,agrees (OSAP LS > 0),False
+PctAcc,-1.0,OSAP SignalDoc Sign,worse,"Hafzalla, Lundholm, Van Winkle 2011 AR",Percent Operating Accruals,-1.0,0.3672,-0.2185,-1.7333,-0.1232,-1.0306,agrees (OSAP LS > 0),False
+PctTotAcc,-1.0,OSAP SignalDoc Sign,worse,"Hafzalla, Lundholm, Van Winkle 2011 AR",Percent Total Accruals,-1.0,0.3591,-0.097,-0.4614,-0.128,-1.1167,agrees (OSAP LS > 0),False
+PredictedFE,-1.0,OSAP SignalDoc Sign,worse,Frankel and Lee 1998 JAE,Predicted Analyst forecast error,-1.0,0.0957,,,0.1329,0.4657,agrees (OSAP LS > 0),False
+PriceDelayRsq,1.0,OSAP SignalDoc Sign,better,Hou and Moskowitz 2005 RFS,Price delay r square,1.0,0.463,0.0573,0.3996,-0.2163,-1.0534,agrees (OSAP LS > 0),False
+PriceDelaySlope,1.0,OSAP SignalDoc Sign,better,Hou and Moskowitz 2005 RFS,Price delay coeff,1.0,0.1505,0.0979,0.9905,-0.2538,-1.8202,agrees (OSAP LS > 0),False
+PriceDelayTstat,1.0,OSAP SignalDoc Sign,better,Hou and Moskowitz 2005 RFS,Price delay SE adjusted,1.0,0.1272,0.0765,0.7771,-0.2474,-1.7643,agrees (OSAP LS > 0),False
+ProbInformedTrading,1.0,OSAP SignalDoc Sign,better,"Easley, Hvidkjaer and O'Hara 2002 JF",Probability of Informed Trading,1.0,0.7578,,,,,agrees (OSAP LS > 0),False
+RD,1.0,OSAP SignalDoc Sign,better,"Chan, Lakonishok and Sougiannis 2001 JF",R&D over market cap,1.0,0.7527,0.2795,1.3684,,,agrees (OSAP LS > 0),False
+RDAbility,1.0,OSAP SignalDoc Sign,better,"Cohen, Diether and Malloy 2013 RFS",R&D ability,1.0,0.1442,,,,,agrees (OSAP LS > 0),False
+RDIPO,-1.0,OSAP SignalDoc Sign,worse,"Gou, Lev and Shi 2006 JBFA",IPO and no R&D spending,-1.0,0.7233,,,,,agrees (OSAP LS > 0),False
+RDS,1.0,OSAP SignalDoc Sign,better,Landsman et al. 2011 AR,Real dirty surplus,1.0,0.2223,0.4602,3.2298,0.1373,0.8884,agrees (OSAP LS > 0),False
+RDcap,1.0,OSAP SignalDoc Sign,better,Li 2011 RFS,R&D capital-to-assets,1.0,0.2573,,,,,agrees (OSAP LS > 0),False
+REV6,1.0,OSAP SignalDoc Sign,better,"Chan, Jegadeesh and Lakonishok 1996 JF",Earnings forecast revisions,1.0,0.7953,0.6975,4.8726,0.1417,0.628,agrees (OSAP LS > 0),False
+RIO_Disp,1.0,OSAP SignalDoc Sign,better,Nagel 2005 JFE,Inst Own and Forecast Dispersion,1.0,0.6012,,,,,agrees (OSAP LS > 0),False
+RIO_MB,1.0,OSAP SignalDoc Sign,better,Nagel 2005 JFE,Inst Own and Market to Book,1.0,0.6336,,,,,agrees (OSAP LS > 0),False
+RIO_Turnover,1.0,OSAP SignalDoc Sign,better,Nagel 2005 JFE,Inst Own and Turnover,1.0,0.2793,,,,,agrees (OSAP LS > 0),False
+RIO_Volatility,1.0,OSAP SignalDoc Sign,better,Nagel 2005 JFE,Inst Own and Idio Vol,1.0,0.4769,,,,,agrees (OSAP LS > 0),False
+RIVolSpread,-1.0,OSAP SignalDoc Sign,worse,Bali and Hovakimian 2009 MS,Realized minus Implied Vol,-1.0,0.4948,,,-0.482,-2.2223,agrees (OSAP LS > 0),False
+RealizedVol,-1.0,OSAP SignalDoc Sign,worse,Ang et al. 2006 JF,Realized (Total) Volatility,-1.0,0.4201,-0.5851,-2.1444,-0.5845,-1.1514,agrees (OSAP LS > 0),False
+Recomm_ShortInterest,1.0,OSAP SignalDoc Sign,better,"Drake, Rees and Swanson 2011 AR",Analyst Recommendations and Short-Interest,1.0,0.5995,,,,,agrees (OSAP LS > 0),False
+ResidualMomentum,1.0,OSAP SignalDoc Sign,better,"Blitz, Huij and Martens 2011 JEmpFin",Momentum based on FF3 residuals,1.0,0.8776,0.948,6.1045,0.3695,1.5143,agrees (OSAP LS > 0),False
+ReturnSkew,-1.0,OSAP SignalDoc Sign,worse,"Bali, Engle and Murray 2015 Book",Return skewness,-1.0,0.5217,-0.1605,-2.0829,-0.1276,-0.9668,agrees (OSAP LS > 0),False
+ReturnSkew3F,-1.0,OSAP SignalDoc Sign,worse,"Bali, Engle and Murray 2015 Book",Idiosyncratic skewness (3F model),-1.0,0.3857,-0.0273,-0.3818,0.1166,1.0418,agrees (OSAP LS > 0),False
+RevenueSurprise,1.0,OSAP SignalDoc Sign,better,Jegadeesh and Livnat 2006 JAE,Revenue Surprise,1.0,0.5829,0.2797,3.0556,0.2354,1.6282,agrees (OSAP LS > 0),False
+RoE,1.0,OSAP SignalDoc Sign,better,Haugen and Baker 1996 JFE,net income / book equity,1.0,0.2552,0.0306,0.2244,0.4358,2.0468,agrees (OSAP LS > 0),False
+SP,1.0,OSAP SignalDoc Sign,better,"Barbee, Mukherji and Raines 1996 FAJ",Sales-to-price,1.0,0.7683,0.4308,2.0183,0.5689,1.3534,agrees (OSAP LS > 0),False
+ShareIss1Y,-1.0,OSAP SignalDoc Sign,worse,Pontiff and Woodgate 2008 JF,Share issuance (1 year),-1.0,0.5546,-0.6978,-7.0947,-0.6323,-3.2758,agrees (OSAP LS > 0),False
+ShareIss5Y,-1.0,OSAP SignalDoc Sign,worse,Daniel and Titman 2006 JF,Share issuance (5 year),-1.0,0.4418,-0.6593,-5.6304,-0.4926,-3.0906,agrees (OSAP LS > 0),False
+ShareRepurchase,1.0,OSAP SignalDoc Sign,better,"Ikenberry, Lakonishok, Vermaelen 1995 JFE",Share repurchases,1.0,0.2364,,,,,agrees (OSAP LS > 0),False
+ShareVol,-1.0,OSAP SignalDoc Sign,worse,"Datar, Naik and Radcliffe 1998 JFM",Share Volume,-1.0,0.4241,,,,,agrees (OSAP LS > 0),False
+ShortInterest,-1.0,OSAP SignalDoc Sign,worse,Dechow et al. 2001 JFE,Short Interest,-1.0,0.8455,-0.3315,-1.5158,-0.4206,-2.0957,agrees (OSAP LS > 0),False
+SmileSlope,-1.0,OSAP SignalDoc Sign,worse,Yan 2011 JFE,Put volatility minus call volatility,-1.0,1.2572,,,-0.8308,-6.9132,agrees (OSAP LS > 0),False
+Spinoff,1.0,OSAP SignalDoc Sign,better,"Cusatis, Miles and Woolridge 1993 JFE",Spinoffs,1.0,0.2778,,,,,agrees (OSAP LS > 0),False
+SurpriseRD,1.0,OSAP SignalDoc Sign,better,"Eberhart, Maxwell and Siddique 2004 JF",Unexpected R&D increase,1.0,0.0609,,,,,agrees (OSAP LS > 0),False
+Tax,1.0,OSAP SignalDoc Sign,better,Lev and Nissim 2004 AR,Taxable income to income,1.0,0.3329,0.1656,1.5312,0.4069,2.3838,agrees (OSAP LS > 0),False
+TotalAccruals,-1.0,OSAP SignalDoc Sign,worse,Richardson et al. 2005 JAE,Total accruals,-1.0,0.2673,-0.4032,-3.81,-0.2643,-1.7388,agrees (OSAP LS > 0),False
+TrendFactor,1.0,OSAP SignalDoc Sign,better,"Han, Zhou, Zhu 2016 JFE",Trend Factor,1.0,1.6362,2.0129,11.6383,0.9258,2.7203,agrees (OSAP LS > 0),False
+UpRecomm,1.0,OSAP SignalDoc Sign,better,Barber et al. 2001 JF,Up Forecast,1.0,0.3576,,,,,agrees (OSAP LS > 0),False
+VarCF,-1.0,OSAP SignalDoc Sign,worse,Haugen and Baker 1996 JFE,Cash-flow  to price variance,-1.0,-0.373,0.6157,2.9535,0.1455,0.5859,own spread disagrees,False
+VolMkt,-1.0,OSAP SignalDoc Sign,worse,Haugen and Baker 1996 JFE,Volume to market equity,-1.0,0.3359,-0.2433,-0.8889,-0.1199,-0.2956,agrees (OSAP LS > 0),False
+VolSD,-1.0,OSAP SignalDoc Sign,worse,"Chordia, Subra, Anshuman 2001 JFE",Volume Variance,-1.0,0.307,-0.3852,-2.3141,-0.2083,-0.7073,agrees (OSAP LS > 0),False
+VolumeTrend,-1.0,OSAP SignalDoc Sign,worse,Haugen and Baker 1996 JFE,Volume Trend,-1.0,0.5595,-0.3548,-2.2681,-0.4483,-2.0972,agrees (OSAP LS > 0),False
+XFIN,-1.0,OSAP SignalDoc Sign,worse,"Bradshaw, Richardson, Sloan 2006 JAE",Net external financing,-1.0,1.1399,-0.7265,-4.4821,-0.806,-2.7475,agrees (OSAP LS > 0),False
+betaVIX,-1.0,OSAP SignalDoc Sign,worse,Ang et al. 2006 JF,Systematic volatility,-1.0,0.5126,-0.6118,-3.7021,-0.5166,-2.1281,agrees (OSAP LS > 0),False
+cfp,1.0,OSAP SignalDoc Sign,better,"Desai, Rajgopal, Venkatachalam 2004 AR",Operating Cash flows to price,1.0,0.4904,0.3594,2.4096,0.4908,1.4791,agrees (OSAP LS > 0),False
+dCPVolSpread,-1.0,OSAP SignalDoc Sign,worse,"An, Ang, Bali, Cakici 2014 JF",Change in put vol minus change in call vol,-1.0,1.0316,,,-0.5073,-4.7296,agrees (OSAP LS > 0),False
+dNoa,-1.0,OSAP SignalDoc Sign,worse,"Hirshleifer, Hou, Teoh, Zhang 2004 JAE",change in net operating assets,-1.0,0.7217,-0.6957,-5.2696,-0.5354,-3.416,agrees (OSAP LS > 0),False
+dVolCall,1.0,OSAP SignalDoc Sign,better,"An, Ang, Bali, Cakici 2014 JF",Change in call vol,1.0,0.6805,,,0.4428,1.9792,agrees (OSAP LS > 0),False
+dVolPut,-1.0,OSAP SignalDoc Sign,worse,"An, Ang, Bali, Cakici 2014 JF",Change in put vol,-1.0,0.3289,,,0.0141,0.0651,agrees (OSAP LS > 0),False
+fgr5yrLag,-1.0,OSAP SignalDoc Sign,worse,La Porta 1996 JF,Long-term EPS forecast,-1.0,0.1294,-0.2587,-0.5678,-0.0882,-0.2279,agrees (OSAP LS > 0),False
+grcapx,-1.0,OSAP SignalDoc Sign,worse,Anderson and Garcia-Feijoo 2006 JF,Change in capex (two years),-1.0,0.368,-0.3676,-3.9713,-0.4552,-2.4376,agrees (OSAP LS > 0),False
+grcapx3y,-1.0,OSAP SignalDoc Sign,worse,Anderson and Garcia-Feijoo 2006 JF,Change in capex (three years),-1.0,0.3736,-0.4222,-4.4934,-0.4777,-2.7207,agrees (OSAP LS > 0),False
+hire,-1.0,OSAP SignalDoc Sign,worse,"Bazdresch, Belo and Lin 2014 JPE",Employment growth,-1.0,0.4193,-0.3787,-2.8606,-0.3233,-1.5807,agrees (OSAP LS > 0),False
+iomom_cust,1.0,OSAP SignalDoc Sign,better,Menzly and Ozbas 2010 JF,Customers momentum,1.0,0.3266,0.5331,1.5,0.1742,0.6995,agrees (OSAP LS > 0),False
+iomom_supp,1.0,OSAP SignalDoc Sign,better,Menzly and Ozbas 2010 JF,Suppliers momentum,1.0,0.3523,1.2762,4.5226,-0.0984,-0.3764,agrees (OSAP LS > 0),False
+realestate,1.0,OSAP SignalDoc Sign,better,Tuzel 2010 RFS,Real estate holdings,1.0,0.2393,0.2879,2.2896,0.1181,0.8814,agrees (OSAP LS > 0),False
+retConglomerate,1.0,OSAP SignalDoc Sign,better,Cohen and Lou 2012 JFE,Conglomerate return,1.0,1.0566,1.2881,2.3945,0.4655,1.6546,agrees (OSAP LS > 0),False
+roaq,1.0,OSAP SignalDoc Sign,better,"Balakrishnan, Bartov and Faurel 2010 JAE",Return on assets (qtrly),1.0,1.2403,0.5449,2.8428,0.5478,2.2112,agrees (OSAP LS > 0),False
+sfe,1.0,OSAP SignalDoc Sign,better,"Elgers, Lo and Pfeiffer 2001 AR",Earnings Forecast to price,1.0,0.574,0.7375,2.3361,,,agrees (OSAP LS > 0),False
+sinAlgo,1.0,OSAP SignalDoc Sign,better,Hong and Kacperczyk 2009 JFE,Sin Stock (selection criteria),1.0,0.217,,,,,agrees (OSAP LS > 0),False
+skew1,-1.0,OSAP SignalDoc Sign,worse,"Xing, Zhang and Zhao 2010 JFQA",Volatility smirk near the money,-1.0,0.3998,,,-0.2135,-1.2691,agrees (OSAP LS > 0),False
+std_turn,-1.0,OSAP SignalDoc Sign,worse,"Chordia, Subra, Anshuman 2001 JFE",Share turnover volatility,-1.0,0.4717,-0.5189,-0.8666,,,agrees (OSAP LS > 0),False
+tang,1.0,OSAP SignalDoc Sign,better,Hahn and Lee 2009 JF,Tangibility,1.0,0.3472,0.2406,1.7524,0.2312,0.8072,agrees (OSAP LS > 0),False
+zerotrade12M,1.0,OSAP SignalDoc Sign,better,Liu 2006 JFE,Days with zero trades,1.0,0.5728,0.3183,1.3118,0.068,0.1767,agrees (OSAP LS > 0),False
+zerotrade1M,1.0,OSAP SignalDoc Sign,better,Liu 2006 JFE,Days with zero trades,1.0,0.5428,0.2584,1.0336,0.1177,0.3103,agrees (OSAP LS > 0),False
+zerotrade6M,1.0,OSAP SignalDoc Sign,better,Liu 2006 JFE,Days with zero trades,1.0,0.5825,0.3109,1.2575,0.1243,0.3176,agrees (OSAP LS > 0),False
+AMq,1.0,quarterly/June variant of AM,better,Fama and French 1992 JF,Total assets to market (quarterly),1.0,,0.2147,0.7946,0.1029,0.2436,agrees (own spread),False
+AbnormalAccrualsPercent,,UNDOCUMENTED - excluded,unknown,"Hafzalla, Lundholm, Van Winkle 2011 AR",Percent Abnormal Accruals,1.0,,-0.3944,-4.0905,-0.142,-1.3676,n/a,False
+AccrualQuality,,UNDOCUMENTED - excluded,unknown,"Francis, LaFond, Olsson, Schipper 2005 JAE",Accrual Quality,1.0,,-0.0035,-0.0135,-0.0116,-0.0447,n/a,False
+AccrualQualityJune,,UNDOCUMENTED - excluded,unknown,"Francis, LaFond, Olsson, Schipper 2005 JAE",Accrual Quality in June,1.0,,0.0116,0.0459,-0.0444,-0.1799,n/a,False
+AssetGrowth_q,-1.0,quarterly/June variant of AssetGrowth,worse,"Cooper, Gulen and Schill 2008 JF",Asset growth quarterly,1.0,,-0.3953,-2.0142,-0.3933,-1.6666,agrees (own spread),True
+AssetLiquidityBook,,UNDOCUMENTED - excluded,unknown,Ortiz-Molina and Phillips 2014 JFQA,Asset liquidity over book assets,1.0,,0.0287,0.1771,0.0874,0.2866,n/a,False
+AssetLiquidityBookQuart,,UNDOCUMENTED - excluded,unknown,Ortiz-Molina and Phillips 2014 JFQA,Asset liquidity over book (qtrly),1.0,,,,0.0762,0.2196,n/a,False
+AssetLiquidityMarket,,UNDOCUMENTED - excluded,unknown,Ortiz-Molina and Phillips 2014 JFQA,Asset liquidity over market,1.0,,0.6981,3.916,0.4178,1.7338,n/a,False
+AssetLiquidityMarketQuart,,UNDOCUMENTED - excluded,unknown,Ortiz-Molina and Phillips 2014 JFQA,Asset liquidity over market (qtrly),1.0,,0.4086,1.9395,0.1414,0.4735,n/a,False
+AssetTurnover,1.0,OSAP SignalDoc Sign,better,Soliman 2008 AR,Asset Turnover,1.0,,0.4105,2.094,0.559,2.898,agrees (own spread),False
+AssetTurnover_q,1.0,quarterly/June variant of AssetTurnover,better,Soliman 2008 AR,Asset Turnover,1.0,,0.5728,2.445,0.4764,2.4798,agrees (own spread),False
+BMq,1.0,quarterly/June variant of BM,better,"Rosenberg, Reid, and Lanstein 1985 JPM",Book to market (quarterly),1.0,,0.5187,2.0005,-0.0515,-0.1437,agrees (own spread),False
+BetaBDLeverage,1.0,OSAP SignalDoc Sign,better,"Adrian, Etula and Muir 2014 JF",Broker-Dealer Leverage Beta,1.0,,0.3704,1.8953,0.1647,0.7551,agrees (own spread),False
+BetaDimson,1.0,same construct as Beta,better,Dimson 1979 JFE,Dimson Beta,1.0,,-0.0229,-0.1271,-0.1595,-0.426,own spread disagrees,False
+BetaSquared,-1.0,OSAP SignalDoc Sign,worse,Fama and MacBeth 1973 JPE,CAPM beta squred,-1.0,,-0.0087,-0.0265,0.0375,0.0746,agrees (own spread),False
+BookLeverageQuarterly,-1.0,quarterly/June variant of BookLeverage,worse,Fama and French 1992 JF,Book leverage (quarterly),1.0,,0.1743,0.8312,0.3051,0.9843,own spread disagrees,True
+BrandCapital,,UNDOCUMENTED - excluded,unknown,"Belo, Lin and Vitorino 2014 RED",Brand capital to assets,1.0,,0.0145,0.0633,0.1986,0.9228,n/a,False
+CBOperProfLagAT,1.0,same construct as CBOperProf,better,Ball et al. 2016 JFE,Cash-based oper prof lagged assets,1.0,,0.4817,3.2892,0.5199,2.9656,agrees (own spread),False
+CBOperProfLagAT_q,1.0,same construct as CBOperProf,better,Ball et al. 2016 JFE,Cash-based oper prof lagged assets qtrly,1.0,,0.9004,7.1853,0.5049,3.2764,agrees (own spread),False
+CFq,1.0,quarterly/June variant of CF,better,"Lakonishok, Shleifer, Vishny 1994 JF",Cash flow to market quarterly,1.0,,0.6858,4.536,0.4058,1.2178,agrees (own spread),False
+CapTurnover,1.0,OSAP SignalDoc Sign,better,Haugen and Baker 1996 JFE,Capital turnover,1.0,,0.0324,0.1828,0.3045,1.4305,agrees (own spread),False
+CapTurnover_q,1.0,quarterly/June variant of CapTurnover,better,Haugen and Baker 1996 JFE,Capital turnover (quarterly),1.0,,0.2734,1.357,0.4368,2.1102,agrees (own spread),False
+ChNCOA,,UNDOCUMENTED - excluded,unknown,Soliman 2008 AR,Change in Noncurrent Operating Assets,1.0,,-0.589,-5.2894,-0.4383,-2.8746,n/a,False
+ChNCOL,,UNDOCUMENTED - excluded,unknown,Soliman 2008 AR,Change in Noncurrent Operating Liab,1.0,,-0.2643,-2.3075,-0.2007,-1.251,n/a,False
+ChPM,1.0,OSAP SignalDoc Sign,better,Soliman 2008 AR,Change in Profit Margin,1.0,,0.1518,1.4921,0.0157,0.1001,agrees (own spread),False
+ChangeRoA,1.0,"Hou-Xue-Zhang 2020: rising ROA, high return",better,"Balakrishnan, Bartov and Faurel 2010 nan",Change in Return on assets,1.0,,0.8271,4.9687,0.0203,0.1229,agrees (own spread),False
+ChangeRoE,1.0,"Hou-Xue-Zhang 2015: rising ROE, high return",better,"Balakrishnan, Bartov and Faurel 2010 nan",Change in Return on equity,1.0,,0.7795,4.9686,0.1399,0.9629,agrees (own spread),False
+DelSTI,-1.0,OSAP SignalDoc Sign,worse,Richardson et al. 2005 JAE,Change in short-term investment,-1.0,,,,-0.0733,-0.5109,agrees (own spread),False
+DelayAcct,1.0,OSAP SignalDoc Sign,better,"Callen, Khan and Lu 2013 CAR",Accounting component of price delay,1.0,,-0.1615,-0.6232,-0.3276,-1.7181,own spread disagrees,False
+DelayNonAcct,1.0,OSAP SignalDoc Sign,better,"Callen, Khan and Lu 2013 CAR",Non-accounting component of price delay,1.0,,-0.0923,-0.4858,0.0537,0.236,own spread disagrees,False
+DivYield,1.0,OSAP SignalDoc Sign,better,"Naranjo, Nimalendran, Ryngaert 1998 JF",Dividend yield for small stocks,1.0,,,,,,own spread disagrees,False
+DivYieldAnn,1.0,same construct as DivYieldST,better,"Naranjo, Nimalendran, Ryngaert 1998 nan",Last year's dividends over price,1.0,,,,,,own spread disagrees,False
+DownsideBeta,1.0,OSAP SignalDoc Sign,better,"Ang, Chen and Xing 2006 RFS",Downside beta,1.0,,-0.1785,-0.6026,-0.0056,-0.011,own spread disagrees,False
+EBM_q,1.0,quarterly/June variant of EBM,better,"Penman, Richardson and Tuna 2007 JAR",Enterprise component of BM,1.0,,0.3029,2.9512,0.097,0.7542,agrees (own spread),False
+EPq,1.0,quarterly/June variant of EP,better,Basu 1977 JF,Earnings-to-Price Ratio,1.0,,1.1261,7.8317,0.3671,1.5982,agrees (own spread),False
+ETR,-1.0,OSAP SignalDoc Sign,worse,Abarbanell and Bushee 1998 AR,Effective Tax Rate,-1.0,,0.1104,1.4931,0.021,0.238,own spread disagrees,False
+EarningsConservatism,,UNDOCUMENTED - excluded,unknown,"Francis, LaFond, Olsson, Schipper 2004 AR",Earnings conservatism,1.0,,0.0864,1.1899,-0.0237,-0.2527,n/a,False
+EarningsPersistence,,UNDOCUMENTED - excluded,unknown,"Francis, LaFond, Olsson, Schipper 2004 AR",Earnings persistence,1.0,,-0.0006,-0.0042,0.1671,1.3719,n/a,False
+EarningsPredictability,,UNDOCUMENTED - excluded,unknown,"Francis, LaFond, Olsson, Schipper 2004 AR",Earnings Predictability,1.0,,-0.644,-3.7402,-0.8196,-4.3327,n/a,False
+EarningsSmoothness,,UNDOCUMENTED - excluded,unknown,"Francis, LaFond, Olsson, Schipper 2004 AR",Earnings Smoothness,1.0,,-0.1905,-1.33,0.1694,0.7354,n/a,False
+EarningsTimeliness,,UNDOCUMENTED - excluded,unknown,"Francis, LaFond, Olsson, Schipper 2004 AR",Earnings timeliness,1.0,,0.0524,0.6087,0.1964,1.9637,n/a,False
+EarningsValueRelevance,,UNDOCUMENTED - excluded,unknown,"Francis, LaFond, Olsson, Schipper 2004 AR",Value relevance of earnings,1.0,,0.1085,1.3241,0.1475,1.656,n/a,False
+EntMult_q,-1.0,quarterly/June variant of EntMult,worse,Loughran and Wellman 2011 JFQA,Enterprise Multiple quarterly,1.0,,-0.7894,-3.9805,-0.5516,-1.645,agrees (own spread),True
+FRbook,,UNDOCUMENTED - excluded,unknown,Franzoni and Marin 2006 JF,Pension Funding Status,1.0,,0.218,1.5492,-0.2234,-1.7921,n/a,False
+FailureProbability,-1.0,OSAP SignalDoc Sign,worse,"Campbell, Hilscher and Szilagyi 2008 JF",Failure probability,-1.0,,-0.5805,-1.9856,-0.2868,-0.6259,agrees (own spread),False
+FailureProbabilityJune,-1.0,quarterly/June variant of FailureProbability,worse,"Campbell, Hilscher and Szilagyi 2008 JF",Failure probability,1.0,,-0.2933,-1.0297,-0.0978,-0.2394,agrees (own spread),True
+ForecastDispersionLT,1.0,OSAP SignalDoc Sign,better,"Anderson, Ghysels, and Juergens 2005 RFS",Long-term forecast dispersion,1.0,,-0.1412,-0.6315,0.0539,0.1768,own spread disagrees,False
+GPlag,1.0,same construct as GP,better,Novy-Marx 2013 JFE,gross profits / total assets,1.0,,0.1509,0.8766,0.1827,0.8309,agrees (own spread),False
+GPlag_q,1.0,same construct as GP,better,Novy-Marx 2013 JFE,gross profits / total assets,1.0,,0.6691,4.0866,0.333,1.8193,agrees (own spread),False
+GrGMToGrSales,1.0,OSAP SignalDoc Sign,better,Abarbanell and Bushee 1998 AR,Gross margin growth to sales growth,1.0,,0.0961,0.9079,0.2273,1.7361,agrees (own spread),False
+GrSaleToGrReceivables,1.0,OSAP SignalDoc Sign,better,Abarbanell and Bushee 1998 AR,Change in sales vs change in receiv,1.0,,0.2103,2.5431,-0.0234,-0.2081,agrees (own spread),False
+IdioVolCAPM,-1.0,same construct as IdioVol3F,worse,Ang et al. 2006 JF,Idiosyncratic risk (CAPM),1.0,,-0.6335,-2.4909,-0.5839,-1.2607,agrees (own spread),True
+IdioVolQF,-1.0,same construct as IdioVol3F,worse,Ang et al. 2006 JF,Idiosyncratic risk (q factor),1.0,,-0.7535,-2.9062,-0.5142,-1.026,agrees (own spread),True
+IntrinsicValue,1.0,"Frankel-Lee 1998: high value/price, high return",better,Frankel and Lee 1998 JAE,Intrinsic or historical value,1.0,,0.2031,0.9357,0.4362,1.8544,agrees (own spread),False
+KZ,-1.0,OSAP SignalDoc Sign,worse,"Lamont, Polk and Saa-Requejo 2001 RFS",Kaplan Zingales index,-1.0,,-0.143,-0.8858,0.0116,0.0569,agrees (own spread),False
+KZ_q,-1.0,quarterly/June variant of KZ,worse,"Lamont, Polk and Saa-Requejo 2001 RFS",Kaplan Zingales index quarterly,1.0,,-0.3649,-1.6648,0.1086,0.5921,agrees (own spread),True
+LaborforceEfficiency,1.0,OSAP SignalDoc Sign,better,Abarbanell and Bushee 1998 AR,Laborforce efficiency,1.0,,0.0218,0.252,0.0699,0.4996,agrees (own spread),False
+Leverage_q,1.0,quarterly/June variant of Leverage,better,Bhandari 1988 JFE,Market leverage quarterly,1.0,,0.2334,0.8682,0.2669,0.6295,agrees (own spread),False
+NetDebtPrice_q,-1.0,quarterly/June variant of NetDebtPrice,worse,"Penman, Richardson and Tuna 2007 JAR",Net debt to price,1.0,,-0.3243,-1.7534,0.001,0.0033,agrees (own spread),True
+NetPayoutYield_q,1.0,quarterly/June variant of NetPayoutYield,better,Boudoukh et al. 2007 JF,Net Payout Yield quarterly,1.0,,0.9709,4.9916,0.4991,1.9969,agrees (own spread),False
+OPLeverage_q,1.0,quarterly/June variant of OPLeverage,better,Novy-Marx 2011 ROF,Operating leverage (qtrly),1.0,,0.2113,1.0362,0.3023,1.561,agrees (own spread),False
+OScore_q,-1.0,quarterly/June variant of OScore,worse,Dichev 1998 JF,O Score quarterly,1.0,,,,,,own spread disagrees,True
+OperProfLag,1.0,same construct as OperProf,better,Fama and French 2006 JFE,operating profits / book equity,1.0,,0.1574,1.1075,0.3088,1.4702,agrees (own spread),False
+OperProfLag_q,1.0,same construct as OperProf,better,Fama and French 2006 JFE,operating profits / book equity,1.0,,0.7539,5.5195,0.5172,2.0854,agrees (own spread),False
+OperProfRDLagAT,1.0,same construct as OperProfRD,better,Ball et al. 2016 JFE,Oper prof R&D adj lagged assets,1.0,,-0.0675,-0.3574,0.4258,1.6671,own spread disagrees,False
+OperProfRDLagAT_q,1.0,same construct as OperProfRD,better,Ball et al. 2016 JFE,Oper prof R&D adj lagged assets (qtrly),1.0,,0.8964,4.3717,0.7634,3.4137,agrees (own spread),False
+OrgCapNoAdj,1.0,same construct as OrgCap,better,Eisfeldt and Papanikolaou 2013 JF,Org cap w/o industry adjustment,1.0,,0.2053,1.1613,0.4061,1.6542,agrees (own spread),False
+PM,1.0,OSAP SignalDoc Sign,better,Soliman 2008 AR,Profit Margin,1.0,,-0.1834,-1.1059,0.177,0.7145,own spread disagrees,False
+PM_q,1.0,quarterly/June variant of PM,better,Soliman 2008 AR,Profit Margin,1.0,,0.4126,2.411,0.4157,1.6327,agrees (own spread),False
+PS_q,1.0,quarterly/June variant of PS,better,Piotroski 2000 JAR,Piotroski F-score,1.0,,,,,,own spread disagrees,False
+PayoutYield_q,1.0,quarterly/June variant of PayoutYield,better,Boudoukh et al. 2007 JF,Payout Yield quarterly,1.0,,1.1631,7.5352,0.6101,3.7731,agrees (own spread),False
+RD_q,1.0,quarterly/June variant of RD,better,"Chan, Lakonishok and Sougiannis 2001 JF",R&D over market cap quarterly,1.0,,,,,,own spread disagrees,False
+ResidualMomentum6m,1.0,same construct as ResidualMomentum,better,"Blitz, Huij and Martens 2011 JEmpFin",6 month residual momentum,1.0,,0.4041,2.6917,0.2674,1.309,agrees (own spread),False
+RetNOA,1.0,OSAP SignalDoc Sign,better,Soliman 2008 AR,Return on Net Operating Assets,1.0,,-0.0793,-0.6175,0.1711,1.2327,own spread disagrees,False
+RetNOA_q,1.0,quarterly/June variant of RetNOA,better,Soliman 2008 AR,Return on Net Operating Assets,1.0,,0.5726,3.7601,0.442,2.1082,agrees (own spread),False
+ReturnSkewCAPM,-1.0,same construct as ReturnSkew,worse,"Bali, Engle and Murray 2015 Book",Idiosyncratic skewness (CAPM),1.0,,-0.1024,-1.2961,0.0349,0.3073,agrees (own spread),True
+ReturnSkewQF,-1.0,same construct as ReturnSkew,worse,"Bali, Engle and Murray 2015 Book",Idiosyncratic skewness (Q model),1.0,,0.0289,0.3777,0.2442,2.0465,own spread disagrees,True
+SP_q,1.0,quarterly/June variant of SP,better,"Barbee, Mukherji and Raines 1996 FAJ",Sales-to-price quarterly,1.0,,0.6196,3.1986,0.556,1.3514,agrees (own spread),False
+Tax_q,1.0,quarterly/June variant of Tax,better,Lev and Nissim 2004 AR,Taxable income to income (qtrly),1.0,,0.2047,2.1371,0.1103,1.0359,agrees (own spread),False
+WW,1.0,OSAP SignalDoc Sign,better,Whited and Wu 2006 RFS,Whited-Wu index,1.0,,0.0723,0.2852,-0.1203,-0.3473,agrees (own spread),False
+WW_Q,1.0,same construct as WW,better,Whited and Wu 2006 RFS,Whited-Wu index,1.0,,-0.0715,-0.2538,-0.0134,-0.0375,own spread disagrees,False
+ZScore,-1.0,OSAP SignalDoc Sign,worse,Dichev 1998 JF,Altman Z-Score,-1.0,,-0.0592,-0.2822,0.0958,0.2337,agrees (own spread),False
+ZScore_q,-1.0,quarterly/June variant of ZScore,worse,Dichev 1998 JFE,Altman Z-Score quarterly,1.0,,-0.2292,-0.9564,-0.1458,-0.3782,agrees (own spread),True
+betaCC,1.0,OSAP SignalDoc Sign,better,Acharya and Pedersen 2005 JFE,Illiquidity-illiquidity beta (beta2i),1.0,,0.1029,0.7628,-0.086,-0.5704,agrees (own spread),False
+betaCR,1.0,OSAP SignalDoc Sign,better,Acharya and Pedersen 2005 JFE,Illiquidity-market return beta (beta4i),1.0,,-0.0933,-0.9627,0.0977,0.7146,own spread disagrees,False
+betaNet,1.0,OSAP SignalDoc Sign,better,Acharya and Pedersen 2005 JFE,"Net liquidity beta (betanet,p)",1.0,,0.0725,0.4523,0.086,0.3033,agrees (own spread),False
+betaRC,1.0,OSAP SignalDoc Sign,better,Acharya and Pedersen 2005 JFE,Return-market illiquidity beta,1.0,,0.129,0.5097,-0.3739,-1.3513,agrees (own spread),False
+betaRR,1.0,OSAP SignalDoc Sign,better,Acharya and Pedersen 2005 JFE,Return-market return illiquidity beta,1.0,,0.0348,0.1227,0.1445,0.3187,agrees (own spread),False
+cashdebt,,UNDOCUMENTED - excluded,unknown,Ou and Penman 1989 JAR,CF to debt,1.0,,0.0748,0.4803,0.3203,1.557,n/a,False
+cfpq,1.0,quarterly/June variant of cfp,better,"Desai, Rajgopal, Venkatachalam 2004 AR",Operating Cash flows to price quarterly,1.0,,0.881,9.4388,0.6048,3.3252,agrees (own spread),False
+currat,,UNDOCUMENTED - excluded,unknown,Ou and Penman 1989 JAR,Current Ratio,1.0,,0.0206,0.116,-0.1367,-0.4082,n/a,False
+depr,,UNDOCUMENTED - excluded,unknown,Holthausen and Larcker 1992 JAE,Depreciation to PPE,1.0,,0.3444,1.691,0.0682,0.3498,n/a,False
+fgr5yrNoLag,-1.0,same construct as fgr5yrLag,worse,La Porta 1996 JF,Long-term EPS forecast (Monthly),1.0,,-0.1472,-0.3085,-0.2621,-0.6317,agrees (own spread),True
+grcapx1y,-1.0,same construct as grcapx,worse,Anderson and Garcia-Feijoo 2006 AR,Investment growth (1 year),1.0,,-0.1394,-1.7639,-0.0456,-0.3108,agrees (own spread),True
+nanalyst,1.0,OSAP SignalDoc Sign,better,"Elgers, Lo and Pfeiffer 2001 AR",Number of analysts,1.0,,,,0.2953,1.6093,agrees (own spread),False
+pchcurrat,,UNDOCUMENTED - excluded,unknown,Ou and Penman 1989 JAR,Change in Current Ratio,1.0,,-0.0439,-0.6326,-0.1103,-1.1284,n/a,False
+pchdepr,,UNDOCUMENTED - excluded,unknown,Holthausen and Larcker 1992 JAE,Change in depreciation to PPE,1.0,,0.3122,4.0224,0.1326,1.2312,n/a,False
+pchgm_pchsale,,UNDOCUMENTED - excluded,unknown,Abarbanell and Bushee 1998 AR,Change in gross margin vs sales,1.0,,0.1804,1.7623,0.1031,0.7951,n/a,False
+pchquick,,UNDOCUMENTED - excluded,unknown,Ou and Penman 1989 JAR,Change in quick ratio,1.0,,0.0759,0.9889,-0.0905,-0.9508,n/a,False
+pchsaleinv,,UNDOCUMENTED - excluded,unknown,Ou and Penman 1989 JAR,Change in sales to inventory,1.0,,0.4091,4.7402,0.2311,1.8273,n/a,False
+quick,,UNDOCUMENTED - excluded,unknown,Ou and Penman 1989 JAR,Quick ratio,1.0,,-0.0275,-0.1889,-0.2429,-0.6872,n/a,False
+rd_sale,1.0,OSAP SignalDoc Sign,better,"Chan, Lakonishok and Sougiannis 2001 JF",R&D to sales,1.0,,-0.0074,-0.0254,0.3172,0.7312,own spread disagrees,False
+rd_sale_q,1.0,quarterly/June variant of rd_sale,better,"Chan, Lakonishok and Sougiannis 2001 JF",R&D to sales,1.0,,0.8927,1.7671,0.0938,0.2522,agrees (own spread),False
+roavol,,UNDOCUMENTED - excluded,unknown,"Francis, LaFond, Olsson, Schipper 2004 AR",RoA volatility,1.0,,-0.1657,-0.7019,-0.1053,-0.3283,n/a,False
+roic,1.0,OSAP SignalDoc Sign,better,Brown and Rowe 2007 WP,Return on invested capital,1.0,,0.284,1.8542,0.5397,2.235,agrees (own spread),False
+salecash,,UNDOCUMENTED - excluded,unknown,Ou and Penman 1989 JAR,Sales to cash ratio,1.0,,-0.034,-0.2971,0.2336,0.7224,n/a,False
+saleinv,,UNDOCUMENTED - excluded,unknown,Ou and Penman 1989 JAR,Sales to inventory,1.0,,0.3071,2.4733,0.1762,1.5361,n/a,False
+salerec,,UNDOCUMENTED - excluded,unknown,Ou and Penman 1989 JAR,Sales to receivables,1.0,,0.1182,0.7754,0.0497,0.2437,n/a,False
+secured,1.0,OSAP SignalDoc Sign,better,Valta 2016 JFQA,Secured debt,1.0,,,,,,own spread disagrees,False
+securedind,,UNDOCUMENTED - excluded,unknown,Valta 2016 JFQA,Secured debt indicator,1.0,,,,,,n/a,False
+sgr,-1.0,"Lakonishok-Shleifer-Vishny 1994: high past sales growth, low return",worse,"Lakonishok, Shleifer, Vishny 1994 JF",Annual sales growth,1.0,,-0.3291,-2.1517,-0.2767,-1.1705,agrees (own spread),True
+sgr_q,-1.0,same as sgr,worse,"Lakonishok, Shleifer, Vishny 1994 JF",Annual sales growth quarterly,1.0,,0.3948,2.359,0.0233,0.1002,own spread disagrees,True
+tang_q,1.0,quarterly/June variant of tang,better,Hahn and Lee 2009 JF,Tangibility quarterly,1.0,,0.1417,0.9101,0.0821,0.4153,agrees (own spread),False

@@ -1,0 +1,36 @@
+era,line,cagr,sharpe,maxdd,active
+R1,T3,0.0901,0.4094,-0.4901,0.0305
+R1,C5,0.0982,0.4163,-0.5537,0.0429
+R1,T3 50% + value/profit index tilt 50%,0.0913,0.4232,-0.4543,0.031
+R1,T3 50% + French high-value and high-profit portfolios 50%,0.0886,0.4108,-0.4975,0.0282
+R1,value/profit index tilt alone,0.0906,0.4093,-0.4519,0.0314
+R1,equal-weight index,0.0863,0.3657,-0.5517,0.0305
+R1,index,0.0579,0.2271,-0.5008,0.0
+X2,T3,0.1719,1.3323,-0.1557,0.0351
+X2,C5,0.1764,1.3757,-0.0956,0.0389
+X2,T3 50% + value/profit index tilt 50%,0.1617,1.2498,-0.1552,0.0264
+X2,T3 50% + French high-value and high-profit portfolios 50%,0.1429,1.103,-0.1744,0.0103
+X2,value/profit index tilt alone,0.1511,1.1387,-0.155,0.0177
+X2,equal-weight index,0.1334,0.9678,-0.1994,0.0033
+X2,index,0.132,1.0619,-0.1621,0.0
+X3,T3,0.1581,0.9085,-0.2299,0.0027
+X3,C5,0.1718,1.018,-0.1921,0.0137
+X3,T3 50% + value/profit index tilt 50%,0.1631,0.9271,-0.2496,0.0074
+X3,T3 50% + French high-value and high-profit portfolios 50%,0.1598,0.8795,-0.255,0.0056
+X3,value/profit index tilt alone,0.1658,0.8785,-0.3159,0.012
+X3,equal-weight index,0.1297,0.6816,-0.275,-0.019
+X3,index,0.1552,0.8966,-0.2358,0.0
+R2,T3,0.129,0.4827,-0.4752,0.0186
+R2,C5,0.1302,0.4948,-0.3681,0.0193
+R2,T3 50% + value/profit index tilt 50%,0.1212,0.4418,-0.4391,0.011
+R2,T3 50% + French high-value and high-profit portfolios 50%,0.1345,0.5125,-0.4339,0.0237
+R2,value/profit index tilt alone,0.1127,0.385,-0.4017,0.0034
+R2,equal-weight index,0.1177,0.3853,-0.4716,0.0109
+R2,index,0.108,0.3469,-0.4454,0.0
+R3,T3,0.1277,0.6491,-0.4898,0.025
+R3,C5,0.1317,0.6611,-0.4622,0.0291
+R3,T3 50% + value/profit index tilt 50%,0.125,0.6307,-0.4825,0.023
+R3,T3 50% + French high-value and high-profit portfolios 50%,0.121,0.6402,-0.4994,0.0174
+R3,value/profit index tilt alone,0.1215,0.5972,-0.4758,0.021
+R3,equal-weight index,0.0947,0.4504,-0.5375,-0.001
+R3,index,0.0966,0.4644,-0.532,0.0

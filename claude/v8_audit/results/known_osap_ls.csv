@@ -1,0 +1,13 @@
+signal,weight,quantile,filter,quantile_filter,n,corr,mean_mine,mean_pub
+LRreversal,EW,0.2,nan,nan,708,0.9984,0.6763,0.544
+SP,EW,0.2,nan,nan,708,0.9982,1.031,0.9149
+ShareIss1Y,EW,0.2,nan,nan,708,0.998,0.7036,0.765
+Mom12m,EW,0.1,nan,nan,708,0.9978,0.5835,0.9223
+GP,VW,0.2,nan,nan,708,0.9967,0.4342,0.4217
+High52,EW,0.3,nan,nan,708,0.993,0.2033,0.2962
+AssetGrowth,EW,0.1,nan,nan,708,0.9882,1.2261,1.0993
+InvestPPEInv,EW,0.3,nan,nan,708,0.982,0.6786,0.5821
+NOA,EW,0.1,nan,nan,708,0.9698,0.94,0.7794
+MomSeason,EW,0.1,"exchcd%in%c(1,2)",nan,708,0.7402,0.4889,0.625
+BM,EW,0.1,"exchcd%in%c(1,2)",nan,708,0.7162,1.1298,0.746
+Accruals,EW,0.1,abs(prc)>5,nan,708,0.6474,0.5369,0.4066

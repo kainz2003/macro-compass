@@ -1,0 +1,9 @@
+proxy,fit,test,corr,active,active_frozen,active_corr
+6 rules (v7),none,X2,0.4473,0.0062,0.0351,0.0844
+6 rules (v7),none,X3,0.3475,0.0169,0.0027,0.288
+distilled ridge,X3,X2,0.477,0.0222,0.0351,0.1744
+distilled ridge,X2,X3,0.4341,0.0282,0.0027,0.1878
+distilled gbm,X3,X2,0.5002,0.0396,0.0351,0.4197
+distilled gbm,X2,X3,0.4559,0.0322,0.0027,0.2043
+distilled ensemble,X3,X2,0.5032,0.0272,0.0351,0.4244
+distilled ensemble,X2,X3,0.4571,0.0308,0.0027,0.1672

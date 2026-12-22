@@ -1,0 +1,166 @@
+test,era,d_active,d_sharpe,d_maxdd
+base,R1,0.01234,0.00685,-0.06362
+cost 10 bp,R1,0.01255,0.00866,-0.06387
+cost 0 bp,R1,0.01225,0.00608,-0.06351
+delay 1 month,R1,-0.0012,-0.04711,-0.09506
+exclude 50 largest,R1,0.00313,0.04151,0.05129
+equal weight,R1,0.00315,0.00547,0.02781
+cap 5%,R1,0.01371,0.06062,0.02467
+cap 10%,R1,0.01681,0.05065,0.0093
+cap 15%,R1,0.01424,0.02252,-0.02808
+drop sector NoDur,R1,0.01433,0.00354,-0.08372
+drop sector Durbl,R1,0.00774,-0.03171,-0.0717
+drop sector Manuf,R1,0.00858,-0.01861,-0.0855
+drop sector Enrgy,R1,0.00338,-0.04123,-0.02828
+drop sector Chems,R1,0.01079,0.00631,-0.08663
+drop sector BusEq,R1,-0.00243,0.02,0.01034
+drop sector Telcm,R1,0.01414,-0.00046,-0.07804
+drop sector Utils,R1,0.01307,0.01763,-0.07351
+drop sector Shops,R1,0.00814,-0.0017,-0.05592
+drop sector Hlth,R1,0.01753,0.02126,-0.09766
+drop sector Money,R1,0.00743,-0.03981,-0.16806
+drop sector Other,R1,0.01487,0.02482,-0.08456
+drop top-10 contributors (arithmetic),R1,-0.01183,,
+drop top-10 and bottom-10,R1,0.00376,,
+drop best year,R1,0.00487,,
+share of 5y windows C5 > T3,R1,0.53211,,
+bootstrap 5%,R1,-0.02219,,
+bootstrap 95%,R1,0.04498,,
+start-date dispersion min,R1,0.00027,,
+start-date dispersion max,R1,0.01305,,
+base,X2,0.00378,0.04346,0.06002
+cost 10 bp,X2,0.00433,0.04708,0.06005
+cost 0 bp,X2,0.00355,0.04192,0.06
+delay 1 month,X2,0.02564,0.1698,0.05777
+exclude 50 largest,X2,-0.00522,0.00197,0.00795
+equal weight,X2,-0.01715,-0.10343,0.01455
+cap 5%,X2,-0.00426,-0.01211,0.03229
+cap 10%,X2,-0.00034,0.01963,0.05293
+cap 15%,X2,0.00445,0.05191,0.06002
+drop sector NoDur,X2,0.00607,0.05994,0.06669
+drop sector Durbl,X2,-0.00405,-0.03416,0.0286
+drop sector Manuf,X2,-0.01514,-0.10474,0.02074
+drop sector Enrgy,X2,0.02287,0.19714,0.06444
+drop sector Chems,X2,0.00353,0.0647,0.0666
+drop sector BusEq,X2,-0.01122,-0.04063,0.01587
+drop sector Telcm,X2,3e-05,0.03798,0.0639
+drop sector Utils,X2,-0.0134,-0.07888,0.03053
+drop sector Shops,X2,-0.00173,-0.01934,0.05752
+drop sector Hlth,X2,0.00646,0.05298,0.06909
+drop sector Money,X2,-0.00702,-0.05871,0.03468
+drop sector Other,X2,-0.0081,-0.02924,0.03846
+drop top-10 contributors (arithmetic),X2,-0.02974,,
+drop top-10 and bottom-10,X2,-0.00828,,
+drop best year,X2,-0.00447,,
+share of 5y windows C5 > T3,X2,1.0,,
+bootstrap 5%,X2,-0.02419,,
+bootstrap 95%,X2,0.03266,,
+start-date dispersion min,X2,-0.02131,,
+start-date dispersion max,X2,0.0062,,
+delay 1 days,X2,0.00377,0.03961,0.06005
+"C5 active, delay 1 days",X2,0.03965,1.37873,
+delay 2 days,X2,0.00647,0.06725,0.06115
+"C5 active, delay 2 days",X2,0.04127,1.4002,
+delay 3 days,X2,0.0074,0.06966,0.06049
+"C5 active, delay 3 days",X2,0.04191,1.40561,
+delay 4 days,X2,0.00663,0.06247,0.06027
+"C5 active, delay 4 days",X2,0.04009,1.3915,
+delay 5 days,X2,0.0058,0.05275,0.06063
+"C5 active, delay 5 days",X2,0.03872,1.38198,
+base,X3,0.01097,0.10949,0.03788
+cost 10 bp,X3,0.01113,0.1102,0.03788
+cost 0 bp,X3,0.0109,0.10919,0.03787
+delay 1 month,X3,0.01756,0.16566,-0.00827
+exclude 50 largest,X3,0.00282,0.01148,0.00608
+equal weight,X3,0.00582,0.03724,0.02144
+cap 5%,X3,0.00633,0.06325,0.03737
+cap 10%,X3,0.01133,0.10269,0.03787
+cap 15%,X3,0.01196,0.10633,0.03788
+drop sector NoDur,X3,0.00905,0.09474,0.03434
+drop sector Durbl,X3,0.01256,0.1171,0.0366
+drop sector Manuf,X3,0.01712,0.14581,0.03645
+drop sector Enrgy,X3,0.00792,0.08104,0.00341
+drop sector Chems,X3,0.01377,0.13277,0.03526
+drop sector BusEq,X3,0.00501,0.05994,0.01328
+drop sector Telcm,X3,0.01541,0.15258,0.04038
+drop sector Utils,X3,0.01915,0.15084,0.0359
+drop sector Shops,X3,0.0117,0.1229,0.03452
+drop sector Hlth,X3,0.02077,0.20508,0.03297
+drop sector Money,X3,0.00721,0.07955,-0.00748
+drop sector Other,X3,0.01231,0.13021,0.03527
+drop top-10 contributors (arithmetic),X3,-0.0192,,
+drop top-10 and bottom-10,X3,0.00238,,
+drop best year,X3,0.00349,,
+share of 5y windows C5 > T3,X3,0.77083,,
+bootstrap 5%,X3,-0.01351,,
+bootstrap 95%,X3,0.03697,,
+start-date dispersion min,X3,0.0059,,
+start-date dispersion max,X3,0.01778,,
+delay 1 days,X3,0.00958,0.10081,0.0364
+"C5 active, delay 1 days",X3,0.01702,1.03957,
+delay 2 days,X3,0.00777,0.08998,0.0378
+"C5 active, delay 2 days",X3,0.01597,1.0356,
+delay 3 days,X3,0.00756,0.0875,0.03762
+"C5 active, delay 3 days",X3,0.01554,1.031,
+delay 4 days,X3,0.00677,0.08797,0.03724
+"C5 active, delay 4 days",X3,0.01731,1.0459,
+delay 5 days,X3,0.00872,0.09789,0.0363
+"C5 active, delay 5 days",X3,0.01891,1.05453,
+base,R2,0.00069,0.01209,0.10706
+cost 10 bp,R2,0.00084,0.013,0.10686
+cost 0 bp,R2,0.00063,0.01171,0.10715
+delay 1 month,R2,-0.00223,-0.00233,0.0858
+exclude 50 largest,R2,-0.00209,-0.00081,0.04641
+equal weight,R2,-0.00091,0.0071,0.04704
+cap 5%,R2,-0.00277,-0.01267,0.08253
+cap 10%,R2,-0.00335,-0.01786,0.09701
+cap 15%,R2,-0.00172,-0.00684,0.10875
+drop sector NoDur,R2,0.00191,0.02076,0.10225
+drop sector Durbl,R2,0.00072,0.013,0.10706
+drop sector Manuf,R2,-0.00115,-0.00884,0.12209
+drop sector Enrgy,R2,0.00153,0.02582,0.09138
+drop sector Chems,R2,0.00124,0.01877,0.11533
+drop sector BusEq,R2,0.00144,0.02161,0.10978
+drop sector Telcm,R2,-0.00244,-0.01378,0.08589
+drop sector Utils,R2,-0.00133,-0.00475,0.10656
+drop sector Shops,R2,0.00251,0.0271,0.11325
+drop sector Hlth,R2,0.00153,0.01892,0.12131
+drop sector Money,R2,0.00098,0.01046,0.1063
+drop sector Other,R2,0.00074,0.01243,0.11741
+drop top-10 contributors (arithmetic),R2,-0.00865,,
+drop top-10 and bottom-10,R2,-0.00122,,
+drop best year,R2,-0.00272,,
+share of 5y windows C5 > T3,R2,0.571,,
+bootstrap 5%,R2,-0.0145,,
+bootstrap 95%,R2,0.01645,,
+start-date dispersion min,R2,0.00069,,
+start-date dispersion max,R2,0.0058,,
+base,R3,0.0041,0.01197,0.02755
+cost 10 bp,R3,0.00421,0.01276,0.02768
+cost 0 bp,R3,0.00405,0.01163,0.0275
+delay 1 month,R3,0.00555,0.0298,0.01812
+exclude 50 largest,R3,0.0041,0.01197,0.02755
+equal weight,R3,0.00402,0.0162,0.02726
+cap 5%,R3,0.0041,0.01197,0.02755
+cap 10%,R3,0.0041,0.01197,0.02755
+cap 15%,R3,0.0041,0.01197,0.02755
+drop sector NoDur,R3,0.00708,0.02864,0.02626
+drop sector Durbl,R3,0.00439,0.01146,0.03152
+drop sector Manuf,R3,0.00653,0.02432,0.02842
+drop sector Enrgy,R3,0.00242,0.00755,0.03884
+drop sector Chems,R3,0.0041,0.00989,0.02981
+drop sector BusEq,R3,-0.00055,-0.00148,0.03058
+drop sector Telcm,R3,0.00528,0.01862,0.02083
+drop sector Utils,R3,0.00164,-0.00815,0.02069
+drop sector Shops,R3,0.00386,0.00987,0.03272
+drop sector Hlth,R3,0.00175,-0.00063,0.02846
+drop sector Money,R3,0.00574,0.02776,0.02943
+drop sector Other,R3,0.00584,0.01551,0.01408
+drop top-10 contributors (arithmetic),R3,-0.00128,,
+drop top-10 and bottom-10,R3,0.00309,,
+drop best year,R3,0.00218,,
+share of 5y windows C5 > T3,R3,0.71875,,
+bootstrap 5%,R3,-0.00437,,
+bootstrap 95%,R3,0.01322,,
+start-date dispersion min,R3,0.00319,,
+start-date dispersion max,R3,0.00721,,
