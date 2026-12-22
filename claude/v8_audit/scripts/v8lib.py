@@ -28,12 +28,12 @@ def fwx(policy=None):
 def bench(u, tt, X=None):
     X = fwx() if X is None else X; w = np.where(UN[u][tt] & np.isfinite(cap[tt]) & np.isfinite(X[tt]), cap[tt], 0.); return (w * np.nan_to_num(X[tt])).sum(1) / w.sum(1)
 def ewret(u, X=None): X = FW if X is None else X; m = UN[u] & np.isfinite(X); return np.where(m.sum(1) > 50, np.where(m, X, 0).sum(1) / np.maximum(m.sum(1), 1), np.nan)
-def run(score, u, tt, q=.2, buf=.2, reb=3, wt='cap', cap_w=None, N=None, mult=None, active=None, post=None, bp=3., delay=0, keepw=False, k=None, policy=None, drop=None):
-    """drop: bool[t, slot] names excluded from the book (index unchanged)"""
+def run(score, u, tt, q=.2, buf=.2, reb=3, wt='cap', cap_w=None, N=None, mult=None, active=None, post=None, bp=3., delay=0, keepw=False, k=None, policy=None, drop=None, costf=None, off=0):
+    """drop: bool[t, slot] names excluded from the book (index unchanged). costf(t, |trade|) -> extra cost as a share of the book, on top of bp. off: rebalance month offset"""
     score = detie(score, u); X = fwx(policy); m = UN[u]; held = np.zeros(NS, bool); w = np.zeros(NS); net, trn = np.empty(len(tt)), np.empty(len(tt)); W = []; vol = tvol() if wt == 'iv' else None; SDl = lagk(score, delay) if delay else score
     for i, t in enumerate(tt):
-        cost = 0.
-        if i == 0 or months[t].month % reb == 0 or reb == 1:
+        cost = xc = 0.
+        if i == 0 or (months[t].month + off) % reb == 0 or reb == 1:
             b = np.where(m[t] & np.isfinite(cap[t]), cap[t], 0.); b /= b.sum(); s = np.where((b > 0) & np.isfinite(SDl[t]), SDl[t], -1.)
             if drop is not None: s = np.where(drop[t], -1., s)
             c = np.where(s >= 0)[0]
@@ -50,8 +50,8 @@ def run(score, u, tt, q=.2, buf=.2, reb=3, wt='cap', cap_w=None, N=None, mult=No
                 if post is not None: nw = post(t, nw, b)
                 if cap_w: j = nw > 0; nw[j] = capped(nw[j], cap_w)
                 if active is not None: nw = active[t] * nw + (1 - active[t]) * b
-                cost = np.abs(nw - w).sum(); w, held = nw, sel
-        ok = np.isfinite(X[t]); x = np.where(ok, X[t], 0.); gr = (w * x).sum() / max((w * ok).sum(), 1e-9); net[i] = gr - cost * bp / 1e4; trn[i] = cost / 2
+                cost = np.abs(nw - w).sum(); xc = costf(t, np.abs(nw - w)) if costf else 0.; w, held = nw, sel
+        ok = np.isfinite(X[t]); x = np.where(ok, X[t], 0.); gr = (w * x).sum() / max((w * ok).sum(), 1e-9); net[i] = gr - cost * bp / 1e4 - xc; trn[i] = cost / 2
         if keepw: W.append(w.copy())
         w2 = w * (1 + np.where(ok, x, gr)); n2 = np.zeros(NS); h2 = np.zeros(NS, bool); j = np.where((w2 > 0) & (NXT[t] >= 0))[0]; n2[NXT[t, j]] = w2[j]; j = np.where(held & (NXT[t] >= 0))[0]; h2[NXT[t, j]] = True; w = n2 / max(w2.sum(), 1e-9); held = h2
     return dict(net=net, bench=bench(u, tt, X), turn=trn, W=W, tt=tt)

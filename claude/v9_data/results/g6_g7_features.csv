@@ -1,0 +1,7 @@
+feature,window,start,end,coverage,ic,ic_t,buy_sell_yr,d_sharpe,d_active
+13F breadth change,all,2013-08,2025-11,0.9326,0.0028,0.2267,0.012,0.0987,0.0197
+13F breadth change,first_half,2013-08,2019-12,0.8928,0.0107,0.6409,0.0282,0.1013,0.0035
+13F breadth change,second_half,2020-01,2025-11,0.9761,-0.0055,-0.3052,-0.0049,0.0806,0.0221
+short interest / cap,all,2018-01,2025-11,0.9578,-0.0026,-0.2202,-0.0357,-0.0216,-0.0076
+short interest / cap,first_half,2018-01,2021-06,0.9382,-0.0227,-1.4469,-0.0815,-0.0362,-0.0138
+short interest / cap,second_half,2021-07,2025-11,0.9734,0.0133,0.7848,0.0005,0.0275,0.0013

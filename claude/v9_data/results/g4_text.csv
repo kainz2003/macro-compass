@@ -1,0 +1,18 @@
+item,year,n,share,right
+EX-27 present,1997,222,0.968,
+EX-27 present,1999,268,0.985,
+EX-27 present,2001,309,0.045,
+EX-27 tag NET-INCOME,1997-2001,493,0.996,
+EX-27 tag TOTAL-ASSETS,1997-2001,493,0.996,
+EX-27 tag TOTAL-REVENUES,1997-2001,493,0.824,
+EX-27 tag CGS,1997-2001,493,0.824,
+EX-27 tag PP&E,1997-2001,493,0.83,
+EX-27 operating cash flow or capex,1997-2001,493,0.0,
+2010 10-K text: ocf,2010,51,0.647,0.392
+2005 10-K text: ocf,2005,56,0.643,
+2010 10-K text: capex,2010,46,0.717,0.435
+2005 10-K text: capex,2005,56,0.464,
+2010 10-K text: assets,2010,55,0.855,0.618
+2005 10-K text: assets,2005,56,0.75,
+2010 10-K text: ni,2010,51,0.863,0.686
+2005 10-K text: ni,2005,56,0.768,

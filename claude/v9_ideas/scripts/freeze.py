@@ -1,0 +1,9 @@
+"""Apply the pre-registered freeze rule: best setting per idea among LEADs, ranked by the worst era, at most five. Combinations count under the idea that adds something to L4."""
+import pandas as pd, glob; RD9 = '/home/user/macro-compass/claude/v9_ideas/results/'
+F = pd.concat([pd.read_csv(RD9 + f'ledger_{b}.csv').assign(block=b) for b in ('t1', 't2', 't3', 't4')]); F['idea'] = F.idea.astype(str)
+def fam(r):
+    if r.idea != 'combo': return r.idea
+    c = r.config; return '12' if 'short' in c.split('/')[-1] and '% short' in c else '36' if 'own-history' in c else '21' if 'monthly' in c else '18' if 'shortfall' in c else 'cap'
+F['family'] = [fam(r) for r in F.itertuples()]; F.to_csv(RD9 + 'ledger_all.csv', index=False); G = F[(F.tier == 'LEAD') & ~F.family.isin(['ref', 'cap', 'N'])].sort_values('min_dsh', ascending=False).drop_duplicates('family').head(8); print(len(F), 'rows;', (F.tier == 'LEAD').sum(), 'leads'); print(G[['family', 'config', 'min_dsh', 'mean_dsh', 'mean_dact', 'worst_ddd']].to_string(index=False)); H = G.head(5)
+t = '# v9: frozen leads (written before confirmation)\n\nRule from PREREG.md: best LEAD per idea, ranked by the worst era, at most five. All numbers are in-sample changes against T3 at 3 bp. L4 itself scores +0.066 mean and +0.010 worst, so each lead is also compared with L4.\n\n| # | Idea | Setting | Mean change in Sharpe | Worst era | Change in active return | Worst change in drawdown |\n|---|---|---|---|---|---|---|\n' + '\n'.join(f'| F{i + 1} | {r.family} | {r.config} | {r.mean_dsh:+.3f} | {r.min_dsh:+.3f} | {r.mean_dact:+.1%} | {r.worst_ddd:+.1%} |' for i, r in enumerate(H.itertuples())) + '\n\nNo parameter changes after this commit. Confirmation runs once: `scripts/confirm.py`.\n'
+open(RD9 + '../FROZEN_LEADS.md', 'w').write(t); H.to_csv(RD9 + 'frozen.csv', index=False)

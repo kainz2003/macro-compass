@@ -1,0 +1,4 @@
+window,line,last_month_missing,drop_active,drop_sharpe,loss_active,loss_sharpe,reason_active,reason_sharpe,worst_active,worst_sharpe
+H3,T3,0.0055,0.0475,0.6562,0.048,0.6502,0.0475,0.6385,0.0487,0.6278
+H3,C5,0.0055,0.0418,0.6251,0.0427,0.6206,0.0421,0.6086,0.0431,0.5976
+H3,L4,0.0055,0.0511,0.6985,0.0517,0.6928,0.0509,0.6788,0.0519,0.6671
