@@ -17,3 +17,8 @@ Reference: v5-A (already a v5 candidate). Confirmation metric: delta Sharpe and 
 3. 3A used 112 instead of 109 rows (three decomposition lines).
 4. Unavailable: JKP, XBRL tag-level panel beyond OSAP coverage, international stock-level data.
 5. C4's logistic model starts in 2002 on R1/R3 (needs history); before that it holds fixed weights.
+
+## Correction after the first opening (written before recomputing)
+The first run (`results/confirm_v1_buggy.csv`, `verdict_v1_buggy.csv`) used an MID index in which 25% of weight, and an L500 index in which about 2%, belonged to securities that never have a recovered return (funds, ADRs, REITs and similar: 11,985 permnos). They were counted as 0% return. That understates the index and overstates every "active" figure on R3 (and slightly R2). No S&P window is affected.
+**Fix:** drop permnos that never have a return (a security-type filter that does not depend on performance) and re-rank by cap. Candidates, parameters, windows and tier rule are unchanged. R2 and R3 are therefore computed twice; the corrected run decides the tier and both are reported. 3A (which used L500) is re-run the same way.
+**Also found:** the proxy score used where frozen scores do not exist (R1-R3) has a rank correlation of only 0.44 / 0.35 with frozen T3 in X2 / X3. R1-R3 test the proxy family, not frozen v4.
