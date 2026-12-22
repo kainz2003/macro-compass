@@ -1,6 +1,6 @@
 # v9_ideas: results
 
-**Bottom line: we are near the limit of what this data can give for S&P stock picking.** 261 settings across 41 ideas produced one change that clearly adds to L4, the best rule we already had: selling index futures against half the portfolio. It lifts Sharpe and halves drawdowns, but it earns less than the market in most eras. Among long-only choices, small caps show the largest edge. Nothing is validated and nothing was activated.
+**Bottom line: we are near the limit of what this data can give for S&P stock picking.** 261 settings across 43 ideas produced one change that clearly adds to L4, the best rule we already had: selling index futures against half the portfolio. It lifts Sharpe and halves drawdowns, but it earns less than the market in most eras. Among long-only choices, small caps show the largest edge. Nothing is validated and nothing was activated.
 
 **How to read this**
 - **T3**: top 20% by v4, weighted by market cap. **L4**: 70% T3 + 30% "volatility is low for this firm". **C5**: 50% T3 + 50% gross profitability x book-to-market.
@@ -9,7 +9,7 @@
 - Costs are 3 bp unless stated.
 
 ## 1. Ideas
-All 41, with mechanism, data and era results, are in [IDEAS.md](IDEAS.md). The most important ones:
+All of them, with mechanism, data and era results, are in [IDEAS.md](IDEAS.md). The most important ones:
 
 | Idea | Change in Sharpe vs T3: 63-95 / 96-09 / 10-15 / 16-25 (IS) | Left-out era (OOS) | Verdict |
 |---|---|---|---|
