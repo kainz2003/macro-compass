@@ -1,0 +1,148 @@
+{
+ "finalists": [
+  "H v5-A + loss harvesting",
+  "G v5-A + all picked layers",
+  "A cond composite [infl] + T3 50/50",
+  "G v5-A + A cond composite [infl] + T3 50/50"
+ ],
+ "sensitivity": {
+  "T3": {
+   "dsr_active_pooled": 0.46079981121652236,
+   "active_all": 0.019892578175000373,
+   "active_ex_crises": 0.01740698636411639,
+   "d_return_vs_T3_ex_crises": 0.0,
+   "d_return_vs_T3_all": 0.0
+  },
+  "v5-A": {
+   "dsr_active_pooled": 0.670431544356205,
+   "active_all": 0.026659101009364326,
+   "active_ex_crises": 0.025007134269411677,
+   "d_return_vs_T3_ex_crises": 0.007375673841754106,
+   "d_return_vs_T3_all": 0.006016300357145291
+  },
+  "H v5-A + loss harvesting": {
+   "dsr_active_pooled": 0.6785935576505007,
+   "active_all": 0.025783178996519496,
+   "active_ex_crises": 0.02435171329929774,
+   "d_return_vs_T3_ex_crises": 0.006720252871640169,
+   "d_return_vs_T3_all": 0.005140378344300461
+  },
+  "G v5-A + all picked layers": {
+   "dsr_active_pooled": 0.6311587788745472,
+   "active_all": 0.02917987588012322,
+   "active_ex_crises": 0.02597104249152576,
+   "d_return_vs_T3_ex_crises": 0.008564056127409375,
+   "d_return_vs_T3_all": 0.009287297705122849
+  },
+  "A cond composite [infl] + T3 50/50": {
+   "dsr_active_pooled": 0.758725973324917,
+   "active_all": 0.03486409330864711,
+   "active_ex_crises": 0.026376477508620128,
+   "d_return_vs_T3_ex_crises": 0.00896949114450374,
+   "d_return_vs_T3_all": 0.014971515133646734
+  },
+  "G v5-A + A cond composite [infl] + T3 50/50": {
+   "dsr_active_pooled": 0.7294726190065026,
+   "active_all": 0.03042971054513363,
+   "active_ex_crises": 0.02553303067615665,
+   "d_return_vs_T3_ex_crises": 0.008126044312040262,
+   "d_return_vs_T3_all": 0.010537132370133252
+  }
+ },
+ "D6_index_deletion_W1": {
+  "events": 417,
+  "mean_3m_abnormal": 0.10575119639875398,
+  "t": 1.9208399814683945
+ },
+ "N_cum": 2333,
+ "placebo_medians": {
+  "seed": {
+   "P1": 99.5,
+   "P2": 1049.5
+  },
+  "active_E1": {
+   "P1": 0.007,
+   "P2": 0.0248
+  },
+  "sharpe_E1": {
+   "P1": 0.2652,
+   "P2": 0.3482
+  },
+  "maxdd_E1": {
+   "P1": -0.6169,
+   "P2": -0.5726
+  },
+  "vs_sp_E1": {
+   "P1": 0.0238,
+   "P2": 0.0416
+  },
+  "cagr_E1": {
+   "P1": 0.0695,
+   "P2": 0.0894
+  },
+  "buy_sell_E1": {
+   "P1": 0.0136,
+   "P2": 0.0445
+  },
+  "ic_E1": {
+   "P1": 0.0051,
+   "P2": 0.0073
+  },
+  "active_E2": {
+   "P1": 0.0057,
+   "P2": 0.0052
+  },
+  "sharpe_E2": {
+   "P1": 1.0044,
+   "P2": 1.0706
+  },
+  "maxdd_E2": {
+   "P1": -0.1721,
+   "P2": -0.1685
+  },
+  "vs_sp_E2": {
+   "P1": 0.0043,
+   "P2": 0.0039
+  },
+  "cagr_E2": {
+   "P1": 0.1358,
+   "P2": 0.1352
+  },
+  "buy_sell_E2": {
+   "P1": 0.0071,
+   "P2": 0.0123
+  },
+  "ic_E2": {
+   "P1": 0.0034,
+   "P2": 0.0064
+  },
+  "active_E3": {
+   "P1": -0.0023,
+   "P2": -0.0028
+  },
+  "sharpe_E3": {
+   "P1": 0.8426,
+   "P2": 0.8342
+  },
+  "maxdd_E3": {
+   "P1": -0.2607,
+   "P2": -0.2647
+  },
+  "vs_sp_E3": {
+   "P1": 0.0048,
+   "P2": 0.0043
+  },
+  "cagr_E3": {
+   "P1": 0.1536,
+   "P2": 0.1528
+  },
+  "buy_sell_E3": {
+   "P1": 0.007,
+   "P2": 0.0037
+  },
+  "ic_E3": {
+   "P1": 0.0015,
+   "P2": 0.0006
+  }
+ }
+}

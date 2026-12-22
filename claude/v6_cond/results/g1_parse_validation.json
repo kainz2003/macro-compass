@@ -1,0 +1,10 @@
+{
+ "docs": 17289,
+ "fetched": 17289,
+ "parse_rate_v1": 0.7896928682977615,
+ "parse_rate_v2": 0.9784834287697379,
+ "xbrl_overlap_n": 1359,
+ "within_5pct": 0.9234731420161884,
+ "within_25pct": 0.9514348785871964,
+ "median_ratio": 1.0
+}

@@ -1,0 +1,21 @@
+component,proxy,rank_corr_vs_xbrl_2010_15,coverage_1996_2009
+accruals,Sloan Accruals,0.368,0.959
+accruals,TotalAccruals,0.126,0.909
+accruals,PctAcc,0.464,0.927
+accruals,cfp-EP,0.393,0.838
+d_accruals,d Sloan,-0.031,0.888
+d_accruals,d TotalAccruals,0.001,0.836
+d_accruals,d cfp-EP,-0.006,0.73
+fcf_conv,cfp/EP,0.298,0.838
+issuance,-ShareIss1Y,0.695,0.968
+sh_yield,NetPayoutYield|PayoutYield,0.622,0.781
+sh_yield,PayoutYield|DivYieldAnn,0.556,0.978
+gpa,GP,0.896,0.819
+roa,roaq,0.783,0.961
+bm,BM,0.607,0.842
+capex_growth,-grcapx1y,-0.142,0.92
+capex_growth,-grcapx,0.083,0.921
+fcfy,cfp,0.461,0.927
+fcfy,CF,0.349,0.971
+cheap_x_capex_cut,composite of chosen proxies,0.034,0.798
+fcf_x_accrual_gain,composite of chosen proxies,0.009,0.836

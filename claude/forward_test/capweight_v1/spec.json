@@ -1,0 +1,16 @@
+{
+ "version": "capweight_v1",
+ "frozen_on": "2026-12-22",
+ "research_only": true,
+ "first_rebalance": "2026-12-31",
+ "lines": {
+  "T3": "frozen research-v4 score (read from picks_*.json), top quintile, 20% rank buffer, quarterly (Mar/Jun/Sep/Dec), repaired market-cap weights",
+  "v4_frozen_ew": "frozen research-v4 BUY list, equal weight, monthly",
+  "v5A": "as T3 but rules half = mean of >=4 industry-relative ranks of v4 RULES + roa; ML half = frozen v4 ML from the picks file; blend = mean of percentiles (claude/v5_engine/spec_v5.json)",
+  "benchmark": "S&P 500 total return (^SP500TR)"
+ },
+ "market_cap_repair": "implied shares outside [1/3, 3] x trailing 12m median of earlier months -> median; turnover outside [0.01, 50] x cross-sectional median -> dollar-volume implied cap",
+ "decision_rule": "no decisions before 36 monthly observations; then compare active return, IR, max drawdown vs S&P 500 TR and vs T3",
+ "watchlist_not_tracked": "v6 candidate 'A cond composite [infl] + T3 50/50' (claude/v6_cond/REPORT.md); adding it needs a new version",
+ "rule": "the spec may not be changed; a change is a new version"
+}

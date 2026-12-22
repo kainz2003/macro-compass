@@ -1,0 +1,20 @@
+series,fred_id,start,pit,months_1996_2026
+GS10,GS10,1953-04-01,market (known at t),371
+TB3MS,TB3MS,1934-01-01,market (known at t),371
+AAA,AAA,1919-01-01,market (known at t),371
+BAA,BAA,1919-01-01,market (known at t),371
+VIXCLS,VIXCLS,1990-01-02,market (known at t),371
+VXOCLS,VXOCLS,1986-01-02,market (known at t),309
+WTI,WTISPLC,1946-01-01,market (known at t),371
+TWEXB,TWEXBMTH,1973-01-01,market (known at t),288
+DTWEXBGS,DTWEXBGS,2006-01-02,market (known at t),251
+T10Y3M,T10Y3M,1982-01-04,market (known at t),371
+NFCI,NFCI,1971-01-08,market (known at t),371
+CPI,CPIAUCSL,1947-01-01,ALFRED first release from 1972-07-21,371
+INDPRO,INDPRO,1919-01-01,ALFRED first release from 1927-01-26,371
+M2,M2SL,1959-01-01,ALFRED first release from 1980-02-08,371
+ICSA,ICSA,1967-01-07,ALFRED first release from 2009-05-28,211
+UNRATE,UNRATE,1948-01-01,ALFRED first release from 1960-03-15,371
+USREC,USREC,1854-12-01,NBER dates are announced with long lags: diagnostics only (look-ahead),371
+CAPE,Shiller ie_data,1881-01-31,+1m lag; earnings are revised (some look-ahead),334
+Welch-Goyal,Goyal monthly,1871-01-31,+1m lag; revised data,0

@@ -1,0 +1,43 @@
+{
+ "tickers_with_votes": 1181,
+ "accepted_links": 1129,
+ "member_months_covered_1996_2009": 0.9811541027351568,
+ "proxy_error": {
+  "accruals": {
+   "rank_corr_vs_xbrl": 0.35261804650918255,
+   "coverage_2010_15": 0.9372312713805981
+  },
+  "d_accruals": {
+   "rank_corr_vs_xbrl": -0.0314463629561868,
+   "coverage_2010_15": 0.9277218089947588
+  },
+  "fcf_conv": {
+   "rank_corr_vs_xbrl": 0.2842359853869761,
+   "coverage_2010_15": 0.8899978030944983
+  },
+  "issuance": {
+   "rank_corr_vs_xbrl": 0.6449775464932532,
+   "coverage_2010_15": 0.9460188933873145
+  },
+  "sh_yield": {
+   "rank_corr_vs_xbrl": 0.582936998867384,
+   "coverage_2010_15": 0.757398863886012
+  },
+  "gpa": {
+   "rank_corr_vs_xbrl": 0.7560266103622391,
+   "coverage_2010_15": 0.8012742051909738
+  },
+  "cheap_x_capex_cut": {
+   "rank_corr_vs_xbrl": 0.0039099847799437615,
+   "coverage_2010_15": 0.6806013244201738
+  },
+  "fcf_x_accrual_gain": {
+   "rank_corr_vs_xbrl": 0.02464855583945247,
+   "coverage_2010_15": 0.9277218089947588
+  },
+  "roa": {
+   "rank_corr_vs_xbrl": 0.6461048687163703,
+   "coverage_2010_15": 0.9429432256849638
+  }
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "raw_caps_raw_returns": {
+  "corr": 0.4854057282884445,
+  "cagr": -0.05996437739238991,
+  "mdy_cagr": 0.11594878255334296,
+  "te": 0.27960156665786223,
+  "gate_pass": false
+ },
+ "raw_caps_repaired_returns": {
+  "corr": 0.4854057282884445,
+  "cagr": -0.05996437739238991,
+  "mdy_cagr": 0.11594878255334296,
+  "te": 0.27960156665786223,
+  "gate_pass": false
+ },
+ "dvol_weights_repaired_returns": {
+  "corr": 0.5289015972810783,
+  "cagr": 0.18362201829109237,
+  "mdy_cagr": 0.1128998351495536,
+  "te": 0.2602903727266801,
+  "gate_pass": false
+ },
+ "repaired_v2_caps_repaired_returns": {
+  "corr": 0.7771161251299594,
+  "cagr": 0.2076239776198383,
+  "mdy_cagr": 0.1128998351495536,
+  "te": 0.12442100309730206,
+  "gate_pass": false
+ },
+ "flags": {
+  "bad_returns": 10,
+  "wsh_substitutions": 10037,
+  "share_spikes": 5749,
+  "turnover_band": 20927,
+  "name_months": 473000
+ }
+}

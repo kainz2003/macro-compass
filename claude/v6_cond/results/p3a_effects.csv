@@ -1,0 +1,16 @@
+ratio,state,sector,slope_low,slope_high,spread
+GP,term,Money,0.0068,0.1912,0.1843
+PayoutYield,term,Money,0.1657,0.0193,-0.1464
+RD,infl,Durbl,0.0185,-0.0618,-0.0803
+RD,infl,Money,-0.0041,-0.0824,-0.0782
+SP,infl,Durbl,0.0514,-0.0201,-0.0715
+SP,infl,Chems,0.054,-0.0133,-0.0673
+PayoutYield,d_real,Money,0.075,0.0154,-0.0596
+BM,nfci,Telcm,0.054,-0.0055,-0.0595
+GP,term,Telcm,0.0088,0.0627,0.0539
+GP,nfci,Manuf,-0.0352,0.0178,0.0531
+GP,nfci,Telcm,0.0555,0.0028,-0.0527
+SP,infl,Telcm,0.044,-0.0087,-0.0526
+GP,nfci,NoDur,-0.0456,0.0046,0.0503
+RD,d_real,Other,-0.0746,-0.0244,0.0502
+Accruals,nfci,NoDur,0.0482,0.0,-0.0482

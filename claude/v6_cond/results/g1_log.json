@@ -1,0 +1,17 @@
+{
+ "members_1996_2009": 919,
+ "cik_resolved": 596,
+ "by_source": {
+  "P_cmap": 495,
+  "label_cik": 48,
+  "wikidata": 35,
+  "wiki_name": 18
+ },
+ "ambiguous": 5,
+ "documents": 17967,
+ "fetched": 17967,
+ "range_honoured": 0.5279122836311014,
+ "parsed": 14243,
+ "parse_rate": 0.7927311181610731,
+ "tickers_with_any": 543
+}
