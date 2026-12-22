@@ -1,0 +1,21 @@
+family,check,value,ok
+EDGAR fundamentals,share of values whose fiscal period ends on or after the as-of date,0.00012,False
+EDGAR fundamentals,median days from period end to first use,91.0,True
+EDGAR fundamentals,1st percentile of days from period end to use,21.0,True
+EDGAR fundamentals,minimum age in days of the filing used,1.0,True
+OSAP signals,GP: IC at t / IC one month later,0.0093 / 0.0086,True
+OSAP signals,BM: IC at t / IC one month later,0.0020 / 0.0033,True
+OSAP signals,CBOperProf: IC at t / IC one month later,0.0123 / 0.0113,True
+OSAP signals,roaq: IC at t / IC one month later,0.0095 / 0.0111,True
+OSAP signals,IdioVolCAPM: IC at t / IC one month later,0.0098 / 0.0063,True
+OSAP signals,BetaFP: IC at t / IC one month later,-0.0030 / -0.0020,True
+OSAP signals,Mom12m: IC at t / IC one month later,0.0082 / 0.0078,True
+OSAP signals,NetPayoutYield: IC at t / IC one month later,0.0109 / 0.0105,True
+OSAP signals,cfp: IC at t / IC one month later,0.0106 / 0.0078,True
+OSAP signals,ShareIss1Y: IC at t / IC one month later,0.0144 / 0.0148,True
+OSAP signals,PctAcc: IC at t / IC one month later,0.0033 / 0.0009,True
+OSAP signals,"GP (annual accounts): share of values changing in Jan-Mar, before 6-month lag allows December year-ends",0.026,True
+Membership,S&P members per month min / max,473 / 498,True
+Membership,members include names that later left the index (share of 1996-01 members gone by 2024-11),0.68,True
+Prices,"daily adjusted moves above 45% (unadjusted splits would show here), of all days",466 of 3251147,False
+Caps and splits,S&P firm-months where cap change and return differ by more than 40 points (split errors),0.00142,True

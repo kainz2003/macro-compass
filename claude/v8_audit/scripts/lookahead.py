@@ -1,0 +1,19 @@
+"""1.5 Lookahead checks that can be measured, one row per check -> results/lookahead_checks.csv"""
+from leads import *
+H = os.path.expanduser('~/.cache/macro-compass/hist/study/'); o = []; add = lambda f, c, v, ok: o.append(dict(family=f, check=c, value=v, ok=bool(ok)))
+p = pd.read_pickle(H + 'pit_table.pkl.gz'); d = (p.date - pd.to_datetime(p.end)).dt.days; add('EDGAR fundamentals', 'share of values whose fiscal period ends on or after the as-of date', round(float((d <= 0).mean()), 5), (d <= 0).mean() == 0); add('EDGAR fundamentals', 'median days from period end to first use', float(d.median()), d.median() > 20); add('EDGAR fundamentals', '1st percentile of days from period end to use', float(d.quantile(.01)), d.quantile(.01) > 7)
+q = pd.read_pickle(H + 'pit_more.pkl.gz'); a = q[q['item'] == '_filed_age'].value; add('EDGAR fundamentals', 'minimum age in days of the filing used', float(a.min()), a.min() >= 0)
+# timing of OSAP signals: a signal that peeks would correlate with the same-month-ahead return more than economics allows; also compare IC when the signal is used one month later
+tt = np.concatenate([ERAS[e][1] for e in DEV])
+for s in ('GP', 'BM', 'CBOperProf', 'roaq', 'IdioVolCAPM', 'BetaFP', 'Mom12m', 'NetPayoutYield', 'cfp', 'ShareIss1Y', 'PctAcc'):
+    x = S(s) if s != 'Mom12m' else rk_(sig(s), 'SP'); i0 = np.nanmean(bsic(x, 'SP', tt)[1]); i1 = np.nanmean(bsic(lagk(x, 1), 'SP', tt)[1]); add('OSAP signals', f'{s}: IC at t / IC one month later', f'{i0:.4f} / {i1:.4f}', abs(i0 - i1) < .015)
+ann = {s: np.nanmean([(np.abs(sig(s)[mi[f'{y}-{m:02d}']] - lagk(sig(s), 1)[mi[f'{y}-{m:02d}']]) > 1e-9).sum() / max(np.isfinite(sig(s)[mi[f'{y}-{m:02d}']]).sum(), 1) for y in range(1996, 2024) for m in (1, 2, 3)]) for s in ('GP',)}; add('OSAP signals', 'GP (annual accounts): share of values changing in Jan-Mar, before 6-month lag allows December year-ends', round(float(ann['GP']), 3), ann['GP'] < .1)
+m = np.array([sp[t].sum() for t in range(mi['1996-01'], mi['2024-11'])]); add('Membership', 'S&P members per month min / max', f'{m.min()} / {m.max()}', m.min() > 440)
+j = [np.isfinite(FW[t][sp[t]]).mean() for t in tt]; add('Membership', 'members include names that later left the index (share of 1996-01 members gone by 2024-11)', round(1 - len(set(slot[mi['1996-01']][sp[mi['1996-01']]]) & set(slot[mi['2024-11']][sp[mi['2024-11']]])) / sp[mi['1996-01']].sum(), 2), True)
+px = pd.read_pickle(O + '../P_jb.pkl'); r = px['adj'].pct_change(); big = (r.abs() > .45).sum().sum(); c = px['close'] if 'close' in px else None; add('Prices', 'daily adjusted moves above 45% (unadjusted splits would show here), of all days', f'{int(big)} of {int(r.notna().sum().sum())}', big / r.notna().sum().sum() < 1e-4)
+rc = np.log(np.where(NXT >= 0, np.take_along_axis(np.vstack([cap[1:], cap[-1:]]), np.maximum(NXT, 0), 1), np.nan) / cap); k = sp & np.isfinite(rc) & np.isfinite(fw); k[:mi['1996-01']] = False; add('Caps and splits', 'S&P firm-months where cap change and return differ by more than 40 points (split errors)', round(float((np.abs(np.expm1(rc[k]) - fw[k]) > .4).mean()), 5), (np.abs(np.expm1(rc[k]) - fw[k]) > .4).mean() < .003)
+F = pd.DataFrame(o); F.to_csv(RD + 'lookahead_checks.csv', index=False); print(F.to_string(index=False))
+X = []
+for e in ('R1', 'X2', 'X3', 'R2', 'R3', 'H2'):
+    u, tt = ERAS[e]; s, _ = lead('L4', u); D = run(s, u, tt, cap_w=.1, keepw=True); m = met(D); r = ref8(e)[1]; b = met(run(T3(u), u, tt, cap_w=.1)); X.append(dict(line='L4, 10% cap', era=e, cagr=m['cagr'], sharpe=m['sharpe'], maxdd=m['maxdd'], active=m['active'], d_sharpe=m['sharpe'] - r['sharpe'], d_active=m['active'] - r['active'], d_sharpe_vs_T3_10cap=m['sharpe'] - b['sharpe'], top=max(w.max() for w in D['W'])))
+X = pd.DataFrame(X); X.round(4).to_csv(RD + 'l4_capped.csv', index=False); print(X.round(3).to_string(index=False)); print('L4 current largest weights Nov 2024 in cube'); 

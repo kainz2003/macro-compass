@@ -11,7 +11,7 @@
   "ranks": "percentile inside the 12 sectors; higher is better"
  },
  "candidates": {
-  "C5": {"tier": "PAPER-TRACK CANDIDATE", "score": "0.5 * pct(T3_score) + 0.5 * pct(rank(gross profit / assets) * rank(book / market))", "weights": "market cap"},
+  "C5": {"tier": "WATCHLIST (was PAPER-TRACK CANDIDATE; changed by v8_audit)", "score": "0.5 * pct(T3_score) + 0.5 * pct(rank(gross profit / assets) * rank(book / market))", "weights": "market cap"},
   "C4": {"tier": "WATCHLIST", "score": "v5A_score", "weights": "market cap x clip(exp(1.39*(2c-1)), 0.5, 2), then 10% name cap; c = cross-sectional percentile of walk-forward logistic P(beat S&P 500 over 3 months), refit each January with a 3-month purge"},
   "C1": {"tier": "WATCHLIST", "score": "0.7 * pct(T3_score) + 0.3 * pct(rank(book / market) * rank(operating profitability))", "weights": "market cap"}
  },

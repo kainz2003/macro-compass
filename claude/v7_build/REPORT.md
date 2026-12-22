@@ -6,6 +6,8 @@ Research only. Frozen v4, the running forward test and all scheduled tasks are u
 
 **Lines.** T3 = top 20% by v4 score, market-cap weighted. v5-A = the same with return on assets added. "Active" = return minus the window's own index, per year. Confirmation windows use a proxy score, not frozen v4 (section 7).
 
+> **Corrected by v8_audit (2026-12-22).** (1) 16 signals had the wrong direction, not 5; the affected rows were re-run in `claude/v8_audit/results/ledger_RE.csv`. (2) Equal scores were ordered by rounding noise. With a fixed tie rule C5 in 1996-2009 is +4.3%/yr active and Sharpe 0.416 (was +4.6%, 0.429). (3) Missing returns counted as 0%; excluding them moves results by 0.1 point or less, except the last 12 months (C5 +6.6%, not +4.9%). (4) Stop-loss and exit rules have now been tested on valid bases. (5) **C5 is moved from PAPER-TRACK CANDIDATE to WATCHLIST**: it fell 6 points further than T3 in 1996-2009 and lost to T3 in small caps.
+
 ## 1. Bottom line
 - **One candidate passes the pre-set rule, narrowly: C5**, half T3 and half "gross profitability x book-to-market". It beat T3 in all 3 confirmation windows by +1.5, +0.1 and +0.4 points/yr. The pooled gain is +0.5 points/yr with a 90% interval of −0.5 to +1.5, so it could be zero.
 - **The inflation finding from v6 did not replicate** on 1963-95.

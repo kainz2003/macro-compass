@@ -1,0 +1,41 @@
+{
+ "version": "v8_proposal_1",
+ "status": "PROPOSAL ONLY - NOT ACTIVATED. No scheduled task, portfolio or ranking uses this file.",
+ "written_on": "2026-12-22",
+ "research_only": true,
+ "tier": "WATCHLIST (no line met the CANDIDATE rule)",
+ "universe": "S&P 500 members at the month-end",
+ "common": {
+  "T3_score": "frozen research-v4 blend percentile",
+  "book": "top 20% by score, 20% rank buffer, quarterly (Mar/Jun/Sep/Dec), market-cap weights, 3 bp per trade; share classes of one company split its market cap",
+  "ties": "scores equal to 1e-5 are ordered by market cap"
+ },
+ "lines": {
+  "L4": {
+   "score": "0.7 * pct(T3_score) + 0.3 * pct in sector of -(v - mean5) / sd5",
+   "v": "standard deviation of one month of daily CAPM residual returns",
+   "history": "v now and at 12, 24, 36, 48 months earlier; at least 3 of 5 needed, otherwise 0.5"
+  },
+  "L4_capped": {
+   "score": "as L4",
+   "weights": "market cap with a 10% name cap"
+  }
+ },
+ "concentration": "At the September 2026 rebalance uncapped L4 held about 37% in AAPL and v5-A 39%. Uncapped lines are close to a one-stock bet; the capped line is the usable version.",
+ "paper_track_proposal": {
+  "track": [
+   "L4_capped",
+   "L4"
+  ],
+  "against": [
+   "T3",
+   "C5",
+   "v5-A",
+   "S&P 500 total return",
+   "equal-weight S&P 500"
+  ],
+  "method": "separate folder, append-only monthly log; capweight_v1 is not changed",
+  "decision_rule": "none before 36 months; then active return, Sharpe and max drawdown vs T3",
+  "needs_user_approval": true
+ }
+}

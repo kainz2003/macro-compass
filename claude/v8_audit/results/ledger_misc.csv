@@ -1,0 +1,55 @@
+family,config
+proxy v4 rebuild,"6 rules (v7), fit none, test X2"
+proxy v4 rebuild,"6 rules (v7), fit none, test X3"
+proxy v4 rebuild,"distilled ridge, fit X3, test X2"
+proxy v4 rebuild,"distilled ridge, fit X2, test X3"
+proxy v4 rebuild,"distilled gbm, fit X3, test X2"
+proxy v4 rebuild,"distilled gbm, fit X2, test X3"
+proxy v4 rebuild,"distilled ensemble, fit X3, test X2"
+proxy v4 rebuild,"distilled ensemble, fit X2, test X3"
+score-quality noise,"rho 0.35, X2"
+score-quality noise,"rho 0.35, X3"
+score-quality noise,"rho 0.44, X2"
+score-quality noise,"rho 0.44, X3"
+score-quality noise,"rho 0.6, X2"
+score-quality noise,"rho 0.6, X3"
+score-quality noise,"rho 0.7, X2"
+score-quality noise,"rho 0.7, X3"
+score-quality noise,"rho 0.85, X2"
+score-quality noise,"rho 0.85, X3"
+score-quality noise,"rho 1.0, X2"
+score-quality noise,"rho 1.0, X3"
+holdout,C5 on H1
+holdout,L1 on H1
+holdout,L2 on H1
+holdout,L3 on H1
+holdout,L4 on H1
+holdout,L5 on H1
+holdout,C5 on H2
+holdout,L1 on H2
+holdout,L2 on H2
+holdout,L3 on H2
+holdout,L4 on H2
+holdout,L5 on H2
+holdout,C5 on H3
+holdout,L1 on H3
+holdout,L2 on H3
+holdout,L3 on H3
+holdout,L4 on H3
+holdout,L5 on H3
+red team,L4 as frozen
+red team,L4 opposite sign
+red team,L4 with FF3 volatility
+red team,L4 with 3-year history
+red team,plain level of volatility instead
+red team,L4 at 15% weight
+red team,L4 at 50% weight
+red team,L4 equal weight (vs T3 equal weight)
+red team,L4 delay 1 month
+red team,L4 shuffled 1
+red team,L4 shuffled 2
+red team,L4 shuffled 3
+red team,L1 as frozen
+red team,"L1 T3 only, 40 names"
+red team,L1 GP instead of cash profitability
+constraint,"L4, 10% cap"

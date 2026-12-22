@@ -1,0 +1,61 @@
+line,era,attack,d_active,d_sharpe,d_maxdd
+C1,R1,base,0.0058,0.0141,0.0217
+C1,R1,without best year,0.0001,,
+C1,R1,10 bp,0.006,0.0153,0.0217
+C1,R1,delay 1 month,-0.0007,-0.0379,-0.0231
+C1,R1,without 50 largest,-0.0052,-0.0268,0.0078
+C1,R1,equal weight,0.0001,-0.0017,0.0077
+C1,X2,base,0.0166,0.1561,0.0443
+C1,X2,without best year,0.0075,,
+C1,X2,10 bp,0.0167,0.1569,0.0442
+C1,X2,delay 1 month,0.0323,0.2248,0.0466
+C1,X2,without 50 largest,0.006,0.0476,0.0207
+C1,X2,equal weight,-0.0061,-0.0345,0.0183
+C1,X3,base,0.0227,0.1508,0.0511
+C1,X3,without best year,0.0087,,
+C1,X3,10 bp,0.0227,0.1511,0.0511
+C1,X3,delay 1 month,0.0154,0.1318,0.0169
+C1,X3,without 50 largest,0.0015,0.0273,0.023
+C1,X3,equal weight,0.006,0.0528,0.0174
+C1,R2,base,-0.0007,-0.0027,0.0849
+C1,R2,without best year,-0.0029,,
+C1,R2,10 bp,-0.0007,-0.0024,0.0847
+C1,R2,delay 1 month,-0.0014,-0.0026,0.0936
+C1,R2,without 50 largest,-0.0037,-0.0215,0.0488
+C1,R2,equal weight,0.0021,0.0134,0.0482
+C1,R3,base,-0.001,-0.0137,0.02
+C1,R3,without best year,-0.0026,,
+C1,R3,10 bp,-0.001,-0.0134,0.0201
+C1,R3,delay 1 month,-0.0005,-0.005,0.0137
+C1,R3,without 50 largest,-0.001,-0.0137,0.02
+C1,R3,equal weight,-0.0004,-0.0078,0.0195
+C4,R1,base,0.0051,0.0205,0.0148
+C4,R1,without best year,-0.0002,,
+C4,R1,10 bp,0.0047,0.0181,0.0143
+C4,R1,delay 1 month,0.0031,0.0019,-0.0408
+C4,R1,without 50 largest,-0.0122,-0.0572,0.019
+C4,R1,equal weight,-0.0007,-0.0024,0.0188
+C4,X2,base,0.0125,0.1145,0.0344
+C4,X2,without best year,0.0067,,
+C4,X2,10 bp,0.0123,0.1125,0.0341
+C4,X2,delay 1 month,0.0228,0.1891,0.0301
+C4,X2,without 50 largest,0.012,0.0585,0.0021
+C4,X2,equal weight,-0.0018,-0.0386,-0.0076
+C4,X3,base,0.0021,0.0411,0.0309
+C4,X3,without best year,-0.006,,
+C4,X3,10 bp,0.0017,0.038,0.0308
+C4,X3,delay 1 month,0.0016,0.0909,0.0192
+C4,X3,without 50 largest,0.0009,0.018,0.0066
+C4,X3,equal weight,-0.0001,0.0022,-0.0006
+C4,R2,base,0.0059,0.0392,-0.0192
+C4,R2,without best year,0.0041,,
+C4,R2,10 bp,0.0056,0.0367,-0.0196
+C4,R2,delay 1 month,0.0052,0.0372,-0.0383
+C4,R2,without 50 largest,0.0001,-0.0068,-0.0206
+C4,R2,equal weight,0.0043,0.0111,-0.0143
+C4,R3,base,0.0011,0.0494,0.0295
+C4,R3,without best year,-0.0006,,
+C4,R3,10 bp,0.0006,0.0459,0.0289
+C4,R3,delay 1 month,0.0053,0.0767,0.0288
+C4,R3,without 50 largest,0.0011,0.0494,0.0295
+C4,R3,equal weight,-0.0012,0.0438,0.03

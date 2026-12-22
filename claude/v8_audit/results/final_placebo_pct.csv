@@ -1,0 +1,71 @@
+line,placebo,window,pct
+T3,factor-matched,R1,0.78
+T3,factor-matched,X2,0.99
+T3,factor-matched,X3,0.64
+T3,factor-matched,R2,0.87
+T3,factor-matched,R3,0.97
+T3,cell-shuffled,R1,0.97
+T3,cell-shuffled,X2,0.98
+T3,cell-shuffled,X3,0.66
+T3,cell-shuffled,R2,1.0
+T3,cell-shuffled,R3,1.0
+v5-A,factor-matched,R1,0.71
+v5-A,factor-matched,X2,1.0
+v5-A,factor-matched,X3,0.83
+v5-A,factor-matched,R2,0.69
+v5-A,factor-matched,R3,0.98
+v5-A,cell-shuffled,R1,0.94
+v5-A,cell-shuffled,X2,1.0
+v5-A,cell-shuffled,X3,0.87
+v5-A,cell-shuffled,R2,0.99
+v5-A,cell-shuffled,R3,1.0
+C5,factor-matched,R1,0.97
+C5,factor-matched,X2,1.0
+C5,factor-matched,X3,0.9
+C5,factor-matched,R2,0.89
+C5,factor-matched,R3,1.0
+C5,cell-shuffled,R1,1.0
+C5,cell-shuffled,X2,0.99
+C5,cell-shuffled,X3,0.9
+C5,cell-shuffled,R2,1.0
+C5,cell-shuffled,R3,1.0
+C5 10% cap,factor-matched,R1,1.0
+C5 10% cap,factor-matched,X2,0.99
+C5 10% cap,factor-matched,X3,0.78
+C5 10% cap,factor-matched,R2,0.95
+C5 10% cap,factor-matched,R3,1.0
+C5 10% cap,cell-shuffled,R1,1.0
+C5 10% cap,cell-shuffled,X2,0.97
+C5 10% cap,cell-shuffled,X3,0.85
+C5 10% cap,cell-shuffled,R2,1.0
+C5 10% cap,cell-shuffled,R3,1.0
+v4 proxy,factor-matched,R1,0.78
+v4 proxy,factor-matched,X2,0.57
+v4 proxy,factor-matched,X3,0.92
+v4 proxy,factor-matched,R2,0.87
+v4 proxy,factor-matched,R3,0.97
+v4 proxy,cell-shuffled,R1,0.97
+v4 proxy,cell-shuffled,X2,0.58
+v4 proxy,cell-shuffled,X3,0.94
+v4 proxy,cell-shuffled,R2,1.0
+v4 proxy,cell-shuffled,R3,1.0
+L4,factor-matched,R1,0.9
+L4,factor-matched,X2,1.0
+L4,factor-matched,X3,0.99
+L4,factor-matched,R2,0.94
+L4,factor-matched,R3,0.96
+L4,cell-shuffled,R1,1.0
+L4,cell-shuffled,X2,1.0
+L4,cell-shuffled,X3,0.98
+L4,cell-shuffled,R2,1.0
+L4,cell-shuffled,R3,1.0
+L1,factor-matched,R1,1.0
+L1,factor-matched,X2,1.0
+L1,factor-matched,X3,0.94
+L1,factor-matched,R2,0.95
+L1,factor-matched,R3,1.0
+L1,cell-shuffled,R1,1.0
+L1,cell-shuffled,X2,1.0
+L1,cell-shuffled,X3,0.96
+L1,cell-shuffled,R2,1.0
+L1,cell-shuffled,R3,1.0

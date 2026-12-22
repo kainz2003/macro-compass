@@ -1,0 +1,61 @@
+attack,era,d_sharpe,d_active,d_maxdd,ex_best_year
+L4 as frozen,R1,0.0495,0.0075,0.0026,0.004
+L4 as frozen,X2,0.1232,0.0126,0.0435,-0.0
+L4 as frozen,X3,0.1289,0.0285,0.053,0.0157
+L4 as frozen,H2,0.0404,0.0042,0.0302,0.0028
+L4 opposite sign,R1,-0.1116,-0.0154,-0.0298,-0.0231
+L4 opposite sign,X2,-0.0669,-0.0092,-0.0053,-0.0189
+L4 opposite sign,X3,0.0813,0.0189,0.0245,0.0086
+L4 opposite sign,H2,-0.0036,0.0002,0.0235,-0.0012
+L4 with FF3 volatility,R1,0.0251,0.0066,-0.0032,0.0035
+L4 with FF3 volatility,X2,0.1095,0.0164,0.039,0.0048
+L4 with FF3 volatility,X3,0.035,0.0154,0.0159,0.0048
+L4 with FF3 volatility,H2,0.0294,0.0022,0.0202,0.0011
+L4 with 3-year history,R1,0.0085,0.0019,0.0293,-0.0014
+L4 with 3-year history,X2,0.0558,0.0022,0.0143,-0.0088
+L4 with 3-year history,X3,-0.019,0.0027,0.0173,-0.0048
+L4 with 3-year history,H2,0.0446,0.0062,0.032,0.004
+plain level of volatility instead,R1,-0.1047,-0.0171,0.0354,-0.0237
+plain level of volatility instead,X2,0.0182,-0.007,0.0266,-0.0198
+plain level of volatility instead,X3,0.0399,0.0015,0.0155,-0.0056
+plain level of volatility instead,H2,0.0556,-0.0022,0.04,-0.0035
+L4 at 15% weight,R1,-0.004,-0.001,-0.0142,-0.0033
+L4 at 15% weight,X2,0.0789,0.0121,0.0054,0.0063
+L4 at 15% weight,X3,0.028,0.012,0.0405,-0.0032
+L4 at 15% weight,H2,0.0123,0.0013,-0.0082,0.0007
+L4 at 50% weight,R1,-0.041,-0.0045,0.021,-0.0143
+L4 at 50% weight,X2,0.2143,0.0202,0.0622,0.0052
+L4 at 50% weight,X3,-0.0117,0.0075,0.0152,-0.0076
+L4 at 50% weight,H2,0.0339,0.0018,0.015,0.0004
+L4 equal weight (vs T3 equal weight),R1,-0.0051,-0.0016,0.0069,-0.0041
+L4 equal weight (vs T3 equal weight),X2,-0.0161,-0.0065,0.0082,-0.0119
+L4 equal weight (vs T3 equal weight),X3,-0.001,-0.0049,0.0198,-0.008
+L4 equal weight (vs T3 equal weight),H2,0.0276,0.0023,0.021,0.0014
+L4 delay 1 month,R1,0.0519,0.0088,-0.0106,0.0028
+L4 delay 1 month,X2,0.3081,0.0381,0.0616,0.028
+L4 delay 1 month,X3,0.0768,0.0156,-0.0063,0.006
+L4 delay 1 month,H2,0.0562,0.0071,0.0192,0.0052
+L4 shuffled 1,R1,-0.0237,-0.0033,0.0139,-0.0078
+L4 shuffled 1,X2,0.1814,0.0205,0.0321,0.005
+L4 shuffled 1,X3,0.1094,0.0241,0.0414,0.0123
+L4 shuffled 1,H2,-0.0085,-0.0028,0.0242,-0.0046
+L4 shuffled 2,R1,-0.1111,-0.0166,-0.0122,-0.021
+L4 shuffled 2,X2,0.1049,0.0083,0.0482,0.0016
+L4 shuffled 2,X3,0.0647,0.0199,-0.0027,0.0087
+L4 shuffled 2,H2,0.0084,0.0004,-0.0044,-0.0005
+L4 shuffled 3,R1,-0.0556,-0.0073,-0.0082,-0.0101
+L4 shuffled 3,X2,-0.0442,-0.0049,-0.0004,-0.0155
+L4 shuffled 3,X3,-0.0063,0.0031,-0.0013,-0.0073
+L4 shuffled 3,H2,0.016,0.0024,0.0255,0.0006
+L1 as frozen,R1,0.1349,0.0437,-0.0217,0.0273
+L1 as frozen,X2,0.1241,0.0296,0.0114,0.0235
+L1 as frozen,X3,0.1132,0.0198,0.0057,0.0093
+L1 as frozen,H2,0.1163,0.0163,0.0684,0.0138
+"L1 T3 only, 40 names",R1,-0.0484,0.0109,-0.1859,-0.0154
+"L1 T3 only, 40 names",X2,-0.1125,-0.0008,-0.0045,-0.0082
+"L1 T3 only, 40 names",X3,-0.0167,0.0009,-0.0156,-0.0045
+"L1 T3 only, 40 names",H2,0.0639,0.0207,0.0023,0.017
+L1 GP instead of cash profitability,R1,0.1189,0.0407,-0.0479,0.0234
+L1 GP instead of cash profitability,X2,-0.0409,0.0139,0.0054,0.0017
+L1 GP instead of cash profitability,X3,-0.0252,-0.0048,0.0177,-0.0127
+L1 GP instead of cash profitability,H2,0.0948,0.0137,0.0183,0.0114
