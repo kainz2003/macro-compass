@@ -1,29 +1,29 @@
 window,signal,split,d_ic
-1963-95,roaq,real-asset sectors,0.0108
-1963-95,roaq,other sectors,0.0081
-1963-95,roaq,rates rising,0.0369
-1963-95,roaq,rates falling,-0.0069
-1963-95,roaq,pricing power (GP above median),-0.0018
+1963-95,roaq,real-asset sectors,0.0092
+1963-95,roaq,other sectors,0.0098
+1963-95,roaq,rates rising,0.038
+1963-95,roaq,rates falling,-0.0054
+1963-95,roaq,pricing power (GP above median),-0.0008
 1996-2024,roaq,real-asset sectors,-0.042
 1996-2024,roaq,other sectors,0.0281
 1996-2024,roaq,rates rising,0.0067
 1996-2024,roaq,rates falling,
 1996-2024,roaq,pricing power (GP above median),0.0197
-1963-95,EP,real-asset sectors,0.0281
-1963-95,EP,other sectors,-0.0055
-1963-95,EP,rates rising,-0.0048
-1963-95,EP,rates falling,-0.011
-1963-95,EP,pricing power (GP above median),0.0028
+1963-95,EP,real-asset sectors,0.0256
+1963-95,EP,other sectors,-0.0068
+1963-95,EP,rates rising,-0.009
+1963-95,EP,rates falling,-0.0123
+1963-95,EP,pricing power (GP above median),0.0023
 1996-2024,EP,real-asset sectors,0.0159
 1996-2024,EP,other sectors,-0.0081
 1996-2024,EP,rates rising,-0.0054
 1996-2024,EP,rates falling,
 1996-2024,EP,pricing power (GP above median),-0.0025
-1963-95,sgr,real-asset sectors,0.0135
-1963-95,sgr,other sectors,0.0131
-1963-95,sgr,rates rising,0.0112
-1963-95,sgr,rates falling,0.0369
-1963-95,sgr,pricing power (GP above median),0.0109
+1963-95,sgr,real-asset sectors,0.0128
+1963-95,sgr,other sectors,0.0128
+1963-95,sgr,rates rising,0.0116
+1963-95,sgr,rates falling,0.0361
+1963-95,sgr,pricing power (GP above median),0.0084
 1996-2024,sgr,real-asset sectors,0.0314
 1996-2024,sgr,other sectors,0.0242
 1996-2024,sgr,rates rising,0.0416

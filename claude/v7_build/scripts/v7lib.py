@@ -5,6 +5,9 @@ O = '/tmp/claude-0/s/649389484484/scratchpad/v7/'; O6 = O + '../v6/'; RD = '/hom
 SECT = ['NoDur', 'Durbl', 'Manuf', 'Enrgy', 'Chems', 'BusEq', 'Telcm', 'Utils', 'Shops', 'Hlth', 'Money', 'Other']
 z = np.load(O + 'cube.npz'); slot, sp, rk, cap, fw, rt, indg, permno = (z[k] for k in ('slot', 'sp', 'rk', 'cap', 'fw', 'rt', 'indg', 'permno')); months = pd.PeriodIndex(z['months'], freq='M')
 NT, NS = slot.shape; NAMES = json.load(open(O + 'signames.json')); SIG = np.load(O + 'sig.npy', mmap_mode='r'); g = slot >= 0
+if os.environ.get('V7_ELIG', '1') == '1':                                               # drop securities that never have a return (funds, ADRs, REITs); re-rank by cap. S&P members unaffected
+    _R = np.load(O + 'crsp_rec.npz'); _e = np.isfinite(_R['ret']).sum(0 if _R['ret'].shape[1] == len(_R['permno']) else 1) > 0; _ok = np.isin(slot, _R['permno'].astype(slot.dtype)) if False else (g & _e[np.searchsorted(_R['permno'], permno)][np.maximum(slot, 0)])
+    rk = np.array(rk); _c = np.where(_ok, np.nan_to_num(cap, nan=-1.), -2.); rk = np.where(_ok & (_c > 0), (-_c).argsort(1, kind='stable').argsort(1, kind='stable') + 1, 10 ** 6).astype(np.int64)
 ST = pd.read_pickle(O + 'states.pkl').reindex(months); rf = ST['rf'].shift(-1).fillna(0).values; mi = {str(m): i for i, m in enumerate(months)}
 def tr(a, b): return np.arange(mi[a], min(mi[b], NT - 1) + 1)
 ERAS = {'X2': ('SP', tr('2010-07', '2015-12')), 'X3': ('SP', tr('2016-01', '2024-11')), 'R1': ('SP', tr('1996-01', '2009-12')), 'R2': ('L5', tr('1963-07', '1995-12')), 'R3': ('MID', tr('1996-01', '2024-11')), 'R4': ('SP', tr('2024-12', '2025-11'))}

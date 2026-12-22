@@ -1,5 +1,11 @@
 # v6_cond: new clean windows and a conditional-edge search
 
+> **Correction (2026-12-22, from v7_build).** Two claims below are wrong.
+> 1. 1996-2009 used defective market caps. With repaired caps, T3 is +3.0%/yr vs the S&P 500 with a −49% max drawdown (not +4.1% and −56%), v5-A is +2.7% and −46% (not +4.2% and −62%), and the index drawdown is −50%.
+> 2. CAPE weighting did not "halve max drawdown in every window". In 2010-26 it was −18% vs −25%, and at matched volatility the benefit disappears.
+>
+> The inflation finding also did not replicate on 1963-95. See `claude/v7_build/REPORT.md`.
+
 Research only; frozen v4 is unchanged. The plan was pre-registered in `PREREG.md` (156 configs). 152 were run. The full ledger is `trials.csv`, and the scripts are in `scripts/`.
 
 ## 1. Data gaps

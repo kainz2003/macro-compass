@@ -1,0 +1,25 @@
+{
+ "version": "v7_proposal_1",
+ "status": "PROPOSAL ONLY - NOT ACTIVATED. No scheduled task, portfolio or ranking uses this file.",
+ "written_on": "2026-12-22",
+ "research_only": true,
+ "universe": "S&P 500 members at the month-end",
+ "common": {
+  "T3_score": "frozen research-v4 blend percentile",
+  "v5A_score": "claude/v5_engine/spec_v5.json",
+  "book": "top 20% by score, 20% rank buffer, quarterly (Mar/Jun/Sep/Dec), market-cap weights with the capweight_v1 cap repair, 3 bp per trade",
+  "ranks": "percentile inside the 12 sectors; higher is better"
+ },
+ "candidates": {
+  "C5": {"tier": "PAPER-TRACK CANDIDATE", "score": "0.5 * pct(T3_score) + 0.5 * pct(rank(gross profit / assets) * rank(book / market))", "weights": "market cap"},
+  "C4": {"tier": "WATCHLIST", "score": "v5A_score", "weights": "market cap x clip(exp(1.39*(2c-1)), 0.5, 2), then 10% name cap; c = cross-sectional percentile of walk-forward logistic P(beat S&P 500 over 3 months), refit each January with a 3-month purge"},
+  "C1": {"tier": "WATCHLIST", "score": "0.7 * pct(T3_score) + 0.3 * pct(rank(book / market) * rank(operating profitability))", "weights": "market cap"}
+ },
+ "paper_track_proposal": {
+  "track": ["C5", "C4", "C1"],
+  "against": ["T3", "v5-A", "S&P 500 total return"],
+  "method": "separate version folder next to capweight_v1; append-only monthly log; the existing capweight_v1 test is not changed",
+  "decision_rule": "none before 36 months; then active return, Sharpe and max drawdown vs T3",
+  "needs_user_approval": true
+ }
+}

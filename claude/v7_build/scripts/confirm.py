@@ -44,7 +44,7 @@ if __name__ == '__main__':
                 D = run(s, u, tt, **kw); m = met(D); bs, ic = bsic(s, u, tt); ser[n, e] = (D['net'], D['bench'], tt); base = m if n == 'T3' else base; w = dict(line=n, window=e, **m, buy_sell=bs, ic=ic, d_active=m['active'] - base['active'], d_sharpe=m['sharpe'] - base['sharpe'], d_maxdd=m['maxdd'] - base['maxdd'])
                 if n != 'T3': p, lo, hi = boot(D['net'], ser['T3', e][0], f_sh); w |= dict(ds_lo=lo, ds_hi=hi)
                 rows.append(w)
-            b = ser['T3', e][1]; rows.append(dict(line='index (cap-weighted)', window=e, **met(dict(net=b, bench=b * 0, turn=b * 0, tt=tt)))); ew = ewret(u)[tt]; rows.append(dict(line='index (equal weight)', window=e, **met(dict(net=ew, bench=b, turn=b * 0, tt=tt))))
+            b = ser['T3', e][1]; rows.append(dict(line='index (cap-weighted)', window=e, **met(dict(net=b, bench=b * 0, turn=b * 0, tt=tt)))); ew = np.nan_to_num(ewret(u)[tt]); rows.append(dict(line='index (equal weight)', window=e, **met(dict(net=ew, bench=b, turn=b * 0, tt=tt))))
     F = pd.DataFrame(rows); F.to_csv(RD + 'confirm.csv', index=False); pickle.dump(ser, open(O + 'confirm_ser.pkl', 'wb'))
     print(F[F.window.isin(['R1', 'R2', 'R3', 'R4'])][['window', 'line', 'cagr', 'sharpe', 'maxdd', 'active', 'ir', 'buy_sell', 'd_active', 'd_sharpe', 'ds_lo', 'ds_hi', 'd_maxdd']].round(3).to_string(index=False)); V = []
     for n in ('v5-A', 'C1', 'C2', 'C3', 'C4', 'C5'):
