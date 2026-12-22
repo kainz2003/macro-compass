@@ -1,0 +1,1 @@
+Order: `placebo.py`, `t1.py`, `t2.py`, `t3.py`, `t4.py`, `smid.py` (big and small cube), `ablate.py`, `freeze.py`, `confirm.py`, `redteam.py`, `extra.py`, `ideas_table.py`. Needs the v7/v8 caches in scratch and `L` set to that folder.

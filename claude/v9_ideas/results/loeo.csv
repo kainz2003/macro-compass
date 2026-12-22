@@ -1,0 +1,21 @@
+left_out,chosen,d_sharpe,d_active,d_maxdd,family
+E1,"L4, 75% short index, 0.2% cost",0.1679,-0.0376,0.3956,12
+E2,"L4, 75% short index, 0.2% cost",0.3385,-0.0214,0.3662,12
+E3,"L4 monthly look, 50% short",0.2713,-0.0596,0.1104,12
+E4,"L4, 75% short index, 0.2% cost",-0.0634,-0.0861,0.1319,12
+E1,"L4, monthly look, sell only 20% below the cut",0.0211,0.0037,0.0298,21
+E2,L4 monthly look / shortfall,0.0393,-0.0005,0.0336,21
+E3,"L4 monthly look, 10% cap",0.0363,0.0035,0.0338,21
+E4,"L4 monthly look, 10% cap",0.1293,0.0181,0.0352,21
+E1,L4 + own-history all8 / shortfall,0.0339,0.0041,0.0307,36
+E2,L4 + own-history all8 / shortfall,0.0636,0.0056,0.0434,36
+E3,L4 80% + own-history all8 20%,0.1303,0.0152,0.0449,36
+E4,L4 + own-history all8 / shortfall,0.0304,0.0015,0.0342,36
+E1,"L4, weight / expected shortfall",0.0154,0.0014,0.0329,18
+E2,"L4, weight / expected shortfall",0.0195,-0.0039,0.0372,18
+E3,"L4 / shortfall, 10% cap",0.1873,0.0099,0.057,18
+E4,"L4, weight / expected shortfall",0.0398,0.002,0.0636,18
+E1,"T3, list shrinks with score dispersion ^2",-0.0081,-0.0002,-0.0096,2
+E2,"L4, list shrinks with return dispersion ^1",0.0481,0.0103,-0.0013,2
+E3,"L4, list shrinks with return dispersion ^2",0.0594,0.0014,0.0311,2
+E4,"T3, list shrinks with score dispersion ^2",-0.0353,-0.0035,0.0125,2

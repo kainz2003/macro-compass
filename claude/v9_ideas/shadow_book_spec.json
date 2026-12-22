@@ -1,0 +1,60 @@
+{
+ "status": "PROPOSAL ONLY - NOT ACTIVATED. No real money, no scheduled task.",
+ "universe": "S&P 500 members at each month end",
+ "cost_bp_per_side": 3,
+ "stress_bp": 10,
+ "review_months": 36,
+ "variants": [
+  {
+   "id": "IDX",
+   "rule": "cap-weighted S&P 500",
+   "role": "control"
+  },
+  {
+   "id": "T3",
+   "rule": "top 20% by frozen v4, cap-weighted, quarterly, 20% rank buffer"
+  },
+  {
+   "id": "L4C",
+   "rule": "0.7 T3 + 0.3 rank in sector of (idiosyncratic volatility vs own 5 yearly readings, low is good), 10% cap"
+  },
+  {
+   "id": "C5",
+   "rule": "0.5 T3 + 0.5 rank in sector (gross profitability rank x book-to-market rank)"
+  },
+  {
+   "id": "F1",
+   "rule": "L4 with monthly review, plus index futures sold for 50% of value",
+   "note": "needs shorting; judge on Sharpe and drawdown, not return"
+  },
+  {
+   "id": "F3",
+   "rule": "0.8 L4 + 0.2 rank of mean own-history rank (BM, EP, SP, cash yield, GP, cash profitability, -asset growth, -turnover); weight = cap / mean of worst 3 of last 36 monthly returns"
+  },
+  {
+   "id": "F4",
+   "rule": "L4; weight = cap / mean of worst 3 of last 36 monthly returns"
+  }
+ ],
+ "attention": {
+  "method": "Thompson sampling on monthly active return",
+  "prior": "mean 0, sd 2%/yr for every variant except IDX",
+  "noise": "variant's own trailing active volatility, floor 3%/yr",
+  "use": "share of research time only; every variant is recorded every month",
+  "minimum_share": 0.05,
+  "start_after_months": 12
+ },
+ "early_stop": {
+  "earliest_month": 18,
+  "drop_if": "posterior P(active>0) < 0.10, or value relative to IDX down more than 12 points from its peak (F1: own drawdown worse than 25%)",
+  "never": "no early promotion"
+ },
+ "review": {
+  "promote_to_discussion_if": [
+   "active > 0 after 10 bp",
+   "Sharpe above IDX and above T3",
+   "no parameter change since start"
+  ],
+  "power": "at a true information ratio of 0.5, 36 months gives an expected t of 0.87, so a pass is weak evidence"
+ }
+}

@@ -1,0 +1,8 @@
+line,alpha_vs_index,t_index,alpha_vs_T3,t_T3,alpha_vs_L4,t_L4,best_of_trials_t
+L4 itself,0.0295,5.3053,0.0127,3.3627,0.0,0.0,3.7205
+C5 itself,0.0294,3.9976,0.0196,2.7892,0.0168,2.3682,3.7205
+"L4 monthly look, 50% short",0.0329,5.7659,0.0172,4.0368,0.009,2.5218,3.7205
+"L4 monthly look, 10% cap",0.0346,6.6715,0.0209,5.2298,0.0147,4.0286,3.7205
+L4 + own-history all8 / shortfall,0.0321,5.0874,0.0169,3.2801,0.0077,1.7445,3.7205
+"L4, weight / expected shortfall",0.0288,4.713,0.0117,2.6029,-0.0004,-0.1563,3.7205
+"T3, list shrinks with return dispersion ^2",0.0284,4.3469,0.0114,2.2411,0.0092,1.6642,3.7205

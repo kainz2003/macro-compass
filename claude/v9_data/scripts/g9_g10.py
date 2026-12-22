@@ -18,6 +18,7 @@ def yh(x):
     try: j = requests.get(f'https://query1.finance.yahoo.com/v8/finance/chart/{t}?period1={a - 864000}&period2={a + 864000}&interval=1d', headers={'User-Agent': 'Mozilla/5.0'}, timeout=30).json()['chart']['result'][0]; c = pd.Series(j['indicators']['adjclose'][0]['adjclose'], pd.to_datetime(j['timestamp'], unit='s').normalize()); return float(c.pct_change(fill_method=None).get(pd.Timestamp(x[0]), np.nan))
     except Exception: return np.nan
 with ThreadPoolExecutor(6) as ex: M['yahoo'] = list(ex.map(yh, M[['date', 'ticker']].values.tolist()))
+M.loc[M.ticker.str.contains('-') & ((M.yahoo - M.move).abs() > .02), 'yahoo'] = np.nan      # recycled ticker: a different company today
 M['status'] = np.where(((M.second_source.astype(float) - M.move).abs() < .02) | ((M.yahoo - M.move).abs() < .02), 'verified', np.where(M.yahoo.isna() & M.second_source.isna(), 'no second source', 'disagrees')); M.to_csv(RDD + 'g10_big_moves.csv', index=False); print(M.status.value_counts().to_dict()); print(M.tail(8).to_string(index=False)); out = []
 def met(x): x = x.dropna(); return x.mean() / x.std() * 12 ** .5
 for u in ('nikkei225', 'eurostoxx50', 'hsi', 'sp500'):

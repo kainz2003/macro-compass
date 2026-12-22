@@ -3,7 +3,7 @@ import sys; sys.path.insert(0, '/home/user/macro-compass/claude/v8_audit/scripts
 from leads import *; import polars as pl
 RD9 = '/home/user/macro-compass/claude/v9_ideas/results/'; O9 = O8 + '../v9/' + ('small_' if os.environ.get('V7_DIR') else ''); BIG = '/tmp/claude-0/s/649389484484/scratchpad/v7/'
 ERAS |= dict(E1=ERAS['R2'], E2=ERAS['R1'], E3=ERAS['X2'], E4=('SP', tr('2016-01', '2025-11'))) if not os.environ.get('V7_DIR') else {}
-EE = ('E1', 'E2', 'E3', 'E4'); LINES = ('T3', 'L4', 'C5'); T96 = mi['1996-01']; MEM = {}
+EE = ('E1', 'E2', 'E3', 'E4'); LINES = ('T3', 'L4', 'C5'); HALF = []; T96 = mi['1996-01']; MEM = {}
 def raw(n):
     if n in NAMES: return sig(n)
     p = O8 + f'x_{n}.npy'
@@ -15,7 +15,8 @@ def memo(f):
         if k not in MEM:
             p = O9 + '_'.join(map(str, k)) + '.npy'
             if os.path.exists(p): MEM[k] = np.load(p)
-            else: MEM[k] = np.asarray(f(*a)); np.save(p, MEM[k])
+            else:
+                assert not HALF, ('would cache a partial universe', k); MEM[k] = np.asarray(f(*a)); np.save(p, MEM[k])
         return MEM[k]
     return w
 @memo
@@ -46,7 +47,7 @@ def trail(x, k, mn=24, f='mean'): return getattr(pd.Series(x).rolling(k, min_per
 def books(n, N=None):        # active return of a line at list size N, top 500 before 1996 and S&P after
     p = O9 + f'bk_{n}_{N}.npy'
     if os.path.exists(p): return np.load(p)
-    o = np.full(NT, np.nan)
+    assert not HALF; o = np.full(NT, np.nan)
     for u, tt in (('L5', np.arange(mi['1963-07'], T96)), ('SP', np.arange(T96, mi['2025-11'] + 1))): D = run(line(n, u), u, tt, N=N) if N else run(line(n, u), u, tt); o[tt] = D['net'] - D['bench']
     np.save(p, o); return o
 REFM = {}

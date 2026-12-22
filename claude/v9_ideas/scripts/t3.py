@@ -3,8 +3,9 @@ from v9lib import *; from t2 import hist, JOBS as _J; _J.clear() if _J is JOBS e
 import v9lib; v9lib.JOBS.clear()
 mixd = lambda Ds: dict(net=np.mean([D['net'] for D in Ds], 0), bench=Ds[0]['bench'], turn=np.mean([D['turn'] for D in Ds], 0), W=[], tt=Ds[0]['tt']); cus = lambda f: (None, dict(custom=f)); GN = (10, 20, 30, 50, 75, 100, 150)
 te = lambda n, N: trail(books(n, N), 36, 12, 'std') * 12 ** .5
+@memo
 def insec(n, u): s = np.asarray(line(n, u), float); o = np.full(slot.shape, np.nan); return np.stack([pd.Series(np.where(UN[u][t], -s[t], np.nan)).groupby(np.maximum(SEC[t], 0)).rank(method='first').values if UN[u][t].any() else o[t] for t in range(NT)])
-for k in (1, 2, 3, 5): add(6, f'top {k} per sector', 'sector top-k', lambda u, e, k=k: (line('T3', u) + (insec('T3', u) <= k), dict(N=np.array([max(1, (insec('T3', u)[t] <= k).sum()) for t in range(NT)]), buf=0.)))
+for k in (1, 2, 3, 5): add(6, f'top {k} per sector', 'sector top-k', lambda u, e, k=k: (line('T3', u) + (insec('T3', u) <= k), dict(N=np.maximum((insec('T3', u) <= k).sum(1), 1), buf=0.)))
 for tg in (.03, .04, .06): add(7, f'list size for {tg:.0%} tracking error', 'tracking error list', lambda u, e, tg=tg: (line('T3', u), dict(N=np.array(GN)[np.nan_to_num(np.abs(np.stack([te('T3', N) for N in GN]) - tg), nan=9).argmin(0)])))
 vix = lambda: (lambda v: pd.Series(v) / pd.Series(v).expanding(36).median().shift(1))(pd.Series(ST['mkt'].reindex(months).values).rolling(12).std().values).values
 for n in ('T3', 'L4'):

@@ -1,0 +1,8 @@
+label,terms,n
+cash,cash,7
+cash,cash and stock,2
+cash and stock,cash,3
+cash and stock,cash and stock,7
+stock,cash,2
+stock,cash and stock,2
+stock,stock,2
