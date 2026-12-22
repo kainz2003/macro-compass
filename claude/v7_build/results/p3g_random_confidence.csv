@@ -1,0 +1,241 @@
+rule,X2,X3
+linear,1.4777,0.8595
+capped exp,1.4529,0.8449
+double-down,1.4755,0.8432
+risk budget,1.3107,0.7622
+kelly 0.10,1.4479,0.8635
+kelly 0.25,1.4168,0.8143
+linear,1.4377,0.9009
+capped exp,1.4189,0.8934
+double-down,1.4702,0.9095
+risk budget,1.3382,0.7845
+kelly 0.10,1.4974,0.8829
+kelly 0.25,1.5167,0.86
+linear,1.422,0.9041
+capped exp,1.3842,0.9245
+double-down,1.4732,0.8805
+risk budget,1.2822,0.7841
+kelly 0.10,1.4366,0.8721
+kelly 0.25,1.3989,0.8519
+linear,1.4131,0.9129
+capped exp,1.357,0.9424
+double-down,1.4352,0.8876
+risk budget,1.2906,0.777
+kelly 0.10,1.4532,0.8801
+kelly 0.25,1.4122,0.8625
+linear,1.4363,0.8713
+capped exp,1.3587,0.8495
+double-down,1.4615,0.8831
+risk budget,1.2758,0.7716
+kelly 0.10,1.444,0.8736
+kelly 0.25,1.3776,0.8456
+linear,1.4869,0.9201
+capped exp,1.512,0.9438
+double-down,1.4544,0.8935
+risk budget,1.3505,0.7971
+kelly 0.10,1.4936,0.8967
+kelly 0.25,1.5101,0.8913
+linear,1.4288,0.8576
+capped exp,1.3817,0.8257
+double-down,1.4144,0.8685
+risk budget,1.282,0.7796
+kelly 0.10,1.4446,0.8741
+kelly 0.25,1.3924,0.8541
+linear,1.4507,0.9019
+capped exp,1.4171,0.9081
+double-down,1.4742,0.9266
+risk budget,1.2947,0.788
+kelly 0.10,1.4609,0.8782
+kelly 0.25,1.4277,0.8637
+linear,1.432,0.8718
+capped exp,1.4322,0.8721
+double-down,1.4362,0.8636
+risk budget,1.293,0.779
+kelly 0.10,1.4601,0.8788
+kelly 0.25,1.4471,0.8474
+linear,1.4962,0.891
+capped exp,1.4982,0.8875
+double-down,1.4987,0.8736
+risk budget,1.3387,0.7801
+kelly 0.10,1.4876,0.8708
+kelly 0.25,1.487,0.8279
+linear,1.4198,0.8915
+capped exp,1.403,0.904
+double-down,1.4536,0.8798
+risk budget,1.3313,0.7739
+kelly 0.10,1.4779,0.8799
+kelly 0.25,1.4866,0.8492
+linear,1.4118,0.8963
+capped exp,1.3542,0.9066
+double-down,1.4355,0.9077
+risk budget,1.2878,0.7951
+kelly 0.10,1.464,0.9
+kelly 0.25,1.4325,0.8989
+linear,1.4652,0.889
+capped exp,1.4462,0.8897
+double-down,1.47,0.8808
+risk budget,1.3164,0.7814
+kelly 0.10,1.4519,0.8715
+kelly 0.25,1.4185,0.8449
+linear,1.4385,0.8751
+capped exp,1.3897,0.8682
+double-down,1.4468,0.8583
+risk budget,1.3029,0.7708
+kelly 0.10,1.4517,0.8644
+kelly 0.25,1.4333,0.8176
+linear,1.5086,0.8972
+capped exp,1.5147,0.8977
+double-down,1.5107,0.8845
+risk budget,1.3391,0.7807
+kelly 0.10,1.4822,0.8715
+kelly 0.25,1.4882,0.8315
+linear,1.4346,0.908
+capped exp,1.3935,0.9306
+double-down,1.4577,0.8914
+risk budget,1.3127,0.7906
+kelly 0.10,1.464,0.8852
+kelly 0.25,1.4666,0.8787
+linear,1.4781,0.9329
+capped exp,1.4882,0.9641
+double-down,1.4491,0.9372
+risk budget,1.3049,0.8058
+kelly 0.10,1.4736,0.892
+kelly 0.25,1.4632,0.8816
+linear,1.4207,0.8969
+capped exp,1.3779,0.9013
+double-down,1.4571,0.8549
+risk budget,1.2861,0.7726
+kelly 0.10,1.4291,0.8744
+kelly 0.25,1.3786,0.8378
+linear,1.482,0.8662
+capped exp,1.4394,0.8309
+double-down,1.4642,0.9015
+risk budget,1.3391,0.7609
+kelly 0.10,1.4711,0.8639
+kelly 0.25,1.4688,0.8118
+linear,1.457,0.895
+capped exp,1.4743,0.9006
+double-down,1.4353,0.8974
+risk budget,1.312,0.7723
+kelly 0.10,1.4571,0.8796
+kelly 0.25,1.4407,0.8501
+linear,1.4796,0.8855
+capped exp,1.4772,0.8864
+double-down,1.46,0.8826
+risk budget,1.2905,0.764
+kelly 0.10,1.4414,0.8657
+kelly 0.25,1.3974,0.8346
+linear,1.5062,0.9008
+capped exp,1.5675,0.8992
+double-down,1.4697,0.8851
+risk budget,1.3327,0.7836
+kelly 0.10,1.4892,0.8771
+kelly 0.25,1.5,0.8451
+linear,1.4478,0.8826
+capped exp,1.407,0.8752
+double-down,1.4727,0.88
+risk budget,1.3082,0.7686
+kelly 0.10,1.4466,0.8742
+kelly 0.25,1.4129,0.8406
+linear,1.4598,0.8977
+capped exp,1.4231,0.8944
+double-down,1.4896,0.902
+risk budget,1.297,0.776
+kelly 0.10,1.4489,0.8762
+kelly 0.25,1.4078,0.8447
+linear,1.4978,0.866
+capped exp,1.5298,0.8477
+double-down,1.4601,0.8804
+risk budget,1.2935,0.7602
+kelly 0.10,1.4515,0.8524
+kelly 0.25,1.4259,0.8028
+linear,1.4542,0.8647
+capped exp,1.4613,0.8392
+double-down,1.467,0.8797
+risk budget,1.2936,0.7581
+kelly 0.10,1.4489,0.8669
+kelly 0.25,1.4297,0.8178
+linear,1.5066,0.8966
+capped exp,1.531,0.917
+double-down,1.4944,0.8995
+risk budget,1.3436,0.7722
+kelly 0.10,1.4927,0.8613
+kelly 0.25,1.5096,0.8248
+linear,1.5098,0.91
+capped exp,1.5041,0.9452
+double-down,1.506,0.8725
+risk budget,1.3623,0.7827
+kelly 0.10,1.4991,0.8846
+kelly 0.25,1.5298,0.8629
+linear,1.4814,0.8749
+capped exp,1.4594,0.8801
+double-down,1.5405,0.8597
+risk budget,1.3297,0.7802
+kelly 0.10,1.4869,0.8806
+kelly 0.25,1.4904,0.8644
+linear,1.4152,0.8875
+capped exp,1.3576,0.8935
+double-down,1.4213,0.8761
+risk budget,1.3252,0.7666
+kelly 0.10,1.4695,0.8683
+kelly 0.25,1.4657,0.8401
+linear,1.4408,0.8879
+capped exp,1.4158,0.8709
+double-down,1.4481,0.8905
+risk budget,1.2862,0.7859
+kelly 0.10,1.4689,0.8837
+kelly 0.25,1.4467,0.8597
+linear,1.467,0.8974
+capped exp,1.4483,0.8978
+double-down,1.4781,0.8877
+risk budget,1.3333,0.7748
+kelly 0.10,1.4786,0.8833
+kelly 0.25,1.4786,0.8603
+linear,1.4853,0.9007
+capped exp,1.5073,0.918
+double-down,1.492,0.8688
+risk budget,1.352,0.7821
+kelly 0.10,1.5025,0.8761
+kelly 0.25,1.5461,0.8526
+linear,1.4513,0.8629
+capped exp,1.4554,0.8519
+double-down,1.4132,0.8511
+risk budget,1.3159,0.765
+kelly 0.10,1.4674,0.8678
+kelly 0.25,1.4644,0.8347
+linear,1.4066,0.8893
+capped exp,1.3682,0.8767
+double-down,1.3959,0.9121
+risk budget,1.2291,0.7673
+kelly 0.10,1.398,0.8666
+kelly 0.25,1.3022,0.8207
+linear,1.442,0.8609
+capped exp,1.4122,0.8351
+double-down,1.4377,0.8527
+risk budget,1.3295,0.7986
+kelly 0.10,1.4843,0.8917
+kelly 0.25,1.4964,0.878
+linear,1.4488,0.8893
+capped exp,1.417,0.883
+double-down,1.424,0.8787
+risk budget,1.3096,0.781
+kelly 0.10,1.4542,0.8801
+kelly 0.25,1.4216,0.8585
+linear,1.4816,0.8621
+capped exp,1.5063,0.8599
+double-down,1.4581,0.8698
+risk budget,1.3104,0.7671
+kelly 0.10,1.4504,0.8641
+kelly 0.25,1.4399,0.8273
+linear,1.4804,0.891
+capped exp,1.4719,0.8773
+double-down,1.5089,0.8774
+risk budget,1.309,0.7888
+kelly 0.10,1.4547,0.8778
+kelly 0.25,1.4232,0.8587
+linear,1.421,0.8997
+capped exp,1.3484,0.9082
+double-down,1.4056,0.8812
+risk budget,1.2827,0.7884
+kelly 0.10,1.454,0.8824
+kelly 0.25,1.3945,0.8602

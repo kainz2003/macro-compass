@@ -3,7 +3,7 @@ import numpy as np, pandas as pd, json, pickle, os
 from compass.hist import candidate as C, study as ST
 O = '/tmp/claude-0/s/649389484484/scratchpad/v7/'; O6 = O + '../v6/'
 z = np.load(O + 'crsp_rec.npz'); ym = pd.PeriodIndex(z['ym'], freq='M'); P = z['permno']; pi = {int(p): i for i, p in enumerate(P)}
-L = pickle.load(open(os.path.expanduser('~/.cache/macro-compass/hist/study/long_panel_1995.pkl'), 'rb')); link = json.load(open(O6 + 'permno_link.json'))
+L = pickle.load(open(os.path.expanduser('~/.cache/macro-compass/hist/study/long_panel_1995.pkl'), 'rb')); link = json.load(open(O6 + 'permno_link_v7.json'))
 uni = L['uni'].astype(bool); uni.index = uni.index.to_period('M'); cols = [c for c in uni.columns if c in link]; ix = [pi[int(link[c])] for c in cols]
 R = pd.DataFrame(z['ret'][:, ix], index=ym, columns=cols).reindex(uni.index); K = pd.DataFrame(z['cap'][:, ix], index=ym, columns=cols).reindex(uni.index)
 rp = L['rets'].copy(); rp.index = rp.index.to_period('M'); rp = rp.reindex(index=uni.index, columns=cols)

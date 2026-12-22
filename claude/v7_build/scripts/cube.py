@@ -4,7 +4,7 @@ import json, os, pickle, numpy as np, pandas as pd, polars as pl
 O = '/tmp/claude-0/s/649389484484/scratchpad/v7/'; O6 = O + '../v6/'
 z = np.load(O + 'crsp_rec.npz'); ym = pd.PeriodIndex(z['ym'], freq='M'); P = z['permno']; ret, cap, alive = z['ret'], z['cap'], z['alive']
 nr = np.isfinite(ret).sum(1); T1 = max(i for i in range(len(ym)) if nr[i] > 2000); T0 = list(ym).index(pd.Period('1962-01')); print('last return month', ym[T1])
-L = pickle.load(open(os.path.expanduser('~/.cache/macro-compass/hist/study/long_panel_1995.pkl'), 'rb')); link = json.load(open(O6 + 'permno_link.json')); uni = L['uni'].astype(bool); uni.index = uni.index.to_period('M')
+L = pickle.load(open(os.path.expanduser('~/.cache/macro-compass/hist/study/long_panel_1995.pkl'), 'rb')); link = json.load(open(O6 + 'permno_link_v7.json')); uni = L['uni'].astype(bool); uni.index = uni.index.to_period('M')
 pi = {int(p): i for i, p in enumerate(P)}; NS = 1600; months = ym[T0:T1 + 1]; slot = np.full((len(months), NS), -1, np.int32); sp = np.zeros((len(months), NS), bool); rk = np.full((len(months), NS), 9999, np.int16)
 for k, t in enumerate(range(T0, T1 + 1)):
     c = np.where(alive[t], np.nan_to_num(cap[t], nan=-1), -1); top = np.argsort(-c)[:1500]; top = top[c[top] > 0]; mem = []

@@ -1,0 +1,16 @@
+state,fred_id,pit,first
+infl,CPIAUCNS,NSA/not revised,1926-02
+core,CPILFENS,NSA/not revised,1958-02
+ppi,PPIACO,"revised within months, +1m lag",1926-02
+wage,AHETPI,"revised within months, +1m lag",1965-02
+bei5,T5YIE,market,2003-01
+expinf,EXPINF10YR,"model, revised FLAG",1982-02
+mich,MICH,survey,1978-02
+gs10,GS10,market,1953-04
+tb3,TB3MS,market,1934-01
+aaa,AAA,market,1925-01
+baa,BAA,market,1925-01
+nfci,NFCI,revised FLAG,1971-01
+un,UNRATE,revised slightly FLAG,1948-02
+ip,INDPRO,revised FLAG,1925-02
+vix,VIXCLS,market,1990-01
