@@ -1,0 +1,91 @@
+era,split,group,active_pa,weight_vs_index
+R1,sector,NoDur,0.0005,-0.0431
+R1,sector,Durbl,-0.0001,-0.0025
+R1,sector,Manuf,0.0018,-0.0486
+R1,sector,Enrgy,0.0041,0.0552
+R1,sector,Chems,0.0014,-0.0267
+R1,sector,BusEq,0.023,0.1424
+R1,sector,Telcm,0.0044,0.0075
+R1,sector,Utils,0.0019,0.017
+R1,sector,Shops,-0.0013,-0.0352
+R1,sector,Hlth,0.0058,0.0279
+R1,sector,Money,0.0003,-0.0918
+R1,sector,Other,0.0011,-0.0035
+R1,size third,low,0.004,0.0328
+R1,size third,mid,0.0039,0.0135
+R1,size third,high,0.0343,-0.0483
+R1,volatility third,low,0.0008,-0.0595
+R1,volatility third,mid,0.0133,0.014
+R1,volatility third,high,0.028,0.0437
+R1,valuation third,low,0.0101,-0.0988
+R1,valuation third,mid,0.0246,0.0901
+R1,valuation third,high,0.0064,0.105
+R1,leverage third,low,0.0243,0.0782
+R1,leverage third,mid,0.0151,0.0255
+R1,leverage third,high,0.0019,-0.0973
+R1,momentum third,low,0.0129,-0.022
+R1,momentum third,mid,0.0117,-0.0351
+R1,momentum third,high,0.0172,0.0607
+R1,intangibles third,low,0.0089,-0.1429
+R1,intangibles third,mid,0.0208,0.0317
+R1,intangibles third,high,0.0118,0.1163
+X2,sector,NoDur,0.0003,-0.0257
+X2,sector,Durbl,0.0007,-0.0023
+X2,sector,Manuf,0.0029,-0.0238
+X2,sector,Enrgy,-0.001,0.0702
+X2,sector,Chems,0.0002,-0.0086
+X2,sector,BusEq,0.0209,0.1219
+X2,sector,Telcm,0.0016,-0.0261
+X2,sector,Utils,0.0013,0.0021
+X2,sector,Shops,0.0012,-0.0093
+X2,sector,Hlth,0.0061,-0.0017
+X2,sector,Money,0.0058,-0.0699
+X2,sector,Other,-0.0006,-0.027
+X2,size third,low,-0.0003,0.0009
+X2,size third,mid,0.0026,0.0107
+X2,size third,high,0.037,-0.012
+X2,volatility third,low,0.0217,-0.0782
+X2,volatility third,mid,0.0035,0.0554
+X2,volatility third,high,0.0141,0.0225
+X2,valuation third,low,0.0031,-0.1248
+X2,valuation third,mid,0.0254,0.1926
+X2,valuation third,high,0.0039,0.0575
+X2,leverage third,low,0.0254,0.168
+X2,leverage third,mid,0.0063,-0.0599
+X2,leverage third,high,0.0084,-0.0893
+X2,momentum third,low,0.0065,-0.0591
+X2,momentum third,mid,0.0093,-0.0386
+X2,momentum third,high,0.0235,0.1065
+X2,intangibles third,low,0.0149,-0.0707
+X2,intangibles third,mid,0.0095,0.0269
+X2,intangibles third,high,0.0154,0.0581
+X3,sector,NoDur,0.0035,-0.0101
+X3,sector,Durbl,-0.0,-0.0117
+X3,sector,Manuf,0.0035,0.0155
+X3,sector,Enrgy,0.0024,-0.0068
+X3,sector,Chems,0.0017,0.0024
+X3,sector,BusEq,-0.0093,-0.019
+X3,sector,Telcm,0.0004,-0.021
+X3,sector,Utils,-0.0017,0.0097
+X3,sector,Shops,0.0033,0.0412
+X3,sector,Hlth,0.0001,0.008
+X3,sector,Money,0.011,0.0038
+X3,sector,Other,-0.0007,-0.0127
+X3,size third,low,0.002,0.0133
+X3,size third,mid,0.0062,0.0358
+X3,size third,high,0.006,-0.05
+X3,volatility third,low,-0.0026,-0.0753
+X3,volatility third,mid,0.0072,0.05
+X3,volatility third,high,0.0097,0.0244
+X3,valuation third,low,-0.0117,-0.1303
+X3,valuation third,mid,0.0071,0.1723
+X3,valuation third,high,0.0082,0.0253
+X3,leverage third,low,-0.0075,-0.0663
+X3,leverage third,mid,0.0092,0.0684
+X3,leverage third,high,0.0129,0.0212
+X3,momentum third,low,0.0214,-0.0122
+X3,momentum third,mid,-0.0044,0.0082
+X3,momentum third,high,-0.0033,0.0095
+X3,intangibles third,low,0.0038,-0.0032
+X3,intangibles third,mid,-0.0066,-0.1401
+X3,intangibles third,high,0.0174,0.1662

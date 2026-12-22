@@ -1,7 +1,7 @@
 """v7 engine: slot-based [month, slot] arrays. Separate from frozen v4. All scores at month t use data known at t; fw[t] = return of month t+1."""
 import json, os, pickle, sys, numpy as np, pandas as pd, warnings
 warnings.filterwarnings('ignore')
-O = '/tmp/claude-0/s/649389484484/scratchpad/v7/'; O6 = O + '../v6/'; RD = '/home/user/macro-compass/claude/v7_build/results/'; VD = '/home/user/macro-compass/claude/v7_build/'
+O = os.environ.get('V7_DIR', '/tmp/claude-0/s/649389484484/scratchpad/v7/'); O6 = O + '../v6/'; RD = '/home/user/macro-compass/claude/v7_build/results/'; VD = '/home/user/macro-compass/claude/v7_build/'
 SECT = ['NoDur', 'Durbl', 'Manuf', 'Enrgy', 'Chems', 'BusEq', 'Telcm', 'Utils', 'Shops', 'Hlth', 'Money', 'Other']
 z = np.load(O + 'cube.npz'); slot, sp, rk, cap, fw, rt, indg, permno = (z[k] for k in ('slot', 'sp', 'rk', 'cap', 'fw', 'rt', 'indg', 'permno')); months = pd.PeriodIndex(z['months'], freq='M')
 NT, NS = slot.shape; NAMES = json.load(open(O + 'signames.json')); SIG = np.load(O + 'sig.npy', mmap_mode='r'); g = slot >= 0

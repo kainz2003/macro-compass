@@ -3,7 +3,7 @@ import sys, os; sys.path.insert(0, '/home/user/macro-compass/claude/v7_build/scr
 import v7lib as L7
 from v7lib import *
 from multiprocessing import Pool
-RD = '/home/user/macro-compass/claude/v8_audit/results/'; RD7 = '/home/user/macro-compass/claude/v7_build/results/'; O8 = O + '../v8/'; os.makedirs(O8, exist_ok=True)
+RD = '/home/user/macro-compass/claude/v8_audit/results/'; RD7 = '/home/user/macro-compass/claude/v7_build/results/'; O8 = os.environ.get('V8_CACHE', O + '../v8/'); os.makedirs(O8, exist_ok=True)
 DEV = ('R1', 'X2', 'X3')
 # --- missing returns. Policy 'drop' (default): a missing month is excluded from book and index alike (never 0%). 'zero' = old behaviour,
 # 'loss' = sensitivity: last month of a firm with trailing 12m return < -40% gets -55%, other last months 0%
@@ -98,11 +98,42 @@ def tier8(d, eras=DEV):
         if (a > 0).sum() >= 2 and a.mean() >= th: return 'LEAD'
     return 'NO IMPROVEMENT'
 def ev(name, score, fam, mech, live=1, eras=DEV, bs=True, u=None, **kw):
-    d, row = {}, dict(family=fam, config=name, mechanism=mech, live=live)
+    d, row, df = {}, dict(family=fam, config=name, mechanism=mech, live=live), []
     for e in eras:
-        uu, tt = ERAS[e]; D = run(score[uu] if isinstance(score, dict) else score, uu, tt, **kw); m = met(D); r, c = ref8(e)[1], ref8(e, 'C5')[1]
+        uu, tt = ERAS[e]; D = run(score[uu] if isinstance(score, dict) else score, uu, tt, **kw); m = met(D); r, c = ref8(e)[1], ref8(e, 'C5')[1]; df.append(D['net'] - ref8(e)[0]['net'])
         d[e] = {f'd_{k}': m[k] - r[k] for k in ('active', 'sharpe', 'maxdd')}; row |= {f'{k}_{e}': round(float(m[k]), 4) for k in ('cagr', 'sharpe', 'maxdd', 'active', 'vol', 'turn')} | {f'{k}_{e}': round(float(v), 4) for k, v in d[e].items()} | {f'dC5_sharpe_{e}': round(float(m['sharpe'] - c['sharpe']), 4)}
         if bs: row[f'bs_{e}'] = round(float(np.nanmean(bsic(score[uu] if isinstance(score, dict) else score, uu, tt)[0]) * 12), 4)
-    row['tier'] = tier8(d, eras); row['mean_dsh'] = round(np.mean([d[e]['d_sharpe'] for e in eras]), 4); row['min_dsh'] = round(min(d[e]['d_sharpe'] for e in eras), 4); row['mean_dact'] = round(np.mean([d[e]['d_active'] for e in eras]), 4); row['mean_dC5'] = round(np.mean([row[f'dC5_sharpe_{e}'] for e in eras]), 4); return row
+    x = np.concatenate(df); row['t_dact'] = round(float(x.mean() / max(x.std(), 1e-9) * len(x) ** .5), 3); row['tier'] = tier8(d, eras); row['mean_dsh'] = round(np.mean([d[e]['d_sharpe'] for e in eras]), 4); row['min_dsh'] = round(min(d[e]['d_sharpe'] for e in eras), 4); row['mean_dact'] = round(np.mean([d[e]['d_active'] for e in eras]), 4); row['mean_dC5'] = round(np.mean([row[f'dC5_sharpe_{e}'] for e in eras]), 4); return row
 def pmap(f, J, n=4):
     with Pool(n) as p: return p.map(f, J, chunksize=max(1, len(J) // (n * 8)))
+
+def bh(p):
+    """Benjamini-Hochberg q; missing p-values stay missing and do not count as tests (a NaN used to wipe every q)"""
+    p = np.asarray(p, float); r = np.full(len(p), np.nan); k = np.where(np.isfinite(p))[0]; o = k[np.argsort(p[k])]; q = p[o] * len(o) / (np.arange(len(o)) + 1); r[o] = np.minimum(np.minimum.accumulate(q[::-1])[::-1], 1); return r
+def finish(rows, block, show=12):
+    """placebo percentile (noise blends), BH q inside family, save ledger, print a short digest"""
+    from scipy.stats import norm
+    F = pd.DataFrame(rows); P = pd.read_csv(RD + 'placebo_noise.csv'); P = P[P.family == '0.3|T3'].mean_dsh.values; F['placebo_pct'] = [(P < v).mean() for v in F.mean_dsh]; F['q'] = np.nan
+    for f, i in F.groupby('family').groups.items(): F.loc[i, 'q'] = bh(2 * norm.sf(F.loc[i, 't_dact'].abs()))
+    F.to_csv(RD + f'ledger_{block}.csv', index=False); G = F[(F.tier == 'LEAD') & (F.mean_dC5 > 0)].sort_values('min_dsh', ascending=False); print(f'== {block}: {len(F)} configs, leads {(F.tier == "LEAD").sum()}, leads also above C5 {len(G)}, above placebo 90th {(F.placebo_pct > .9).sum()}, min q {F.q.min():.2f}'); print(F.groupby('family').agg(n=('tier', 'size'), leads=('tier', lambda x: (x == 'LEAD').sum()), dsh=('mean_dsh', 'mean'), dact=('mean_dact', 'mean'), bs=('bs_X3', 'mean')).round(3).to_string()); print(G[['config', 'd_sharpe_R1', 'd_sharpe_X2', 'd_sharpe_X3', 'd_maxdd_R1', 'mean_dact', 'mean_dC5', 't_dact', 'q', 'placebo_pct']].head(show).round(3).to_string(index=False)); return F
+_K = {}
+def intang(u='SP'):
+    """capitalised R&D (15% depreciation) and 30% of SG&A excluding R&D (20%), perpetual inventory, from OSAP ratios known at t. Returns K/ME, K/AT"""
+    if 'K' in _K: return _K['K']
+    p = O8 + 'intang.npz'
+    if os.path.exists(p): z_ = np.load(p); _K['K'] = (z_['kme'], z_['kat']); return _K['K']
+    am = sig('AM'); am = np.where(np.isfinite(am) & (am > 0), am, np.nan); rd = np.nan_to_num(np.clip(sig('RD'), 0, None)) * cap; sg = np.nan_to_num(np.clip((sig('GP') - sig('OperProfRD')) * am, 0, None)) * cap * .3; K = np.zeros(slot.shape)
+    for f, dl in ((rd, .15), (sg, .20)):
+        k_ = np.full(slot.shape, np.nan)
+        for t in range(NT):
+            base = f[t] / (.1 + dl)
+            if t >= 12:
+                pos = np.full(len(permno), -1); s = np.where(g[t - 12])[0]; pos[slot[t - 12, s]] = s; j = np.where(g[t])[0]; q = pos[slot[t, j]]; pr = np.where(q >= 0, k_[t - 12][np.maximum(q, 0)], np.nan); v = base.copy(); v[j] = np.where(np.isfinite(pr), (1 - dl) * pr + f[t, j], base[j]); k_[t] = v
+            else: k_[t] = base
+        K += k_
+    kme = np.where(g & np.isfinite(am), K / cap, np.nan); kat = kme / am; np.savez_compressed(p, kme=kme.astype(np.float32), kat=kat.astype(np.float32)); _K['K'] = (kme, kat); return _K['K']
+def R_(x, u='SP', ind=True): return rank_pct(np.asarray(x, np.float64), UN[u], SEC if ind else None)
+def iBM(u='SP', ind=True): return R_(np.exp(np.clip(sig('BM'), -8, 5)) + intang()[0], u, ind)
+def iGP(u='SP', ind=True): return R_(sig('GP') / (1 + intang()[1]), u, ind)
+def iOP(u='SP', ind=True): return R_(sig('OperProfRD') / (1 + intang()[1]), u, ind)
+def iCB(u='SP', ind=True): return R_(sig('CBOperProf') / (1 + intang()[1]), u, ind)

@@ -39,3 +39,9 @@ def test_score_uses_no_future():
     try: V.L7._C.clear(); s1 = V.C5c('SP')[t]
     finally: V.sig = o; V.L7.sig = o; V.L7._C.clear()
     assert np.allclose(s0, s1, equal_nan=True)
+
+
+def test_bh_ignores_missing():
+    import numpy as np
+    from v8lib import bh
+    q = bh([.001, np.nan, .04, .5]); assert np.isnan(q[1]) and np.allclose(q[[0, 2, 3]], [.003, .06, .5])
